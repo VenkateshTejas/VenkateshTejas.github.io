@@ -1,0 +1,45 @@
+id,source,posted,appliance,primary_cause,second_cause,summary_in_my_words
+CA-01,ConsumerAffairs,2026-12-05,Refrigerator,late_or_no_show,,Backordered for months. The delivery date moved three times with no explanation.
+CA-02,ConsumerAffairs,2026-12-04,Appliance (not named),late_or_no_show,,"Not delivered, with no update and no callback."
+CA-06,ConsumerAffairs,2026-10-22,Refrigerator,late_or_no_show,,"Stayed home for a 1-5 PM window. No truck and no update. Also posted on Trustpilot, counted once."
+CA-08,ConsumerAffairs,2026,Washer and dryer,late_or_no_show,,Delivery pushed back seven times over almost four weeks.
+CA-11,ConsumerAffairs,2026,Range,late_or_no_show,,Second crew arrived well before the confirmed time while the customer was at work.
+CA-13,ConsumerAffairs,2026,Washer and dryer,late_or_no_show,,Five delivery attempts to get the right washer-dryer combination.
+CA-22,ConsumerAffairs,2026-05-27,"Washer, dryer and refrigerator",late_or_no_show,,Two delivery dates slipped with no reschedule. Order cancelled.
+CA-28,ConsumerAffairs,2026,Washer and dryer,late_or_no_show,,First attempt never made it onto the truck. The second crew left after one unanswered call.
+CA-29,ConsumerAffairs,2026,Refrigerator,late_or_no_show,,Fourth attempt. The crew wasn't at the agreed meeting point and didn't answer.
+CA-34,ConsumerAffairs,2026,Refrigerator,late_or_no_show,,Booked two weeks ahead for 1 PM. Never arrived.
+CA-37,ConsumerAffairs,2026,Dryer,late_or_no_show,,"Waited all day, then told delivery was three more days out."
+CA-19,ConsumerAffairs,2026,Washer and dryer,knowable_before_dispatch,,"Told at purchase to buy hoses, a vent and a cord. The cord didn't match the outlet, and the crew couldn't reach the vent under the house."
+CA-24,ConsumerAffairs,2026-05-05,Appliance (not named),knowable_before_dispatch,,A paid in-home delivery sent one driver with no hand truck.
+CA-27,ConsumerAffairs,2026,Dishwasher,knowable_before_dispatch,,The truck couldn't use a seasonally weight-restricted road and asked the customer to collect the dishwasher by car.
+CA-32,ConsumerAffairs,2026,Washer and dryer,knowable_before_dispatch,,Two failed attempts at a military-base gate despite clear instructions.
+CA-39,ConsumerAffairs,2026,"Range, refrigerator and freezer",knowable_before_dispatch,damaged_or_defective,The crew couldn't get it through the door. The range and fridge also arrived marked and scratched.
+CA-05,ConsumerAffairs,2026-11-16,Gas range,installed_wrong,,"Mismatched connector sizes caused a gas leak, found by family and fixed by the gas company."
+CA-09,ConsumerAffairs,2026,Dishwasher,installed_wrong,,Installed sticking out unevenly with the seal crumpled against the cabinets.
+CA-21,ConsumerAffairs,2026-05-29,Dishwasher,installed_wrong,,Burning smell. An electrician found a charred junction box from the install.
+CA-23,ConsumerAffairs,2026-05-16,Refrigerator,installed_wrong,,Water line hooked up wrong and the kitchen flooded.
+CA-25,ConsumerAffairs,2026,Dryer,installed_wrong,,Vent hose crushed and 240 V wiring not to code.
+CA-12,ConsumerAffairs,2026,Gas range,damaged_or_defective,,Arrived dented. The replacement was rusted and looked used.
+CA-14,ConsumerAffairs,2026-08-22,Refrigerator,damaged_or_defective,late_or_no_show,"Arrived with shattered interior glass and a dead compressor, then three failed return pickups."
+CA-30,ConsumerAffairs,2026,Dishwasher,damaged_or_defective,,Found dented when the contractor unboxed it.
+TP-02,Trustpilot,2026-11-29,Washer and dryer,late_or_no_show,,"Dryer delivered without the washer. The washer was promised for the next day, then pushed twice more."
+TP-03,Trustpilot,2026-12-03,Washer and dryer,late_or_no_show,,"A loop of scheduled deliveries, cancellations and reschedules. Always the last stop on the route."
+TP-04,Trustpilot,2026-12-02,Range,late_or_no_show,,Black Friday range delayed. The promised call to schedule never came.
+TP-05,Trustpilot,2026-11-16,Washer,late_or_no_show,,"Paid for next-day delivery. Still not there a week later, order stuck in processing."
+TP-06,Trustpilot,2026-11-10,Washer,late_or_no_show,,"The warehouse lost the washer, and the customer had to chase it for days."
+TP-13,Trustpilot,2026-10-09,Refrigerator,late_or_no_show,,Rescheduled twice for a unit that wasn't actually available.
+TP-14,Trustpilot,2026-10-06,Refrigerator,late_or_no_show,,"The wrong refrigerator delivered twice, with a long backorder in between."
+TP-16,Trustpilot,2026-10-02,Washer and dryer,late_or_no_show,,The crew wouldn't deliver in the rain and left after 15 minutes.
+TP-17,Trustpilot,2026-09-30,Washer and dryer,late_or_no_show,,No call-ahead. One crew tried to leave the set in the driveway.
+TP-19,Trustpilot,2026-09-18,Seven kitchen appliances,late_or_no_show,,"Five of seven items cancelled without explanation, with conflicting answers from the call center."
+TP-01,Trustpilot,2026-12-04,Dryer,knowable_before_dispatch,,The crew didn't bring the power cord and wouldn't install. A manager later confirmed it should have been included.
+TP-10,Trustpilot,2026-10-28,Range,knowable_before_dispatch,,The crew wouldn't disconnect the old range even though removal was on the receipt.
+TP-15,Trustpilot,2026-10-03,Range,knowable_before_dispatch,,"One store said to pull out the range, photograph the outlet and buy a cord. Another store said the crew handles all of it."
+TP-18,Trustpilot,2026-09-30,Washer and dryer,knowable_before_dispatch,late_or_no_show,The first delivery failed because the water valves needed replacing ($420 plumber). Then six more delays.
+TP-08,Trustpilot,2026-11-05,Washer and dryer,installed_wrong,late_or_no_show,"A reschedule wasn't recorded. After the install, a gas leak forced the family out for two hours."
+TP-20,Trustpilot,2026-09-02,Washer and refrigerator,installed_wrong,,The washer leaked onto a new floor right after delivery and the fridge leaked too (could also be a defect).
+TP-07,Trustpilot,2026-11-05,Dishwasher,damaged_or_defective,installed_wrong,"Four visits: arrived damaged, then a faulty sensor, then an install with only two anchors fitted."
+TP-09,Trustpilot,2026-10-31,Dishwasher,damaged_or_defective,knowable_before_dispatch,The first unit was dented in the box. The second crew couldn't remove the old dishwasher.
+TP-11,Trustpilot,2026-10-23,Dishwasher,damaged_or_defective,,Water leaking from inside the door during installation. The manufacturer said to return it.
+TP-12,Trustpilot,2026-10-15,Over-the-range microwave,damaged_or_defective,,Dropped on a corner during delivery. The dent was found when the contractor opened it.

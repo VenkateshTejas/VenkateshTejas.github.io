@@ -65,6 +65,84 @@
   })();
 
   /* ════════════════════════════════════════════════════════════
+     1b. What 44 complaints say (coded sample, see complaint-coding.csv)
+     ════════════════════════════════════════════════════════════ */
+  (function voc() {
+    var fig = $("voc");
+    if (!fig) return;
+    var DATA = {
+      all: { late: 21, know: 9, inst: 7, dmg: 7 },
+      ca: { late: 11, know: 5, inst: 5, dmg: 3 },
+      tp: { late: 10, know: 4, inst: 2, dmg: 4 }
+    };
+    var NAME = { late: "The truck", know: "Knowable before the truck left", inst: "Installed wrong", dmg: "Damaged or defective" };
+    /* Summaries in my own words; ids match the coding sheet */
+    var EX = {
+      late: [
+        ["CA-08", "Washer and dryer delivery pushed back seven times over almost four weeks."],
+        ["TP-02", "The dryer arrived without the washer, which then slipped twice more."],
+        ["CA-28", "The second crew left after one unanswered call, with the car in the driveway."],
+        ["TP-14", "The wrong refrigerator, delivered twice."],
+        ["CA-34", "Booked two weeks ahead for 1 PM. It never came."],
+        ["TP-16", "The crew wouldn't deliver in the rain, and left after 15 minutes."]
+      ],
+      know: [
+        ["TP-18", "The first delivery failed because the water valves needed replacing: a $420 plumber, then six more delays."],
+        ["CA-19", "Told to buy a cord at checkout. It didn't match the outlet, and the crew couldn't reach the vent."],
+        ["CA-39", "The crew couldn't get it through the door."],
+        ["TP-15", "One store said to photograph the outlet and buy a cord. Another said the crew handles it."],
+        ["CA-32", "Two failed attempts at a military-base gate."],
+        ["TP-01", "The crew didn't bring the power cord, so the dryer sat uninstalled."],
+        ["CA-27", "A weight-restricted road the truck couldn't use."],
+        ["TP-10", "The crew wouldn't disconnect the old range, though removal was on the receipt."]
+      ],
+      inst: [
+        ["CA-05", "Mismatched gas connectors. The family smelled gas and called the gas company."],
+        ["TP-08", "A gas leak after the install forced the family out for two hours."],
+        ["CA-21", "A burning smell, traced to a charred junction box from the install."],
+        ["CA-23", "The water line was hooked up wrong, and the kitchen flooded."],
+        ["TP-20", "The washer leaked across a new floor right after delivery."],
+        ["CA-25", "A crushed dryer vent, and wiring not to code."]
+      ],
+      dmg: [
+        ["CA-14", "Shattered interior glass and a dead compressor."],
+        ["TP-12", "A microwave dropped on its corner on the way in."],
+        ["TP-09", "A dishwasher dented in the box."],
+        ["CA-12", "Delivered dented, and the replacement looked used."],
+        ["TP-11", "Water leaking from inside a new dishwasher's door during the install."],
+        ["CA-30", "A dishwasher found dented when the contractor unboxed it."]
+      ]
+    };
+    var seg = fig.querySelector('[data-role="voc-src"]');
+    var bars = [].slice.call(fig.querySelectorAll(".vbar"));
+    var head = $("voc-ex-h"), list = $("voc-ex-list");
+    var src = "all", sel = "know", shown = false;
+
+    function render() {
+      var d = DATA[src], n = d.late + d.know + d.inst + d.dmg;
+      bars.forEach(function (b) {
+        var k = b.getAttribute("data-k"), v = d[k], p = Math.round((v / n) * 100);
+        b.querySelector(".vbar-track i").style.width = (shown ? p : 0) + "%";
+        b.querySelector(".vbar-n").textContent = v + " of " + n + " · " + p + "%";
+        b.setAttribute("aria-pressed", String(k === sel));
+      });
+      var prefix = src === "ca" ? "CA" : src === "tp" ? "TP" : "";
+      var items = EX[sel].filter(function (e) { return !prefix || e[0].indexOf(prefix) === 0; }).slice(0, 4);
+      head.textContent = NAME[sel] + " · " + d[sel] + " complaints · summarized";
+      list.innerHTML = "";
+      items.forEach(function (e) {
+        var li = PB.el("li", {}, list);
+        li.appendChild(document.createTextNode(e[1]));
+        PB.el("span", { text: e[0] }, li);
+      });
+    }
+    seg.addEventListener("pb:change", function (e) { src = e.detail; render(); });
+    bars.forEach(function (b) { b.addEventListener("click", function () { sel = b.getAttribute("data-k"); render(); }); });
+    render();
+    PB.onVisible(fig, function () { shown = true; render(); }, { threshold: 0.3 });
+  })();
+
+  /* ════════════════════════════════════════════════════════════
      2. Will it fit?
      ════════════════════════════════════════════════════════════ */
   (function fit() {
@@ -154,50 +232,53 @@
     var grid = $("homes");
     if (!grid) return;
     var fig = $("fleet-fig"), adopt = $("i-adopt"), adoptOut = $("o-adopt"), truckRow = $("truck-row");
-    var seg = fig.querySelector('[data-role="fleet-mode"]');
-    var outs = { success: fig.querySelector('[data-f="success"]'), trucks: fig.querySelector('[data-f="trucks"]'), cost: fig.querySelector('[data-f="cost"]') };
-    var COST = 150, EFFICACY = 0.8;
+    var rcBox = $("i-rc"), powBox = $("i-pow");
+    var outs = { success: fig.querySelector('[data-f="success"]'), trucks: fig.querySelector('[data-f="trucks"]'), cost: fig.querySelector('[data-f="cost"]'), left: fig.querySelector('[data-f="left"]') };
+    /* 20 failures, split like the 44 coded complaints: 48% timing, 20% knowable, 16% installed wrong, 16% damaged */
+    var COST = 150, EFF_RC = 0.8, EFF_POW = 2 / 3;
     var kinds = [];
     function push(k, n) { for (var i = 0; i < n; i++) kinds.push(k); }
-    push("fit", 3); push("conn", 6); push("access", 2); push("crew", 3); push("damage", 4); push("timing", 3);
+    push("timing", 10); push("fit", 1); push("conn", 2); push("access", 1); push("inst", 3); push("damage", 3);
     push("ok", 100 - kinds.length);
     var r = PB.rng(42);
     for (var i = kinds.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = kinds[i]; kinds[i] = kinds[j]; kinds[j] = t; }
-    var LABEL = { ok: "worked first time", fit: "failed: didn't fit", conn: "failed: hookups didn't match", access: "failed: stairs or access", crew: "failed: wrong crew or parts", damage: "failed: arrived damaged", timing: "failed: missed window" };
+    var LABEL = { ok: "worked first time", fit: "failed: didn't fit through the door", conn: "failed: hookups didn't match", access: "failed: gate, road or stairs", inst: "failed: installed wrong", damage: "failed: arrived damaged", timing: "failed: late, no-show or wrong order" };
+    var KNOW = { fit: 1, conn: 1, access: 1 };
     var cells = kinds.map(function (k) {
       var c = PB.el("span", { class: "home", title: LABEL[k] }, grid);
       PB.el("i", { class: "dot", "aria-hidden": "true" }, c);
       return c;
     });
-    var knowIdx = [];
-    kinds.forEach(function (k, idx) { if (k === "fit" || k === "conn" || k === "access" || k === "crew") knowIdx.push(idx); });
-    var mode = "today";
+    var knowIdx = [], instIdx = [];
+    kinds.forEach(function (k, idx) { if (KNOW[k]) knowIdx.push(idx); if (k === "inst") instIdx.push(idx); });
+    var timingCount = kinds.filter(function (k) { return k === "timing"; }).length;
 
     function render(stagger) {
       var a = +adopt.value / 100;
       adoptOut.textContent = Math.round(a * 100) + "%";
-      var caught = mode === "check" ? Math.round(knowIdx.length * a * EFFICACY) : 0;
-      var caughtSet = {};
-      for (var q = 0; q < caught; q++) caughtSet[knowIdx[q]] = true;
+      var caughtRC = rcBox.checked ? Math.round(knowIdx.length * a * EFF_RC) : 0;
+      var caughtPOW = powBox.checked ? Math.round(instIdx.length * EFF_POW) : 0;
+      var caught = {}, q;
+      for (q = 0; q < caughtRC; q++) caught[knowIdx[q]] = "caught by Ready Check, fixed before dispatch";
+      for (q = 0; q < caughtPOW; q++) caught[instIdx[q]] = "caught by proof of working, fixed before the crew left";
       cells.forEach(function (c, idx) {
         var k = kinds[idx];
-        var cls = k === "ok" ? "h-ok" : caughtSet[idx] ? "h-caught" : (k === "damage" || k === "timing") ? "h-ops" : "h-know";
-        var apply = function () { c.className = "home " + cls; c.title = caughtSet[idx] ? "caught by the check, fixed before dispatch" : LABEL[k]; };
+        var cls = k === "ok" ? "h-ok" : caught[idx] ? "h-caught" : k === "timing" ? "h-ops" : (k === "inst" || k === "damage") ? "h-door" : "h-know";
+        var apply = function () { c.className = "home " + cls; c.title = caught[idx] || LABEL[k]; };
         if (stagger && !reduce) setTimeout(apply, idx * 8); else apply();
       });
-      var fails = kinds.filter(function (k) { return k !== "ok"; }).length - caught;
+      var fails = kinds.filter(function (k) { return k !== "ok"; }).length - caughtRC - caughtPOW;
       PB.tweenNumber(outs.success, 100 - fails, { suffix: "%", duration: 600 });
       PB.tweenNumber(outs.trucks, fails, { duration: 600 });
       PB.tweenNumber(outs.cost, fails * COST, { prefix: "$", duration: 600 });
+      outs.left.textContent = timingCount;
       truckRow.innerHTML = "";
       for (var n = 0; n < fails; n++) truckRow.appendChild(document.createElement("i"));
     }
-    seg.addEventListener("pb:change", function (e) { mode = e.detail; render(true); });
+    rcBox.addEventListener("change", function () { render(true); });
+    powBox.addEventListener("change", function () { render(true); });
     adopt.addEventListener("input", function () {
-      if (mode !== "check") {
-        mode = "check";
-        seg.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-value") === "check")); });
-      }
+      if (!rcBox.checked) rcBox.checked = true;
       render(false);
     });
     render(false);
@@ -288,6 +369,7 @@
         else if (FIX.water === "plumber") { item("Plumber booked for Monday (third party). Connect the ice maker on Tuesday", "is-part"); time += 10; score += 5; }
         else { item("Ice maker hookup on a planned second visit (customer's choice)", "is-wait"); score += 4; }
       }
+      item("Before leaving: test run, leak and gas check, a photo of every hookup, and the customer taps “It works”");
       crewEl.textContent = crew + " people";
       timeEl.textContent = time + " min";
 
@@ -347,6 +429,7 @@
       var s = "Sent to the delivery partner: " + crewEl.textContent + ", " + timeEl.textContent + " on site. On the truck: " + truck.join(", ") + ".";
       if (plan.length) s += " At the door: " + plan.join(", ") + ".";
       if (before.length) s += " Before Tuesday: " + before.join(", ") + ".";
+      s += " Before the crew leaves: a test run, a leak and gas check, and photos of every hookup.";
       return s;
     }
     cta.addEventListener("click", function () {
