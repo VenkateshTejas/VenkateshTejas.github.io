@@ -2,7 +2,7 @@
    3D layer — one fixed WebGL canvas, several scissored "views":
      · hero  — the four face-button shapes floating behind the player
      · items — one inspectable object in each mode header
-               (cricket ball, football, brass round, pickleball, X & O)
+               (cricket ball, football, brass round, shuttlecock, pickleball, X & O)
    Each view draws into the on-screen rect of its DOM placeholder, so the
    page stays plain HTML and the canvas only ever paints behind it.
    Patterns on the balls are computed per-pixel in the shader from the
@@ -10,7 +10,7 @@
    ════════════════════════════════════════════════════════════════ */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeVertices, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const root = document.documentElement;
 const canvas = document.getElementById('gl');
@@ -380,6 +380,69 @@ function start() {
     return new THREE.Mesh(SPHERE, mat);
   }
 
+  // Feather shuttlecock, cork at -y: a rounded cork with a pink band, then a
+  // flared skirt of 16 feathers. Low down only the quills show, bound by two
+  // threads; higher up the vanes overlap and end in rounded tips.
+  function shuttlecock() {
+    const R = 0.3, yNose = -1.05, yC = yNose + R;
+    const corkPts = [];
+    for (let i = 0; i <= 16; i++) {
+      const a = (i / 16) * (Math.PI / 2);
+      corkPts.push(new THREE.Vector2(Math.sin(a) * R, yC - Math.cos(a) * R));
+    }
+    corkPts.push(new THREE.Vector2(R, yC + 0.2), new THREE.Vector2(R * 0.9, yC + 0.24), new THREE.Vector2(0, yC + 0.24));
+    const corkMat = withPattern(track(new THREE.MeshPhysicalMaterial({
+      color: 0xffffff, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5,
+    })), 'shuttle-cork', {}, '', `
+      float n = vnoise(vObj * 18.0);
+      vec3 col = s2l(vec3(0.95, 0.93, 0.89)) * (0.94 + 0.08 * n);
+      float band = smoothstep(-0.71, -0.695, vObj.y) * (1.0 - smoothstep(-0.6, -0.585, vObj.y));
+      col = mix(col, s2l(vec3(0.953, 0.545, 0.816)), band);
+      float patRough = 0.45;
+      float patRoughMix = band * 0.6;
+      vec4 diffuseColor = vec4(col, opacity);
+    `);
+
+    const y0 = -0.56, y1 = 0.85;
+    const skirtPts = [];
+    for (let i = 0; i <= 24; i++) {
+      const t = i / 24;
+      skirtPts.push(new THREE.Vector2(0.27 + 0.51 * t + 0.03 * Math.sin(Math.PI * t), y0 + (y1 - y0) * t));
+    }
+    const skirtMat = withPattern(track(new THREE.MeshPhysicalMaterial({
+      color: 0xffffff, roughness: 0.8, side: THREE.DoubleSide,
+    })), 'shuttle-skirt', {}, '', `
+      float t = clamp((vObj.y - (${y0.toFixed(2)})) / ${(y1 - y0).toFixed(2)}, 0.0, 1.0);
+      float f = fract(atan(vObj.z, vObj.x) * (16.0 / 6.2831853) + 0.5);
+      float d = abs(f - 0.5) * 2.0;                       // 0 on a quill, 1 where feathers overlap
+      float tip = 1.0 - 0.12 * (1.0 - sqrt(max(0.0, 1.0 - d * d)));
+      if (t > tip) discard;                              // rounded feather tips
+      float w = mix(0.12, 0.04, t);
+      float quill = 1.0 - smoothstep(w * 0.55, w, d);
+      float ring = max(1.0 - smoothstep(0.012, 0.024, abs(t - 0.17)), 1.0 - smoothstep(0.012, 0.024, abs(t - 0.31)));
+      float vaneStart = 0.38 + 0.05 * d;
+      if (t < vaneStart && quill < 0.5 && ring < 0.5) discard; // bare quills near the cork
+      float barb = 0.5 + 0.5 * sin(t * 150.0 + d * 26.0);
+      vec3 col = s2l(vec3(0.97, 0.97, 0.96)) * (0.93 + 0.07 * barb);
+      col *= mix(1.0, 0.8, smoothstep(0.72, 1.0, d) * step(vaneStart, t));
+      col = mix(col, s2l(vec3(0.88, 0.86, 0.8)), quill * 0.8);
+      col = mix(col, s2l(vec3(0.953, 0.545, 0.816)), ring * step(t, 0.36));
+      if (!gl_FrontFacing) col *= 0.55;
+      float patRough = 0.5;
+      float patRoughMix = ring * 0.6;
+      vec4 diffuseColor = vec4(col, opacity);
+    `);
+
+    const g = new THREE.Group();
+    g.add(
+      new THREE.Mesh(track(new THREE.LatheGeometry(corkPts, 64)), corkMat),
+      new THREE.Mesh(track(new THREE.LatheGeometry(skirtPts, 128)), skirtMat),
+    );
+    g.children.forEach((m) => { m.position.y = 0.12; }); // centre the cork-to-tips length in the frame
+    g.rotation.set(0.38, 0, -0.55);
+    return g;
+  }
+
   function brassRound() {
     const toPts = (list) => list.map(([r, y]) => new THREE.Vector2(r, y));
     const casing = track(new THREE.LatheGeometry(toPts([
@@ -415,7 +478,7 @@ function start() {
     return g;
   }
 
-  const BUILD = { cricket: cricketBall, football, round: brassRound, pickleball, xo: xAndO };
+  const BUILD = { cricket: cricketBall, football, round: brassRound, shuttle: shuttlecock, pickleball, xo: xAndO };
 
   /* ── Hero view: face-button shapes behind the player ────────── */
   // [shape, wide x, wide y, z, scale,  tall x, tall y, tall scale] — x/y are -1..1 across the stage
@@ -594,6 +657,41 @@ function start() {
     const g = new THREE.Group();
     [face, handle, cap].forEach((geo) => g.add(new THREE.Mesh(geo, mat)));
     g.userData.faceCenter = new THREE.Vector3(0, base + 1.05, 0.16);
+    return g;
+  }
+
+  // Badminton racket (held by the player), pivot at the butt of the handle; the head points up +y.
+  // Handle, shaft, oval frame and a sparse string bed, merged into one mesh.
+  class OvalCurve extends THREE.Curve {
+    constructor(a, b, cy) { super(); this.a = a; this.b = b; this.cy = cy; }
+    getPoint(t, out = new THREE.Vector3()) {
+      const ang = t * Math.PI * 2;
+      return out.set(Math.cos(ang) * this.a, this.cy + Math.sin(ang) * this.b, 0);
+    }
+  }
+  function buildRacket(mat) {
+    const a = 1.08, b = 1.38, cy = 4.15 + b;
+    const parts = [];
+    const add = (geo, x, y) => { geo.translate(x, y, 0); parts.push(geo.toNonIndexed()); geo.dispose(); };
+    add(new THREE.CylinderGeometry(0.17, 0.17, 0.1, 24), 0, 0.05);           // butt cap
+    add(new THREE.CylinderGeometry(0.13, 0.15, 1.9, 24), 0, 0.95);           // grip
+    add(new THREE.CylinderGeometry(0.045, 0.055, 2.35, 12), 0, 1.9 + 1.175); // shaft
+    add(new THREE.CylinderGeometry(0.07, 0.05, 0.3, 12), 0, 4.08);           // throat
+    add(new THREE.TubeGeometry(new OvalCurve(a, b, cy), 120, 0.075, 8, true), 0, 0);
+    for (const x of [-0.78, -0.39, 0, 0.39, 0.78]) {
+      const h = 2 * b * Math.sqrt(1 - (x / a) ** 2);
+      add(new THREE.BoxGeometry(0.03, h, 0.02), x, cy);
+    }
+    for (const y of [-1.0, -0.6, -0.2, 0.2, 0.6, 1.0]) {
+      const w = 2 * a * Math.sqrt(1 - (y / b) ** 2);
+      add(new THREE.BoxGeometry(w, 0.03, 0.02), 0, cy + y);
+    }
+    parts.forEach((geo) => geo.deleteAttribute('uv'));
+    const geo = track(mergeGeometries(parts));
+    parts.forEach((g) => g.dispose());
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(geo, mat));
+    g.userData.headCenter = new THREE.Vector3(0, cy, 0);
     return g;
   }
 
@@ -1006,40 +1104,70 @@ function start() {
     return { F, pose, contactLocal };
   }
 
-  // Pickleball: ready → tracks the lob → jumping overhead smash → follow-through
-  const SMASH = {
-    t:         [0, 0.3, 0.52, 0.78, 1.3, 2.6],
-    hips:      [[0, 0.9, 0, 0.15, 0, 0], [0, 0.95, 0, -0.05, -0.2, 0], [0, 1.12, 0, -0.05, 0.25, 0],
-                [0, 0.9, 0, 0.35, 0.45, 0], [0, 0.9, 0, 0.2, 0.3, 0], [0, 0.9, 0, 0.2, 0.3, 0]],
-    spine:     [[0.05, 0, 0], [-0.15, -0.15, 0], [0.05, 0.15, 0], [0.2, 0.2, 0], [0.1, 0.1, 0], [0.1, 0.1, 0]],
-    chest:     [[0.05, 0, 0], [-0.25, -0.35, 0], [0.1, 0.35, 0], [0.35, 0.4, 0], [0.15, 0.2, 0], [0.15, 0.2, 0]],
-    head:      [[-0.2, 0, 0], [-0.6, 0, 0], [-0.5, 0.1, 0], [0.25, 0.2, 0], [0, 0.1, 0], [0, 0.1, 0]],
-    rShoulder: [[-0.9, 0, -0.25], [-2.4, 0, -0.7], [-3.0, 0, -0.25], [-0.6, 0, 0.35], [-0.8, 0, 0.1], [-0.8, 0, 0.1]],
-    rElbow:    [[-1.3, 0, 0], [-2.2, 0, 0], [-0.15, 0, 0], [-0.5, 0, 0], [-1.0, 0, 0], [-1.0, 0, 0]],
-    lShoulder: [[-0.6, 0, 0.3], [-2.7, 0, 0.25], [-1.2, 0, 0.5], [-0.3, 0, 0.5], [-0.5, 0, 0.3], [-0.5, 0, 0.3]],
-    lElbow:    [[-1.0, 0, 0], [-0.1, 0, 0], [-0.8, 0, 0], [-1.2, 0, 0], [-1.0, 0, 0], [-1.0, 0, 0]],
-    lHip:      [[-0.45, 0, 0.08], [-0.2, 0, 0.08], [-0.6, 0, 0.08], [-0.5, 0, 0.08], [-0.4, 0, 0.08], [-0.4, 0, 0.08]],
-    lKnee:     [[0.75, 0, 0], [0.35, 0, 0], [0.9, 0, 0], [0.8, 0, 0], [0.6, 0, 0], [0.6, 0, 0]],
-    rHip:      [[-0.45, 0, -0.08], [-0.2, 0, -0.08], [0.1, 0, -0.08], [-0.2, 0, -0.08], [-0.4, 0, -0.08], [-0.4, 0, -0.08]],
-    rKnee:     [[0.75, 0, 0], [0.35, 0, 0], [0.7, 0, 0], [0.6, 0, 0], [0.6, 0, 0], [0.6, 0, 0]],
-  };
-
-  function makeSmasher(mat) {
+  // A paddle or racket in the right hand, continuing the line of the forearm
+  function makeRacketPlayer(mat, anim, prop, propScale, sweetSpot) {
     const F = buildFigure(mat);
-    const paddle = buildPaddle(mat);
-    paddle.scale.setScalar(0.145); // 2.75 model units → 0.4 m
-    paddle.position.set(0, -0.05, 0);
-    paddle.rotation.set(Math.PI, 0, 0);
-    F.J.rHand.add(paddle);
+    prop.scale.setScalar(propScale);
+    prop.position.set(0, -0.05, 0);
+    prop.rotation.set(Math.PI, 0, 0);
+    F.J.rHand.add(prop);
     const tmp = [];
-    function pose(t) { applyChannels(F, SMASH, t, tmp); F.fig.updateMatrixWorld(true); }
+    function pose(t) { applyChannels(F, anim, t, tmp); F.fig.updateMatrixWorld(true); }
     function contactLocal(t) {
       pose(t);
-      const p = paddle.localToWorld(paddle.userData.faceCenter.clone());
-      return F.fig.worldToLocal(p);
+      return F.fig.worldToLocal(prop.localToWorld(prop.userData[sweetSpot].clone()));
     }
     return { F, pose, contactLocal };
   }
+
+  // Pickleball serve: ball held out in the left hand, paddle drawn back low,
+  // the ball is dropped and struck below the waist, swinging low to high
+  // into a follow-through across the body.
+  const SERVE = {
+    t:         [0, 0.28, 0.5, 0.72, 1.2, 2.6],
+    hips:      [[0, 0.92, 0, 0.12, -0.15, 0], [0, 0.91, -0.03, 0.14, -0.32, 0], [0, 0.9, 0.05, 0.16, 0.1, 0],
+                [0, 0.92, 0.1, 0.05, 0.35, 0], [0, 0.92, 0.08, 0.1, 0.25, 0], [0, 0.92, 0.08, 0.1, 0.25, 0]],
+    spine:     [[0.06, 0, 0], [0.08, -0.1, 0], [0.1, 0.05, 0], [-0.02, 0.15, 0], [0.04, 0.1, 0], [0.04, 0.1, 0]],
+    chest:     [[0.08, -0.05, 0], [0.1, -0.25, 0], [0.12, 0.1, 0], [-0.05, 0.3, 0], [0.05, 0.2, 0], [0.05, 0.2, 0]],
+    head:      [[0.3, 0.1, 0], [0.35, 0.2, 0], [0.3, 0, 0], [0.05, -0.15, 0], [0.05, -0.1, 0], [0.05, -0.1, 0]],
+    lShoulder: [[-1.0, 0, 0.15], [-1.05, 0, 0.15], [-0.55, 0, 0.35], [-0.35, 0, 0.45], [-0.45, 0, 0.35], [-0.45, 0, 0.35]],
+    lElbow:    [[-0.55, 0, 0], [-0.45, 0, 0], [-0.9, 0, 0], [-1.1, 0, 0], [-1.0, 0, 0], [-1.0, 0, 0]],
+    rShoulder: [[0.35, 0, -0.18], [0.85, 0, -0.22], [-0.4, 0, 0.02], [-1.85, 0, 0.45], [-1.35, 0, 0.3], [-1.35, 0, 0.3]],
+    rElbow:    [[-0.25, 0, 0], [-0.2, 0, 0], [-0.3, 0, 0], [-0.8, 0, 0], [-1.1, 0, 0], [-1.1, 0, 0]],
+    lHip:      [[-0.3, 0, 0.06], [-0.32, 0, 0.06], [-0.42, 0, 0.06], [-0.38, 0, 0.06], [-0.3, 0, 0.06], [-0.3, 0, 0.06]],
+    lKnee:     [[0.45, 0, 0], [0.5, 0, 0], [0.55, 0, 0], [0.45, 0, 0], [0.4, 0, 0], [0.4, 0, 0]],
+    rHip:      [[0.1, 0, -0.06], [0.15, 0, -0.06], [0.25, 0, -0.06], [0.05, 0, -0.06], [-0.05, 0, -0.06], [-0.05, 0, -0.06]],
+    rKnee:     [[0.35, 0, 0], [0.4, 0, 0], [0.5, 0, 0], [0.6, 0, 0], [0.4, 0, 0], [0.4, 0, 0]],
+  };
+
+  function makeServer(mat) {
+    const A = makeRacketPlayer(mat, SERVE, buildPaddle(mat), 0.145, 'faceCenter');
+    A.ballInHand = (out) => A.F.J.lHand.localToWorld(out.set(0, -0.11, 0.035));
+    return A;
+  }
+
+  // Badminton jump smash: side-on under a high clear with the free arm pointing
+  // at the shuttle, racket dropped behind the back, a scissor-kick jump, contact
+  // at full stretch, then the racket whips down across the body into the landing.
+  const JUMP_SMASH = {
+    t:         [0, 0.3, 0.48, 0.6, 0.78, 1.05, 1.5, 2.6],
+    hips:      [[0, 0.9, 0, 0.18, 0, 0], [0, 0.86, -0.05, 0.08, -0.7, 0], [0, 1.15, -0.05, -0.15, -0.55, 0], [0, 1.28, 0, -0.02, 0.05, 0],
+                [0, 1.1, 0.08, 0.3, 0.45, 0], [0, 0.84, 0.12, 0.32, 0.5, 0], [0, 0.9, 0.1, 0.2, 0.35, 0], [0, 0.9, 0.1, 0.2, 0.35, 0]],
+    spine:     [[0.05, 0, 0], [0, -0.1, 0], [-0.2, -0.15, 0], [0.05, 0.1, 0], [0.25, 0.15, 0], [0.2, 0.1, 0], [0.1, 0.05, 0], [0.1, 0.05, 0]],
+    chest:     [[0.05, 0, 0], [-0.05, -0.3, 0.05], [-0.3, -0.3, 0.08], [0.1, 0.3, 0], [0.4, 0.35, 0], [0.3, 0.2, 0], [0.15, 0.15, 0], [0.15, 0.15, 0]],
+    head:      [[-0.1, 0, 0], [-0.45, 0.8, 0], [-0.55, 0.6, 0], [-0.35, 0, 0], [0.1, -0.3, 0], [0.1, -0.4, 0], [0, -0.3, 0], [0, -0.3, 0]],
+    lShoulder: [[-0.6, 0, 0.25], [-2.6, 0, 0.2], [-2.4, 0, 0.35], [-0.9, 0, 0.55], [-0.5, 0, 0.5], [-0.6, 0, 0.4], [-0.6, 0, 0.3], [-0.6, 0, 0.3]],
+    lElbow:    [[-1.1, 0, 0], [-0.15, 0, 0], [-0.3, 0, 0], [-1.3, 0, 0], [-1.2, 0, 0], [-1.0, 0, 0], [-1.0, 0, 0], [-1.0, 0, 0]],
+    rShoulder: [[-0.7, 0, -0.3], [-1.9, 0, -0.85], [-2.4, 0, -0.55], [-2.95, 0, -0.12], [-1.2, 0, 0.45], [-0.6, 0, 0.4], [-0.8, 0, 0.15], [-0.8, 0, 0.15]],
+    rElbow:    [[-1.5, 0, 0], [-2.2, 0, 0], [-2.6, 0, 0], [-0.1, 0, 0], [-0.45, 0, 0], [-0.8, 0, 0], [-1.2, 0, 0], [-1.2, 0, 0]],
+    rHand:     [[0, 0, 0], [0.5, 0, 0], [0.6, 0, 0], [-0.35, 0, 0], [-0.6, 0, 0], [-0.3, 0, 0], [0, 0, 0], [0, 0, 0]],
+    lHip:      [[-0.4, 0, 0.1], [-0.55, 0, 0.1], [-1.0, 0, 0.08], [-0.2, 0, 0.06], [0.25, 0, 0.06], [-0.2, 0, 0.08], [-0.35, 0, 0.08], [-0.35, 0, 0.08]],
+    lKnee:     [[0.7, 0, 0], [0.9, 0, 0], [1.3, 0, 0], [0.8, 0, 0], [0.5, 0, 0], [0.9, 0, 0], [0.6, 0, 0], [0.6, 0, 0]],
+    rHip:      [[-0.4, 0, -0.1], [-0.35, 0, -0.12], [0.35, 0, -0.08], [-0.5, 0, -0.06], [-0.9, 0, -0.06], [-0.7, 0, -0.08], [-0.4, 0, -0.08], [-0.4, 0, -0.08]],
+    rKnee:     [[0.7, 0, 0], [0.8, 0, 0], [1.5, 0, 0], [0.9, 0, 0], [0.8, 0, 0], [1.2, 0, 0], [0.7, 0, 0], [0.7, 0, 0]],
+  };
+
+  const makeShuttler = (mat) => makeRacketPlayer(mat, JUMP_SMASH, buildRacket(mat), 0.096, 'headCenter');
 
   // Bolt-action rifle, origin at the pistol grip, barrel along +z
   function buildRifle(mat) {
@@ -1313,24 +1441,92 @@ function start() {
       });
     },
 
-    // The player faces you, jumps and smashes; it bounces once and kicks up into the frame
-    pickleball(scene) {
+    // A jump smash: the shuttle drops from a high clear, is struck at full stretch and
+    // comes down at you cork first, turns over and settles into the frame
+    shuttle(scene) {
+      const prev = new THREE.Vector3(), vel = new THREE.Vector3(), cork = new THREE.Vector3();
+      const qFly = new THREE.Quaternion(), qRest = new THREE.Quaternion(), qRoll = new THREE.Quaternion();
+      let tracking = false, roll = 0;
       return athleteMoment(scene, {
-        make: makeSmasher, rim: 0xd7f24a, spark: 0xf4ffc2,
-        place: { anchorX: 0.02, z: -20, yaw: 0.3, extent: 2.6 },
-        tContact: 0.52, tArrive: 1.55, holdT: 1.3, duration: 2.6, ballR: 0.037,
+        make: makeShuttler, rim: 0xf38bd0, spark: 0xffe3f4, sparkK: 0.9,
+        place: { anchorX: -0.06, z: -20, yaw: 0.55, extent: 3.1, fill: 1.24, groundK: 0.24 },
+        tContact: 0.6, tArrive: 1.45, holdT: 1.5, duration: 2.6, ballR: 0.045,
         approach(c, A, contact, out, u) {
-          const start = atDepth(new THREE.Vector3(), c.hw * 0.35, c.hh * 0.9, 6, c.camZ);
-          const ctl = A.F.fig.localToWorld(new THREE.Vector3(0, 5.2, 2.5));
+          const start = A.F.fig.localToWorld(new THREE.Vector3(0.4, 5.0, -0.8));
+          const ctl = A.F.fig.localToWorld(new THREE.Vector3(0.3, 4.2, -0.4));
           bezier(out, start, ctl, contact, u);
         },
         flight(c, A, from, out, u) {
-          const bounce = A.F.fig.localToWorld(new THREE.Vector3(0.1, 0.04, 3.6));
-          if (u < 0.3) out.lerpVectors(from, bounce, u / 0.3);
-          else headOn(c, bounce, out, (u - 0.3) / 0.7, { split: 0.5, lift: 0.4 });
+          headOn(c, from, out, u, { split: 0.42, nearZ: 6, lift: 0.16, rush: easeOutQuad });
+        },
+        spin(pivot, dt, phase, u, holder, obj) {
+          if (phase === 2) { tracking = false; pivot.quaternion.slerp(qRest, Math.min(1, dt * 6)); return; }
+          // cork leads along the direction of travel; the turnover after the hit is quick, not instant
+          vel.subVectors(holder.position, prev);
+          prev.copy(holder.position);
+          if (!tracking || vel.lengthSq() < 1e-10) { tracking = true; return; }
+          vel.normalize();
+          cork.set(0, -1, 0).applyQuaternion(obj.quaternion);
+          qFly.setFromUnitVectors(cork, vel);
+          roll += (phase === 0 ? 5 : 24 * (1 - u)) * dt;
+          qRoll.setFromAxisAngle(vel, roll);
+          qFly.premultiply(qRoll);
+          pivot.quaternion.slerp(qFly, 1 - Math.exp(-dt * (phase === 0 ? 30 : 16)));
+          if (phase === 1) pivot.quaternion.slerp(qRest, easeInOut(seg(u, 0.55, 1)));
+        },
+        extras(scene) {
+          const trail = buildTrail([0.95, 0.55, 0.82]);
+          scene.add(trail);
+          const a = new THREE.Vector3(), b = new THREE.Vector3();
+          return {
+            reset() { trail.visible = false; tracking = false; roll = 0; },
+            update(t, c, holder, from, phase, u) {
+              const tu = phase === 1 ? seg(u, 0.1, 0.42) : 1;
+              trail.visible = phase === 1 && tu < 1;
+              if (!trail.visible) return;
+              a.copy(screenAt(from, c.camZ));
+              b.copy(screenAt(holder.position, c.camZ));
+              trail.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, 0.5);
+              trail.scale.set(Math.max(0.001, a.distanceTo(b)), c.size * 0.3, 1);
+              trail.rotation.z = Math.atan2(b.y - a.y, b.x - a.x);
+              trail.material.uniforms.uOpacity.value = 0.75 * (1 - tu);
+            },
+          };
+        },
+      });
+    },
+
+    // An underhand serve: the ball drops from the left hand, is struck below the waist,
+    // loops over, bounces once and kicks up into the frame
+    pickleball(scene) {
+      const T_DROP = 0.24, T_HIT = 0.5;
+      let dropFrom = null;
+      const bounce = new THREE.Vector3(), peak = new THREE.Vector3();
+      return athleteMoment(scene, {
+        make: makeServer, rim: 0xd7f24a, spark: 0xf4ffc2,
+        place: { anchorX: 0.0, z: -20, yaw: 0.75, extent: 2.45 },
+        tContact: T_HIT, tArrive: 1.6, holdT: 1.2, duration: 2.6, ballR: 0.037,
+        approach(c, A, contact, out, u) {
+          const t = u * T_HIT;
+          if (t < T_DROP || !dropFrom) {
+            dropFrom = A.ballInHand(dropFrom || new THREE.Vector3());
+            if (t < T_DROP) { out.copy(dropFrom); return; }
+          }
+          const s = seg(t, T_DROP, T_HIT);
+          out.lerpVectors(dropFrom, contact, s * s);
+        },
+        flight(c, A, from, out, u) {
+          const fs = screenAt(from, c.camZ);
+          atDepth(bounce, lerp(fs.x, c.rest.x, 0.5), c.rest.y - c.hh * 0.45, 1, c.camZ);
+          atDepth(peak, lerp(fs.x, c.rest.x, 0.2), Math.max(fs.y, c.rest.y) + c.hh * 0.8, -8, c.camZ);
+          if (u < 0.38) bezier(out, from, peak, bounce, u / 0.38);
+          else headOn(c, bounce, out, (u - 0.38) / 0.62, { split: 0.5, lift: 0.38 });
         },
         spin(pivot, dt, phase, u) {
-          if (phase < 2) pivot.rotateOnWorldAxis(AXIS_Z, (phase === 0 ? 5 : (1 - u) * 14) * dt);
+          if (phase < 2) pivot.rotateOnWorldAxis(AXIS_X, (phase === 0 ? 2 : (1 - u) * 12) * dt);
+        },
+        extras() {
+          return { reset() { dropFrom = null; }, update() {} };
         },
       });
     },

@@ -11,10 +11,18 @@
   const animate = hasST && !reduceMotion;
   if (hasST) gsap.registerPlugin(ScrollTrigger);
 
-  // Always (re)load at the title screen instead of restoring the old scroll position
+  // Always (re)load at the title screen instead of restoring the old scroll position,
+  // unless the URL names a place on the page (/#case-studies, or Back from a case study):
+  // then the browser's own jump to it stands, before Lenis and ScrollTrigger measure
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.scrollTo(0, 0);
-  window.addEventListener('load', () => window.scrollTo(0, 0));
+  const hashTarget = (() => {
+    try { return location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); }
+    catch { return null; }
+  })();
+  if (!hashTarget) {
+    window.scrollTo(0, 0);
+    window.addEventListener('load', () => window.scrollTo(0, 0));
+  }
 
   /* ── Smooth scroll (Lenis is the only smooth-scroll engine) ───── */
   let lenis = null;
@@ -41,8 +49,16 @@
     el.focus({ preventScroll: true });
   }
 
+  // Leaving for a case study page: put that card in the URL so Back returns to it
+  document.querySelectorAll('.quest--study .quest-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      const id = link.closest('.quest').id;
+      if (id) history.replaceState(null, '', '#' + id);
+    });
+  });
+
   /* ── Sections, tab bar and its sliding indicator ─────────────── */
-  const sections = ['about', 'education', 'experience', 'projects', 'leadership', 'play']
+  const sections = ['about', 'education', 'experience', 'projects', 'case-studies', 'leadership', 'play']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const tabLinks = [...document.querySelectorAll('.tabs-list a')];
@@ -54,8 +70,9 @@
   function placeIndicator() {
     const link = tabLinks[activeIndex];
     if (!indicator || !link || !link.offsetParent) return;
-    indicator.style.setProperty('--x', link.offsetLeft + 12 + 'px');
-    indicator.style.setProperty('--w', link.offsetWidth - 24 + 'px');
+    const pad = parseFloat(getComputedStyle(link).paddingLeft) || 12;
+    indicator.style.setProperty('--x', link.offsetLeft + pad + 'px');
+    indicator.style.setProperty('--w', link.offsetWidth - 2 * pad + 'px');
     indicator.style.setProperty('--o', '1');
   }
 
@@ -507,29 +524,32 @@
       ScrollTrigger.refresh();
     });
 
+    // Every reveal plays once and never reverses. These triggers stay alive rather than
+    // using `once`: a page opened part-way down (/#case-studies) passes many of them in
+    // ScrollTrigger's first refresh, and triggers that kill themselves mid-refresh throw.
+
     // Mode banners: title words rise in, then label and inspect frame
     document.querySelectorAll('.mode').forEach((sec) => {
       const head = sec.querySelector('.mode-head');
       const words = splitWords(sec.querySelector('.mode-title'));
-      gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 84%', once: true } })
+      gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 84%', toggleActions: 'play none none none' } })
         .from(words, { yPercent: 105, duration: 0.95, ease: 'expo.out', stagger: 0.08 })
         .from(sec.querySelector('.mode-label'), { autoAlpha: 0, y: 10, duration: 0.6, ease: 'power2.out' }, 0.05)
         .from(sec.querySelector('.mode-item'), { autoAlpha: 0, duration: 0.8, ease: 'power2.out' }, 0.15);
     });
 
     // Content enters in reading order
-    const reveal = '.bio-label, .bio-text, .save, .role, .quest, .ranks-intro, .rank, .arena-side, .arena-board, .continue .mode-label, .continue-title, .continue-copy, .continue-actions';
+    const reveal = '.bio-label, .bio-text, .save, .role, .quest, .cases-intro, .ranks-intro, .rank, .arena-side, .arena-board, .continue .mode-label, .continue-title, .continue-copy, .continue-actions';
     gsap.set(reveal, { autoAlpha: 0, y: 28 });
     ScrollTrigger.batch(reveal, {
       start: 'top 90%',
-      once: true,
       onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.85, ease: 'expo.out', stagger: 0.08, overwrite: true }),
     });
 
     // Save-file bars fill once
     gsap.from('.bar-fill', {
       scaleX: 0, duration: 1.4, ease: 'expo.out', stagger: 0.15,
-      scrollTrigger: { trigger: '.saves', start: 'top 80%', once: true },
+      scrollTrigger: { trigger: '.saves', start: 'top 80%', toggleActions: 'play none none none' },
     });
 
     // Career rail fills as you read down the timeline

@@ -285,6 +285,7 @@ main,
 .brand-name {
   font-weight: 600;
   font-size: 0.9375rem;
+  white-space: nowrap;
 }
 
 .tabs {
@@ -313,6 +314,7 @@ main,
   letter-spacing: 0.03em;
   text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
   transition: color 0.2s, background-color 0.2s;
 }
 .tabs-list a:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
@@ -382,6 +384,11 @@ main,
 }
 .menu-btn .icon { width: 20px; height: 20px; }
 
+/* Seven tabs only just fit on small laptops: drop the name beside the TV mark and tighten the tabs */
+@media (min-width: 1080px) and (max-width: 1279px) {
+  .brand-name { display: none; }
+  .tabs-list a { padding: 8px 10px; }
+}
 @media (max-width: 1079px) {
   .topbar-inner { grid-template-columns: 1fr auto auto; }
   .tabs { display: none; }
@@ -883,6 +890,7 @@ main,
 .mode[data-mode="cricket"]    { --accent: var(--cir); }
 .mode[data-mode="football"]   { --accent: var(--tri); }
 .mode[data-mode="tactical"]   { --accent: var(--gold); }
+.mode[data-mode="badminton"]  { --accent: var(--sqr); }
 .mode[data-mode="pickleball"] { --accent: var(--lime); }
 .mode[data-mode="versus"]     { --accent: var(--crs); }
 
@@ -1306,6 +1314,7 @@ main,
 }
 .quest {
   --cols: minmax(220px, 1fr) minmax(0, 1.5fr) 232px;
+  scroll-margin-top: calc(var(--topbar-h) + 24px);
   --row-pt: 30px;
   --pad-l: 26px;
   --title-fs: clamp(1.3rem, 2.2vw, 1.85rem);
@@ -1351,6 +1360,23 @@ main,
   font-family: var(--f-mono);
   font-stretch: 87.5%;
   font-size: 0.6875rem;
+}
+.quest-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 0;
+  color: var(--accent);
+  font-family: var(--f-mono);
+  font-stretch: 87.5%;
+  font-size: 0.6875rem;
+}
+.quest-meta::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 .quest-summary {
   max-width: 58ch;
@@ -1569,11 +1595,13 @@ main,
 }
 
 /* ── Leadership · rank progression ──────────────────────────── */
+.cases-intro { max-width: 62ch; }
+.cases-intro,
 .ranks-intro {
   margin: 0 0 28px;
   color: var(--muted);
 }
-.ranks-intro strong { color: var(--text); font-weight: 600; }
+:is(.cases-intro, .ranks-intro) strong { color: var(--text); font-weight: 600; }
 
 .ranks {
   list-style: none;

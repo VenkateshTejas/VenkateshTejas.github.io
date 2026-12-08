@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Record &amp; the Shelf Life — Case study 03 · Tejas Venkatesh</title>
+  <meta name="description" content="On paper, India collects all the blood it needs. Patients still go without. A product strategy case study on timing, metrics and the second donation.">
+  <meta name="theme-color" content="#070914">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Record & the Shelf Life — a product strategy case study">
+  <meta property="og:description" content="Same total, different year: why blood shortages are a timing problem, and the product I'd build to fix it.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23ff5468' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
+  <link rel="stylesheet" href="../assets/playbook.css">
+  <style>
+    /* ── Hero: shelf-life rings ───────────────────────────────── */
+    .rings .track { fill: none; stroke: rgba(255, 255, 255, 0.055); }
+    .rings .arc { fill: none; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 220px 220px; transition: stroke 0.3s; }
+    .rings .arc.pl { stroke: #ff9aa6; }
+    .rings .arc.rc { stroke: var(--cir); }
+    .rings .arc.pz { stroke: var(--gold); }
+    .rings .arc.is-low { stroke: var(--dim); }
+    .rings .lab { fill: var(--muted); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+    .rings .core { fill: color-mix(in oklab, var(--cir) 10%, transparent); stroke: var(--cir); stroke-width: 9; }
+    .rings .day-l { fill: var(--muted); font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; }
+    .rings .day-n { fill: var(--text); font-family: var(--f-display); font-weight: 860; font-size: 40px; font-variant-numeric: tabular-nums; }
+    .rings .pl-note { fill: #ff9aa6; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.12em; opacity: 0; transition: opacity 0.35s; }
+    .rings .pl-note.is-on { opacity: 1; }
+
+    /* ── Simulator ────────────────────────────────────────────── */
+    .scen-desc { margin: -2px 0 16px; min-height: 3em; color: var(--muted); font-size: 0.92rem; line-height: 1.55; max-width: 62ch; }
+    .scen-desc strong { color: var(--text); font-weight: 600; }
+    .sim-chart { min-height: 330px; }
+    .sim-chart .lbl { fill: var(--dim); font-size: 9.5px; text-transform: uppercase; }
+    .sim-chart .lbl-strong { fill: var(--muted); }
+    .sim-chart .mo { fill: var(--dim); font-size: 10px; }
+    .sim-chart .note { fill: var(--text); font-size: 10px; }
+
+    /* ── Cast of the system ───────────────────────────────────── */
+    .cast { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: clamp(28px, 4vw, 44px) 0; }
+    .who { display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 20px; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+    .who .mono { color: var(--dim); }
+    .who h3 { margin: 0; font-family: var(--f-display); font-weight: 800; font-stretch: 96%; font-size: 1.12rem; line-height: 1.1; text-transform: uppercase; }
+    .who p { margin: 0; color: var(--body); font-size: 0.875rem; line-height: 1.55; }
+    .who.is-key { background: linear-gradient(180deg, color-mix(in oklab, var(--cir) 14%, var(--surface)), var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); }
+    .who.is-key .mono { color: var(--cir); }
+
+    /* ── Stairs (first-year donations) ────────────────────────── */
+    .stairs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 2vw, 18px); align-items: end; height: 290px; }
+    .stair { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; min-width: 0; }
+    .stair-val { margin-bottom: 8px; font-family: var(--f-display); font-weight: 860; font-size: clamp(1.4rem, 3.2vw, 2.3rem); line-height: 1; font-variant-numeric: tabular-nums; }
+    .stair-bar { height: calc(var(--v) * 1%); min-height: 6px; border-radius: 10px 10px 3px 3px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.07)); transform-origin: 50% 100%; }
+    .stair.is-key .stair-bar { background: linear-gradient(180deg, var(--cir), color-mix(in oklab, var(--cir) 25%, var(--surface))); }
+    .stair.is-key .stair-val { color: var(--cir); }
+    .stair-lab { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-strong); color: var(--muted); font-size: 0.82rem; line-height: 1.35; }
+    .stair-lab b { display: block; color: var(--text); font-weight: 700; }
+    .motion-ok .stairs .stair-bar { transform: scaleY(0); transition: transform 1.1s var(--ease-out); }
+    .motion-ok .stairs .stair-val { opacity: 0; transition: opacity 0.6s 0.6s; }
+    .stairs.is-in .stair-bar { transform: scaleY(1); }
+    .stairs.is-in .stair-val { opacity: 1; }
+    .stairs .stair:nth-child(2) .stair-bar { transition-delay: 0.12s; }
+    .stairs .stair:nth-child(3) .stair-bar { transition-delay: 0.24s; }
+    .stairs .stair:nth-child(4) .stair-bar { transition-delay: 0.36s; }
+    .stairs .stair:nth-child(5) .stair-bar { transition-delay: 0.48s; }
+    .stairs-axis { display: flex; justify-content: space-between; margin-top: 16px; color: var(--dim); }
+
+    /* ── Console mock (bank) ──────────────────────────────────── */
+    .console-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 14px; }
+    .console-head h4 { margin: 0; font-size: 0.95rem; font-weight: 700; }
+    .console-head .mono { color: var(--dim); font-size: 0.6rem; }
+    .fc { display: grid; gap: 7px; }
+    .fc-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 118px; gap: 12px; align-items: center; }
+    .fc-group { font-family: var(--f-display); font-weight: 820; font-size: 0.95rem; }
+    .fc-bars { display: grid; grid-template-columns: repeat(21, minmax(0, 1fr)); gap: 2px; height: 26px; align-items: end; }
+    .fc-bars i { display: block; height: var(--h, 50%); border-radius: 2px; background: rgba(255, 255, 255, 0.2); transition: height 0.7s var(--ease-out), background-color 0.5s; }
+    .fc-bars i.is-low { background: var(--gold); }
+    .fc-bars i.is-crit { background: var(--cir); }
+    .fc-status { color: var(--muted); font-size: 0.72rem; line-height: 1.3; text-align: right; }
+    .fc-row.is-alert .fc-status { color: var(--cir); font-weight: 700; }
+    .fc-row.is-fixed .fc-status { color: var(--tri); font-weight: 700; }
+    .fc-scale { display: grid; grid-template-columns: 40px minmax(0, 1fr) 118px; gap: 12px; margin-top: 6px; color: var(--dim); font-size: 0.58rem; }
+    .fc-scale span:nth-child(2) { display: flex; justify-content: space-between; }
+    .console-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .console-act p { margin: 0; color: var(--muted); font-size: 0.8rem; flex: 1 1 200px; }
+    .console-act p b { color: var(--text); }
+    .console-act .btn[disabled] { cursor: default; opacity: 1; background: color-mix(in oklab, var(--tri) 85%, #000); }
+
+    /* ── Chat mock (donor) ────────────────────────────────────── */
+    .chat-head { display: flex; align-items: center; gap: 10px; padding: 6px 16px 10px; border-bottom: 1px solid var(--line); flex: none; }
+    .chat-avatar { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; background: color-mix(in oklab, var(--cir) 18%, #0b0f1c); box-shadow: inset 0 0 0 1px var(--c-line); color: var(--cir); }
+    .chat-avatar svg { width: 18px; height: 18px; }
+    .chat-name { font-size: 0.8rem; font-weight: 700; line-height: 1.2; }
+    .chat-sub { color: var(--muted); font-size: 0.64rem; }
+    .chat-body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 14px 12px; overflow: hidden; background: radial-gradient(120% 70% at 50% 0%, rgba(255, 84, 104, 0.06), transparent 60%); }
+    .msg { max-width: 88%; padding: 9px 11px 7px; border-radius: 14px; font-size: 0.75rem; line-height: 1.42; color: var(--text); }
+    .msg.in { align-self: flex-start; background: var(--surface-3); border-top-left-radius: 4px; }
+    .msg.out { align-self: flex-end; background: color-mix(in oklab, var(--cir) 34%, var(--surface-2)); border-top-right-radius: 4px; }
+    .msg time { display: block; margin-top: 3px; color: var(--muted); font-size: 0.58rem; text-align: right; }
+    .msg b { font-weight: 700; }
+    .qr { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .qr span { padding: 4px 9px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--c-line); font-size: 0.66rem; font-weight: 600; transition: background-color 0.3s, color 0.3s; }
+    .qr span.is-picked { background: var(--cir); color: var(--ink); box-shadow: none; }
+    .chat-day { align-self: center; padding: 3px 9px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); color: var(--muted); font-family: var(--f-mono); font-size: 0.55rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .msg.is-used { box-shadow: inset 0 0 0 1px var(--c-line); }
+    .motion-ok .chat [data-step] { opacity: 0; transform: translateY(8px); transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out); }
+    .motion-ok .chat [data-step].is-shown { opacity: 1; transform: none; }
+
+    /* ── Donor circle ─────────────────────────────────────────── */
+    .circle-card { width: min(440px, 100%); }
+    .circle-viz svg { width: 100%; height: auto; overflow: visible; }
+    .circle-viz .ring-track { fill: none; stroke: rgba(255, 255, 255, 0.06); stroke-width: 2; }
+    .circle-viz .year { fill: none; stroke: var(--cir); stroke-width: 2; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 210px 210px; }
+    .circle-viz .beam { stroke: var(--cir); stroke-width: 2; stroke-linecap: round; opacity: 0; }
+    .circle-viz .beam.is-on { animation: beam 1.1s var(--ease-out); }
+    @keyframes beam { 0% { opacity: 0; stroke-dashoffset: 140; } 30% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+    .circle-viz .donor circle.body { fill: var(--surface-3); stroke: var(--line-strong); stroke-width: 1.5; transition: fill 0.4s, stroke 0.4s; }
+    .circle-viz .donor.is-on circle.body { fill: var(--cir); stroke: var(--cir); }
+    .circle-viz .donor text { fill: var(--muted); font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.06em; }
+    .circle-viz .donor.is-on text { fill: var(--ink); }
+    .circle-viz .tally { fill: var(--cir); }
+    .circle-viz .child { fill: color-mix(in oklab, var(--cir) 12%, transparent); stroke: var(--cir); stroke-width: 8; transition: transform 0.4s var(--ease-out); transform-origin: 210px 210px; }
+    .circle-viz .child.is-pulse { transform: scale(1.08); }
+    .circle-viz .c-l { fill: var(--muted); font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.1em; }
+    .circle-viz .c-n { fill: var(--text); font-family: var(--f-display); font-weight: 850; font-size: 24px; }
+    .circle-viz .wk { fill: var(--dim); font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.1em; }
+    .circle-ctl { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+    .circle-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .circle-stats div { padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); }
+    .circle-stats b { display: block; font-family: var(--f-display); font-weight: 830; font-size: 1.35rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .circle-stats span { color: var(--muted); font-size: 0.72rem; }
+    .mathbox { margin-top: 22px; padding: 16px 18px; border-radius: 14px; background: color-mix(in oklab, var(--cir) 8%, var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); }
+    .mathbox .mono { color: var(--cir); }
+    .mathbox p { margin: 8px 0 0; color: var(--body); font-size: 0.95rem; line-height: 1.6; }
+    .mathbox p strong { color: var(--text); }
+
+    /* ── Organizer calendar ───────────────────────────────────── */
+    .cal-card { width: min(470px, 100%); padding: 20px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), 0 40px 90px -40px rgba(0, 0, 0, 0.8); }
+    .cal-card h4 { margin: 0 0 4px; font-size: 0.95rem; font-weight: 700; }
+    .cal-card > p { margin: 0 0 16px; color: var(--muted); font-size: 0.8rem; }
+    .months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+    .mon { position: relative; padding: 10px 8px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); }
+    .mon b { display: block; font-size: 0.8rem; font-weight: 700; }
+    .mon span { display: block; margin-top: 6px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); }
+    .mon.need-2 span { background: var(--gold); }
+    .mon.need-3 { box-shadow: inset 0 0 0 1px var(--c-line); background: color-mix(in oklab, var(--cir) 12%, transparent); }
+    .mon.need-3 span { background: var(--cir); }
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; color: var(--muted); font-size: 0.72rem; }
+    .cal-legend i { display: inline-block; width: 10px; height: 5px; margin-right: 6px; border-radius: 2px; vertical-align: middle; }
+    .next-slot { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line-strong); }
+    .next-slot .prompt { width: 30px; height: 30px; padding: 5px; }
+    .next-slot p { margin: 0; font-size: 0.8rem; color: var(--body); line-height: 1.45; }
+    .next-slot p b { color: var(--text); }
+
+    @media (max-width: 1080px) {
+      .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cast .who.is-key { grid-column: 1 / -1; }
+    }
+    @media (max-width: 720px) {
+      .cast { grid-template-columns: 1fr; }
+      .stairs { height: 230px; }
+      .stair-lab { font-size: 0.7rem; }
+      .fc-row, .fc-scale { grid-template-columns: 34px minmax(0, 1fr) 84px; gap: 8px; }
+      .months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body data-accent="cir">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="g-cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="g-triangle" viewBox="0 0 24 24"><path d="M12 5.2l7.4 12.6H4.6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="g-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="g-square" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9L12 15L5 9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z" fill="currentColor"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../" aria-label="Tejas Venkatesh, portfolio home">
+        <span class="brand-mark" aria-hidden="true">TV</span>
+        <span class="brand-name">Tejas Venkatesh</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-sub mono">Case study 03</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Case studies">
+        <a class="tb-link is-quiet" href="../../#case-studies">All case studies</a>
+        <a class="tb-link" href="../home-batteries/"><span class="hide-sm">Case study 01</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Chapters">
+    <ol>
+      <li><a href="#scoreboard">00 <span class="t">The scoreboard</span></a></li>
+      <li><a href="#paper">01 <span class="t">Solved, on paper</span></a></li>
+      <li><a href="#year">02 <span class="t">Same total</span></a></li>
+      <li><a href="#cost">03 <span class="t">Who carries the cost</span></a></li>
+      <li><a href="#habit">04 <span class="t">Year one</span></a></li>
+      <li><a href="#plays">05 <span class="t">Three ways to play</span></a></li>
+      <li><a href="#cadence">06 <span class="t">The product</span></a></li>
+      <li><a href="#wont">07 <span class="t">Won't build</span></a></li>
+      <li><a href="#measure">08 <span class="t">The scoreboard, again</span></a></li>
+      <li><a href="#first90">09 <span class="t">First 90 days</span></a></li>
+      <li><a href="#premortem">10 <span class="t">Pre-mortem</span></a></li>
+      <li><a href="#again">11 <span class="t">That day, again</span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+    <!-- ── Hero ─────────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="kicker">
+          <svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>
+          <b>Case study 03</b><span class="dot"></span>Public health, India<span class="dot"></span>Product strategy
+        </p>
+        <h1 class="title" id="title"><span class="ln">The Record</span><span class="ln"><span class="amp">&amp;</span> the Shelf Life</span></h1>
+        <p class="dek">In 2017 I helped organize a Guinness World Record blood drive. On paper, India now collects all the blood it needs. Patients still go without, because the problem was never how much blood we give. It's <strong>when, where and who gives it.</strong></p>
+        <dl class="meta">
+          <div><dt>Type</dt><dd>Independent product strategy case study</dd></div>
+          <div><dt>My lens</dt><dd>Former president, Rotaract Club of KSSEM. Co-organized two Guinness World Record donation events</dd></div>
+          <div><dt>What it shows</dt><dd>Metric design · Choosing the customer · Service design</dd></div>
+          <div><dt>Format</dt><dd>12 min read · 3 interactive models</dd></div>
+        </dl>
+        <a class="scroll-cue mono" href="#scoreboard">Start with the scoreboard <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+      </div>
+
+      <figure class="hero-art">
+        <svg id="rings" class="rings" viewBox="0 0 440 440" role="img" aria-labelledby="rings-t rings-d">
+          <title id="rings-t">Shelf-life clocks</title>
+          <desc id="rings-d">Three rings drain at one second per simulated day. Platelets last 5 days, red cells about 35 days, frozen plasma about a year.</desc>
+          <defs>
+            <path id="lab-pz" d="M 6 220 A 214 214 0 0 1 434 220"/>
+            <path id="lab-rc" d="M 54 220 A 166 166 0 0 1 386 220"/>
+            <path id="lab-pl" d="M 100 220 A 120 120 0 0 1 340 220"/>
+          </defs>
+          <circle class="track" cx="220" cy="220" r="198" stroke-width="12"/>
+          <circle class="arc pz" data-shelf="365" cx="220" cy="220" r="198" stroke-width="12"/>
+          <circle class="track" cx="220" cy="220" r="150" stroke-width="12"/>
+          <circle class="arc rc" data-shelf="35" cx="220" cy="220" r="150" stroke-width="12"/>
+          <circle class="track" cx="220" cy="220" r="104" stroke-width="12"/>
+          <circle class="arc pl" data-shelf="5" cx="220" cy="220" r="104" stroke-width="12"/>
+          <text class="lab"><textPath href="#lab-pz" startOffset="50%" text-anchor="middle">Frozen plasma · about 1 year</textPath></text>
+          <text class="lab"><textPath href="#lab-rc" startOffset="50%" text-anchor="middle">Red cells · 35 to 42 days</textPath></text>
+          <text class="lab"><textPath href="#lab-pl" startOffset="50%" text-anchor="middle">Platelets · 5 days</textPath></text>
+          <circle class="core" cx="220" cy="220" r="56"/>
+          <text class="day-l" x="220" y="206" text-anchor="middle">DAY</text>
+          <text class="day-n" x="220" y="242" text-anchor="middle">1</text>
+          <text class="pl-note" x="220" y="352" text-anchor="middle">PLATELETS EXPIRED · NEXT UNIT</text>
+        </svg>
+        <figcaption class="mono">1 second = 1 day. Watch the inner ring.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ── 00 The scoreboard ────────────────────────────────── -->
+    <section class="chapter" id="scoreboard" aria-labelledby="h-scoreboard">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">00</span> The scoreboard</p>
+        <h2 class="ch-title reveal" id="h-scoreboard">Every unit starts <em>a clock</em></h2>
+        <div class="prose reveal">
+          <p class="lede">A record day runs on one number. In 2017, as treasurer of the Rotaract Club at my engineering college in Bengaluru, I helped organize two Guinness World Record events. One was for the most units of blood collected across multiple venues. We chased that number all day, and we got it.</p>
+          <p>Years later, working as a product manager, I keep coming back to what that number couldn't show. A unit of blood isn't a trophy. It's perishable. The moment it's collected, a clock starts: platelets last about five days, red cells up to six weeks, frozen plasma about a year.<a class="fn" href="#s13">13</a> A scoreboard counts units. It can't see clocks.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>A blood bank's real question isn't “how much did we collect?” It's <em>“will the right blood be here on Tuesday?”</em></p>
+      </div>
+    </section>
+
+    <!-- ── 01 Solved, on paper ──────────────────────────────── -->
+    <section class="chapter" id="paper" aria-labelledby="h-paper">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">01</span> The headline</p>
+        <h2 class="ch-title reveal" id="h-paper">Solved, <em>on paper</em></h2>
+        <div class="prose reveal">
+          <p>In August 2025 the government told Parliament that India needs about 14.6 million units of blood a year, and that it had collected 14,601,147 units in 2024–25.<a class="fn" href="#s1">1</a> Requirement met, almost to the unit.</p>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat is-accent">
+            <div class="stat-num"><span data-count="14.6" data-decimals="1">14.6</span><span class="u">M</span></div>
+            <div class="stat-label">units of blood India needs a year, by the government's estimate. It's also roughly what it collected in 2024–25.</div>
+            <div class="stat-src"><a href="#s1">Rajya Sabha reply, Aug 2025 · via IndiaSpend</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><span data-count="46">46</span><span class="u">%</span></div>
+            <div class="stat-label">of Indians live in eight states that a 2024 study found are, in effect, a <strong>blood desert</strong>.</div>
+            <div class="stat-src"><a href="#s1">Blood DESERT study · via IndiaSpend</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><span data-count="28">28</span><span class="u">lakh</span></div>
+            <div class="stat-label">units of blood and components thrown away by Indian blood banks in five years (2012–17), many of them past expiry.</div>
+            <div class="stat-src"><a href="#s2">NACO data via RTI · 2017</a></div>
+          </div>
+        </div>
+
+        <div class="prose reveal">
+          <p>Look one level down and the total falls apart. Researchers who studied blood-bank stock across eight states found about <strong>0.68 units per 1,000 people</strong> within an hour's travel, and 0.17 in Bihar.<a class="fn" href="#s1">1</a> Meanwhile, in the five years to 2017, Indian blood banks discarded roughly 28 lakh units of blood and components, many because they expired before anyone used them.<a class="fn" href="#s2">2</a></p>
+          <p>Shortage and waste, in the same system, at the same time. That isn't a volume problem. It's a <strong>timing and routing problem</strong>, and a national total can't see either.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 02 Same total, different year ────────────────────── -->
+    <section class="chapter" id="year" aria-labelledby="h-year">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">02</span> The model</p>
+        <h2 class="ch-title reveal" id="h-year">Same total. <em>Different year.</em></h2>
+        <div class="prose reveal">
+          <p>Here's the whole argument in one model: a year at a single city blood bank. Demand is steady: surgery, trauma, childbirth, and children with thalassemia who need blood every few weeks. In every scenario below, the bank collects <strong>exactly as many units as patients need</strong> over the year. On paper, it's a perfect year. Only the timing changes.</p>
+        </div>
+
+        <figure class="fig reveal" id="sim" aria-labelledby="sim-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 02 · Interactive</p>
+              <h3 class="fig-title" id="sim-title">A year at a city blood bank</h3>
+            </div>
+            <span class="tag is-model">Illustrative model</span>
+          </div>
+          <div class="fig-body">
+            <div class="controls">
+              <div class="ctl">
+                <span class="ctl-label mono" id="lab-scen">How blood arrives</span>
+                <div class="seg" role="group" aria-labelledby="lab-scen" data-role="scenario">
+                  <button type="button" data-value="record" aria-pressed="false">Record drives</button>
+                  <button type="button" data-value="camps" aria-pressed="true">Camp calendar</button>
+                  <button type="button" data-value="flow" aria-pressed="false">Scheduled flow</button>
+                </div>
+              </div>
+              <div class="ctl">
+                <span class="ctl-label mono" id="lab-prod">Component</span>
+                <div class="seg" role="group" aria-labelledby="lab-prod" data-role="product">
+                  <button type="button" data-value="35" aria-pressed="true">Red cells · 35 days</button>
+                  <button type="button" data-value="5" aria-pressed="false">Platelets · 5 days</button>
+                </div>
+              </div>
+            </div>
+            <p class="scen-desc" aria-live="polite"></p>
+            <div class="chart sim-chart" role="img" aria-label="Chart of daily collections, stock on hand, days with unmet demand and expired units across one year."></div>
+            <div class="readouts">
+              <div class="readout">
+                <div class="readout-num" data-out="collected">0</div>
+                <div class="readout-label"><b>Units collected.</b> Exactly the year's demand, in every scenario. It's the number a press release would use.</div>
+              </div>
+              <div class="readout is-bad">
+                <div class="readout-num" data-out="waiting">0</div>
+                <div class="readout-label"><b>Days patients waited.</b> Days demand went unmet and families were sent to find donors.</div>
+              </div>
+              <div class="readout is-warn">
+                <div class="readout-num" data-out="expired">0</div>
+                <div class="readout-label"><b>Units expired.</b> Collected, tested, stored, and thrown away.</div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>Illustrative model, not real bank data.</b> About 29 units a day of demand, with weekday surgery peaks and random emergencies. Blood is issued oldest first. Collections in every scenario add up to exactly the year's demand. Campus camps follow the academic year and slow from March to July. In scheduled flow, donors book a few days ahead on working days, and about one in seven doesn't show up. Shelf life: red cells 35 days (CPDA-1 bags), platelets 5 days.</figcaption>
+        </figure>
+
+        <div class="prose reveal">
+          <p>Two things jump out. The number everyone reports, units collected, is identical in all three years, and every year looks perfect on paper. It tells you nothing about which year patients actually had. And the camp calendar fails for a reason nobody chose: camps follow the academic year, and the academic year goes quiet exactly when blood runs short. Karnataka's blood banks describe the same March-to-July slump year after year, when colleges, where most voluntary camps are held, close for exams and holidays.<a class="fn" href="#s3">3</a><a class="fn" href="#s4">4</a></p>
+          <p>Switch to platelets and it gets brutal. With a five-day shelf life, a big day of collection is mostly a big day of future waste.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>A blood supply isn't a stockpile. <strong>It's a flow.</strong> Totals measure stockpiles.</p>
+      </div>
+    </section>
+
+    <!-- ── 03 Who carries the cost ──────────────────────────── -->
+    <section class="chapter" id="cost" aria-labelledby="h-cost">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">03</span> The system</p>
+        <h2 class="ch-title reveal" id="h-cost">Who carries <em>the cost</em></h2>
+        <div class="prose reveal">
+          <p>Systems like this rarely fail because someone is careless. They fail because the cost lands on someone who can't see the cause. Here's who's in the loop, and what each of them can't see.</p>
+        </div>
+
+        <div class="cast">
+          <article class="who reveal">
+            <span class="mono">01 · Patient families</span>
+            <h3>Sent to find donors</h3>
+            <p>When the bank runs dry, the hospital asks the family for “replacement” donors. The system's shortage becomes their emergency, and the National Blood Policy has long aimed to phase this practice out.<a class="fn" href="#s1">1</a></p>
+          </article>
+          <article class="who reveal d1">
+            <span class="mono">02 · Blood bank officers</span>
+            <h3>See today, not Tuesday</h3>
+            <p>They know today's stock, not next week's gap. Supply arrives when an organizer can host a camp, not when inventory needs it.</p>
+          </article>
+          <article class="who reveal d2">
+            <span class="mono">03 · Camp organizers</span>
+            <h3>Rewarded for big days</h3>
+            <p>Colleges, clubs and companies (people like me) get photos, certificates and records. Nobody tells them the bank needed their camp in May, not December.</p>
+          </article>
+          <article class="who reveal d3">
+            <span class="mono">04 · Donors</span>
+            <h3>Give once, hear nothing</h3>
+            <p>No one tells them their blood was used, and few get asked back at the moment they're eligible and the bank is short.</p>
+          </article>
+          <article class="who is-key reveal d4">
+            <span class="mono">05 · Children with thalassemia</span>
+            <h3>The most predictable demand</h3>
+            <p>An estimated 1 to 1.5 lakh patients in India<a class="fn" href="#s8">8</a> who need a transfusion every few weeks, for life. Nobody needs to guess when they'll need blood.</p>
+          </article>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>The most predictable demand in the system, <strong>a child's transfusion every three weeks</strong>, is served by the least predictable supply: <em>whoever turned up to last month's camp.</em></p>
+      </div>
+    </section>
+
+    <!-- ── 04 The second donation ───────────────────────────── -->
+    <section class="chapter" id="habit" aria-labelledby="h-habit">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">04</span> The activation moment</p>
+        <h2 class="ch-title reveal" id="h-habit">The habit forms in <em>year one</em></h2>
+        <div class="prose reveal">
+          <p>If timing is the problem, regular donors are the fix: people whose next donation you can plan around. So the product question becomes: <strong>how does a first-time donor become a regular one?</strong></p>
+          <p>The best evidence I found comes from a large US study that followed 179,409 first-time donors for six years.<a class="fn" href="#s5">5</a> Those who gave once in their first year became regular donors 4% of the time. Twice: 11%. Five or more times: 42%.</p>
+        </div>
+
+        <figure class="fig reveal" aria-labelledby="stairs-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 04</p>
+              <h3 class="fig-title" id="stairs-title">Donations in year one vs. becoming a regular donor</h3>
+            </div>
+            <span class="tag is-data">Published data</span>
+          </div>
+          <div class="fig-body">
+            <div class="stairs reveal" role="img" aria-label="Share who became regular donors: 4% after one donation in the first year, 11% after two, 21% after three, 32% after four, 42% after five or more.">
+              <div class="stair" style="--v:8"><div class="stair-val">4%</div><div class="stair-bar"></div><div class="stair-lab"><b>Once</b>where most stop</div></div>
+              <div class="stair is-key" style="--v:22"><div class="stair-val">11%</div><div class="stair-bar"></div><div class="stair-lab"><b>Twice</b>almost 3× the odds</div></div>
+              <div class="stair" style="--v:42"><div class="stair-val">21%</div><div class="stair-bar"></div><div class="stair-lab"><b>3 times</b></div></div>
+              <div class="stair" style="--v:64"><div class="stair-val">32%</div><div class="stair-bar"></div><div class="stair-lab"><b>4 times</b></div></div>
+              <div class="stair" style="--v:84"><div class="stair-val">42%</div><div class="stair-bar"></div><div class="stair-lab"><b>5+ times</b></div></div>
+            </div>
+            <div class="stairs-axis mono"><span>Donations in the first 12 months</span><span>% who became regular donors</span></div>
+          </div>
+          <figcaption class="fig-foot">“Regular” means donating in at least 4 of the next 6 years. US cohort of whole-blood donors whose first donation was in 1991. Schreiber et al., <i>Vox Sanguinis</i> (2005).<a class="fn" href="#s5">5</a></figcaption>
+        </figure>
+
+        <div class="prose reveal">
+          <p>That makes the second donation the <strong>activation moment</strong>, the blood-bank version of a new user's second session. Today, most systems ask for it with silence.</p>
+          <p>I'd want to confirm this curve with Indian donor data in the first pilot. The shape is the bet, not the exact numbers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 05 Three ways to play ────────────────────────────── -->
+    <section class="chapter" id="plays" aria-labelledby="h-plays">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">05</span> Strategy</p>
+        <h2 class="ch-title reveal" id="h-plays">Three ways <em>to play</em></h2>
+        <div class="prose reveal">
+          <p>There are three serious ways to attack this. Each one is somebody's favorite, so each deserves a fair hearing.</p>
+        </div>
+
+        <div class="options">
+          <article class="option reveal">
+            <span class="option-id mono">Option A</span>
+            <h3>Bigger, better drives</h3>
+            <p>More camps, more records, smoother logistics.</p>
+            <dl>
+              <div><dt>Why it's tempting</dt><dd>Organizers already know how. It's photogenic, and it fills a bank fast.</dd></div>
+              <div><dt>Why not</dt><dd>It amplifies the spikes that cause waste. Camps already supply less than half of India's blood<a class="fn" href="#s1">1</a>, and they follow the academic calendar.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Keep camps. Change when they happen.</span>
+          </article>
+          <article class="option reveal d1">
+            <span class="option-id mono">Option B</span>
+            <h3>A donor-matching app</h3>
+            <p>Patients post a request, and nearby donors respond.</p>
+            <dl>
+              <div><dt>Why it's tempting</dt><dd>It feels direct and urgent, and it demos beautifully.</dd></div>
+              <div><dt>Why not</dt><dd>It turns the family scramble into a product, pushing the hospital's job onto patients. Broadcast asks go stale and teach people to ignore them.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Rejected</span>
+          </article>
+          <article class="option is-chosen reveal d2">
+            <span class="option-id mono">Option C</span>
+            <h3>Make the blood bank the customer</h3>
+            <p>Forecast need by blood group, then schedule regular donors and camps into the gaps.</p>
+            <dl>
+              <div><dt>Why it wins</dt><dd>It attacks timing directly. Banks feel this pain every day, and donors get fewer, better asks.</dd></div>
+              <div><dt>The catch</dt><dd>Bank data is messy, and it only works with a bank willing to change how it plans.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>Chosen</span>
+          </article>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Donors are the users. <strong>The blood bank is the customer.</strong> That one choice shapes everything after it.</p>
+      </div>
+    </section>
+
+    <!-- ── 06 The product ───────────────────────────────────── -->
+    <section class="chapter" id="cadence" aria-labelledby="h-cadence">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">06</span> The product</p>
+        <h2 class="ch-title reveal" id="h-cadence">Cadence: blood <em>on schedule</em></h2>
+        <div class="prose reveal">
+          <p class="lede">Cadence is a forecasting and scheduling layer between a blood bank and its donors. Four surfaces, one job: <strong>keep every blood group inside the safe band, every day.</strong></p>
+        </div>
+
+        <!-- Surface 1: bank console -->
+        <div class="feature">
+          <div class="feature-text reveal">
+            <span class="mono">Surface 01 · For the blood bank</span>
+            <h3>A forecast, not a feed</h3>
+            <p>A 21-day forecast for each blood group, built from what the bank already records: daily issues, scheduled surgeries and thalassemia transfusion dates. When O− is about to dip, the officer doesn't post a WhatsApp forward. They press one button that asks exactly the donors needed, and no more.</p>
+            <div class="decisions">
+              <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Forecast from issue logs, not live stock.</strong> Stock levels on the national e-RaktKosh portal aren't always kept current<a class="fn" href="#s1">1</a>. Daily issue counts are something every bank already writes down.</p></div>
+              <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Humans stay in charge.</strong> The forecast suggests and the officer decides. Forecast accuracy is shown on screen, never hidden.</p></div>
+            </div>
+          </div>
+          <div class="feature-media reveal d1">
+            <div class="window" id="console">
+              <div class="window-bar"><i></i><i></i><i></i><span class="mono">Cadence · City blood bank · Mon 08:40</span></div>
+              <div class="window-body">
+                <div class="console-head">
+                  <h4>Days of supply, next 21 days</h4>
+                  <span class="mono">Forecast error last month: ±9%</span>
+                </div>
+                <div class="fc" role="img" aria-label="Forecast bars per blood group. O negative falls below three days of supply in nine days.">
+                  <div class="fc-row" data-g="O+" data-p="7.2,0.4"><span class="fc-group">O+</span><span class="fc-bars"></span><span class="fc-status">In band</span></div>
+                  <div class="fc-row" data-g="B+" data-p="8.1,0.5"><span class="fc-group">B+</span><span class="fc-bars"></span><span class="fc-status">In band</span></div>
+                  <div class="fc-row" data-g="A+" data-p="5.4,0.6"><span class="fc-group">A+</span><span class="fc-bars"></span><span class="fc-status">In band</span></div>
+                  <div class="fc-row" data-g="AB+" data-p="9.0,0.4"><span class="fc-group">AB+</span><span class="fc-bars"></span><span class="fc-status">In band</span></div>
+                  <div class="fc-row is-alert" data-g="O−" data-dip="1"><span class="fc-group">O−</span><span class="fc-bars"></span><span class="fc-status">Below 3 days in 9 days</span></div>
+                  <div class="fc-row" data-g="B−" data-p="4.3,0.25"><span class="fc-group">B−</span><span class="fc-bars"></span><span class="fc-status">Watch</span></div>
+                </div>
+                <div class="fc-scale mono" aria-hidden="true"><span></span><span><span>Today</span><span>+21 days</span></span><span></span></div>
+                <div class="console-act">
+                  <p><b>9 eligible O− donors</b> within 8 km, last donated 90+ days ago.</p>
+                  <button class="btn btn-accent btn-sm" type="button" id="ask-btn"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Ask 9 O− donors</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Surface 2: donors on WhatsApp -->
+        <div class="feature flip">
+          <div class="feature-text reveal">
+            <span class="mono">Surface 02 · For donors</span>
+            <h3>One ask a quarter, at most</h3>
+            <p>No app to download, no password. Donors hear from Cadence on WhatsApp, at most once a quarter, timed to two things: their eligibility (90 days between whole-blood donations for men, 120 for women<a class="fn" href="#s9">9</a>) and the bank's actual need. Booking takes two taps.</p>
+            <p>Then comes the part nobody hears today. Weeks later, a message says <strong>their blood reached a patient.</strong> Stockholm's blood service pioneered this text, and the idea spread across Sweden and to England's NHS.<a class="fn" href="#s6">6</a></p>
+            <div class="decisions">
+              <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>WhatsApp, not an app.</strong> Asks are rare, so an app would be opened four times a year. Meet donors where they already are.</p></div>
+              <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Scarcity is a feature.</strong> A hard cap on asks per donor, enforced by the product, not by good intentions.</p></div>
+            </div>
+          </div>
+          <div class="feature-media reveal d1">
+            <div class="phone">
+              <div class="phone-screen chat" id="chat">
+                <span class="phone-island" aria-hidden="true"></span>
+                <div class="phone-status" aria-hidden="true"><span>9:41</span><i></i></div>
+                <div class="chat-head">
+                  <span class="chat-avatar" aria-hidden="true"><svg><use href="#g-circle"/></svg></span>
+                  <div><div class="chat-name">Cadence · City Blood Bank</div><div class="chat-sub">Verified health service</div></div>
+                </div>
+                <div class="chat-body" aria-label="Example conversation">
+                  <span class="chat-day" data-step="1">Thu, 11 June</span>
+                  <div class="msg in" data-step="2">Hi Tejas. It's been 94 days since your last donation, so you're eligible again. O+ stock at City Blood Bank is forecast to dip next week.
+                    <div class="qr"><span>Tue · 7:30 am</span><span data-pick>Sat · 10:00 am</span><span>Not this time</span></div>
+                    <time>9:12 am</time></div>
+                  <div class="msg out" data-step="4">Sat · 10:00 am<time>9:13 am</time></div>
+                  <div class="msg in" data-step="5">Booked: <b>Saturday, 10:00 am</b>. It takes about 40 minutes. We'll remind you on Friday.<time>9:13 am</time></div>
+                  <span class="chat-day" data-step="6">Tue, 7 July</span>
+                  <div class="msg in is-used" data-step="7">The blood you gave on 13 June <b>reached a patient today.</b> Thank you. You've helped three times this year.<time>4:05 pm</time></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Surface 3: donor circles -->
+        <div class="feature">
+          <div class="feature-text reveal">
+            <span class="mono">Surface 03 · For children with thalassemia</span>
+            <h3>A circle for every child</h3>
+            <p>For each child who needs regular transfusions, a standing circle of about ten donors who rotate through that child's schedule. This isn't my invention. Hyderabad's Blood Warriors run it as Blood Bridge, with 8 to 10 donors per patient.<a class="fn" href="#s7">7</a> Cadence's job is to make it <strong>boringly reliable at city scale</strong>: automatic rotation, eligibility tracking, and backfill when someone moves away.</p>
+            <div class="mathbox">
+              <span class="mono">Napkin math · the circle is the right size</span>
+              <p>A child transfused every 3 weeks needs about <strong>17 transfusions a year</strong> at 1 to 2 units each, so roughly 17 to 34 units. <strong>Ten donors giving three times a year is 30 units</strong>, well inside the 90- and 120-day rules.</p>
+            </div>
+          </div>
+          <div class="feature-media reveal d1">
+            <div class="fig circle-card" style="margin:0">
+              <div class="fig-head">
+                <div>
+                  <p class="fig-id mono">Fig 06 · One year of one circle</p>
+                  <h3 class="fig-title">Ten donors, one child</h3>
+                </div>
+                <span class="tag is-model">Simulated</span>
+              </div>
+              <div class="fig-body">
+                <div class="circle-viz" id="circle-viz"></div>
+                <div class="circle-stats" aria-live="polite">
+                  <div><b data-c="tx">0</b><span>transfusions</span></div>
+                  <div><b data-c="units">0</b><span>units given</span></div>
+                  <div><b data-c="max">0</b><span>most by one donor</span></div>
+                </div>
+                <div class="circle-ctl">
+                  <span class="mono" style="color:var(--dim)">Men every 90+ days · women 120+</span>
+                  <button class="btn btn-ghost btn-sm" type="button" id="circle-toggle"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Surface 4: organizers -->
+        <div class="feature flip">
+          <div class="feature-text reveal">
+            <span class="mono">Surface 04 · For camp organizers</span>
+            <h3>Camps on the forecast's calendar</h3>
+            <p>Colleges, clubs and companies, people like my old Rotaract team, get a calendar of <strong>when the bank needs them</strong>, not just when they're free. Summer camps count for more, because that's when campuses empty.</p>
+            <p>And every camp ends the same way: before first-time donors leave, they book their second donation.</p>
+          </div>
+          <div class="feature-media reveal d1">
+            <div class="cal-card">
+              <h4>When your camp helps most</h4>
+              <p>City Blood Bank · forecast for the next 12 months</p>
+              <div class="months">
+                <div class="mon"><b>Jan</b><span></span></div>
+                <div class="mon"><b>Feb</b><span></span></div>
+                <div class="mon need-2"><b>Mar</b><span></span></div>
+                <div class="mon need-3"><b>Apr</b><span></span></div>
+                <div class="mon need-3"><b>May</b><span></span></div>
+                <div class="mon need-3"><b>Jun</b><span></span></div>
+                <div class="mon need-2"><b>Jul</b><span></span></div>
+                <div class="mon"><b>Aug</b><span></span></div>
+                <div class="mon"><b>Sep</b><span></span></div>
+                <div class="mon"><b>Oct</b><span></span></div>
+                <div class="mon"><b>Nov</b><span></span></div>
+                <div class="mon"><b>Dec</b><span></span></div>
+              </div>
+              <div class="cal-legend"><span><i style="background:var(--cir)"></i>We need you</span><span><i style="background:var(--gold)"></i>Helpful</span><span><i style="background:rgba(255,255,255,.2)"></i>Well stocked</span></div>
+              <div class="next-slot">
+                <svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>
+                <p><b>Before you go:</b> you're eligible again on <b>14 Sep</b>. Want us to hold a Saturday slot?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 07 What I won't build ────────────────────────────── -->
+    <section class="chapter" id="wont" aria-labelledby="h-wont">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">07</span> Focus</p>
+        <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
+        <div class="prose">
+          <ul class="wont">
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A public “urgent blood needed” feed.</strong><span>Broadcast asks outlive the need, keep circulating after the patient has gone home, and teach everyone to scroll past. Every Cadence ask is personal, specific, and expires.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Points, prizes or cash.</strong><span>Paying blood donors has been banned in India since 1998.<a class="fn" href="#s10">10</a> Even softer rewards risk crowding out the altruism blood systems run on, which was Richard Titmuss's argument in <i>The Gift Relationship</i>.<a class="fn" href="#s11">11</a> Recognition, yes. Rewards, no.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Another national donor database.</strong><span>India already has e-RaktKosh.<a class="fn" href="#s12">12</a> Cadence should feed it, not compete with it.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 08 How we'd know ─────────────────────────────────── -->
+    <section class="chapter" id="measure" aria-labelledby="h-measure">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">08</span> Metrics</p>
+        <h2 class="ch-title reveal" id="h-measure">Change the <em>scoreboard</em></h2>
+
+        <div class="swap reveal">
+          <div class="swap-card is-old"><span class="mono">The old scoreboard</span><p>Units collected on the day</p></div>
+          <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
+          <div class="swap-card is-new"><span class="mono">The new scoreboard</span><p>Days nobody had to wait</p></div>
+        </div>
+
+        <div class="tree">
+          <div class="tree-ns reveal">
+            <div>
+              <span class="mono">North star</span>
+              <h3>Safe-supply days</h3>
+            </div>
+            <p>The share of days, per bank, that <strong>every</strong> blood group sits inside its safe band (3 to 10 days of expected demand for red cells). It rewards flow, punishes both shortage and overstock, and one big day can't game it.</p>
+          </div>
+          <p class="tree-group mono">Inputs we can move</p>
+          <div class="tree-row">
+            <div class="metric reveal"><span class="dir">Leading · up</span><h4>Second-donation rate</h4><p>First-time donors who give again within 12 months.</p></div>
+            <div class="metric reveal d1"><span class="dir">Up</span><h4>Scheduled share</h4><p>Units from booked donors, versus walk-ins and replacement donors.</p></div>
+            <div class="metric reveal d2"><span class="dir">Down</span><h4>Forecast error</h4><p>14-day forecast error by blood group.</p></div>
+            <div class="metric reveal d3"><span class="dir">Up</span><h4>Ask-to-book rate</h4><p>Asks that become a booked slot.</p></div>
+          </div>
+          <p class="tree-group mono">Guardrails we must not break</p>
+          <div class="tree-row">
+            <div class="metric is-guard reveal"><span class="dir">Guardrail · down</span><h4>Discard rate</h4><p>Units expired ÷ units collected.</p></div>
+            <div class="metric is-guard reveal d1"><span class="dir">Guardrail · zero</span><h4>Donor safety</h4><p>No donation intervals breached. Adverse reactions per 1,000 donations.</p></div>
+            <div class="metric is-guard reveal d2"><span class="dir">Guardrail · down</span><h4>Replacement share</h4><p>Families shouldn't be the backup plan.</p></div>
+            <div class="metric is-guard reveal d3"><span class="dir">Guardrail · down</span><h4>Ask fatigue</h4><p>Opt-outs per 100 asks.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 09 The first 90 days ─────────────────────────────── -->
+    <section class="chapter" id="first90" aria-labelledby="h-first90">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">09</span> Roadmap</p>
+        <h2 class="ch-title reveal" id="h-first90">The first <em>90 days</em></h2>
+        <div class="prose reveal">
+          <p>Each phase exists to kill the riskiest assumption still standing, cheaply, before anything gets built at scale.</p>
+        </div>
+        <div class="phases">
+          <article class="phase reveal">
+            <div class="phase-when mono"><span>Weeks 0–6</span><span>Concierge</span></div>
+            <h3>One bank, one college, a spreadsheet</h3>
+            <p>Forecast by hand from the bank's issue register. Send asks manually on WhatsApp.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>First-time donors will book a second donation if asked at the right moment.</dd></div>
+              <div><dt>Test</dt><dd>At one camp, half the donors get a “book your next slot” card before leaving. Compare their return over 120 days.</dd></div>
+              <div><dt>Go if</dt><dd><strong>The return rate at least doubles</strong> against the control group.</dd></div>
+            </dl>
+          </article>
+          <article class="phase reveal d1">
+            <div class="phase-when mono"><span>Weeks 6–16</span><span>Pilot</span></div>
+            <h3>Three banks, thirty circles</h3>
+            <p>A simple forecast console for three banks, and the first thirty donor circles with a thalassemia day-care partner.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>Bank officers will act on a forecast.</dd></div>
+              <div><dt>Test</dt><dd>Do asks and camp requests shift toward the dips the forecast shows?</dd></div>
+              <div><dt>Go if</dt><dd><strong>70%+ of asks are forecast-triggered</strong> and days below the safe band fall.</dd></div>
+            </dl>
+          </article>
+          <article class="phase reveal d2">
+            <div class="phase-when mono"><span>Months 4–9</span><span>City</span></div>
+            <h3>One city, every group</h3>
+            <p>Organizer calendar, suggestions for balancing stock between banks, and e-RaktKosh integration.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>Closing the loop keeps donors coming back.</dd></div>
+              <div><dt>Test</dt><dd>Randomize the “your blood reached a patient” message and measure 12-month return.</dd></div>
+              <div><dt>Go if</dt><dd><strong>A measurable lift</strong> in second-donation rate.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 10 Pre-mortem ────────────────────────────────────── -->
+    <section class="chapter" id="premortem" aria-labelledby="h-premortem">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">10</span> Pre-mortem</p>
+        <h2 class="ch-title reveal" id="h-premortem">It's 2028. Cadence failed. <em>Why?</em></h2>
+        <div class="prose reveal">
+          <p>Assume the failure, then work backwards. These are the four stories I'd most expect to hear, and what I'd do about each one now.</p>
+        </div>
+        <div class="premortem">
+          <article class="pm reveal">
+            <span class="pm-n mono">Failure 01</span>
+            <h3>The forecast was garbage in, garbage out.</h3>
+            <p>Banks logged issues late or inconsistently, so the forecast drifted and officers stopped trusting it.</p>
+            <p class="fix"><b>What I'd do now</b>Start from one field every bank already fills in: daily issues by group. Show accuracy on screen, let officers override, and learn from the overrides.</p>
+          </article>
+          <article class="pm reveal d1">
+            <span class="pm-n mono">Failure 02</span>
+            <h3>Donors muted us.</h3>
+            <p>Officers discovered the “ask” button and pressed it a lot.</p>
+            <p class="fix"><b>What I'd do now</b>A hard cap per donor, enforced in the product. The bank sees “asks left this quarter” like a budget.</p>
+          </article>
+          <article class="pm reveal">
+            <span class="pm-n mono">Failure 03</span>
+            <h3>Circles broke quietly.</h3>
+            <p>Donors moved away, got deferred or drifted off, and a child's schedule slipped without anyone noticing.</p>
+            <p class="fix"><b>What I'd do now</b>Circles of ten with automatic backfill from the scheduled pool, and an alert to the coordinator when a circle drops to seven.</p>
+          </article>
+          <article class="pm reveal d1">
+            <span class="pm-n mono">Failure 04</span>
+            <h3>We held data we shouldn't have.</h3>
+            <p>Donor and patient health data is sensitive, and a chat app is not a medical record.</p>
+            <p class="fix"><b>What I'd do now</b>Hold the minimum: blood group, eligibility date and consent. No public profiles, and no patient names in any message.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 11 Reflection ────────────────────────────────────── -->
+    <section class="chapter" id="again" aria-labelledby="h-again">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">11</span> Reflection</p>
+        <h2 class="ch-title reveal" id="h-again">If I ran that record day <em>again</em></h2>
+        <div class="prose reveal">
+          <p class="lede">I'd still chase the record. Records get people through the door, and getting people through the door matters.</p>
+          <p>But I'd put a second scoreboard next to the first one: <strong>how many of today's first-time donors booked their next donation before they left.</strong></p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <svg class="glyph" aria-hidden="true"><use href="#g-circle"/></svg>
+        <p>The first number makes a great photo. <strong>The second one keeps a child's transfusion on schedule in May.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── Sources ──────────────────────────────────────────── -->
+    <section class="chapter sources" id="sources" aria-labelledby="h-sources">
+      <div class="wrap">
+        <p class="ch-label"><span class="n">↳</span> Sources</p>
+        <h2 class="ch-title" id="h-sources" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Where the numbers come from</h2>
+        <ol>
+          <li id="s1"><span>Menaka Rao, “Govt claims it is blood-sufficient. But is it?”, IndiaSpend, 2 Mar 2026. Covers the Rajya Sabha reply (14.6M units needed; 14,601,147 collected in 2024–25), the 2024 blood-desert study, camp share and replacement donation. <a href="https://www.moneylife.in/article/govt-claims-it-is-bloodsufficient-but-is-it/79818.html" rel="noopener" target="_blank">Republished by Moneylife</a></span></li>
+          <li id="s2"><span>“India lost 6 lakh litres of blood in five years”, Business Insider India, Apr 2017. NACO data obtained through an RTI request: about 28 lakh units discarded. <a href="https://www.businessinsider.in/india-lost-6-lakh-litres-of-blood-in-five-years/articleshow/58338754.cms" rel="noopener" target="_blank">businessinsider.in</a></span></li>
+          <li id="s3"><span>“Elections, heatwave conditions and summer vacations hit blood collection”, The Hindu, May 2024. <a href="https://www.inkl.com/news/elections-heatwave-conditions-and-summer-vacations-hit-blood-collection" rel="noopener" target="_blank">via inkl</a></span></li>
+          <li id="s4"><span>“Bengaluru blood banks face shortage amid summer dip, but youth donors offer hope”, NewsKarnataka, Jun 2025. <a href="https://newskarnataka.com/bengaluru/bengaluru-blood-banks-face-shortage-amid-summer-dip-but-youth-donors-offer-hope/13062025/" rel="noopener" target="_blank">newskarnataka.com</a></span></li>
+          <li id="s5"><span>Schreiber G.B. et al., “First year donation patterns predict long-term commitment for first-time donors”, <i>Vox Sanguinis</i> 88(2), 2005. <a href="https://pubmed.ncbi.nlm.nih.gov/15720609/" rel="noopener" target="_blank">PubMed</a></span></li>
+          <li id="s6"><span>“In Sweden, the blood bank will text you when your blood is used”, Smithsonian Magazine, Jun 2015. <a href="https://www.smithsonianmag.com/smart-news/social-media-helping-increase-blood-bank-stores-sweden-180955676/" rel="noopener" target="_blank">smithsonianmag.com</a>. On the NHS adopting the idea: <a href="https://huffingtonpost.co.uk/entry/blood-donor-text-messages-nhs_uk_575fd83de4b050f7af8a6789" rel="noopener" target="_blank">HuffPost UK, 2016</a></span></li>
+          <li id="s7"><span>Blood Warriors and SVP India fundraiser page describing Blood Bridge: 8 to 10 dedicated donors per thalassemia patient (the organization's own figures). <a href="https://give.do/fundraisers/66faa57f81b5c812f42bc00f" rel="noopener" target="_blank">give.do</a></span></li>
+          <li id="s8"><span>“Current status of β-thalassemic burden in India”, 2023 review: about 1 lakh diagnosed patients, with no national registry. <a href="https://pubmed.ncbi.nlm.nih.gov/37947120/" rel="noopener" target="_blank">PubMed</a>. Higher estimates of 1.5 lakh appear in <a href="https://www.thenewsminute.com/article/rays-hope-thalassemia-cutting-edge-techniques-promise-brighter-future-patients-177938" rel="noopener" target="_blank">The News Minute</a></span></li>
+          <li id="s9"><span>MoHFW and NBTC donor-selection guidelines: whole-blood donation every 90 days for men and 120 days for women. <a href="https://www.m3india.in/contents/editor_pick/blood-donation-latest-guidelines-by" rel="noopener" target="_blank">Summary on M3 India</a></span></li>
+          <li id="s10"><span>Supreme Court of India, <i>Common Cause v. Union of India</i> (1996), which banned professional (paid) donation, effective 1 January 1998. <a href="https://dghs.mohfw.gov.in/bts.php" rel="noopener" target="_blank">DGHS Blood Transfusion Services</a></span></li>
+          <li id="s11"><span>Richard Titmuss, <i>The Gift Relationship: From Human Blood to Social Policy</i> (1970). <a href="https://en.wikipedia.org/wiki/The_Gift_Relationship" rel="noopener" target="_blank">Overview</a></span></li>
+          <li id="s12"><span>e-RaktKosh, India's national blood bank management portal (MoHFW). <a href="https://eraktkosh.mohfw.gov.in/" rel="noopener" target="_blank">eraktkosh.mohfw.gov.in</a></span></li>
+          <li id="s13"><span>American Red Cross, “Blood components”: red cells up to 42 days refrigerated, platelets 5 days at room temperature, plasma up to 1 year frozen. <a href="https://www.redcrossblood.org/donate-blood/how-to-donate/types-of-blood-donations/blood-components.html" rel="noopener" target="_blank">redcrossblood.org</a></span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <a class="next" href="../home-batteries/" style="--n: var(--tri)">
+      <div>
+        <span class="mono">Back to the start · Case study 01 · △ Climate &amp; energy</span>
+        <p class="next-title">One Battery, Two Bosses</p>
+        <p class="next-dek">Why two in three US home batteries sit out the grid's hardest nights, and why the fix is a promise, not a payment.</p>
+      </div>
+      <span class="next-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+    </a>
+    <div class="fineprint">
+      <p>An independent case study by Tejas Venkatesh, December 2026. It's built from the public sources listed above, the models are illustrative, and it isn't written for or on behalf of any organization.</p>
+      <p><a href="../../#case-studies">All case studies</a> · <a href="../../">Portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/playbook.js"></script>
+  <script src="blood.js"></script>
+</body>
+</html>

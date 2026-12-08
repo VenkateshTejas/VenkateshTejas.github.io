@@ -9,7 +9,7 @@ Personal portfolio featuring my professional experience, education, projects, an
 ## ✨ Features
 
 - **Console-game front end** - A 3D title screen with the four face-button shapes floating around a player card, then one "game mode" per section
-- **Section moments** - Huge backlit athletes stand behind the section titles and play the shot head-on: a batsman pulls a short ball, a striker bicycle-kicks the football, a sniper fires the round in bullet time, a pickleball player smashes; the object comes at you and drops into its frame (X and O drop in for Let's Play)
+- **Section moments** - Huge backlit athletes stand behind the section titles and play the shot head-on: a batsman pulls a short ball, a striker bicycle-kicks the football, a sniper fires the round in bullet time, a badminton player jump-smashes the shuttle, a pickleball player serves underhand; the object comes at you and drops into its frame (X and O drop in for Let's Play)
 - **Inspectable 3D items** - Drag to spin each item; tap to replay its moment
 - **Product / Program / Project reel** - The role word rolls through all three (static under reduced motion)
 - **In-page resume viewer** - Renders the PDF with PDF.js so it opens in every browser, including phones without a PDF viewer
@@ -33,6 +33,8 @@ portfolio/
 ├── index.css           # Design tokens, layout and components
 ├── script.js           # Navigation, collapsibles, reveals, resume viewer, tic-tac-toe
 ├── gl.js               # Three.js scenes (hero shapes + section items)
+├── casestudy/          # Case study pages: home-batteries/, ai-agent-approvals/, blood-supply/
+│                       #   (shared assets/ + one folder per study; /casestudy/ redirects to /#case-studies)
 ├── favicon.svg
 └── pictures/           # Player card photo, logos and resume
 ```
@@ -43,6 +45,7 @@ portfolio/
 - **Education** - Save files with real progress bars (Training · Cricket)
 - **Experience** - Career-mode timeline: LG Energy Solution Vertech, Dell, TCS, Accenture (Career mode · Football)
 - **Projects** - Mission log with expandable details (Missions · Tactical shooter)
+- **Case Studies** - Product strategy case studies, three with their own interactive pages under `/casestudy/` (Challenges · Badminton)
 - **Leadership** - Rotaract rank progression (Ranked · Pickleball)
 - **Let's Play** - Tic-tac-toe against me (Versus)
 
