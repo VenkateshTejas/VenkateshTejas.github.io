@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Second Truck — Case study 01 · Tejas Venkatesh</title>
+  <meta name="description" content="Most failed appliance deliveries are decided at checkout and discovered at the door. An independent product strategy case study on making Home Depot's first delivery the last one.">
+  <meta name="theme-color" content="#070914">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Second Truck — an independent product strategy case study">
+  <meta property="og:description" content="Delivered isn't done. Working is done. Move discovery upstream so the first truck is the last one.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Crect x='19' y='19' width='26' height='26' rx='3' fill='none' stroke='%23f96302' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
+  <link rel="stylesheet" href="../assets/playbook.css">
+  <style>
+    /* This playbook's accent: Home Depot orange, in place of the □ pink */
+    body { --sqr: #f96302; }
+
+    /* ── Hero: the second truck ───────────────────────────────── */
+    .route { width: min(460px, 100%); margin: 0 auto; }
+    .route svg { width: 100%; height: auto; overflow: visible; }
+    .route .road { stroke: rgba(237, 240, 248, 0.16); stroke-width: 2; stroke-dasharray: 6 8; }
+    .route .house { fill: none; stroke: var(--text); stroke-width: 3; stroke-linejoin: round; }
+    .route .house-door { fill: rgba(237, 240, 248, 0.12); }
+    .route .truck .box { fill: #0d1222; stroke: var(--sqr); stroke-width: 3; }
+    .route .truck .cab { fill: var(--sqr); }
+    .route .truck .wheel { fill: #070914; stroke: var(--text); stroke-width: 2.5; }
+    .route .ghost .box, .route .ghost .cab { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 5 5; }
+    .route .ghost .wheel { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 3 3; }
+    .route .badge rect { fill: #2a1310; stroke: var(--cir); stroke-width: 1.5; }
+    .route .badge text { fill: #ffd0c6; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; }
+    .route .ghost-l { fill: var(--muted); font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.08em; }
+    .route .step { fill: var(--dim); font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.12em; }
+    .motion-ok .route .truck { animation: drive 8s var(--ease-out) infinite; }
+    .motion-ok .route .badge { animation: badge 8s linear infinite; }
+    .motion-ok .route .ghost { animation: ghost 8s linear infinite; }
+    @keyframes drive { 0% { transform: translateX(0); opacity: 1; } 32% { transform: translateX(232px); opacity: 1; } 60% { transform: translateX(232px); opacity: 1; } 74% { transform: translateX(-60px); opacity: 0; } 100% { transform: translateX(-60px); opacity: 0; } }
+    @keyframes badge { 0%, 33% { opacity: 0; transform: translateY(6px); } 38%, 66% { opacity: 1; transform: none; } 74%, 100% { opacity: 0; } }
+    @keyframes ghost { 0%, 64% { opacity: 0; } 72%, 96% { opacity: 1; } 100% { opacity: 0; } }
+    .route .truck, .route .badge, .route .ghost { transform-box: fill-box; }
+    .route-cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--dim); }
+
+    /* ── 48-hour clock ────────────────────────────────────────── */
+    .clock-wrap { padding: 8px 4px 0; }
+    .tl { position: relative; height: 128px; margin: 10px 8px 0; }
+    .tl-track { position: absolute; left: 0; right: 0; top: 64px; height: 2px; background: rgba(237, 240, 248, 0.18); }
+    .tl-day { position: absolute; top: 74px; transform: translateX(-50%); color: var(--dim); font-family: var(--f-mono); font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+    .tl-day::before { content: ""; position: absolute; left: 50%; top: -14px; width: 1px; height: 8px; background: rgba(237, 240, 248, 0.25); }
+    .tl-win { position: absolute; top: 44px; height: 42px; border-radius: 10px; background: color-mix(in oklab, var(--tri) 16%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--tri) 55%, transparent); transition: left 0.45s var(--ease-out), width 0.45s var(--ease-out); }
+    .tl-win span { position: absolute; left: 10px; top: -22px; color: var(--tri); font-family: var(--f-mono); font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+    .tl-mark { position: absolute; top: 36px; transform: translateX(-50%); display: grid; justify-items: center; gap: 4px; transition: left 0.25s var(--ease-out); }
+    .tl-mark i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-style: normal; font-size: 0.8rem; font-weight: 800; }
+    .tl-mark.m-del i { background: var(--text); color: var(--bg); }
+    .tl-mark.m-inst i { background: var(--sqr); color: var(--ink); }
+    .tl-mark b { position: absolute; top: 62px; left: 50%; transform: translateX(-50%); color: var(--text); font-family: var(--f-mono); font-size: 0.58rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+    .tl-mark.m-del b { left: 10px; transform: none; }
+    .tl-mark.m-inst b { top: -36px; color: var(--sqr); }
+    .clock-verdict { display: block; margin-top: 18px; padding: 14px 16px; border-radius: 12px; font-size: 0.95rem; line-height: 1.5; }
+    .clock-verdict.is-bad { background: rgba(255, 84, 104, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 84, 104, 0.45); color: #ffd0d6; }
+    .clock-verdict.is-good { background: color-mix(in oklab, var(--tri) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tri) 45%, transparent); color: var(--text); }
+    .clock-verdict b { color: var(--text); }
+
+    /* ── Fit puzzle ───────────────────────────────────────────── */
+    .fit { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(18px, 3vw, 36px); align-items: center; }
+    .fit-ctl { display: grid; gap: 18px; }
+    .fit-stage svg { width: 100%; height: auto; overflow: visible; }
+    .fit-stage .wall { fill: #1a2240; stroke: rgba(237, 240, 248, 0.22); stroke-width: 1.5; }
+    .fit-stage .gap-l { fill: var(--muted); font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.04em; }
+    .fit-stage .fridge rect { fill: rgba(237, 240, 248, 0.12); stroke: var(--text); stroke-width: 2.5; }
+    .fit-stage .fridge .door { stroke: var(--sqr); stroke-width: 4; stroke-linecap: round; }
+    .fit-stage .fridge text { fill: var(--text); font-family: var(--f-mono); font-size: 13px; }
+    .fit-stage .fridge { transition: transform 0.9s var(--ease-out); }
+    .fit-stage .x { opacity: 0; transition: opacity 0.3s; stroke: var(--cir); stroke-width: 6; stroke-linecap: round; }
+    .fit-stage.is-blocked .x { opacity: 1; transition-delay: 0.8s; }
+    .fit-stage.is-blocked .fridge rect { stroke: var(--cir); }
+    .fit-out { margin-top: 12px; padding: 14px 16px; border-radius: 12px; font-size: 0.95rem; line-height: 1.5; }
+    .fit-out b { display: block; font-family: var(--f-display); font-weight: 830; font-size: 1.2rem; text-transform: uppercase; margin-bottom: 2px; }
+    .fit-out strong { color: var(--text); font-weight: 700; }
+    .fit-out.r-ok { background: color-mix(in oklab, var(--tri) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tri) 45%, transparent); }
+    .fit-out.r-ok b { color: var(--tri); }
+    .fit-out.r-prep { background: color-mix(in oklab, var(--gold) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gold) 45%, transparent); }
+    .fit-out.r-prep b { color: var(--gold); }
+    .fit-out.r-no { background: rgba(255, 84, 104, 0.09); box-shadow: inset 0 0 0 1px rgba(255, 84, 104, 0.45); }
+    .fit-out.r-no b { color: var(--cir); }
+
+    /* ── Failure taxonomy ─────────────────────────────────────── */
+    .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: clamp(28px, 4vw, 44px) 0; }
+    .mode { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+    .mode .mono { color: var(--dim); }
+    .mode h3 { margin: 0; font-family: var(--f-display); font-weight: 820; font-size: 1.12rem; text-transform: uppercase; }
+    .mode p { margin: 0; color: var(--body); font-size: 0.88rem; line-height: 1.5; }
+    .knowable { align-self: flex-start; margin-top: auto; padding: 4px 9px; border-radius: 7px; font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .knowable.k-yes { background: color-mix(in oklab, var(--sqr) 20%, transparent); color: var(--sqr); }
+    .knowable.k-no { background: rgba(255, 255, 255, 0.06); color: var(--muted); }
+    .mode.is-know { box-shadow: inset 0 0 0 1px var(--c-line); }
+
+    /* ── Hidden fleet ─────────────────────────────────────────── */
+    .fleet-wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: clamp(18px, 3vw, 32px); align-items: start; }
+    .homes { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(4px, 0.8vw, 8px); }
+    .home { position: relative; aspect-ratio: 1; border-radius: 6px; background: rgba(255, 255, 255, 0.035); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 0.4s, box-shadow 0.4s; }
+    .home::before { content: ""; position: absolute; left: 22%; right: 22%; bottom: 20%; top: 42%; border-radius: 1px; background: rgba(237, 240, 248, 0.38); transition: background-color 0.4s; }
+    .home::after { content: ""; position: absolute; left: 50%; top: 16%; width: 46%; height: 30%; transform: translateX(-50%); background: rgba(237, 240, 248, 0.38); clip-path: polygon(50% 0, 100% 100%, 0 100%); transition: background-color 0.4s; }
+    .home.h-ok { background: color-mix(in oklab, var(--tri) 12%, transparent); }
+    .home.h-ok::before, .home.h-ok::after { background: var(--tri); }
+    .home.h-know { background: color-mix(in oklab, var(--sqr) 18%, transparent); box-shadow: inset 0 0 0 1.5px var(--sqr); }
+    .home.h-know::before, .home.h-know::after { background: var(--sqr); }
+    .home.h-ops { background: rgba(255, 84, 104, 0.12); box-shadow: inset 0 0 0 1.5px rgba(255, 84, 104, 0.6); }
+    .home.h-ops::before, .home.h-ops::after { background: var(--cir); }
+    .home.h-caught { background: color-mix(in oklab, var(--tri) 12%, transparent); box-shadow: inset 0 0 0 1.5px var(--tri); }
+    .home.h-caught::before, .home.h-caught::after { background: var(--tri); }
+    .home.h-caught .dot { position: absolute; right: -3px; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--tri); box-shadow: 0 0 0 2px #0d1222; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; color: var(--muted); font-size: 0.82rem; }
+    .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 3px; vertical-align: -1px; }
+    .fleet-out { display: grid; gap: 10px; }
+    .fleet-out .readout-num { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .trucks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; min-height: 18px; }
+    .trucks i { width: 20px; height: 12px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--muted); position: relative; opacity: 0.85; }
+    .trucks i::after { content: ""; position: absolute; right: -6px; top: 4px; width: 6px; height: 8px; border-radius: 0 2px 2px 0; box-shadow: inset 0 0 0 1.5px var(--muted); }
+
+    /* ── Ready Check prototype ────────────────────────────────── */
+    .check-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+    .rc-phone { width: min(330px, 100%); justify-self: center; }
+    .rc-phone .phone { width: 100%; aspect-ratio: auto; height: 640px; }
+    .rc-body { flex: 1; overflow-y: auto; padding: 4px 14px 16px; display: grid; gap: 12px; align-content: start; scrollbar-width: thin; }
+    .rc-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .rc-top b { font-size: 0.88rem; }
+    .rc-top span { color: var(--muted); font-size: 0.62rem; }
+    .rc-order { display: flex; gap: 8px; }
+    .rc-order span { flex: 1; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); font-size: 0.66rem; line-height: 1.35; color: var(--body); }
+    .rc-order b { display: block; color: var(--text); font-size: 0.72rem; }
+    .rc-meter { padding: 10px 12px; border-radius: 12px; background: #0d1222; box-shadow: inset 0 0 0 1px var(--line-strong); }
+    .rc-meter .row { display: flex; justify-content: space-between; align-items: baseline; }
+    .rc-meter .mono { color: var(--dim); font-size: 0.52rem; }
+    .rc-meter b { font-family: var(--f-display); font-weight: 860; font-size: 1.25rem; color: var(--sqr); font-variant-numeric: tabular-nums; }
+    .rc-bar { height: 6px; margin-top: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .rc-bar i { display: block; height: 100%; width: 70%; border-radius: 4px; background: var(--sqr); transition: width 0.5s var(--ease-out), background-color 0.3s; }
+    .rc-q { padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); }
+    .rc-q.is-done { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tri) 40%, transparent); }
+    .rc-q.is-flag { box-shadow: inset 0 0 0 1px rgba(255, 84, 104, 0.55); }
+    .rc-q h5 { margin: 0 0 2px; font-size: 0.76rem; font-weight: 700; }
+    .rc-q p { margin: 0 0 8px; color: var(--muted); font-size: 0.62rem; line-height: 1.4; }
+    .rc-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rc-opts button { padding: 6px 10px; border: 0; border-radius: 9px; background: rgba(255, 255, 255, 0.07); color: var(--text); font-size: 0.66rem; font-weight: 700; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+    .rc-opts button:hover { background: rgba(255, 255, 255, 0.12); }
+    .rc-opts button[aria-pressed="true"] { background: var(--sqr); color: var(--ink); }
+    .rc-cta { padding: 11px; border: 0; border-radius: 12px; background: var(--sqr); color: var(--ink); font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+    .rc-cta[disabled] { background: rgba(255, 255, 255, 0.08); color: var(--muted); cursor: not-allowed; }
+    .manifest { position: sticky; top: calc(var(--topbar-h) + 18px); padding: 20px; border-radius: 18px; background: linear-gradient(180deg, var(--surface-2), var(--surface)); box-shadow: inset 0 0 0 1px var(--line), 0 30px 70px -40px rgba(0, 0, 0, 0.7); }
+    .manifest-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 12px; border-bottom: 1px dashed var(--line-strong); }
+    .manifest-h h4 { margin: 0; font-family: var(--f-display); font-weight: 830; font-size: 1.15rem; text-transform: uppercase; }
+    .manifest-h .mono { color: var(--dim); }
+    .mf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .mf { padding: 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); }
+    .mf .mono { color: var(--dim); font-size: 0.55rem; }
+    .mf b { display: block; margin-top: 4px; font-size: 1rem; }
+    .mf-list { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .mf-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; color: var(--body); font-size: 0.88rem; line-height: 1.45; }
+    .mf-list li::before { content: ""; width: 10px; height: 10px; margin-top: 5px; border-radius: 3px; background: var(--tri); }
+    .mf-list li.is-flag { color: #ffd0d6; }
+    .mf-list li.is-flag::before { background: var(--cir); }
+    .mf-list li.is-part::before { background: var(--sqr); }
+    .mf-list li.is-wait::before { background: rgba(255, 255, 255, 0.25); }
+    .mf-note { margin: 14px 0 0; color: var(--dim); font-size: 0.78rem; line-height: 1.5; }
+
+    /* ── Stakeholders ─────────────────────────────────────────── */
+    .people { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: clamp(28px, 4vw, 44px) 0; }
+    .person { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+    .person .mono { color: var(--dim); }
+    .person h3 { margin: 0; font-family: var(--f-display); font-weight: 800; font-stretch: 96%; font-size: 1.08rem; line-height: 1.1; text-transform: uppercase; }
+    .person p { margin: 0; color: var(--body); font-size: 0.86rem; line-height: 1.5; }
+    .person.is-key { background: linear-gradient(180deg, color-mix(in oklab, var(--sqr) 12%, var(--surface)), var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); }
+    .person.is-key .mono { color: var(--sqr); }
+
+    @media (max-width: 1080px) {
+      .fit, .fleet-wrap, .check-grid { grid-template-columns: 1fr; }
+      .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .people .person.is-key { grid-column: 1 / -1; }
+      .manifest { position: static; }
+    }
+    @media (max-width: 720px) {
+      .modes, .people { grid-template-columns: 1fr; }
+      .tl-mark b { font-size: 0.5rem; }
+      .rc-phone .phone { height: 600px; }
+      .mf-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body data-accent="sqr">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="g-cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="g-triangle" viewBox="0 0 24 24"><path d="M12 5.2l7.4 12.6H4.6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="g-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="g-square" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9L12 15L5 9"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path fill="currentColor" d="M18.26 3.51a.75.75 0 01.46.69v4.24a.75.75 0 01-.75.75h-4.24a.75.75 0 01-.53-1.28l1.6-1.6a7.25 7.25 0 102.33 11.82 7.2 7.2 0 002.07-6.03.75.75 0 011.49-.19 8.7 8.7 0 01-2.5 7.27A8.75 8.75 0 115.81 6.81a8.74 8.74 0 0110.12-1.63l1.51-1.51a.75.75 0 01.82-.16z"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../" aria-label="Tejas Venkatesh, portfolio home">
+        <span class="brand-mark" aria-hidden="true">TV</span>
+        <span class="brand-name">Tejas Venkatesh</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-sub mono">Case study 01</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Case studies">
+        <a class="tb-link is-quiet" href="../../#case-studies">All case studies</a>
+        <a class="tb-link" href="../home-batteries/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Chapters">
+    <ol>
+      <li><a href="#tuesday">00 <span class="t">Tuesday, 6:40 PM</span></a></li>
+      <li><a href="#race">01 <span class="t">A two-horse race</span></a></li>
+      <li><a href="#real">02 <span class="t">Is it real?</span></a></li>
+      <li><a href="#decided">03 <span class="t">Decided at checkout</span></a></li>
+      <li><a href="#fleet-ch">04 <span class="t">The hidden fleet</span></a></li>
+      <li><a href="#owns">05 <span class="t">Who owns "working"?</span></a></li>
+      <li><a href="#plays">06 <span class="t">Three ways to play</span></a></li>
+      <li><a href="#ready">07 <span class="t">Ready Check</span></a></li>
+      <li><a href="#wont">08 <span class="t">Won't build</span></a></li>
+      <li><a href="#measure">09 <span class="t">How we'd know</span></a></li>
+      <li><a href="#first90">10 <span class="t">First 90 days</span></a></li>
+      <li><a href="#premortem">11 <span class="t">Pre-mortem</span></a></li>
+      <li><a href="#cutover">12 <span class="t">The cutover</span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+    <!-- ── Hero ─────────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="kicker">
+          <svg class="prompt prompt-sqr" aria-hidden="true"><use href="#g-square"/></svg>
+          <b>Case study 01</b><span class="dot"></span>Retail &amp; home delivery<span class="dot"></span>Product strategy
+        </p>
+        <h1 class="title" id="title"><span class="ln">The Second</span><span class="ln">Truck</span></h1>
+        <p class="dek">A failed appliance delivery doesn't end at the door. It sends a second truck, costs the customer a second afternoon off, and can push the install past Home Depot's 48-hour window for reporting damage. Most of those failures are knowable before the first truck leaves. <strong>Move the discovery upstream, and make "delivered" mean "working."</strong></p>
+        <dl class="meta">
+          <div><dt>Type</dt><dd>Independent product strategy case study. Not affiliated with or endorsed by The Home Depot</dd></div>
+          <div><dt>My lens</dt><dd>Enterprise migrations at Dell, where problems get found in readiness checks, not on cutover day</dd></div>
+          <div><dt>What it shows</dt><dd>Root-cause thinking · Service design · Policy design · Operations metrics</dd></div>
+          <div><dt>Format</dt><dd>13 min read · 3 interactive models · 1 working prototype</dd></div>
+        </dl>
+        <a class="scroll-cue mono" href="#tuesday">Start Tuesday, 6:40 PM <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+      </div>
+
+      <figure class="hero-art">
+        <div class="route">
+          <svg viewBox="0 0 460 260" role="img" aria-labelledby="route-t">
+            <title id="route-t">A delivery truck reaches a house, can't install the appliance, and leaves. A dashed second truck appears, three days later.</title>
+            <text class="step" x="8" y="24">ATTEMPT 1</text>
+            <line class="road" x1="0" y1="200" x2="460" y2="200"/>
+            <g transform="translate(352 110)">
+              <path class="house" d="M0 40 L45 0 L90 40 V90 H0 Z"/>
+              <rect class="house-door" x="34" y="56" width="22" height="34" rx="2"/>
+            </g>
+            <g class="ghost">
+              <g transform="translate(16 148)">
+                <rect class="box" x="0" y="0" width="70" height="40" rx="4"/>
+                <path class="cab" d="M70 12 H88 L100 26 V40 H70 Z"/>
+                <circle class="wheel" cx="20" cy="46" r="8"/><circle class="wheel" cx="82" cy="46" r="8"/>
+              </g>
+              <text class="ghost-l" x="16" y="132">TRUCK 2 · FRIDAY · +3 DAYS</text>
+            </g>
+            <g class="truck">
+              <g transform="translate(16 148)">
+                <rect class="box" x="0" y="0" width="70" height="40" rx="4"/>
+                <path class="cab" d="M70 12 H88 L100 26 V40 H70 Z"/>
+                <circle class="wheel" cx="20" cy="46" r="8"/><circle class="wheel" cx="82" cy="46" r="8"/>
+              </g>
+            </g>
+            <g class="badge">
+              <rect x="184" y="64" width="190" height="44" rx="10"/>
+              <text x="198" y="83">✕ CAN'T INSTALL</text>
+              <text x="198" y="99">3-PRONG OUTLET, 4-PRONG DRYER</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption class="route-cap mono"><span>Delivered: yes</span><span>Working: no</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ── 00 Tuesday ───────────────────────────────────────── -->
+    <section class="chapter" id="tuesday" aria-labelledby="h-tuesday">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">00</span> The customer story</p>
+        <h2 class="ch-title reveal" id="h-tuesday">Delivered. <em>Not working.</em></h2>
+        <div class="prose reveal">
+          <p class="lede">Meet Priya. She's fictional, but her Tuesday is assembled from the most common complaints.</p>
+          <p>She took the afternoon off for a 2–6 PM delivery window. The new dryer arrives at 6:40 PM. The crew can't hook it up: her outlet takes a 3-prong cord, the dryer needs a matching cord nobody ordered, and the crew isn't a licensed electrician anyway.<a class="fn" href="#s6">6</a> The dryer goes in the garage. The installer can come Friday.</p>
+          <p>Home Depot's policy asks customers to inspect major appliances at delivery and report damage <strong>within 48 hours</strong>.<a class="fn" href="#s4">4</a> Her window closes Thursday evening. Nobody will have turned the dryer on by then.</p>
+        </div>
+
+        <figure class="fig reveal" id="clock" aria-labelledby="clock-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 00 · Interactive</p>
+              <h3 class="fig-title" id="clock-title">The 48-hour trap</h3>
+            </div>
+            <div class="seg" role="group" aria-label="Which rule" data-role="rule">
+              <button type="button" data-value="now" aria-pressed="true">Today: clock starts at delivery</button>
+              <button type="button" data-value="new" aria-pressed="false">Proposed: clock starts when it works</button>
+            </div>
+          </div>
+          <div class="fig-body clock-wrap">
+            <div class="controls">
+              <div class="ctl grow">
+                <label class="ctl-label mono" for="i-install">Drag the install: <span class="ctl-value" id="o-install">Fri 10:00 AM</span></label>
+                <input class="range" id="i-install" type="range" min="0" max="96" step="1" value="63">
+              </div>
+            </div>
+            <div class="tl" id="tl" aria-hidden="true">
+              <div class="tl-track"></div>
+              <div class="tl-win" id="tl-win"><span id="tl-win-l">48-hour damage window</span></div>
+              <div class="tl-mark m-del" style="left:0%"><i>▣</i><b>Delivered Tue 6:40 PM</b></div>
+              <div class="tl-mark m-inst" id="tl-inst"><i>✓</i><b id="tl-inst-l">Install</b></div>
+            </div>
+            <div class="clock-verdict is-bad" id="clock-verdict" aria-live="polite"></div>
+          </div>
+          <figcaption class="fig-foot"><b>How the rule works today:</b> Home Depot asks customers to inspect major appliances before accepting delivery and to report damage within 48 hours, after which issues go to the store's Special Services desk.<a class="fn" href="#s4">4</a> That's sensible when delivery and installation happen together. When they don't, a problem found at installation can land outside the window.</figcaption>
+        </figure>
+      </div>
+      <div class="statement reveal">
+        <p>The damage window can close <strong>before the installer even arrives.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 01 Two-horse race ────────────────────────────────── -->
+    <section class="chapter" id="race" aria-labelledby="h-race">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">01</span> Why it matters</p>
+        <h2 class="ch-title reveal" id="h-race">A two-horse <em>race</em></h2>
+        <div class="prose reveal">
+          <p>Major appliances are one of the few categories where Home Depot isn't the leader. It's second, and closing in.</p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat is-accent">
+            <div class="stat-num"><span data-count="35">35</span><span class="u">%</span></div>
+            <div class="stat-label">Home Depot's share of US major-appliance dollars in Q3 2025, <strong>second to Lowe's at 37.7%</strong>, with the gap narrowing.</div>
+            <div class="stat-src"><a href="#s1">OpenBrand · Q3 2025</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">~<span data-count="90">90</span><span class="u">%</span></div>
+            <div class="stat-label">of big and bulky goods in the US are delivered by third-party logistics providers, by one industry estimate.</div>
+            <div class="stat-src"><a href="#s2">Retail Brew · industry source</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">~<span data-count="60">60</span><span class="u">%</span></div>
+            <div class="stat-label">of the US population can get next-day appliance delivery from Home Depot, by the company's account.</div>
+            <div class="stat-src"><a href="#s3">Home Depot · newsroom</a></div>
+          </div>
+        </div>
+        <div class="prose reveal">
+          <p>The same refrigerator is on sale at both stores, often at the same promoted price. What the customer can't compare at checkout is what happens at their door. In a race this close, <strong>the delivery day is the product</strong>, and a failed one is the most expensive way to lose a customer: a second truck, a second afternoon off, and a story they'll tell.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>When both stores sell the same washer, <em>the delivery is the product.</em></p>
+      </div>
+    </section>
+
+    <!-- ── 02 Is it real? ───────────────────────────────────── -->
+    <section class="chapter" id="real" aria-labelledby="h-real">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">02</span> The evidence</p>
+        <h2 class="ch-title reveal" id="h-real">Is this <em>actually a problem?</em></h2>
+        <div class="prose reveal">
+          <p>Yes. It's one of the most consistent complaint patterns about the company, and it shows up in independent ratings too. Online reviews skew negative, so I read them as a map of failure modes, not as a failure rate.</p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat is-accent">
+            <div class="stat-num"><span data-count="1.3" data-decimals="1">1.3</span><span class="u">★</span></div>
+            <div class="stat-label">ConsumerAffairs rating for Home Depot appliance installation, across <strong>more than 1,000 reviews</strong>. Repeated themes: damage on arrival, missed windows, short-handed crews.</div>
+            <div class="stat-src"><a href="#s7">ConsumerAffairs · via Outdoor Guide, Dec 2026</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">Lower<span class="u">half</span></div>
+            <div class="stat-label">of Consumer Reports' appliance-store ratings for both Home Depot and Lowe's. Independent stores scored best on delivery and installation.</div>
+            <div class="stat-src"><a href="#s8">Consumer Reports · member survey</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><span data-count="42">42</span><span class="u">%</span></div>
+            <div class="stat-label">of US shoppers say they're likely to stop buying from a retailer after a failed delivery. A failed attempt can cost nearly as much as the first delivery.</div>
+            <div class="stat-src"><a href="#s10">Bringg · vendor survey, 2026</a></div>
+          </div>
+        </div>
+        <div class="prose reveal">
+          <p>Across big and bulky deliveries generally, a 2022 survey of 1,500 consumers found 58% of deliveries were rescheduled and 44% arrived outside the scheduled window.<a class="fn" href="#s9">9</a> To be fair to Home Depot, the bar is rising: J.D. Power's 2026 study found satisfaction with delivery and installation <strong>improved</strong> across home-improvement retailers, while trust and value for money fell.<a class="fn" href="#s11">11</a> Getting delivery right is how you earn trust back.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 03 Decided at checkout ───────────────────────────── -->
+    <section class="chapter" id="decided" aria-labelledby="h-decided">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">03</span> Root cause</p>
+        <h2 class="ch-title reveal" id="h-decided">Decided at checkout. <em>Discovered at the door.</em></h2>
+        <div class="prose reveal">
+          <p>Home Depot's own delivery guidance says outlets, water and gas shut-off valves and cabinetry must be ready and up to code <strong>before</strong> the delivery,<a class="fn" href="#s5">5</a> that gas appliances can't be installed without a working shut-off valve close by,<a class="fn" href="#s5">5</a> and that the delivery agent isn't a licensed plumber or electrician.<a class="fn" href="#s6">6</a> Manufacturers add that an appliance that won't fit through the home's path can't be installed at all.<a class="fn" href="#s12">12</a> Every one of those facts exists before the truck leaves. Almost none of them is asked at checkout.</p>
+        </div>
+
+        <div class="modes">
+          <article class="mode is-know reveal"><span class="mono">01 · Fit</span><h3>The path is too narrow</h3><p>A doorway, a hallway turn or a stair landing the box can't clear.</p><span class="knowable k-yes">Knowable before dispatch</span></article>
+          <article class="mode is-know reveal d1"><span class="mono">02 · Connections</span><h3>The hookups don't match</h3><p>3-prong vs 4-prong outlets, a missing gas valve, no water shut-off for the ice maker, the wrong vent.</p><span class="knowable k-yes">Knowable before dispatch</span></article>
+          <article class="mode is-know reveal d2"><span class="mono">03 · Access</span><h3>Nobody mentioned the stairs</h3><p>A flight of steps, a walk-up, an elevator to reserve, a building with delivery hours.</p><span class="knowable k-yes">Knowable before dispatch</span></article>
+          <article class="mode is-know reveal"><span class="mono">04 · Crew &amp; parts</span><h3>Wrong crew, wrong kit</h3><p>Two people sent for a three-person job, or no cord or water-line kit on the truck.</p><span class="knowable k-yes">Knowable before dispatch</span></article>
+          <article class="mode reveal d1"><span class="mono">05 · Damage</span><h3>It arrives dented</h3><p>Damage in transit or on the way in. Reviewers describe this more than anything else.</p><span class="knowable k-no">Operational</span></article>
+          <article class="mode reveal d2"><span class="mono">06 · Timing</span><h3>The window slips</h3><p>Late, early, or marked “missed” while the customer is home.</p><span class="knowable k-no">Operational</span></article>
+        </div>
+
+        <figure class="fig reveal" id="fit" aria-labelledby="fit-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 03 · Interactive</p>
+              <h3 class="fig-title" id="fit-title">Will it fit through the door?</h3>
+            </div>
+            <span class="tag is-model">Typical dimensions</span>
+          </div>
+          <div class="fig-body">
+            <div class="fit">
+              <div class="fit-ctl">
+                <div class="ctl">
+                  <span class="ctl-label mono" id="lab-fridge">The refrigerator</span>
+                  <div class="seg" role="group" aria-labelledby="lab-fridge" data-role="fridge">
+                    <button type="button" data-value="fd" aria-pressed="true">French door</button>
+                    <button type="button" data-value="sbs" aria-pressed="false">Side-by-side</button>
+                    <button type="button" data-value="cd" aria-pressed="false">Counter-depth</button>
+                  </div>
+                </div>
+                <div class="ctl">
+                  <label class="ctl-label mono" for="i-door">Narrowest doorway on the way in: <span class="ctl-value" id="o-door">30″</span></label>
+                  <input class="range" id="i-door" type="range" min="28" max="36" step="0.5" value="30">
+                </div>
+                <label class="switch"><input type="checkbox" id="i-doorsoff"> The crew takes the fridge doors off</label>
+                <label class="switch"><input type="checkbox" id="i-hinges"> Take the house door off its hinges (+1½″)</label>
+              </div>
+              <div>
+                <div class="fit-stage" id="fit-stage">
+                  <svg viewBox="0 0 520 320" aria-hidden="true">
+                    <rect class="wall" id="wall-l" x="0" y="150" width="200" height="26" rx="3"/>
+                    <rect class="wall" id="wall-r" x="320" y="150" width="200" height="26" rx="3"/>
+                    <text class="gap-l" id="gap-l" x="260" y="140" text-anchor="middle">30″ opening</text>
+                    <g class="fridge" id="fridge">
+                      <rect id="fr-body" x="200" y="220" width="120" height="72" rx="4"/>
+                      <line class="door" id="fr-door" x1="200" y1="222" x2="320" y2="222"/>
+                      <text id="fr-l" x="260" y="262" text-anchor="middle">30″ side</text>
+                    </g>
+                    <g class="x" transform="translate(260 163)"><path d="M-18 -18L18 18M18 -18L-18 18"/></g>
+                  </svg>
+                </div>
+                <div class="fit-out r-no" id="fit-out" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>Typical, illustrative dimensions:</b> a 36″-wide French-door fridge is about 36″ deep with doors and 30″ without; side-by-side about 34½″ and 29″; counter-depth about 29″ and 24″. Crews carry a fridge through on its narrowest side, so the narrowest side plus about an inch of clearance has to fit the opening. Interior doorways are often 30–32″. Always check the specific model.</figcaption>
+        </figure>
+      </div>
+      <div class="statement reveal">
+        <p>Four of the six ways a first delivery fails are <strong>knowable before the truck leaves.</strong> <em>Nobody asks.</em></p>
+      </div>
+    </section>
+
+    <!-- ── 04 Hidden fleet ──────────────────────────────────── -->
+    <section class="chapter" id="fleet-ch" aria-labelledby="h-fleet">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">04</span> The model</p>
+        <h2 class="ch-title reveal" id="h-fleet">The hidden <em>fleet</em></h2>
+        <div class="prose reveal">
+          <p>Every failed first attempt sends a second truck. Here are 100 appliance deliveries, with failure causes drawn from the six modes above. Then switch on a pre-delivery check and decide how many customers actually complete it.</p>
+        </div>
+        <figure class="fig reveal" id="fleet-fig" aria-labelledby="fleet-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 04 · Interactive</p>
+              <h3 class="fig-title" id="fleet-title">100 deliveries, one week</h3>
+            </div>
+            <div class="seg" role="group" aria-label="With or without the check" data-role="fleet-mode">
+              <button type="button" data-value="today" aria-pressed="true">Today</button>
+              <button type="button" data-value="check" aria-pressed="false"><svg class="icon" style="width:13px;height:13px" aria-hidden="true"><use href="#g-square"/></svg>With Ready Check</button>
+            </div>
+          </div>
+          <div class="fig-body">
+            <div class="controls">
+              <div class="ctl grow">
+                <label class="ctl-label mono" for="i-adopt">Customers who complete the check: <span class="ctl-value" id="o-adopt">60%</span></label>
+                <input class="range" id="i-adopt" type="range" min="0" max="100" step="5" value="60">
+              </div>
+            </div>
+            <div class="fleet-wrap">
+              <div>
+                <div class="homes" id="homes" role="img" aria-label="A grid of 100 homes colored by delivery outcome."></div>
+                <div class="legend">
+                  <span><i style="background:var(--tri)"></i>Working on the first visit</span>
+                  <span><i style="background:var(--sqr)"></i>Failed: knowable in advance</span>
+                  <span><i style="background:var(--cir)"></i>Failed: damage or timing</span>
+                  <span><i style="background:var(--tri);border-radius:50%"></i>Caught by the check</span>
+                </div>
+              </div>
+              <div class="fleet-out" aria-live="polite">
+                <div class="readout is-accent"><div class="readout-num" data-f="success">79%</div><div class="readout-label"><b>Working on the first visit.</b></div></div>
+                <div class="readout"><div class="readout-num" data-f="trucks">21</div><div class="readout-label"><b>Second trucks.</b> Each one is another stop, crew and fuel.</div><div class="trucks" id="truck-row" aria-hidden="true"></div></div>
+                <div class="readout"><div class="readout-num" data-f="cost">$3,150</div><div class="readout-label"><b>Cost of second attempts</b> at an illustrative $150 each, before credits and goodwill.</div></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>Illustrative model.</b> 21 of 100 first attempts fail: 3 on fit, 6 on connections, 2 on access, 3 on crew or parts (14 knowable), and 4 on damage and 3 on timing (7 operational). The check catches 80% of the knowable failures for customers who complete it. It can't prevent a dent or a traffic jam. These rates are placeholders until real reason codes are audited (chapter 10).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── 05 Who owns working ──────────────────────────────── -->
+    <section class="chapter" id="owns" aria-labelledby="h-owns">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">05</span> The system</p>
+        <h2 class="ch-title reveal" id="h-owns">Who owns <em>“working”?</em></h2>
+        <div class="prose reveal">
+          <p>Everyone in the chain sees their slice of the delivery. Nobody is measured on whether the appliance works after the first visit.</p>
+        </div>
+        <div class="people">
+          <article class="person reveal"><span class="mono">01 · The customer</span><h3>Takes the day off</h3><p>Learns at the door what the crew can't do, then takes another afternoon off for the second attempt.</p></article>
+          <article class="person reveal d1"><span class="mono">02 · The delivery crew</span><h3>Arrives blind</h3><p>A third-party crew that isn't licensed for plumbing or electrical work,<a class="fn" href="#s6">6</a> and doesn't know about the outlet, the stairs or the doorway until it arrives.</p></article>
+          <article class="person reveal d2"><span class="mono">03 · The store desk</span><h3>Inherits the fallout</h3><p>After 48 hours, issues route to the store's Special Services desk:<a class="fn" href="#s4">4</a> rescheduling, credits, escalations.</p></article>
+          <article class="person reveal d3"><span class="mono">04 · Home Depot</span><h3>Pays twice</h3><p>Pays for the second truck, and risks the customer in a category it's trying to win.</p></article>
+          <article class="person is-key reveal d4"><span class="mono">05 · The checkout</span><h3>Never asks</h3><p>Sells a dryer without asking what's behind it. This is where the failure is actually decided.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 06 Three ways to play ────────────────────────────── -->
+    <section class="chapter" id="plays" aria-labelledby="h-plays">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">06</span> Strategy</p>
+        <h2 class="ch-title reveal" id="h-plays">Three ways <em>to play</em></h2>
+        <div class="options">
+          <article class="option reveal">
+            <span class="option-id mono">Option A</span>
+            <h3>Better tracking &amp; ETAs</h3>
+            <p>Live truck location and tighter windows.</p>
+            <dl>
+              <div><dt>Why it's tempting</dt><dd>Visible, customers ask for it, and partners already have the data.</dd></div>
+              <div><dt>Why not alone</dt><dd>It tells the customer sooner that the delivery will fail. It doesn't stop the failure.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Necessary, not sufficient</span>
+          </article>
+          <article class="option reveal d1">
+            <span class="option-id mono">Option B</span>
+            <h3>Bring delivery in-house</h3>
+            <p>Own the crews end to end.</p>
+            <dl>
+              <div><dt>Why it's tempting</dt><dd>Total control over training, quality and accountability.</dd></div>
+              <div><dt>Why not</dt><dd>Huge capital and years of work, in an industry where about 90% of big and bulky goods move through third parties.<a class="fn" href="#s2">2</a> And in-house crews still arrive blind.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Rejected</span>
+          </article>
+          <article class="option is-chosen reveal d2">
+            <span class="option-id mono">Option C</span>
+            <h3>Move discovery upstream</h3>
+            <p>A short readiness check after purchase that feeds the crew's job sheet, plus a policy that starts the clock when the appliance works.</p>
+            <dl>
+              <div><dt>Why it wins</dt><dd>It attacks the four knowable causes directly, works with any delivery partner, and is cheap to test.</dd></div>
+              <div><dt>The catch</dt><dd>Customers have to complete it, and their answers have to be right.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>Chosen</span>
+          </article>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Don't make the second truck faster. <strong>Make the first truck the last one.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 07 Ready Check ───────────────────────────────────── -->
+    <section class="chapter" id="ready" aria-labelledby="h-ready">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">07</span> The product</p>
+        <h2 class="ch-title reveal" id="h-ready">Ready <em>Check</em></h2>
+        <div class="prose reveal">
+          <p class="lede">Three minutes, right after purchase, never in the way of checkout. Four questions answered with taps and photos, not a tape-measure exam. Every answer changes the crew's job sheet before the truck is loaded.</p>
+          <p>Try it as Priya. Watch the job sheet on the right.</p>
+        </div>
+
+        <figure class="fig reveal" id="rc" aria-labelledby="rc-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 07 · Working prototype</p>
+              <h3 class="fig-title" id="rc-title">The customer's check, and the crew's job sheet</h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" id="rc-reset"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#i-restart"/></svg>Start over</button>
+          </div>
+          <div class="fig-body">
+            <div class="check-grid">
+              <div class="rc-phone">
+                <div class="phone">
+                  <div class="phone-screen">
+                    <span class="phone-island" aria-hidden="true"></span>
+                    <div class="phone-status" aria-hidden="true"><span>9:41</span><i></i></div>
+                    <div class="rc-body">
+                      <div class="rc-top"><b>Get ready for delivery</b><span>Tue · 2–4 PM</span></div>
+                      <div class="rc-order"><span><b>Electric dryer</b>7.4 cu ft · cord sold separately</span><span><b>French-door fridge</b>36″ wide · ice maker</span></div>
+                      <div class="rc-meter">
+                        <div class="row"><span class="mono">Working on the first visit</span><b id="rc-pct">?</b></div>
+                        <div class="rc-bar"><i id="rc-bar"></i></div>
+                      </div>
+                      <div class="rc-q" data-q="outlet"><h5>1. Which outlet is behind the dryer?</h5><p>Tap the one that matches, or send a photo.</p>
+                        <div class="rc-opts"><button type="button" data-v="3">3-prong</button><button type="button" data-v="4">4-prong</button><button type="button" data-v="photo">Send a photo</button></div></div>
+                      <div class="rc-q" data-q="door"><h5>2. Narrowest doorway on the way in?</h5><p>Front door, hallway or the kitchen entry.</p>
+                        <div class="rc-opts"><button type="button" data-v="36">36″ or wider</button><button type="button" data-v="32">32–34″</button><button type="button" data-v="30">30″ or less</button></div></div>
+                      <div class="rc-q" data-q="stairs"><h5>3. Any steps on the way in?</h5><p>Count the ones the crew will carry it up.</p>
+                        <div class="rc-opts"><button type="button" data-v="0">None</button><button type="button" data-v="few">1–5 steps</button><button type="button" data-v="flight">A full flight</button></div></div>
+                      <div class="rc-q" data-q="water"><h5>4. Water shut-off for the ice maker?</h5><p>A small valve on the wall behind the fridge.</p>
+                        <div class="rc-opts"><button type="button" data-v="yes">Yes, in reach</button><button type="button" data-v="no">No valve</button><button type="button" data-v="unsure">Not sure</button></div></div>
+                      <button class="rc-cta" type="button" id="rc-cta" disabled>Answer all four to confirm</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <aside class="manifest" aria-live="polite">
+                <div class="manifest-h"><h4>Crew job sheet</h4><span class="mono" id="mf-id">Order #W-2207 · Tue</span></div>
+                <div class="mf-grid">
+                  <div class="mf"><span class="mono">Crew size</span><b id="mf-crew">2 people</b></div>
+                  <div class="mf"><span class="mono">Time on site</span><b id="mf-time">60 min</b></div>
+                </div>
+                <ul class="mf-list" id="mf-list"></ul>
+                <p class="mf-note">Without the check, this sheet would just say “dryer, fridge, 2 people”. That's how a crew arrives blind.</p>
+              </aside>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>A synthetic prototype.</b> It isn't connected to any real order, store or delivery partner, and the likelihood figure is illustrative. The real version would accept photos for every question, because a photo of an outlet is easier to give, and harder to get wrong, than a description of one.</figcaption>
+        </figure>
+
+        <div class="prose reveal">
+          <h3>The rest of the delivery day</h3>
+          <div class="decisions">
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>An honest ETA, not a four-hour window.</strong> Show where the actual truck is and how many stops are ahead, so nobody gets marked “missed” while they're standing at the door.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Proof of working.</strong> Before the crew leaves, it records a short video of the appliance running and photos of the outside, attached to the order. That gives everyone the same evidence if something goes wrong later.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>The clock starts when it works.</strong> When delivery and installation are split, the 48 hours for damage reports start at installation. It's narrow, cheap, and it removes the trap from chapter 00.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Delivered isn't done. <strong>Working is done.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 08 Won't build ───────────────────────────────────── -->
+    <section class="chapter" id="wont" aria-labelledby="h-wont">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">08</span> Focus</p>
+        <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
+        <div class="prose">
+          <ul class="wont">
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A check that sits in the way of checkout.</strong><span>The fastest way to kill this idea is a conversion drop. The check happens after the purchase is confirmed, with a “just call me” option.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>An AR-only measuring tool.</strong><span>Not every phone can measure, and not every customer wants to. Photos and a plain-language guide work for everyone, and the crew confirms on arrival.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Fines for crews per failed stop.</strong><span>Most knowable failures start with missing information, not careless crews. Fix what they're told before you change how they're paid.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A longer return window for everything.</strong><span>It's expensive and invites abuse. Starting the existing 48 hours at installation fixes the trap for a fraction of the cost.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 09 Metrics ───────────────────────────────────────── -->
+    <section class="chapter" id="measure" aria-labelledby="h-measure">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">09</span> Metrics</p>
+        <h2 class="ch-title reveal" id="h-measure">How we'd <em>know</em></h2>
+        <div class="swap reveal">
+          <div class="swap-card is-old"><span class="mono">The usual scorecard</span><p>Delivered inside the window</p></div>
+          <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
+          <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Working on the first visit</p></div>
+        </div>
+        <div class="tree">
+          <div class="tree-ns reveal">
+            <div>
+              <span class="mono">North star</span>
+              <h3>First-visit success</h3>
+            </div>
+            <p>The share of appliance deliveries that are <strong>delivered undamaged, installed and confirmed working on the first visit</strong>. It counts only when the customer says it works, so it can't be gamed by marking stops complete.</p>
+          </div>
+          <p class="tree-group mono">Inputs we can move</p>
+          <div class="tree-row">
+            <div class="metric reveal"><span class="dir">Up</span><h4>Check completion</h4><p>Share of appliance orders with a completed Ready Check before dispatch.</p></div>
+            <div class="metric reveal d1"><span class="dir">Up</span><h4>Blockers caught early</h4><p>Knowable problems found before the truck is loaded, not at the door.</p></div>
+            <div class="metric reveal d2"><span class="dir">Up</span><h4>Job-sheet accuracy</h4><p>Crews that arrive with the right people, parts and plan.</p></div>
+            <div class="metric reveal d3"><span class="dir">Up</span><h4>ETA honesty</h4><p>Arrivals within the live ETA, not just the four-hour window.</p></div>
+          </div>
+          <p class="tree-group mono">Guardrails we must not break</p>
+          <div class="tree-row">
+            <div class="metric is-guard reveal"><span class="dir">Guardrail · flat</span><h4>Purchase conversion</h4><p>The check happens after purchase, so this should never move.</p></div>
+            <div class="metric is-guard reveal d1"><span class="dir">Guardrail · ≤ 3 min</span><h4>Customer effort</h4><p>Median time to complete the check.</p></div>
+            <div class="metric is-guard reveal d2"><span class="dir">Guardrail · flat</span><h4>Time on site</h4><p>Better job sheets shouldn't lengthen stops.</p></div>
+            <div class="metric is-guard reveal d3"><span class="dir">Guardrail · watch</span><h4>Claim rate</h4><p>“Clock starts when it works” shouldn't become a way to return anything.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 10 First 90 days ─────────────────────────────────── -->
+    <section class="chapter" id="first90" aria-labelledby="h-first90">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">10</span> Roadmap</p>
+        <h2 class="ch-title reveal" id="h-first90">The first <em>90 days</em></h2>
+        <div class="prose reveal">
+          <p>The riskiest assumption is my own diagnosis: that a large share of failed first attempts are knowable in advance. Home Depot already has the data to check it, so that comes first.</p>
+        </div>
+        <div class="phases">
+          <article class="phase reveal">
+            <div class="phase-when mono"><span>Weeks 0–3</span><span>Audit</span></div>
+            <h3>Read 500 failed deliveries</h3>
+            <p>Pull reason codes and crew notes for one market's failed first attempts last quarter, and sort them into the six modes.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>Most failures are knowable before dispatch.</dd></div>
+              <div><dt>Test</dt><dd>Classify real failures as knowable or operational.</dd></div>
+              <div><dt>Go if</dt><dd><strong>At least 40% are knowable.</strong> If not, the problem is in operations, and the roadmap moves to damage and timing instead.</dd></div>
+            </dl>
+          </article>
+          <article class="phase reveal d1">
+            <div class="phase-when mono"><span>Weeks 3–8</span><span>Concierge</span></div>
+            <h3>Text before dryers and ranges</h3>
+            <p>Message customers 48 hours before delivery in one market for the categories with the most connection failures, and update job sheets by hand.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>Customers will answer, and their answers will be right.</dd></div>
+              <div><dt>Test</dt><dd>Completion rate, and answers checked against what crews find on arrival.</dd></div>
+              <div><dt>Go if</dt><dd><strong>60%+ complete it</strong>, and failed first attempts fall by at least 30% against a control group.</dd></div>
+            </dl>
+          </article>
+          <article class="phase reveal d2">
+            <div class="phase-when mono"><span>Weeks 8–13</span><span>Product + policy</span></div>
+            <h3>In the app, on the job sheet</h3>
+            <p>An in-app check with photo answers, a job-sheet feed to delivery partners, and a pilot of “the clock starts when it works.”</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>Partners act on the job sheet, and the policy isn't abused.</dd></div>
+              <div><dt>Test</dt><dd>Job-sheet compliance on arrival, and claim rates against the pilot baseline.</dd></div>
+              <div><dt>Go if</dt><dd><strong>First-visit success rises</strong> while claim costs stay flat.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 11 Pre-mortem ────────────────────────────────────── -->
+    <section class="chapter" id="premortem" aria-labelledby="h-premortem">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">11</span> Pre-mortem</p>
+        <h2 class="ch-title reveal" id="h-premortem">It's 2028. Ready Check failed. <em>Why?</em></h2>
+        <div class="premortem">
+          <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>Nobody completed it.</h3><p>It felt like homework, so customers skipped it.</p><p class="fix"><b>What I'd do now</b>Keep it to four taps, ask at the moment of excitement (right after purchase), offer “just call me”, and show what it protects: “This keeps your Tuesday to one visit.”</p></article>
+          <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>The answers were wrong.</h3><p>Customers guessed doorway widths and misread outlets.</p><p class="fix"><b>What I'd do now</b>Use photos over descriptions, flag answers that conflict with the model's specs, have the crew confirm on arrival, and learn which questions mislead.</p></article>
+          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>Partners ignored the job sheet.</h3><p>Crews were paid per stop, so the extra prep didn't matter to them.</p><p class="fix"><b>What I'd do now</b>Put the job sheet on the actual ticket, and pay partners partly on first-visit success, not just stops completed.</p></article>
+          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>The policy got gamed.</h3><p>“The clock starts when it works” became a way to return anything.</p><p class="fix"><b>What I'd do now</b>Limit it to damage and defect reports, back it with the proof-of-working video, and apply it only when installation happens on a separate visit.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 12 Reflection ────────────────────────────────────── -->
+    <section class="chapter" id="cutover" aria-labelledby="h-cutover">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">12</span> Reflection</p>
+        <h2 class="ch-title reveal" id="h-cutover">A delivery is <em>a cutover</em></h2>
+        <div class="prose reveal">
+          <p class="lede">At Dell I worked on enterprise migrations for clients that needed zero downtime. The discipline those projects run on is simple: you don't discover dependencies during the cutover. You find them in the readiness assessment, well before it.</p>
+          <p>An appliance delivery is a cutover in someone's kitchen. <strong>The outlet, the doorway and the water valve are its dependencies.</strong> Today they're discovered live, on the customer's afternoon off. Ready Check moves that discovery to where it belongs: before anything ships.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <svg class="glyph" aria-hidden="true"><use href="#g-square"/></svg>
+        <p>Don't make the second truck faster. <strong>Make it unnecessary.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── Sources ──────────────────────────────────────────── -->
+    <section class="chapter sources" id="sources" aria-labelledby="h-sources">
+      <div class="wrap">
+        <p class="ch-label"><span class="n">↳</span> Sources</p>
+        <h2 class="ch-title" id="h-sources" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Where the evidence comes from</h2>
+        <ol>
+          <li id="s1"><span>OpenBrand, “Home Depot market share breakdown: Q3 2025 earnings call analysis”, Dec 2025: major-appliance dollar share of 37.7% for Lowe's and 35% for Home Depot. <a href="https://openbrand.com/newsroom/blog/home-depot-market-share-earnings" rel="noopener" target="_blank">openbrand.com</a></span></li>
+          <li id="s2"><span>Retail Brew, “Why big and bulky delivery is the final frontier for retail supply chains”: third-party carriers deliver about 90% of big and bulky goods, per an industry source. <a href="https://www.retailbrew.com/stories/why-big-and-bulky-delivery-is-the-final-frontier-for-retail-supply-chains" rel="noopener" target="_blank">retailbrew.com</a></span></li>
+          <li id="s3"><span>The Home Depot, “Home Depot delivers when, where and how you want it”: next-day appliance delivery reaching about 60% of the US population. <a href="https://corporate.homedepot.com/newsroom/home-depot-delivers-when-where-and-how-you-want-it" rel="noopener" target="_blank">corporate.homedepot.com</a></span></li>
+          <li id="s4"><span>The Home Depot, Return Policy and policy exceptions: inspect major appliances before accepting delivery, and report damage within 48 hours, after which issues go to the store's Special Services desk. <a href="https://www.homedepot.com/c/Return_Policy" rel="noopener" target="_blank">Return Policy</a> · <a href="https://www.homedepot.com/hdus/en_US/DTCCOM/HomePage/Header/fragments/ENT_HFS_Body_Overlay_Frg_4A.htm" rel="noopener" target="_blank">Policy exceptions</a></span></li>
+          <li id="s5"><span>The Home Depot, Appliance Delivery &amp; Installation, and its appliance shut-off valve guide: outlets, water and gas shut-off valves and cabinetry must be ready before delivery, and gas appliances need a working shut-off valve within about 4 feet. <a href="https://www.homedepot.com/c/Appliance_Delivery_Installation" rel="noopener" target="_blank">Delivery &amp; Installation</a> · <a href="https://contentgrid.homedepot-static.com/hdus/en_US/DTCCOMNEW/fetch/Global_Assets/PDFs/ApplianceShutOffValves.pdf" rel="noopener" target="_blank">Shut-off valve guide (PDF)</a></span></li>
+          <li id="s6"><span>The Home Depot Canada, Appliance Delivery Checklist: the delivery agent is not a licensed tradesperson (carpenter, plumber, electrician). <a href="https://www.homedepot.ca/content/dam/homedepot/pdf/static/major-appliance-delivery-faq/Home%20Depot%20Appliance%20Delivery%20Checklist_En.pdf" rel="noopener" target="_blank">homedepot.ca (PDF)</a></span></li>
+          <li id="s7"><span>“4 frequent customer complaints about Home Depot”, Outdoor Guide, 5 Dec 2026, citing ConsumerAffairs' 1.3-star average for appliance installation across 1,000+ reviews. <a href="https://www.outdoorguide.com/2330496/frequent-customer-complaints-home-depot/" rel="noopener" target="_blank">outdoorguide.com</a> · <a href="https://www.consumeraffairs.com/homeowners/home_depot_appliances.html" rel="noopener" target="_blank">ConsumerAffairs reviews</a></span></li>
+          <li id="s8"><span>Consumer Reports appliance-store ratings (member surveys), as summarized by Yahoo Shopping: Home Depot and Lowe's in the lower half, independents best on delivery and installation. <a href="https://shopping.yahoo.com/home-garden/home-improvement/articles/not-costco-not-lowes-consumer-200000824.html" rel="noopener" target="_blank">summary</a> · <a href="https://www.consumerreports.org/money/appliance-stores/c34678/" rel="noopener" target="_blank">Consumer Reports</a></span></li>
+          <li id="s9"><span>DispatchTrack, big and bulky last-mile delivery research (2022, 1,500+ consumers): 58% of deliveries rescheduled, and 44% outside the scheduled window. A vendor survey. <a href="https://www.dispatchtrack.com/blog/big-bulky/" rel="noopener" target="_blank">dispatchtrack.com</a></span></li>
+          <li id="s10"><span>Bringg, big and bulky delivery insights (2026, 1,000+ US consumers): 42% likely to stop buying after a failed delivery, and a failed attempt can approach the cost of the original delivery. A vendor survey. <a href="https://www.bringg.com/resources/insights/big-and-bulky-delivery-insights-2026" rel="noopener" target="_blank">bringg.com</a></span></li>
+          <li id="s11"><span>J.D. Power, 2026 US Home Improvement Retailer Satisfaction Study, 13 May 2026: delivery and installation satisfaction up, while trust and value for price fell. <a href="https://www.jdpower.com/business/press-releases/2026-us-home-improvement-retailer-satisfaction-study" rel="noopener" target="_blank">jdpower.com</a></span></li>
+          <li id="s12"><span>GE Appliances, delivery and installation requirements: products that won't fit through the home's pathways can't be installed. <a href="https://www.geappliances.com/appliance-delivery-installation/installation-requirements-and-possible-issues" rel="noopener" target="_blank">geappliances.com</a></span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <a class="next" href="../home-batteries/" style="--n: var(--tri)">
+      <div>
+        <span class="mono">Next · Case study 02 · △ Climate &amp; energy</span>
+        <p class="next-title">One Battery, Two Bosses</p>
+        <p class="next-dek">Why two in three US home batteries sit out the grid's hardest nights, and why the fix is a promise, not a payment.</p>
+      </div>
+      <span class="next-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+    </a>
+    <div class="fineprint">
+      <p>An independent portfolio concept by Tejas Venkatesh, December 2026. It isn't affiliated with or endorsed by The Home Depot, and it uses no internal data. Priya, order #W-2207 and every figure in the interactive models are illustrative, and online reviews are read as a map of failure modes, not as failure rates.</p>
+      <p><a href="../../#case-studies">All case studies</a> · <a href="../../">Portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/playbook.js"></script>
+  <script src="delivery.js"></script>
+</body>
+</html>

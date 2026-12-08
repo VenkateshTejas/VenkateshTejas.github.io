@@ -33,7 +33,7 @@ portfolio/
 ├── index.css           # Design tokens, layout and components
 ├── script.js           # Navigation, collapsibles, reveals, resume viewer, tic-tac-toe
 ├── gl.js               # Three.js scenes (hero shapes + section items)
-├── casestudy/          # Case study pages: project-rescue/, home-batteries/, ai-agent-approvals/, blood-supply/
+├── casestudy/          # Case study pages: appliance-delivery/, home-batteries/, ai-agent-approvals/, blood-supply/
 │                       #   (shared assets/ + one folder per study; /casestudy/ redirects to /#case-studies)
 ├── favicon.svg
 └── pictures/           # Player card photo, logos and resume
