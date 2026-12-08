@@ -1,4 +1,4 @@
-/* Case study 03 — The Record & the Shelf Life
+/* Case study 04 — The Record & the Shelf Life
    Interactives: shelf-life rings, year-at-a-blood-bank simulator,
    forecast console, donor chat playback, donor-circle animation. */
 (function () {

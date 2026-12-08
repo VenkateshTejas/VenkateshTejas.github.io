@@ -1,4 +1,4 @@
-/* Case study 02 — The Approval Paradox
+/* Case study 03 — The Approval Paradox
    Interactives: rubber-stamp hero, the 30-second approval game,
    the paradox curve, and the blast-radius matrix (which shows the
    reader's own answers once they've played). */

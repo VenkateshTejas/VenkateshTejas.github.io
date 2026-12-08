@@ -1,4 +1,4 @@
-/* Case study 01 — One Battery, Two Bosses
+/* Case study 02 — One Battery, Two Bosses
    Interactives: house-battery hero, 100-battery fleet, a day in the
    life of one battery, lock-screen playback, promise calculator. */
 (function () {
