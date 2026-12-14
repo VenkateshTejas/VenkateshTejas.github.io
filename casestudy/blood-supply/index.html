@@ -166,7 +166,7 @@
     }
   </style>
 </head>
-<body data-accent="cir">
+<body data-accent="cir" data-read-short="5" data-read-full="13">
   <a class="skip" href="#main">Skip to content</a>
   <div class="bg-glow" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
@@ -229,7 +229,7 @@
           <div><dt>Type</dt><dd>Independent product strategy case study</dd></div>
           <div><dt>My lens</dt><dd>Former president, Rotaract Club of KSSEM. Co-organized two Guinness World Record donation events</dd></div>
           <div><dt>What it shows</dt><dd>Metric design · Choosing the customer · Service design</dd></div>
-          <div><dt>Format</dt><dd>12 min read · 3 interactive models</dd></div>
+          <div><dt>Format</dt><dd><span data-depth="short">5-min read · 3 interactive models</span><span data-depth="full">13-min read · 3 interactive models</span></dd></div>
         </dl>
         <a class="scroll-cue mono" href="#scoreboard">Start with the scoreboard <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
       </div>
@@ -304,7 +304,7 @@
         </div>
 
         <div class="prose reveal">
-          <p>Look one level down and the total falls apart. Researchers who studied blood-bank stock across eight states found about <strong>0.68 units per 1,000 people</strong> within an hour's travel, and 0.17 in Bihar.<a class="fn" href="#s1">1</a> Meanwhile, in the five years to 2017, Indian blood banks discarded roughly 28 lakh units of blood and components, many because they expired before anyone used them.<a class="fn" href="#s2">2</a></p>
+          <p data-depth="full">Look one level down and the total falls apart. Researchers who studied blood-bank stock across eight states found about <strong>0.68 units per 1,000 people</strong> within an hour's travel, and 0.17 in Bihar.<a class="fn" href="#s1">1</a> Meanwhile, in the five years to 2017, Indian blood banks discarded roughly 28 lakh units of blood and components, many because they expired before anyone used them.<a class="fn" href="#s2">2</a></p>
           <p>Shortage and waste, in the same system, at the same time. That isn't a volume problem. It's a <strong>timing and routing problem</strong>, and a national total can't see either.</p>
         </div>
       </div>
@@ -367,7 +367,7 @@
 
         <div class="prose reveal">
           <p>Two things jump out. The number everyone reports, units collected, is identical in all three years, and every year looks perfect on paper. It tells you nothing about which year patients actually had. And the camp calendar fails for a reason nobody chose: camps follow the academic year, and the academic year goes quiet exactly when blood runs short. Karnataka's blood banks describe the same March-to-July slump year after year, when colleges, where most voluntary camps are held, close for exams and holidays.<a class="fn" href="#s3">3</a><a class="fn" href="#s4">4</a></p>
-          <p>Switch to platelets and it gets brutal. With a five-day shelf life, a big day of collection is mostly a big day of future waste.</p>
+          <p data-depth="full">Switch to platelets and it gets brutal. With a five-day shelf life, a big day of collection is mostly a big day of future waste.</p>
         </div>
       </div>
       <div class="statement reveal">
@@ -376,7 +376,7 @@
     </section>
 
     <!-- ── 03 Who carries the cost ──────────────────────────── -->
-    <section class="chapter" id="cost" aria-labelledby="h-cost">
+    <section data-depth="full" class="chapter" id="cost" aria-labelledby="h-cost">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">03</span> The system</p>
         <h2 class="ch-title reveal" id="h-cost">Who carries <em>the cost</em></h2>
@@ -450,7 +450,7 @@
 
         <div class="prose reveal">
           <p>That makes the second donation the <strong>activation moment</strong>, the blood-bank version of a new user's second session. Today, most systems ask for it with silence.</p>
-          <p>I'd want to confirm this curve with Indian donor data in the first pilot. The shape is the bet, not the exact numbers.</p>
+          <p data-depth="full">I'd want to confirm this curve with Indian donor data in the first pilot. The shape is the bet, not the exact numbers.</p>
         </div>
       </div>
     </section>
@@ -460,11 +460,14 @@
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">05</span> Strategy</p>
         <h2 class="ch-title reveal" id="h-plays">Three ways <em>to play</em></h2>
-        <div class="prose reveal">
+        <div class="prose reveal" data-depth="short">
+          <p>I weighed three plays. <strong>Bigger, better drives</strong> amplify the very spikes that cause waste, so keep camps but change when they happen. <strong>A donor-matching app</strong> turns a family's scramble into a product and pushes the hospital's job onto patients, so I rejected it. I chose the third: <strong>make the blood bank the customer.</strong> Forecast need by blood group, then schedule regular donors and camps into the gaps.</p>
+        </div>
+        <div data-depth="full" class="prose reveal">
           <p>There are three serious ways to attack this. Each one is somebody's favorite, so each deserves a fair hearing.</p>
         </div>
 
-        <div class="options">
+        <div data-depth="full" class="options">
           <article class="option reveal">
             <span class="option-id mono">Option A</span>
             <h3>Bigger, better drives</h3>
@@ -517,7 +520,7 @@
             <span class="mono">Surface 01 · For the blood bank</span>
             <h3>A forecast, not a feed</h3>
             <p>A 21-day forecast for each blood group, built from what the bank already records: daily issues, scheduled surgeries and thalassemia transfusion dates. When O− is about to dip, the officer doesn't post a WhatsApp forward. They press one button that asks exactly the donors needed, and no more.</p>
-            <div class="decisions">
+            <div data-depth="full" class="decisions">
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Forecast from issue logs, not live stock.</strong> Stock levels on the national e-RaktKosh portal aren't always kept current<a class="fn" href="#s1">1</a>. Daily issue counts are something every bank already writes down.</p></div>
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Humans stay in charge.</strong> The forecast suggests and the officer decides. Forecast accuracy is shown on screen, never hidden.</p></div>
             </div>
@@ -555,7 +558,7 @@
             <h3>One ask a quarter, at most</h3>
             <p>No app to download, no password. Donors hear from Cadence on WhatsApp, at most once a quarter, timed to two things: their eligibility (90 days between whole-blood donations for men, 120 for women<a class="fn" href="#s9">9</a>) and the bank's actual need. Booking takes two taps.</p>
             <p>Then comes the part nobody hears today. Weeks later, a message says <strong>their blood reached a patient.</strong> Stockholm's blood service pioneered this text, and the idea spread across Sweden and to England's NHS.<a class="fn" href="#s6">6</a></p>
-            <div class="decisions">
+            <div data-depth="full" class="decisions">
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>WhatsApp, not an app.</strong> Asks are rare, so an app would be opened four times a year. Meet donors where they already are.</p></div>
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Scarcity is a feature.</strong> A hard cap on asks per donor, enforced by the product, not by good intentions.</p></div>
             </div>
@@ -590,7 +593,7 @@
             <span class="mono">Surface 03 · For children with thalassemia</span>
             <h3>A circle for every child</h3>
             <p>For each child who needs regular transfusions, a standing circle of about ten donors who rotate through that child's schedule. This isn't my invention. Hyderabad's Blood Warriors run it as Blood Bridge, with 8 to 10 donors per patient.<a class="fn" href="#s7">7</a> Cadence's job is to make it <strong>boringly reliable at city scale</strong>: automatic rotation, eligibility tracking, and backfill when someone moves away.</p>
-            <div class="mathbox">
+            <div data-depth="full" class="mathbox">
               <span class="mono">Napkin math · the circle is the right size</span>
               <p>A child transfused every 3 weeks needs about <strong>17 transfusions a year</strong> at 1 to 2 units each, so roughly 17 to 34 units. <strong>Ten donors giving three times a year is 30 units</strong>, well inside the 90- and 120-day rules.</p>
             </div>
@@ -658,7 +661,7 @@
     </section>
 
     <!-- ── 07 What I won't build ────────────────────────────── -->
-    <section class="chapter" id="wont" aria-labelledby="h-wont">
+    <section data-depth="full" class="chapter" id="wont" aria-labelledby="h-wont">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">07</span> Focus</p>
         <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
@@ -684,7 +687,7 @@
           <div class="swap-card is-new"><span class="mono">The new scoreboard</span><p>Days nobody had to wait</p></div>
         </div>
 
-        <div class="tree">
+        <div data-depth="full" class="tree">
           <div class="tree-ns reveal">
             <div>
               <span class="mono">North star</span>
@@ -711,7 +714,7 @@
     </section>
 
     <!-- ── 09 The first 90 days ─────────────────────────────── -->
-    <section class="chapter" id="first90" aria-labelledby="h-first90">
+    <section data-depth="full" class="chapter" id="first90" aria-labelledby="h-first90">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">09</span> Roadmap</p>
         <h2 class="ch-title reveal" id="h-first90">The first <em>90 days</em></h2>
@@ -754,7 +757,7 @@
     </section>
 
     <!-- ── 10 Pre-mortem ────────────────────────────────────── -->
-    <section class="chapter" id="premortem" aria-labelledby="h-premortem">
+    <section data-depth="full" class="chapter" id="premortem" aria-labelledby="h-premortem">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">10</span> Pre-mortem</p>
         <h2 class="ch-title reveal" id="h-premortem">It's 2028. Cadence failed. <em>Why?</em></h2>
@@ -803,6 +806,19 @@
       <div class="statement reveal">
         <svg class="glyph" aria-hidden="true"><use href="#g-circle"/></svg>
         <p>The first number makes a great photo. <strong>The second one keeps a child's transfusion on schedule in May.</strong></p>
+      </div>
+    </section>
+
+    <section class="chapter depth-cta" data-depth="short" aria-label="The full analysis">
+      <div class="wrap">
+        <div class="depth-card reveal">
+          <div>
+            <span class="mono">You just read the 5-minute version</span>
+            <h2>There's a full analysis behind this</h2>
+            <ul><li>Who carries the cost</li><li>Three options, weighed</li><li>The design decisions behind each surface</li><li>What I won't build</li><li>The metric tree</li><li>The first 90 days</li><li>A pre-mortem</li></ul>
+          </div>
+          <button class="btn btn-accent" type="button" data-depth-set="full" data-depth-goto="cost">Read the full analysis · 13 min</button>
+        </div>
       </div>
     </section>
 
