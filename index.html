@@ -612,36 +612,36 @@
         <p class="cases-intro">Real problems, worked through the way I&rsquo;d work them as a product manager: <strong>question the scoreboard, choose where to play, decide what not to build, and say how we&rsquo;d know.</strong></p>
 
         <ol class="quests">
-          <li class="quest quest--study" id="cs-truck">
+          <li class="quest quest--study" id="cs-tipping">
             <div class="quest-row">
               <div class="quest-id">
-                <h3 class="quest-title">The Second Truck</h3>
+                <h3 class="quest-title">The Tip Line</h3>
                 <p class="quest-date">December 2026</p>
-                <p class="quest-meta">5 min read · 4 interactives · 1 prototype</p>
+                <p class="quest-meta">5 min read · 1 experiment · 3 interactives</p>
               </div>
               <div class="quest-brief">
-                <p class="quest-summary">I coded 44 public complaints about Home Depot appliance deliveries. Half were the truck itself, one in five was knowable before it left, and one in three went wrong at the door. A plan to ask before the truck leaves and prove it works before the crew does.</p>
+                <p class="quest-summary">When New York&rsquo;s delivery apps moved the tip to after checkout, average tips fell from $3.66 to $0.93 in a week. A checkout where couriers&rsquo; pay is fair and predictable, customers trust the price, and DoorDash keeps conversion.</p>
                 <ul class="chips">
                   <li>Product Strategy</li>
-                  <li>Customer Research</li>
-                  <li>Root-Cause Analysis</li>
-                  <li>Service Design</li>
-                  <li>Policy Design</li>
+                  <li>Checkout Design</li>
+                  <li>Natural Experiments</li>
+                  <li>Two-Sided Marketplaces</li>
+                  <li>Gig Economy</li>
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-truck">
+                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-tipping">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="casestudy/appliance-delivery/" class="quest-link" aria-label="Read The Second Truck case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <a href="casestudy/doordash-tipping/" class="quest-link" aria-label="Read The Tip Line case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
             </div>
-            <div class="quest-details" id="q-truck">
+            <div class="quest-details" id="q-tipping">
               <div class="quest-details-inner">
-                <p>Coded <strong>44 recent ConsumerAffairs and Trustpilot complaints</strong> by failure cause: 48% timing, 20% knowable before dispatch, 16% installed wrong, 16% damaged. The split held on both sites, and it <strong>overturned my starting hypothesis</strong> that most failures were knowable.</p>
-                <p>Mapped what Home Depot already does (delivery checklists, evening-before texts, crew testing, a 48-hour damage window) and where each one breaks: <strong>the answers are never collected, and the test is never recorded</strong>.</p>
-                <p>Designed a two-part product: <strong>Ready Check</strong>, a 3-minute post-purchase check that rewrites the crew&rsquo;s job sheet, and <strong>proof of working</strong> before the crew leaves. Plus a policy fix: the 48-hour damage window starts at installation when installs are split.</p>
-                <p>Built interactive models (a draggable 48-hour clock, a complaint explorer, a &ldquo;Will it fit?&rdquo; doorway puzzle, a 100-delivery second-truck simulator) and a <strong>working prototype</strong> with a live job sheet. Wrote an interview script to test the riskiest assumptions next.</p>
+                <p>Read New York City&rsquo;s own data as a <strong>natural experiment</strong> and split the tip collapse in two: about half is the button, and the rest fits DoorDash&rsquo;s &ldquo;higher pay means lower tips&rdquo; argument.</p>
+                <p>Built a <strong>randomized checkout game</strong> that drops readers into &ldquo;tip before&rdquo; or &ldquo;tip after&rdquo; and compares their tip with New York&rsquo;s real averages.</p>
+                <p>Designed <strong>Pay &amp; Tip</strong>, a checkout card that shows the courier&rsquo;s guaranteed pay, asks once with No tip as an equal choice, and explains fees, prototyped next to the compliance minimum.</p>
+                <p>Set a north star of <strong>courier take-home per active hour at flat conversion</strong>, with guardrails, a 90-day test plan and a pre-mortem.</p>
               </div>
             </div>
           </li>
@@ -680,6 +680,40 @@
             </div>
           </li>
 
+          <li class="quest quest--study" id="cs-instacart">
+            <div class="quest-row">
+              <div class="quest-id">
+                <h3 class="quest-title">One Price, Shown Once</h3>
+                <p class="quest-date">November 2026</p>
+                <p class="quest-meta">5 min read · a shopping experiment · 3 interactives</p>
+              </div>
+              <div class="quest-brief">
+                <p class="quest-summary">Instacart ended its price tests, but an Instacart total still arrives in layers nobody sees together. A strategy for showing the delivered price, and its gap to the shelf, from the first item in the cart.</p>
+                <ul class="chips">
+                  <li>Product Strategy</li>
+                  <li>Pricing &amp; Trust</li>
+                  <li>Experiment Design</li>
+                  <li>Regulatory Strategy</li>
+                  <li>Metrics</li>
+                </ul>
+              </div>
+              <div class="quest-actions">
+                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-instacart">
+                  <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
+                </button>
+                <a href="casestudy/instacart-price-trust/" class="quest-link" aria-label="Read the One Price, Shown Once case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              </div>
+            </div>
+            <div class="quest-details" id="q-instacart">
+              <div class="quest-details-inner">
+                <p>Built a shopping experiment where readers fill a cart beside a stranger, using the <strong>real prices a 437-shopper study recorded</strong> on Instacart.</p>
+                <p>Traced a &ldquo;free delivery&rdquo; order through <strong>seven pricing layers</strong>, with who sets each one and what the FTC and Instacart have said about it.</p>
+                <p>Modeled why each hidden layer <strong>wins a two-week A/B test</strong>, and found the one unmeasured number that decides whether it loses the year.</p>
+                <p>Designed the <strong>Price Receipt</strong>, a checkout and public pricing standard that DoorDash and Instacart could offer during the merger review.</p>
+              </div>
+            </div>
+          </li>
+
           <li class="quest quest--study" id="cs-agents">
             <div class="quest-row">
               <div class="quest-id">
@@ -710,6 +744,40 @@
                 <p>Grounded approval fatigue in research: <strong>49&ndash;96%</strong> clinical alert override rates, the <strong>98%</strong> terms-of-service study, and fMRI habituation findings.</p>
                 <p>Proposed <strong>risk-budgeted autonomy</strong>: sort actions by reversibility and blast radius, undo by default, batched plans, unskimmable asks, and a <strong>Trust Ledger</strong> of earned autonomy.</p>
                 <p>Set <strong>&ldquo;tasks done without regret&rdquo;</strong> as the north star, with rubber-stamp rate and approve-all usage as guardrails.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="quest quest--study" id="cs-mychart">
+            <div class="quest-row">
+              <div class="quest-id">
+                <h3 class="quest-title">Before the Doctor Calls</h3>
+                <p class="quest-date">October 2026</p>
+                <p class="quest-meta">5 min read · a playable weekend · 3 interactives</p>
+              </div>
+              <div class="quest-brief">
+                <p class="quest-summary">Test results now reach MyChart before the doctor has looked, and patients want it that way. A product design case study on sending the context with the result instead of slowing it down.</p>
+                <ul class="chips">
+                  <li>Product Design</li>
+                  <li>Interaction Design</li>
+                  <li>Research Synthesis</li>
+                  <li>Health Tech</li>
+                  <li>Regulation</li>
+                </ul>
+              </div>
+              <div class="quest-actions">
+                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-mychart">
+                  <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
+                </button>
+                <a href="casestudy/mychart-results/" class="quest-link" aria-label="Read the Before the Doctor Calls case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              </div>
+            </div>
+            <div class="quest-details" id="q-mychart">
+              <div class="quest-details-inner">
+                <p>Built a <strong>playable 60-second weekend</strong>: a result lands at 11:42 PM, every refresh moves the clock, and the doctor&rsquo;s note arrives Monday.</p>
+                <p>Designed a <strong>before/after wipe</strong> where readers drag the lab value and compare today&rsquo;s red &ldquo;H&rdquo; with a redesign that adds a tested harm-anchor line, review status and next steps.</p>
+                <p>Modeled 100 patients under four delivery rules, which showed that <strong>&ldquo;right away if normal&rdquo; leaks</strong>: a held result tells the patient it isn&rsquo;t normal.</p>
+                <p>Grounded every design decision in <strong>published research</strong> (JAMA Network Open, JMIR, ONC) and credited what MyChart already offers.</p>
               </div>
             </div>
           </li>
@@ -748,66 +816,70 @@
             </div>
           </li>
 
-          <li class="quest" id="cs-bumble">
+          <li class="quest quest--study" id="cs-truck">
             <div class="quest-row">
               <div class="quest-id">
-                <h3 class="quest-title">Bumble for Blind</h3>
-                <p class="quest-date">March 2025</p>
+                <h3 class="quest-title">The Second Truck</h3>
+                <p class="quest-date">December 2026</p>
+                <p class="quest-meta">5 min read · 4 interactives · 1 prototype</p>
               </div>
               <div class="quest-brief">
-                <p class="quest-summary">Product strategy addressing accessibility gaps in social connection for visually impaired users.</p>
+                <p class="quest-summary">I coded 44 public complaints about Home Depot appliance deliveries. Half were the truck itself, one in five was knowable before it left, and one in three went wrong at the door. A plan to ask before the truck leaves and prove it works before the crew does.</p>
                 <ul class="chips">
-                  <li>Product Research &amp; Strategy</li>
-                  <li>User Research</li>
                   <li>Product Strategy</li>
-                  <li>Accessibility</li>
-                  <li>Market Analysis</li>
+                  <li>Customer Research</li>
+                  <li>Root-Cause Analysis</li>
+                  <li>Service Design</li>
+                  <li>Policy Design</li>
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-bumble">
+                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-truck">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="https://drive.google.com/file/d/1ujhmWA3Ql8qzqOdEkT43SnBfZkZ5fVYl/view" target="_blank" rel="noopener" class="quest-link" aria-label="Open Bumble for Blind document">Doc<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a href="casestudy/appliance-delivery/" class="quest-link" aria-label="Read The Second Truck case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
             </div>
-            <div class="quest-details" id="q-bumble">
+            <div class="quest-details" id="q-truck">
               <div class="quest-details-inner">
-                <p>Conducted comprehensive user research on visually impaired market, identifying <strong>76%</strong> loneliness rate in visually impaired individuals vs <strong>25%</strong> in general population, representing 2.2 billion potential users</p>
-                <p>Developed innovative product strategy addressing critical <strong>accessibility</strong> gaps in social connection platforms, defining <strong>5+</strong> key <strong>features</strong> and requirements for this underserved user segment</p>
+                <p>Coded <strong>44 recent ConsumerAffairs and Trustpilot complaints</strong> by failure cause: 48% timing, 20% knowable before dispatch, 16% installed wrong, 16% damaged. The split held on both sites, and it <strong>overturned my starting hypothesis</strong> that most failures were knowable.</p>
+                <p>Mapped what Home Depot already does (delivery checklists, evening-before texts, crew testing, a 48-hour damage window) and where each one breaks: <strong>the answers are never collected, and the test is never recorded</strong>.</p>
+                <p>Designed a two-part product: <strong>Ready Check</strong>, a 3-minute post-purchase check that rewrites the crew&rsquo;s job sheet, and <strong>proof of working</strong> before the crew leaves. Plus a policy fix: the 48-hour damage window starts at installation when installs are split.</p>
+                <p>Built interactive models (a draggable 48-hour clock, a complaint explorer, a &ldquo;Will it fit?&rdquo; doorway puzzle, a 100-delivery second-truck simulator) and a <strong>working prototype</strong> with a live job sheet. Wrote an interview script to test the riskiest assumptions next.</p>
               </div>
             </div>
           </li>
 
-          <li class="quest" id="cs-parkeazy">
+          <li class="quest quest--study" id="cs-apple">
             <div class="quest-row">
               <div class="quest-id">
-                <h3 class="quest-title">ParkEazy</h3>
-                <p class="quest-date">June 2025 – July 2025</p>
+                <h3 class="quest-title">The Key Holder</h3>
+                <p class="quest-date">May 2026</p>
+                <p class="quest-meta">5 min read · 4 interactives</p>
               </div>
               <div class="quest-brief">
-                <p class="quest-summary">Scalable IoT parking platform with real-time spot detection and AI routing for 2- and 4-wheelers.</p>
+                <p class="quest-summary">Apple built the safety nets for a locked family account: Recovery Contacts, Legacy Contacts and Stolen Device Protection. The fix is asking at the right life moment, not building another feature.</p>
                 <ul class="chips">
-                  <li>UI/UX Design</li>
-                  <li>User Research</li>
                   <li>Product Strategy</li>
-                  <li>Accessibility</li>
-                  <li>Market Analysis</li>
+                  <li>Activation Design</li>
+                  <li>Security Trade-offs</li>
+                  <li>Lifecycle Prompts</li>
+                  <li>Consumer Tech</li>
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-parkeazy">
+                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-apple">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="https://docs.google.com/presentation/d/1OeZFgZbq5A3MPQzjdk5MAh64s9DxRK3myJj7BeILdz0/edit?usp=sharing" target="_blank" rel="noopener" class="quest-link" aria-label="Open ParkEazy presentation">Deck<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a href="casestudy/apple-account-legacy/" class="quest-link" aria-label="Read The Key Holder case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
             </div>
-            <div class="quest-details" id="q-parkeazy">
+            <div class="quest-details" id="q-apple">
               <div class="quest-details-inner">
-                <p>Identified a citywide parking pain point: drivers spend <strong>30+</strong> minutes daily searching, fueling congestion and productivity loss.</p>
-                <p>Designed a <strong>scalable IoT parking platform</strong> with sensors, gateways, and cloud for real-time spot detection and <strong>AI</strong> routing for 2- and 4-wheelers.</p>
-                <p>Produced detailed product specs and a full <strong>Figma</strong> prototype covering reservation, payment, and navigation flows.</p>
-                <p>Established a <strong>transaction-led</strong> business model targeting a <strong>2%</strong> take rate.</p>
+                <p>Built a <strong>choose-your-disaster</strong> opening where four lockouts (theft, a forgotten password, a bad gift card, a death) play out under Apple&rsquo;s published rules and reported cases.</p>
+                <p>Built a working mock of the <strong>60-second setup</strong> that replays all four disasters as each safety net is added, and shows honestly that one of them doesn&rsquo;t shrink.</p>
+                <p>Mapped how many taps deep each safety net sits and which life moments have no documented prompt, then designed <strong>Account Health</strong> and a two-consent &ldquo;family key holder&rdquo; role.</p>
+                <p>Made <strong>finding the adoption number</strong> step one of the plan instead of inventing one, with account takeovers as the hard guardrail.</p>
               </div>
             </div>
           </li>

@@ -1,4 +1,4 @@
-/* Case study 01 — The Second Truck
+/* Case study 07 — The Second Truck
    Interactives: the 48-hour trap, "Will it fit?", the hidden fleet,
    and the Ready Check prototype with a live crew job sheet.
    Everything is illustrative and runs in the browser. */
