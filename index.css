@@ -1056,10 +1056,9 @@ main,
   transition: border-color 0.25s;
 }
 
-/* Logo watermark on education and experience cards: the school or company
-   logo as one faint tone behind the card that warms to the section colour
-   on hover. Each card sets --crest (a logo with a transparent background),
-   the size and the position. */
+/* Logo watermark on education cards: the school logo as one faint tone
+   behind the card that warms to the section colour on hover. Each card sets
+   --crest (a logo with a transparent background), the size and the position. */
 .crest {
   position: absolute;
   z-index: -1;
@@ -1070,7 +1069,7 @@ main,
   pointer-events: none;
   transition: opacity 0.4s, background-color 0.4s;
 }
-:is(.save, .role):hover .crest {
+.save:hover .crest {
   opacity: 0.13;
   background-color: var(--accent);
 }
@@ -1216,26 +1215,14 @@ main,
   gap: 18px;
 }
 .role {
-  --pad: clamp(22px, 2.8vw, 34px);
   position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
   gap: clamp(20px, 3.4vw, 52px);
-  padding: var(--pad);
+  padding: clamp(22px, 2.8vw, 34px);
 }
 .role:hover { border-color: color-mix(in oklab, var(--accent) 30%, var(--line)); }
 
-/* Company logos are wordmarks, so they sit whole inside the top-right corner
-   (the card can't clip: its timeline dot hangs outside the left edge) */
-.role .crest {
-  top: var(--pad);
-  right: var(--pad);
-}
-.crest--lg { --crest: url("pictures/logos/lg-mark.svg"); width: min(300px, 50%); aspect-ratio: 580 / 255.5; }
-.crest--dell { --crest: url("pictures/logos/dell.svg"); width: min(170px, 38%); aspect-ratio: 1; }
-.crest--accenture { --crest: url("pictures/logos/accenture.svg"); width: min(340px, 55%); aspect-ratio: 163.4 / 43; }
-.crest--tcs { --crest: url("pictures/logos/tcs-mark.svg"); width: min(340px, 55%); aspect-ratio: 610.2 / 168.5; }
 .role::before {
   content: "";
   position: absolute;
