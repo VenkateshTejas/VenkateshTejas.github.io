@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Key Holder — Case study 08 · Tejas Venkatesh</title>
+  <meta name="description" content="One Apple Account often holds a family's photos, devices, payments and sign-in codes. Apple built the safety nets. An independent product strategy for getting families to set them up before the worst day.">
+  <meta name="theme-color" content="#070914">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Key Holder — an independent product strategy case study">
+  <meta property="og:description" content="Apple doesn't need a new safety net. It needs to ask at the right moment.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Cpath d='M20 20L44 44M44 20L20 44' fill='none' stroke='%230a84ff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
+  <link rel="stylesheet" href="../assets/playbook.css">
+  <style>
+    /* This playbook's accent: Apple system blue, in place of the ✕ blue */
+    body { --crs: #0a84ff; }
+    :root { --ok: #30d158; --warn: #ffd60a; --bad: #ff453a; }
+
+    /* ── Hero: one key, everything on the ring ─────────────────── */
+    .ring { width: min(420px, 100%); margin: 0 auto; }
+    .ring svg { width: 100%; height: auto; overflow: visible; }
+    .ring .loop { fill: none; stroke: var(--text); stroke-width: 7; }
+    .ring .string { stroke: rgba(237, 240, 248, 0.28); stroke-width: 1.5; }
+    .ring .key path, .ring .key rect, .ring .key circle.head { fill: var(--crs); }
+    .ring .key circle.hole { fill: var(--bg); }
+    .ring .tg rect { fill: #0d1222; stroke: rgba(237, 240, 248, 0.32); stroke-width: 1.5; }
+    .ring .tg circle { fill: var(--bg); stroke: rgba(237, 240, 248, 0.32); stroke-width: 1.5; }
+    .ring .tg text { fill: var(--text); font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.08em; }
+    .ring .tg text.s { fill: var(--muted); font-size: 9px; }
+    .ring .swing { transform-box: view-box; transform-origin: 200px 66px; }
+    .motion-ok .ring .swing { animation: swing 7s ease-in-out infinite; }
+    .motion-ok .ring .tg { animation: tag 7s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0%; }
+    .motion-ok .ring .tg:nth-of-type(2n) { animation-delay: -1.4s; }
+    .motion-ok .ring .tg:nth-of-type(3n) { animation-delay: -2.6s; }
+    @keyframes swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    @keyframes tag { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(-2.5deg); } }
+    .ring-cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--dim); }
+
+    /* ── Fig 00 · choose your disaster ─────────────────────────── */
+    .dz { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(18px, 3vw, 34px); align-items: start; }
+    .lock {
+      position: relative; padding: 26px 20px 20px; border-radius: 30px; text-align: center; overflow: hidden;
+      background: radial-gradient(120% 90% at 50% 0%, #17305c, #0b1226 62%, #090d1b);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 30px 70px -40px rgba(0, 0, 0, 0.8);
+    }
+    .lock-date { margin: 0; color: rgba(237, 240, 248, 0.78); font-size: 0.86rem; font-weight: 600; }
+    .lock-time { margin: 0; font-family: var(--f-display); font-weight: 700; font-stretch: 90%; font-size: clamp(3.2rem, 7vw, 4.4rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .lock-note { margin: 18px auto 14px; max-width: 320px; padding: 12px 14px; border-radius: 18px; text-align: left; background: rgba(255, 255, 255, 0.1); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .lock-note .mono { color: rgba(237, 240, 248, 0.6); font-size: 0.56rem; }
+    .lock-note p { margin: 3px 0 0; color: var(--text); font-size: 0.98rem; font-weight: 650; line-height: 1.35; }
+    .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .door {
+      display: grid; gap: 4px; align-content: start; min-height: 92px; padding: 12px; border: 0; border-radius: 16px; text-align: left; cursor: pointer;
+      background: rgba(255, 255, 255, 0.07); color: var(--text); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+      transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease-out);
+    }
+    .door:hover { background: rgba(255, 255, 255, 0.12); }
+    .door:active { transform: scale(0.98); }
+    .door[aria-pressed="true"] { background: var(--crs); color: #fff; box-shadow: none; }
+    .door b { font-size: 0.9rem; line-height: 1.25; }
+    .door span { color: rgba(237, 240, 248, 0.62); font-size: 0.72rem; line-height: 1.35; }
+    .door[aria-pressed="true"] span { color: rgba(255, 255, 255, 0.82); }
+    .door .seen { justify-self: start; margin-top: 2px; padding: 1px 6px; border-radius: 5px; background: rgba(0, 0, 0, 0.25); font-family: var(--f-mono); font-size: 0.5rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .lock-foot { margin: 14px 0 0; color: rgba(237, 240, 248, 0.5); }
+
+    .tlv { min-height: 420px; }
+    @media (min-width: 1081px) { .lock { position: sticky; top: calc(var(--topbar-h) + 18px); } }
+    .tlv-empty { display: grid; place-items: center; min-height: 420px; padding: 24px; border-radius: 18px; text-align: center; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); background: rgba(255, 255, 255, 0.02); }
+    .tlv-empty p { max-width: 30ch; margin: 0; font-size: 0.98rem; line-height: 1.55; }
+    .tlv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; }
+    .tlv-head h4 { margin: 0; font-family: var(--f-display); font-weight: 830; font-size: 1.3rem; text-transform: uppercase; line-height: 1.05; }
+    .tlv-head .mono { color: var(--dim); }
+    .meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+    .meter { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
+    .meter .mono { color: var(--dim); font-size: 0.55rem; }
+    .meter b { display: block; margin-top: 4px; font-family: var(--f-display); font-weight: 830; font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .meter.is-bad b { color: var(--bad); }
+    .meter.is-warn b { color: var(--warn); }
+    .stuff { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .stuff li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); color: var(--body); transition: background-color 0.35s, box-shadow 0.35s, color 0.35s; }
+    .stuff li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); transition: background-color 0.35s; }
+    .stuff li[data-s="wait"] { background: color-mix(in oklab, var(--warn) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--warn) 40%, transparent); }
+    .stuff li[data-s="wait"]::before { background: var(--warn); }
+    .stuff li[data-s="lost"] { background: color-mix(in oklab, var(--bad) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bad) 50%, transparent); color: #ffc9c4; text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--bad) 70%, transparent); }
+    .stuff li[data-s="lost"]::before { background: var(--bad); }
+    .stuff-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -6px 0 14px; color: var(--dim); font-size: 0.72rem; }
+    .stuff-key i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; }
+    .steps { position: relative; margin: 0; padding: 0 0 0 22px; list-style: none; display: grid; gap: 12px; }
+    .steps::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line-strong); }
+    .steps li { position: relative; opacity: 0.18; transform: translateY(6px); transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out); }
+    .steps li.is-on { opacity: 1; transform: none; }
+    .steps li::before { content: ""; position: absolute; left: -21px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px var(--dim); }
+    .steps li.is-on::before { box-shadow: inset 0 0 0 2px var(--bad); background: color-mix(in oklab, var(--bad) 30%, var(--surface)); }
+    .steps li.is-good::before { box-shadow: inset 0 0 0 2px var(--ok); background: color-mix(in oklab, var(--ok) 30%, var(--surface)); }
+    .steps .when { color: var(--dim); }
+    .steps h5 { margin: 1px 0 2px; color: var(--text); font-size: 0.98rem; font-weight: 700; line-height: 1.3; }
+    .steps p { margin: 0; color: var(--body); font-size: 0.88rem; line-height: 1.55; }
+    .dz-verdict { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-size: 0.95rem; line-height: 1.5; background: color-mix(in oklab, var(--bad) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bad) 42%, transparent); color: #ffdcd8; opacity: 0; transition: opacity 0.4s; }
+    .dz-verdict.is-on { opacity: 1; }
+    .dz-verdict b { color: var(--text); }
+    .dz-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    /* ── Fig 03 · the 60-second fix ────────────────────────────── */
+    .fix-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+    .fix-phone { display: grid; justify-items: center; }
+    .fix-phone .phone { width: min(320px, 100%); aspect-ratio: auto; height: 600px; }
+    .ios { flex: 1; overflow-y: auto; padding: 2px 12px 14px; background: #000; scrollbar-width: thin; }
+    .phone-screen.is-ios { background: #000; }
+    .ios-bar { display: flex; align-items: center; justify-content: space-between; min-height: 34px; margin-bottom: 4px; }
+    .ios-back { padding: 4px 0; border: 0; background: none; color: var(--crs); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .ios-ttl { margin: 2px 2px 12px; font-size: 1.35rem; font-weight: 750; letter-spacing: -0.01em; }
+    .ios-me { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #1c1c1e; margin-bottom: 16px; }
+    .ios-me i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-style: normal; font-weight: 700; background: linear-gradient(160deg, #8e8e93, #48484a); }
+    .ios-me b { display: block; font-size: 0.9rem; }
+    .ios-me span { display: block; color: #8e8e93; font-size: 0.66rem; line-height: 1.35; }
+    .ios-h { margin: 0 0 6px 12px; color: #8e8e93; font-size: 0.62rem; letter-spacing: 0.02em; text-transform: uppercase; }
+    .ios-g { margin-bottom: 16px; border-radius: 12px; background: #1c1c1e; overflow: hidden; }
+    .ios-row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; background: transparent; color: var(--text); font-size: 0.8rem; text-align: left; cursor: pointer; }
+    .ios-row + .ios-row { box-shadow: inset 0 1px 0 rgba(84, 84, 88, 0.45); }
+    .ios-row:hover { background: rgba(255, 255, 255, 0.04); }
+    .ios-row .lbl { flex: 1; min-width: 0; }
+    .ios-row em { font-style: normal; color: #8e8e93; font-size: 0.74rem; }
+    .ios-row em.on { color: var(--ok); }
+    .ios-row .chev { color: #5a5a5f; font-size: 1rem; line-height: 1; }
+    .ios-row .ico { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 7px; color: #fff; font-size: 0.7rem; font-weight: 800; }
+    .ios-sw { position: relative; flex: none; width: 46px; height: 28px; border-radius: 999px; background: #39393d; transition: background-color 0.25s; }
+    .ios-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); transition: transform 0.25s var(--ease-out); }
+    .ios-row[aria-checked="true"] .ios-sw { background: var(--ok); }
+    .ios-row[aria-checked="true"] .ios-sw::after { transform: translateX(18px); }
+    .ios-note { margin: -8px 12px 16px; color: #8e8e93; font-size: 0.64rem; line-height: 1.45; }
+    .ios-p { margin: 0 2px 14px; color: #c7c7cc; font-size: 0.78rem; line-height: 1.5; }
+    .ios-btn { display: block; width: 100%; margin-top: 8px; padding: 12px; border: 0; border-radius: 12px; background: var(--crs); color: #fff; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .ios-btn.is-2 { background: #2c2c2e; color: var(--crs); }
+    .ios-done { display: grid; justify-items: center; gap: 8px; padding: 40px 6px 10px; text-align: center; }
+    .ios-done svg { width: 76px; height: 76px; }
+    .ios-done circle { fill: none; stroke: var(--crs); stroke-width: 4; stroke-dasharray: 220; stroke-dashoffset: 220; }
+    .ios-done path { fill: none; stroke: var(--crs); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; }
+    .motion-ok .ios-done circle { animation: draw 0.6s var(--ease-out) forwards; }
+    .motion-ok .ios-done path { animation: draw 0.4s 0.45s var(--ease-out) forwards; }
+    html:not(.motion-ok) .ios-done circle, html:not(.motion-ok) .ios-done path { stroke-dashoffset: 0; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .ios-done b { font-size: 1.05rem; }
+    .ios-done p { margin: 0; color: #c7c7cc; font-size: 0.76rem; line-height: 1.5; }
+    .ios-warn { padding: 14px; border-radius: 14px; background: #1c1c1e; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--warn) 45%, transparent); }
+    .ios-warn b { display: block; margin-bottom: 4px; color: var(--warn); font-size: 0.82rem; }
+    .ios-warn p { margin: 0; color: #c7c7cc; font-size: 0.76rem; line-height: 1.5; }
+    .faceid { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .faceid.is-on { opacity: 1; }
+    .faceid svg { width: 84px; height: 84px; color: var(--ok); }
+    .slip { width: min(300px, 100%); max-height: 0; margin-top: 0; overflow: hidden; transition: max-height 0.9s var(--ease-out), margin-top 0.3s; }
+    .slip.is-on { max-height: 200px; margin-top: 14px; }
+    .slip-in { padding: 14px 16px 16px; border-radius: 4px 4px 12px 12px; background: #f4f1ea; color: #1b1b1f; font-family: var(--f-mono); font-size: 0.64rem; letter-spacing: 0.04em; line-height: 1.6; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7); background-image: radial-gradient(circle at 6px -2px, transparent 6px, #f4f1ea 6.5px); }
+    .slip-in b { display: block; font-size: 0.72rem; }
+    .slip-in .k { display: block; margin: 6px 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; word-break: break-all; }
+
+    .wb { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 16px; background: color-mix(in oklab, var(--crs) 9%, var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); }
+    .wb-ring { position: relative; flex: none; width: 74px; height: 74px; }
+    .wb-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .wb-ring circle { fill: none; stroke-width: 7; }
+    .wb-ring .bg { stroke: rgba(255, 255, 255, 0.1); }
+    .wb-ring .fg { stroke: var(--crs); stroke-linecap: round; transition: stroke-dashoffset 0.7s var(--ease-out); }
+    .wb-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-display); font-weight: 860; font-size: 1.6rem; }
+    .wb-txt .mono { color: var(--crs); }
+    .wb-txt p { margin: 3px 0 0; color: var(--body); font-size: 0.9rem; line-height: 1.45; }
+    .wb-txt .watch { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .todo { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .todo li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 9px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-size: 0.8rem; font-weight: 600; transition: color 0.3s, box-shadow 0.3s; }
+    .todo li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--dim); transition: background-color 0.3s, box-shadow 0.3s; }
+    .todo li.is-done { color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ok) 45%, transparent); }
+    .todo li.is-done::before { background: var(--ok); box-shadow: none; }
+    .replay { display: grid; gap: 10px; margin-top: 16px; }
+    .rp { padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
+    .rp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .rp-top b { font-size: 0.92rem; }
+    .rp-top .mono { color: var(--dim); text-align: right; }
+    .rp-bars { display: grid; gap: 5px; margin: 9px 0 7px; }
+    .rp-bar { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 8px; }
+    .rp-bar .mono { color: var(--dim); font-size: 0.52rem; }
+    .rp-track { position: relative; height: 16px; border-radius: 5px; background: rgba(255, 255, 255, 0.05); overflow: hidden; }
+    .rp-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; transition: width 0.8s var(--ease-out), background-color 0.4s; }
+    .rp-track span { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--text); font-size: 0.66rem; font-weight: 700; white-space: nowrap; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+    .rp-bar.b0 i { background: color-mix(in oklab, var(--bad) 55%, #2a2f45); }
+    .rp-bar.b1 i { background: var(--crs); }
+    .rp-bar.b1.is-same i { background: var(--warn); }
+    .rp-note { margin: 0; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+    .rp-note b { color: var(--body); }
+    .scale { display: flex; justify-content: space-between; margin: 4px 0 0 60px; color: var(--dim); font-family: var(--f-mono); font-size: 0.5rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* ── Fig 04 · where the net is hiding ──────────────────────── */
+    .depthmap { display: grid; gap: 10px; }
+    .dm-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 70px; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
+    .dm-row b { font-size: 0.9rem; line-height: 1.3; }
+    .dm-path { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+    .dm-path span { padding: 3px 7px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line); color: var(--body); font-size: 0.72rem; white-space: nowrap; transition: background-color 0.3s, color 0.3s; }
+    .dm-path span.is-moment { background: var(--crs); color: #fff; box-shadow: none; }
+    .dm-path i { color: var(--dim); font-style: normal; font-size: 0.72rem; }
+    .dm-taps { display: flex; justify-content: flex-end; align-items: baseline; gap: 4px; }
+    .dm-taps b { font-family: var(--f-display); font-weight: 860; font-size: 1.6rem; color: var(--text); font-variant-numeric: tabular-nums; }
+    .dm-taps span { color: var(--dim); font-size: 0.7rem; }
+    .life { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 26px 0 0; padding: 0; list-style: none; }
+    .life::before { content: ""; position: absolute; left: 8%; right: 8%; top: 21px; height: 2px; background: var(--line-strong); }
+    .life button { position: relative; display: grid; justify-items: center; gap: 8px; width: 100%; padding: 0 2px 6px; border: 0; background: none; color: var(--muted); font-size: 0.78rem; font-weight: 600; line-height: 1.3; text-align: center; cursor: pointer; }
+    .life .nd { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px var(--dim); color: var(--dim); font-family: var(--f-mono); font-size: 0.7rem; transition: background-color 0.35s, box-shadow 0.35s, color 0.35s, transform 0.3s var(--ease-out); }
+    .life button:hover .nd { transform: scale(1.06); }
+    .life button[aria-pressed="true"] { color: var(--text); }
+    .life button[aria-pressed="true"] .nd { box-shadow: inset 0 0 0 2px var(--text), 0 0 0 4px rgba(255, 255, 255, 0.08); color: var(--text); }
+    .is-proposed .life .nd { background: var(--crs); box-shadow: inset 0 0 0 2px var(--crs); color: #fff; }
+    .is-proposed .life button[aria-pressed="true"] .nd { box-shadow: inset 0 0 0 2px #fff, 0 0 0 5px color-mix(in oklab, var(--crs) 40%, transparent); }
+    .moment { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 16px; }
+    .mo { padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.3s, background-color 0.3s, opacity 0.3s; }
+    .mo .mono { color: var(--dim); }
+    .mo h5 { margin: 6px 0 4px; font-size: 0.98rem; line-height: 1.3; }
+    .mo p { margin: 0; color: var(--body); font-size: 0.88rem; line-height: 1.55; }
+    .mo.mo-new { box-shadow: inset 0 0 0 1px var(--c-line); }
+    .mo.mo-new .mono { color: var(--crs); }
+    .is-today .mo.mo-new { opacity: 0.45; }
+    .is-proposed .mo.mo-old { opacity: 0.45; }
+    .is-proposed .mo.mo-new { background: color-mix(in oklab, var(--crs) 8%, transparent); }
+
+    /* ── Fig 06 · Account Health ───────────────────────────────── */
+    .ah-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 36px); justify-items: center; margin-top: 8px; }
+    .ah-col { display: grid; justify-items: center; gap: 10px; width: 100%; min-width: 0; }
+    .ah-col > .mono { color: var(--dim); }
+    .ah-col.is-new > .mono { color: var(--crs); }
+    .ah-col .phone { width: min(300px, 100%); aspect-ratio: auto; height: 560px; }
+    .ah-col.is-old .phone { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.6), 0 50px 100px -40px rgba(0, 0, 0, 0.85); }
+    .ah-ring { display: grid; justify-items: center; gap: 6px; padding: 16px 12px 14px; border-radius: 14px; background: #1c1c1e; margin-bottom: 14px; text-align: center; }
+    .ah-ring .wb-ring { width: 86px; height: 86px; }
+    .ah-ring p { margin: 0; color: #c7c7cc; font-size: 0.72rem; line-height: 1.45; }
+    .ah-fix { margin-left: auto; padding: 5px 10px; border: 0; border-radius: 999px; background: var(--crs); color: #fff; font-size: 0.68rem; font-weight: 700; cursor: pointer; }
+    .ah-card { padding: 14px; border-radius: 14px; background: #1c1c1e; margin-bottom: 12px; }
+    .ah-card .mono { color: var(--crs); font-size: 0.52rem; }
+    .ah-card b { display: block; margin: 4px 0; font-size: 0.92rem; line-height: 1.3; }
+    .ah-card p { margin: 0; color: #c7c7cc; font-size: 0.74rem; line-height: 1.5; }
+    .ah-card.is-plain .mono { color: #8e8e93; }
+    .ah-person { display: flex; align-items: center; gap: 10px; }
+    .ah-person i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; flex: none; font-style: normal; font-size: 0.72rem; font-weight: 700; background: #3a3a3c; }
+    .ah-dots { display: inline-flex; gap: 3px; margin-left: auto; }
+    .ah-dots i { width: 8px; height: 8px; border-radius: 50%; background: #3a3a3c; }
+    .ah-dots i.on { background: var(--ok); }
+    .sketch { margin: 4px 0 0; color: var(--dim); font-size: 0.72rem; text-align: center; }
+
+    /* ── Comparison & misc ─────────────────────────────────────── */
+    .cmp { margin: clamp(26px, 4vw, 40px) 0; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+    .cmp-row { display: grid; grid-template-columns: 0.7fr 1.1fr 1.2fr; gap: clamp(12px, 2.4vw, 28px); padding: 14px clamp(16px, 2.4vw, 24px); }
+    .cmp-row + .cmp-row { border-top: 1px solid var(--line); }
+    .cmp-row.is-head { color: var(--dim); background: rgba(255, 255, 255, 0.025); }
+    .cmp-row p { margin: 0; color: var(--body); font-size: 0.9rem; line-height: 1.55; }
+    .cmp-row p:first-child { color: var(--text); font-weight: 700; }
+
+    @media (max-width: 1080px) {
+      .dz, .fix-grid { grid-template-columns: 1fr; }
+      .tlv, .tlv-empty { min-height: 0; }
+    }
+    @media (max-width: 860px) {
+      .life { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 16px; }
+      .life::before { display: none; }
+      .dm-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .dm-row .dm-path { grid-column: 1 / -1; grid-row: 2; }
+    }
+    @media (max-width: 720px) {
+      .meters { grid-template-columns: 1fr 1fr 1fr; }
+      .meter b { font-size: 1.15rem; }
+      .moment, .ah-pair { grid-template-columns: 1fr; }
+      .cmp-row { grid-template-columns: 1fr; gap: 4px; }
+      .cmp-row.is-head { display: none; }
+      .fix-phone .phone { height: 560px; }
+      .lock { padding: 22px 12px 14px; }
+      .door { min-height: 84px; padding: 10px; }
+    }
+    @media (max-width: 400px) {
+      .meter { padding: 8px 9px; }
+      .meter .mono { font-size: 0.5rem; letter-spacing: 0.03em; }
+      .meter b { font-size: 1.02rem; }
+    }
+  </style>
+</head>
+<body data-accent="crs" data-read-short="5" data-read-full="12">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="g-cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="g-triangle" viewBox="0 0 24 24"><path d="M12 5.2l7.4 12.6H4.6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="g-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="g-square" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9L12 15L5 9"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path fill="currentColor" d="M18.26 3.51a.75.75 0 01.46.69v4.24a.75.75 0 01-.75.75h-4.24a.75.75 0 01-.53-1.28l1.6-1.6a7.25 7.25 0 102.33 11.82 7.2 7.2 0 002.07-6.03.75.75 0 011.49-.19 8.7 8.7 0 01-2.5 7.27A8.75 8.75 0 115.81 6.81a8.74 8.74 0 0110.12-1.63l1.51-1.51a.75.75 0 01.82-.16z"/></symbol>
+    <symbol id="i-faceid" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 16V10a4 4 0 014-4h6M32 6h6a4 4 0 014 4v6M42 32v6a4 4 0 01-4 4h-6M16 42h-6a4 4 0 01-4-4v-6M17 18v3M31 18v3M24 18v9h-2M18 32c3.5 3 8.5 3 12 0"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../" aria-label="Tejas Venkatesh, portfolio home">
+        <span class="brand-mark" aria-hidden="true">TV</span>
+        <span class="brand-name">Tejas Venkatesh</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-sub mono">Case study 08</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Case studies">
+        <a class="tb-link is-quiet" href="../../#case-studies">All case studies</a>
+        <a class="tb-link" href="../doordash-tipping/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Chapters">
+    <ol>
+      <li><a href="#mom">00 <span class="t">What happened?</span></a></li>
+      <li><a href="#onekey">01 <span class="t">One key</span></a></li>
+      <li><a href="#steelman">02 <span class="t">The case for the wait</span></a></li>
+      <li><a href="#fix">03 <span class="t">The 60-second fix</span></a></li>
+      <li><a href="#hiding">04 <span class="t">Where it's hiding</span></a></li>
+      <li><a href="#plays">05 <span class="t">Three ways to play</span></a></li>
+      <li><a href="#health">06 <span class="t">Account Health</span></a></li>
+      <li><a href="#wont">07 <span class="t">Won't build</span></a></li>
+      <li><a href="#measure">08 <span class="t">How we'd know</span></a></li>
+      <li><a href="#first90">09 <span class="t">First 90 days</span></a></li>
+      <li><a href="#premortem">10 <span class="t">Pre-mortem</span></a></li>
+      <li><a href="#ordinary">11 <span class="t">The ordinary day</span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+    <!-- ── Hero ─────────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="kicker">
+          <svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>
+          <b>Case study 08</b><span class="dot"></span>Consumer tech &amp; families<span class="dot"></span>Product strategy
+        </p>
+        <h1 class="title" id="title"><span class="ln">The Key</span><span class="ln">Holder</span></h1>
+        <p class="dek">In many families, one Apple Account holds the photos, the phones, the payments and the sign-in codes. Apple has built good safety nets for the day it locks: Recovery Contacts, Legacy Contacts, Stolen Device Protection. The families in the stories below found them too late, and Apple doesn't publish how many people set them up at all. <strong>Apple doesn't need a new safety net. It needs to ask at the right moment.</strong></p>
+        <dl class="meta">
+          <div><dt>Type</dt><dd>Independent product strategy case study. Not affiliated with or endorsed by Apple</dd></div>
+          <div><dt>What it shows</dt><dd>Activation design · Security trade-offs · Lifecycle prompts · Honest metrics</dd></div>
+          <div><dt>Format</dt><dd><span data-depth="short">5-min read · a choose-your-disaster · a working setup · 2 interactive maps</span><span data-depth="full">12-min read · a choose-your-disaster · a working setup · 2 interactive maps</span></dd></div>
+          <div><dt>Built from</dt><dd>Apple's own support pages, public lockout stories and survey data, all cited</dd></div>
+        </dl>
+        <a class="scroll-cue mono" href="#mom">Pick a disaster <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+      </div>
+
+      <figure class="hero-art">
+        <div class="ring">
+          <svg viewBox="0 0 400 360" role="img" aria-labelledby="ring-t">
+            <title id="ring-t">One key on a key ring, with tags for photos, devices, payments and sign-in codes hanging from the same ring.</title>
+            <g class="swing">
+              <line class="string" x1="178" y1="102" x2="132" y2="176"/>
+              <line class="string" x1="186" y1="108" x2="132" y2="288"/>
+              <line class="string" x1="222" y1="102" x2="268" y2="176"/>
+              <line class="string" x1="214" y1="108" x2="268" y2="288"/>
+              <circle class="loop" cx="200" cy="66" r="40"/>
+              <g class="key">
+                <rect x="194" y="102" width="12" height="24" rx="3"/>
+                <circle class="head" cx="200" cy="152" r="30"/>
+                <circle class="hole" cx="200" cy="144" r="9"/>
+                <path d="M193 178h14v160h-14z"/>
+                <path d="M207 290h20v11h-20zM207 309h27v11h-27zM207 327h16v11h-16z"/>
+              </g>
+              <g class="tg"><rect x="8" y="150" width="138" height="52" rx="10"/><circle cx="132" cy="176" r="5"/><text x="22" y="173">PHOTOS</text><text class="s" x="22" y="189">AND BACKUPS</text></g>
+              <g class="tg"><rect x="8" y="262" width="138" height="52" rx="10"/><circle cx="132" cy="288" r="5"/><text x="22" y="285">DEVICES</text><text class="s" x="22" y="301">ACTIVATION LOCK</text></g>
+              <g class="tg"><rect x="254" y="150" width="138" height="52" rx="10"/><circle cx="268" cy="176" r="5"/><text x="282" y="173">PAYMENTS</text><text class="s" x="282" y="189">SUBSCRIPTIONS</text></g>
+              <g class="tg"><rect x="254" y="262" width="138" height="52" rx="10"/><circle cx="268" cy="288" r="5"/><text x="282" y="285">CODES</text><text class="s" x="282" y="301">SIGN-IN, 2FA</text></g>
+            </g>
+          </svg>
+        </div>
+        <figcaption class="ring-cap mono"><span>One key</span><span>Everything on the ring</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ── 00 Choose your disaster ──────────────────────────── -->
+    <section class="chapter" id="mom" aria-labelledby="h-mom">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">00</span> The scenario</p>
+        <h2 class="ch-title reveal" id="h-mom">What happened to <em>Mom's account?</em></h2>
+        <div class="prose reveal">
+          <p class="lede">Pick a disaster. Mom is fictional, but every rule she runs into comes from Apple's own support pages, and every twist from a reported case. She's never opened the screen where the safety nets live.</p>
+        </div>
+
+        <figure class="fig reveal" id="doors-fig" aria-labelledby="doors-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 00 · Interactive</p>
+              <h3 class="fig-title" id="doors-title">Choose your disaster</h3>
+            </div>
+            <span class="tag is-live">No safety nets set up</span>
+          </div>
+          <div class="fig-body">
+            <div class="dz">
+              <div class="lock">
+                <p class="lock-date">Sunday, March 8</p>
+                <p class="lock-time" aria-hidden="true">9:41</p>
+                <div class="lock-note">
+                  <span class="mono">Messages · Your brother</span>
+                  <p>What happened to Mom's account?</p>
+                </div>
+                <div class="doors" role="group" aria-label="Pick what happened">
+                  <button class="door" type="button" data-door="stolen" aria-pressed="false"><b>Her phone was stolen</b><span>Someone watched her type the passcode</span></button>
+                  <button class="door" type="button" data-door="forgot" aria-pressed="false"><b>She forgot her password</b><span>New phone, and no other device signed in</span></button>
+                  <button class="door" type="button" data-door="gift" aria-pressed="false"><b>She redeemed a bad gift card</b><span>A $500 card from a store</span></button>
+                  <button class="door" type="button" data-door="passed" aria-pressed="false"><b>She passed away</b><span>The family wants her photos</span></button>
+                </div>
+                <p class="lock-foot mono" id="dz-tried">0 of 4 doors tried</p>
+              </div>
+
+              <div class="tlv" id="tlv" aria-live="polite">
+                <div class="tlv-empty"><p>Pick a door on the lock screen. Each one plays out under Apple's real rules, with nothing set up in advance.</p></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>How to read it.</b> Mom and her family are fictional. Each step is a rule from Apple's support pages or a detail from a reported case, cited as it appears.<a class="fn" href="#s1">1</a><a class="fn" href="#s6">6</a><a class="fn" href="#s10">10</a><a class="fn" href="#s11">11</a> Day counts are what those sources report: “Day 3+” means Apple's confirmation email can take up to 72 hours and the wait can run longer. Apple publishes no typical timeline, so I don't invent one; “Weeks+” stands for the “long period” one family reported.<a class="fn" href="#s10">10</a> Messages stay amber after a death because I couldn't confirm what a court order recovers. The gift-card door follows one reported case from December 2025, and its outcome may not be typical.</figcaption>
+        </figure>
+
+        <div class="prose reveal">
+          <p>Three of the four doors end in a wait that Apple Support can't shorten,<a class="fn" href="#s1">1</a> or in a lawyer. None of those rules is a bug. They're how Apple keeps a stranger from talking their way into your account.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Every rule Mom hit is <strong>working as designed.</strong> <em>That's the problem.</em></p>
+      </div>
+    </section>
+
+    <!-- ── 01 One key ───────────────────────────────────────── -->
+    <section class="chapter" id="onekey" aria-labelledby="h-onekey">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">01</span> Why it matters</p>
+        <h2 class="ch-title reveal" id="h-onekey">One key, <em>whole family</em></h2>
+        <div class="prose reveal">
+          <p>An Apple Account isn't just a login. It's the photo library, the backup of every device, the lock on the hardware itself, the subscriptions and, for many people, where sign-in codes arrive. And families are tangled together: Mom's photo library is also her grandchildren's childhood.</p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat is-accent">
+            <div class="stat-num"><span data-count="2.5" data-decimals="1">2.5</span><span class="u">B+</span></div>
+            <div class="stat-label">active Apple devices worldwide, by Apple's count in January 2026.</div>
+            <div class="stat-src"><a href="#s14">Apple · Q1 FY26 results</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><span data-count="79">79</span><span class="u">%</span></div>
+            <div class="stat-label">of US adults 65 and older own a smartphone. There are 61.2 million Americans in that age group, so parents are on the same platforms as their kids.<a class="fn" href="#s16">16</a></div>
+            <div class="stat-src"><a href="#s15">Pew Research · 2026</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><span data-count="76">76</span><span class="u">%</span></div>
+            <div class="stat-label">of 14,631 Which? members in the UK had <strong>no plan</strong> for their digital assets after death. Only 3% had covered them in a will.</div>
+            <div class="stat-src"><a href="#s13">Which? · Sept 2024</a></div>
+          </div>
+        </div>
+        <div class="prose reveal">
+          <p>Apple has already built the safety nets. A <strong>Recovery Contact</strong> is someone who can read you a code when you're locked out; they get no access to your account.<a class="fn" href="#s3">3</a> A <strong>Legacy Contact</strong> can request your photos, messages, notes, files and backups after you die, with an access key and a death certificate, and no court order.<a class="fn" href="#s4">4</a><a class="fn" href="#s5">5</a> <strong>Stolen Device Protection</strong> adds Face ID and an hour's delay before a thief away from your usual places can change your password.<a class="fn" href="#s8">8</a></p>
+          <p>What I couldn't find is how many people use them. Apple doesn't publish it, and I won't guess. The closest signal is about planning in general: the Which? figure above. It's a survey of one consumer group's members, not of Apple customers, so I read it as a direction, not a rate. <strong>Measuring the real number is step one of my plan.</strong></p>
+          <p data-depth="full">To be fair to Apple, the friction is the point. A thief who has watched you type your passcode can try to take over your account. In 2023, The Wall Street Journal reported thieves doing exactly that, and setting recovery keys that locked owners out for good.<a class="fn" href="#s12">12</a> The waiting period exists so a stranger can't talk their way in. A court order protects someone who can no longer consent. I wouldn't loosen any of it.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>The safety nets exist. <strong>Families meet them on the worst day,</strong> <em>not an ordinary one.</em></p>
+      </div>
+    </section>
+
+    <!-- ── 02 The case for the wait (full) ──────────────────── -->
+    <section data-depth="full" class="chapter" id="steelman" aria-labelledby="h-steelman">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">02</span> The other side</p>
+        <h2 class="ch-title reveal" id="h-steelman">The case for <em>the wait</em></h2>
+        <div class="prose reveal">
+          <p>Every rule Mom hit protects someone. Before proposing anything, I wanted to understand what each one is for, because a fix that makes recovery easier for Mom also makes it easier for whoever is pretending to be Mom.</p>
+          <ul>
+            <li><strong>The wait is a security control.</strong> Apple calls the delay inconvenient but necessary to keep the account safe, and says Support can't shorten it.<a class="fn" href="#s1">1</a> If any agent could waive it, social engineers would target that agent.</li>
+            <li><strong>Apple chose privacy over convenience.</strong> It doesn't even know who your recovery contacts are.<a class="fn" href="#s3">3</a> That's good design, and it also means Apple can't simply look up who should get in.</li>
+            <li><strong>The strongest option is a trap for most people.</strong> A recovery key turns off Apple's account recovery entirely. Lose the key, and you're locked out permanently.<a class="fn" href="#s7">7</a> Thieves have used that feature against owners.<a class="fn" href="#s12">12</a></li>
+            <li><strong>Legacy access is deliberately limited.</strong> It excludes Keychain passwords and purchased media, and it ends three years after the first approval, when the account is deleted.<a class="fn" href="#s5">5</a></li>
+            <li><strong>Apple already tightened the theft path.</strong> Stolen Device Protection must be on before a theft to help, and Apple says it might now be on by default.<a class="fn" href="#s8">8</a></li>
+          </ul>
+          <p>So the waits stay. The question is how to get more families onto the paths that don't need them.</p>
+        </div>
+
+        <div class="cmp reveal" role="table" aria-label="How other platforms handle the same problem">
+          <div class="cmp-row is-head mono" role="row"><span role="columnheader">Platform</span><span role="columnheader">What it offers</span><span role="columnheader">What it suggests about the gap</span></div>
+          <div class="cmp-row" role="row"><p role="cell">Apple</p><p role="cell">Legacy Contact (since iOS 15.2), Recovery Contacts (up to five), recovery key, Stolen Device Protection.<a class="fn" href="#s3">3</a><a class="fn" href="#s4">4</a></p><p role="cell">The most complete set of the three. All of it is opt-in, and set up in Settings.</p></div>
+          <div class="cmp-row" role="row"><p role="cell">Google</p><p role="cell">Inactive Account Manager: up to 10 trusted people get chosen data after a period of inactivity you pick.<a class="fn" href="#s17">17</a></p><p role="cell">Without a plan, Google may delete an account that's been inactive for two years. The default can be deletion.</p></div>
+          <div class="cmp-row" role="row"><p role="cell">Facebook</p><p role="cell">Legacy contact since 2015: can manage a memorialized profile, but can't log in or read messages.<a class="fn" href="#s18">18</a></p><p role="cell">The pattern is the same: a good tool, chosen in advance, by people who think of it.</p></div>
+        </div>
+
+        <div class="prose reveal">
+          <p>None of the three, as far as I could find, publishes how many people use these tools. The cost isn't only emotional, either. In 2019, a Colorado recycler reported scrapping more than 66,000 reusable iPhones over a few years because they were still activation-locked by owners who'd donated them.<a class="fn" href="#s19">19</a> That's old data, from before Legacy Contact existed, and a different failure (a donor who forgot, not a death). But it shows what an unplanned lock costs in hardware.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 03 The 60-second fix ─────────────────────────────── -->
+    <section class="chapter" id="fix" aria-labelledby="h-fix">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">03</span> The fix</p>
+        <h2 class="ch-title reveal" id="h-fix">The 60-second <em>fix</em></h2>
+        <div class="prose reveal">
+          <p class="lede">Now go back in time. It's an ordinary Sunday, you're at Mom's, and her phone is unlocked on the table. Set up her safety nets, then watch the four disasters replay.</p>
+        </div>
+
+        <figure class="fig reveal" id="setup" aria-labelledby="setup-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 03 · Working prototype</p>
+              <h3 class="fig-title" id="setup-title">Set up Mom's safety nets</h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" id="fix-reset"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#i-restart"/></svg>Start over</button>
+          </div>
+          <div class="fig-body">
+            <div class="fix-grid">
+              <div class="fix-phone">
+                <div class="phone">
+                  <div class="phone-screen is-ios">
+                    <span class="phone-island" aria-hidden="true"></span>
+                    <div class="phone-status" aria-hidden="true"><span>9:41</span><i></i></div>
+                    <div class="ios" id="ios" aria-live="polite"></div>
+                    <div class="faceid" id="faceid" aria-hidden="true"><svg><use href="#i-faceid"/></svg></div>
+                  </div>
+                </div>
+                <div class="slip" id="slip" aria-hidden="true">
+                  <div class="slip-in">
+                    <b>APPLE ACCOUNT · LEGACY CONTACT ACCESS KEY</b>
+                    For: <span id="slip-who">Ana</span> · Account: Mom
+                    <span class="k">DEMO-ONLY · NOT-A-REAL-KEY · XXXX</span>
+                    Keep with Mom's will. Apple can't replace a lost key.
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="wb">
+                  <div class="wb-ring" aria-hidden="true">
+                    <svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="wb-fg" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg>
+                    <b id="wb-n">0</b>
+                  </div>
+                  <div class="wb-txt" aria-live="polite">
+                    <span class="mono">Ways back in · of 3</span>
+                    <p id="wb-msg">Mom has no safety nets yet. Tap a row on her phone.</p>
+                    <p class="watch mono" id="wb-time">Your time: 0:00</p>
+                  </div>
+                </div>
+                <ul class="todo" aria-label="Setup checklist">
+                  <li data-k="rc">Recovery Contact</li>
+                  <li data-k="lc">Legacy Contact + access key</li>
+                  <li data-k="sdp">Stolen Device Protection</li>
+                </ul>
+                <div class="replay" id="replay" aria-live="polite"></div>
+                <div class="scale" aria-hidden="true"><span>Minutes</span><span>Same day</span><span>Days</span><span>Weeks</span><span>Never</span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>A simplified mock-up, not Apple's interface.</b> Steps follow Apple's documented flows: recovery contacts in Family Sharing are added automatically, others accept in Messages;<a class="fn" href="#s3">3</a> a Legacy Contact needs the access key, shared in Messages or printed;<a class="fn" href="#s4">4</a> Stolen Device Protection is in Face ID &amp; Passcode.<a class="fn" href="#s8">8</a> The time bars use a five-step scale, not measured durations: “same day” assumes a recovery contact who answers the phone, and Apple publishes no review time for Legacy Contact requests. Ana, Sam and Jo are fictional. The printed key is fake.</figcaption>
+        </figure>
+
+        <div class="prose reveal">
+          <p>Three of the four timelines collapse. The gift card doesn't, and I'd rather show that than hide it: a recovery contact restores access you've lost, not an account Apple has closed. In the case I found, the account came back after about five days, and TidBITS noted the customer had the connections to trigger press coverage most people can't.<a class="fn" href="#s11">11</a> That needs a published appeal path. It's a support decision, not a settings screen, so it's outside this case study.</p>
+          <p>I also left one setting off on purpose. A recovery key sounds like the strongest option, but it replaces Apple's recovery, and if Mom loses it she's locked out permanently.<a class="fn" href="#s7">7</a> For most parents, a person is a better key than a code.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>The fix takes a minute. <strong>The hard part is the minute anyone thinks of it.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 04 Where it's hiding ─────────────────────────────── -->
+    <section class="chapter" id="hiding" aria-labelledby="h-hiding">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">04</span> Root cause</p>
+        <h2 class="ch-title reveal" id="h-hiding">Where the net <em>is hiding</em></h2>
+        <div class="prose reveal">
+          <p>Each safety net sits three to five taps deep in Settings, most of them under Sign-In &amp; Security.<a class="fn" href="#s3">3</a><a class="fn" href="#s4">4</a><a class="fn" href="#s8">8</a> That isn't a mistake; settings have to live somewhere. The problem is timing. Life hands Apple obvious moments to ask, when a family is already together and already thinking about each other's phones. Compare what Apple's own guides show at those moments with what I'd show.</p>
+        </div>
+
+        <figure class="fig reveal" id="map" aria-labelledby="map-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 04 · Interactive</p>
+              <h3 class="fig-title" id="map-title">How deep it lives, and when anyone asks</h3>
+            </div>
+            <div class="seg" role="group" aria-label="Today or proposed" data-role="map-mode">
+              <button type="button" data-value="today" aria-pressed="true">Today</button>
+              <button type="button" data-value="proposed" aria-pressed="false">Proposed</button>
+            </div>
+          </div>
+          <div class="fig-body is-today" id="map-body">
+            <div class="depthmap" id="depthmap"></div>
+            <p class="ctl-label mono" style="margin:22px 0 0">Life moments · tap one</p>
+            <ol class="life" id="life" aria-label="Life moments"></ol>
+            <div class="moment" aria-live="polite">
+              <div class="mo mo-old"><span class="mono">Today, per Apple's guides</span><h5 id="mo-old-h"></h5><p id="mo-old-p"></p></div>
+              <div class="mo mo-new"><span class="mono">Proposed</span><h5 id="mo-new-h"></h5><p id="mo-new-p"></p></div>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>What “today” means here.</b> Paths and tap counts come from Apple's support pages, counted from the Home Screen.<a class="fn" href="#s3">3</a><a class="fn" href="#s4">4</a><a class="fn" href="#s8">8</a> The “today” notes reflect Apple's iPhone User Guide and support pages as of December 2026, which don't mention recovery or legacy contacts in the setup or Family Sharing steps I read.<a class="fn" href="#s20">20</a> I didn't test every flow on a device, and Apple may show suggestions in Settings that its guides don't describe. Checking that on real devices is week one of the plan.</figcaption>
+        </figure>
+
+        <div class="prose reveal">
+          <p>To be fair, Apple makes the nets easier once you go looking: people in your Family Sharing group are suggested first as recovery contacts, and they're added without an invitation.<a class="fn" href="#s3">3</a> The building is done. The timing of the ask is what I'd change.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Don't move the setting. <strong>Move the moment.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 05 Three ways to play ────────────────────────────── -->
+    <section class="chapter" id="plays" aria-labelledby="h-plays">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">05</span> Strategy</p>
+        <h2 class="ch-title reveal" id="h-plays">Three ways <em>to play</em></h2>
+        <div class="prose reveal" data-depth="short">
+          <p>I weighed three plays. <strong>Enrolling family members by default</strong> would fix adoption overnight and break consent: a recovery contact has to be someone you choose, and in some families, a relative is the risk. <strong>An education campaign</strong> is cheap and worth doing, but it reaches people on an ordinary day, when the risk feels abstract. So I chose <strong>asking at the moments that matter, and showing the result as Account Health.</strong></p>
+        </div>
+        <div data-depth="full" class="prose reveal">
+          <p>All three aim at the same number: the share of accounts with a working way back in. They differ in what they risk to get there.</p>
+        </div>
+        <div data-depth="full" class="options">
+          <article class="option reveal">
+            <span class="option-id mono">Option A</span>
+            <h3>Enroll family by default</h3>
+            <p>When an adult joins Family Sharing, make the organizer their recovery and legacy contact unless they opt out.</p>
+            <dl>
+              <div><dt>Why it's tempting</dt><dd>Adoption jumps overnight, and Family Sharing already knows who the family is.</dd></div>
+              <div><dt>Why not</dt><dd>It hands someone a say over your account without an active yes. Apple built Safety Check to quickly change what you share,<a class="fn" href="#s21">21</a> a tool that exists because the people closest to you aren't always safe. A default that helps most families would endanger those people.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Rejected</span>
+          </article>
+          <article class="option reveal d1">
+            <span class="option-id mono">Option B</span>
+            <h3>An education campaign</h3>
+            <p>Support articles, a keynote mention, a “set up your digital legacy” push in the fall.</p>
+            <dl>
+              <div><dt>Why it's tempting</dt><dd>Cheap, safe and on brand. Apple's support pages already explain every feature clearly.</dd></div>
+              <div><dt>Why not alone</dt><dd>It lands on an ordinary day, when nobody feels at risk. The Which? survey suggests planning is rare even among people who care enough to join a consumer group.<a class="fn" href="#s13">13</a> The words belong inside the prompts.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Necessary: it writes the prompts</span>
+          </article>
+          <article class="option is-chosen reveal d2">
+            <span class="option-id mono">Option C</span>
+            <h3>Ask at the moment, show the health</h3>
+            <p>Prompts at four life moments, an Account Health screen in Settings, and a family key holder role that both people agree to.</p>
+            <dl>
+              <div><dt>Why it wins</dt><dd>It asks when the family is already together and the reason is obvious, and every enrollment is still an active choice. It uses features Apple has already built and security-reviewed.</dd></div>
+              <div><dt>The catch</dt><dd>Prompts compete for attention, and easier recovery must not become easier takeover. Both are guardrails (chapter 08).</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>Chosen</span>
+          </article>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Don't build a better net. <strong>Ask before the fall.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 06 Account Health ────────────────────────────────── -->
+    <section class="chapter" id="health" aria-labelledby="h-health">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">06</span> The product</p>
+        <h2 class="ch-title reveal" id="h-health">Account <em>Health</em></h2>
+        <div class="prose reveal">
+          <p class="lede">Battery Health made a slow, invisible decline visible without nagging. Account Health would do the same for the ways back into an account.</p>
+          <p>It has three parts. <strong>A screen in Settings</strong> that counts ways back in, not a grade. <strong>Prompts at life moments:</strong> a parent joins Family Sharing, a scare ends, a new phone is set up, a death in the family, and a once-a-year checkup for every adult. And a <strong>family key holder</strong>: an adult who agrees to be a parent's recovery and legacy contact, and can see whether each adult's nets are in place, never their data. Pick a moment and compare.</p>
+        </div>
+
+        <figure class="fig reveal" id="ah" aria-labelledby="ah-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 06 · Concept</p>
+              <h3 class="fig-title" id="ah-title">Before and after, at four moments</h3>
+            </div>
+            <div class="seg" role="group" aria-label="Pick a moment" data-role="ah-moment">
+              <button type="button" data-value="settings" aria-pressed="true">Settings</button>
+              <button type="button" data-value="family" aria-pressed="false">Mom joins Family</button>
+              <button type="button" data-value="scare" aria-pressed="false">After a scare</button>
+              <button type="button" data-value="holder" aria-pressed="false">Key holder</button>
+            </div>
+          </div>
+          <div class="fig-body">
+            <div class="ah-pair">
+              <div class="ah-col is-old">
+                <span class="mono">Today · simplified sketch</span>
+                <div class="phone"><div class="phone-screen is-ios"><span class="phone-island" aria-hidden="true"></span><div class="phone-status" aria-hidden="true"><span>9:41</span><i></i></div><div class="ios" id="ah-old"></div></div></div>
+              </div>
+              <div class="ah-col is-new">
+                <span class="mono">Proposed · try the buttons</span>
+                <div class="phone"><div class="phone-screen is-ios"><span class="phone-island" aria-hidden="true"></span><div class="phone-status" aria-hidden="true"><span>9:41</span><i></i></div><div class="ios" id="ah-new" aria-live="polite"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>A concept, not Apple's interface.</b> The “today” screens are simplified sketches of the relevant parts of Settings, not screenshots. Account Health counts three ways back in plus a current trusted phone number. It reads only whether each net exists, never who the contacts are, which fits Apple's choice not to know.<a class="fn" href="#s3">3</a> Mom, Dad and Ana are fictional.</figcaption>
+        </figure>
+
+        <div data-depth="full" class="prose reveal">
+          <h3>Design decisions</h3>
+          <div class="decisions">
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Count ways back in, not a percentage.</strong> “2 of 4” is honest about what's measured. A score out of 100 would imply a precision the account doesn't have, and invite people to game it.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Ask both people.</strong> Every prompt ends with the other person saying yes on their own device, as Apple's recovery contact flow already requires outside Family Sharing.<a class="fn" href="#s3">3</a> The key holder role is two consents, not one.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Prompt after the scare, not during it.</strong> The best moment to sell a recovery contact is the day someone finishes a multi-day recovery. They don't need to be convinced.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Keep the recovery key off the default path.</strong> Account Health mentions it only for people who already use Advanced Data Protection, with the warning in plain words.<a class="fn" href="#s7">7</a></p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Make removal one tap.</strong> Ending a key holder relationship works from Safety Check and from Account Health, with no notice to the other person until it's done.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Battery Health told you when to worry. <strong>Account Health tells you before you have to.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 07 Won't build ───────────────────────────────────── -->
+    <section data-depth="full" class="chapter" id="wont" aria-labelledby="h-wont">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">07</span> Focus</p>
+        <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
+        <div class="prose">
+          <ul class="wont">
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A shorter wait for everyone.</strong><span>The wait is what makes social engineering expensive. The goal is to get more people onto paths that don't need it, not to weaken it.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>An age-targeted “you're 65” prompt.</strong><span>Targeting people by age is patronizing, and parents aren't the only ones at risk. The yearly checkup goes to every adult, on the same schedule.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Anything that lets a key holder see data.</strong><span>The key holder sees “2 of 4”, never contacts, photos or locations. Access only ever comes through Apple's existing recovery and legacy flows.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A red badge on the Settings icon.</strong><span>Badges are for things that broke. Missing safety nets get a calm row in Settings and a well-timed prompt, not an alarm.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A fix for closed accounts, disguised as a setting.</strong><span>The gift-card lockout needs a human appeal path. Pretending Account Health solves it would erode trust in the parts that work.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 08 Metrics ───────────────────────────────────────── -->
+    <section class="chapter" id="measure" aria-labelledby="h-measure">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">08</span> Metrics</p>
+        <h2 class="ch-title reveal" id="h-measure">How we'd <em>know</em></h2>
+        <div class="swap reveal">
+          <div class="swap-card is-old"><span class="mono">The usual scorecard</span><p>Accounts with two-factor turned on</p></div>
+          <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
+          <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Accounts with a working way back in</p></div>
+        </div>
+        <div class="prose reveal" data-depth="short">
+          <p>Two-factor keeps strangers out. It says nothing about whether the owner can get back in. The guardrail that matters most: account takeovers must not rise.</p>
+        </div>
+        <div data-depth="full" class="tree">
+          <div class="tree-ns reveal">
+            <div>
+              <span class="mono">North star</span>
+              <h3>A working way back in</h3>
+            </div>
+            <p>The share of active adult accounts with <strong>at least one recovery path that doesn't need the waiting period</strong>: a second trusted device active in the last 90 days, or a recovery contact whose own account is active. Counted without knowing who the contact is.</p>
+          </div>
+          <p class="tree-group mono">Inputs we can move</p>
+          <div class="tree-row">
+            <div class="metric reveal"><span class="dir">Up</span><h4>Prompt-to-setup rate</h4><p>Share of moment prompts that end with both people saying yes.</p></div>
+            <div class="metric reveal d1"><span class="dir">Up</span><h4>Legacy coverage</h4><p>Adult accounts with a Legacy Contact whose access key was shared or printed.</p></div>
+            <div class="metric reveal d2"><span class="dir">Up</span><h4>Recoveries by contact</h4><p>Share of lockouts resolved with a recovery contact's code, not the waiting period.</p></div>
+            <div class="metric reveal d3"><span class="dir">Down</span><h4>Time to regain access</h4><p>Median time from lockout to sign-in, by path.</p></div>
+          </div>
+          <p class="tree-group mono">Guardrails we must not break</p>
+          <div class="tree-row">
+            <div class="metric is-guard reveal"><span class="dir">Guardrail · must not rise</span><h4>Account takeovers</h4><p>Including takeovers that run through a recovery contact being tricked.</p></div>
+            <div class="metric is-guard reveal d1"><span class="dir">Guardrail · cap</span><h4>Prompt fatigue</h4><p>At most one prompt per moment, dismiss rates watched, and “not now” respected for a year.</p></div>
+            <div class="metric is-guard reveal d2"><span class="dir">Guardrail · watch</span><h4>Regret removals</h4><p>Contacts removed within 30 days, a sign a prompt pushed someone.</p></div>
+            <div class="metric is-guard reveal d3"><span class="dir">Guardrail · flat</span><h4>Support contacts</h4><p>Recovery calls to AppleCare shouldn't rise as people learn the features exist.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 09 First 90 days ─────────────────────────────────── -->
+    <section data-depth="full" class="chapter" id="first90" aria-labelledby="h-first90">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">09</span> Roadmap</p>
+        <h2 class="ch-title reveal" id="h-first90">The first <em>90 days</em></h2>
+        <div class="prose reveal">
+          <p>The riskiest assumption is mine. This whole case study rests on the idea that few families set up these nets. I believe it, but I couldn't find a number. If adoption turns out to be high, the problem is somewhere else, so the first job is to measure it.</p>
+        </div>
+        <div class="phases">
+          <article class="phase reveal">
+            <div class="phase-when mono"><span>Weeks 0–3</span><span>Measure</span></div>
+            <h3>Find the adoption number</h3>
+            <p>Count, privately and in aggregate, active adult accounts with a recovery contact, a Legacy Contact and Stolen Device Protection, and how many account recoveries had a contact available. Walk the setup and Family Sharing flows on real devices to confirm what's asked today.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>Adoption is low enough to matter, and lockouts without a contact are common.</dd></div>
+              <div><dt>Test</dt><dd>Adoption by segment (families, adults over 65), and time to regain access with and without a contact.</dd></div>
+              <div><dt>Go if</dt><dd><strong>Fewer than half</strong> of adults in Family Sharing have a recovery contact, and contacts measurably cut time to regain access.</dd></div>
+            </dl>
+          </article>
+          <article class="phase reveal d1">
+            <div class="phase-when mono"><span>Weeks 3–8</span><span>Two moments</span></div>
+            <h3>Prompt after scares and family joins</h3>
+            <p>Test the two moments with the clearest reason: right after an account recovery finishes, and when an adult joins Family Sharing. Hold out a control group.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>People say yes at these moments, and both sides complete it.</dd></div>
+              <div><dt>Test</dt><dd>Prompt-to-setup rate, regret removals, and takeover attempts involving new contacts.</dd></div>
+              <div><dt>Go if</dt><dd><strong>Setup rate is clearly above the control</strong>, and takeovers and regret removals stay flat.</dd></div>
+            </dl>
+          </article>
+          <article class="phase reveal d2">
+            <div class="phase-when mono"><span>Weeks 8–13</span><span>Account Health</span></div>
+            <h3>The screen and the key holder</h3>
+            <p>Ship Account Health to a beta, with the yearly checkup and the key holder role, after a privacy and Personal Safety review.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>A visible count motivates without shaming, and the key holder role can't be used to control someone.</dd></div>
+              <div><dt>Test</dt><dd>North-star movement in the beta, qualitative interviews with key holders and the people they hold keys for.</dd></div>
+              <div><dt>Go if</dt><dd><strong>The north star rises</strong> while every guardrail holds.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 10 Pre-mortem ────────────────────────────────────── -->
+    <section data-depth="full" class="chapter" id="premortem" aria-labelledby="h-premortem">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">10</span> Pre-mortem</p>
+        <h2 class="ch-title reveal" id="h-premortem">It's 2028. Account Health failed. <em>Why?</em></h2>
+        <div class="premortem">
+          <article class="pm reveal"><span class="pm-n mono">Failure 01 · the big one</span><h3>Recovery contacts became the attack.</h3><p>Scammers called daughters pretending to be Mom, “locked out and panicking”, and asked for the six-digit code. More contacts meant more people to fool.</p><p class="fix"><b>What I'd do now</b>Build on Apple's existing advice to give codes only directly to the person.<a class="fn" href="#s3">3</a> Warn the contact, at the moment a code is requested, that scammers pose as family. Rate-limit requests, and treat a rise in takeovers as a hard stop.</p></article>
+          <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>Prompt fatigue.</h3><p>Every team wanted a moment, and Account Health became one more thing to dismiss.</p><p class="fix"><b>What I'd do now</b>Own a strict budget: one prompt per moment, never during the critical path of phone setup, and “not now” means a year.</p></article>
+          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>The nets went stale.</h3><p>Contacts changed phones, divorced, or died themselves. Accounts looked covered and weren't.</p><p class="fix"><b>What I'd do now</b>Count a contact only if their own account is active, and use the yearly checkup to confirm each one is still the right person.</p></article>
+          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>The key holder role was used for control.</h3><p>In a minority of families, a key holder pressured a relative to add them, then used the relationship as leverage.</p><p class="fix"><b>What I'd do now</b>Two consents, no data visibility, one-tap removal from Safety Check, and review by the team behind Apple's Personal Safety guidance before launch.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 11 Reflection ────────────────────────────────────── -->
+    <section class="chapter" id="ordinary" aria-labelledby="h-ordinary">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">11</span> Reflection</p>
+        <h2 class="ch-title reveal" id="h-ordinary">Built for the worst day. <em>Adopted on an ordinary one.</em></h2>
+        <div class="prose reveal">
+          <p class="lede">Safety features are judged on the worst day of someone's life, and set up on an ordinary Sunday, if at all.</p>
+          <p>Apple has done the hard engineering: the waits, the keys and the rules that keep strangers out. What's left is product work. Find the moments when a family is already together and already thinking about each other's phones, and ask then. <strong>The best safety net is the one someone was asked about at the right time.</strong></p>
+          <p data-depth="full">The thing I'd most want to be wrong about is the adoption gap. If Apple's numbers show most families already have a working way back in, the next case study is about the gift card: what a fair appeal path looks like when the account is closed, not lost.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <svg class="glyph" aria-hidden="true"><use href="#g-cross"/></svg>
+        <p>Ask on the ordinary day, <strong>so the worst day is only a bad one.</strong></p>
+      </div>
+    </section>
+
+    <section class="chapter depth-cta" data-depth="short" aria-label="The full analysis">
+      <div class="wrap">
+        <div class="depth-card reveal">
+          <div>
+            <span class="mono">You just read the 5-minute version</span>
+            <h2>There's a full analysis behind this</h2>
+            <ul><li>The case for Apple's waits</li><li>How Google and Facebook compare</li><li>Three options, weighed</li><li>Design decisions</li><li>What I won't build</li><li>The metric tree and guardrails</li><li>The first 90 days</li><li>A pre-mortem</li></ul>
+          </div>
+          <button class="btn btn-accent" type="button" data-depth-set="full" data-depth-goto="steelman">Read the full analysis · 12 min</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Sources ──────────────────────────────────────────── -->
+    <section class="chapter sources" id="sources" aria-labelledby="h-sources">
+      <div class="wrap">
+        <p class="ch-label"><span class="n">↳</span> Sources</p>
+        <h2 class="ch-title" id="h-sources" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Where the evidence comes from</h2>
+        <ol>
+          <li id="s1"><span>Apple Support, “What to expect during account recovery”, updated 5 Oct 2026: recovery “might take several days or longer”, a confirmation email arrives within 72 hours, and Apple Support can't shorten the wait. Read Dec 2026. <a href="https://support.apple.com/en-us/118574" rel="noopener" target="_blank">support.apple.com/118574</a></span></li>
+          <li id="s2"><span>Apple Support, “If you forgot your password and can't sign in to your Apple Account”, updated 5 Oct 2026: recovery factors (trusted number, recovery contact code and others), and account recovery when they're missing. Read Dec 2026. <a href="https://support.apple.com/en-us/102656" rel="noopener" target="_blank">support.apple.com/102656</a></span></li>
+          <li id="s3"><span>Apple Support, “Set up a recovery contact for your Apple Account”, updated 14 Sept 2026: up to five contacts, no access to your account, only a six-digit code; Family Sharing members added automatically; Apple doesn't know who your contacts are; recovery can take longer without one. Read Dec 2026. <a href="https://support.apple.com/en-us/102641" rel="noopener" target="_blank">support.apple.com/102641</a></span></li>
+          <li id="s4"><span>Apple Support, “How to add a Legacy Contact for your Apple Account”, updated 14 Sept 2026: path in Settings, the access key (shared in Messages or printed), requirements from iOS 15.2. Read Dec 2026. <a href="https://support.apple.com/en-us/102631" rel="noopener" target="_blank">support.apple.com/102631</a></span></li>
+          <li id="s5"><span>Apple Support, “Request access to an Apple Account as a Legacy Contact”, updated 10 Aug 2026: access key plus death certificate; photos, messages, notes, files and backups; excludes Keychain and purchased media; three years of access; Activation Lock removed. Read Dec 2026. <a href="https://support.apple.com/en-us/102678" rel="noopener" target="_blank">support.apple.com/102678</a></span></li>
+          <li id="s6"><span>Apple Support, “Request access to a deceased family member's Apple Account”, updated 10 Aug 2026: death certificate and, in the US, a court order naming the rightful inheritor; some data is end-to-end encrypted; passcode locks can't be removed without erasing. Read Dec 2026. <a href="https://support.apple.com/en-us/102431" rel="noopener" target="_blank">support.apple.com/102431</a></span></li>
+          <li id="s7"><span>Apple Support, “Set up a recovery key for your Apple Account”, updated 14 Sept 2026: a 28-character key that turns off standard account recovery; without it you can be locked out permanently. Read Dec 2026. <a href="https://support.apple.com/en-us/109345" rel="noopener" target="_blank">support.apple.com/109345</a></span></li>
+          <li id="s8"><span>Apple Support, “About Stolen Device Protection for iPhone”, updated 1 Dec 2026: Face ID and a one-hour delay away from familiar locations; must be on before a theft; “might be turned on by default”. Read Dec 2026. <a href="https://support.apple.com/en-us/120340" rel="noopener" target="_blank">support.apple.com/120340</a></span></li>
+          <li id="s9"><span>Apple Support, “How to find your lost iPhone or iPad”: mark a device as lost from iCloud.com/find or from a Family Sharing member's device. Read Dec 2026. <a href="https://support.apple.com/en-us/101593" rel="noopener" target="_blank">support.apple.com/101593</a></span></li>
+          <li id="s10"><span>Glenn Fleishman, “The afterlife of Apple Accounts (and others)”, Six Colors, 23 Jun 2025: a family without a Legacy Contact needed a court order, with a lawyer ready at $750; they got the online content but not device passcodes. <a href="https://sixcolors.com/post/2025/06/the-afterlife-of-apple-accounts-and-others/" rel="noopener" target="_blank">sixcolors.com</a></span></li>
+          <li id="s11"><span>TidBITS, “Compromised Apple Gift Card Leads to Apple Account Lockout”, 17 Dec 2025, and the follow-up “Compromised Apple Gift Card Saga Ends Well, but Risks Remain”, 18 Dec 2025: a long-time customer locked out after redeeming a $500 card; restored about five days later. One reported case. <a href="https://tidbits.com/2025/12/17/compromised-apple-gift-card-leads-to-apple-account-lockout/" rel="noopener" target="_blank">17 Dec</a> · <a href="https://tidbits.com/2025/12/18/compromised-apple-gift-card-saga-ends-well-but-risks-remain/" rel="noopener" target="_blank">18 Dec</a></span></li>
+          <li id="s12"><span>MacRumors, “Apple Responds to Report About Thieves Permanently Locking Out iPhone Users”, 19 Apr 2023, summarizing The Wall Street Journal's reporting on thieves who used stolen passcodes to change passwords and set recovery keys. <a href="https://www.macrumors.com/2023/04/19/apple-responds-to-iphone-theft-recovery-key-report/" rel="noopener" target="_blank">macrumors.com</a></span></li>
+          <li id="s13"><span>Which?, “Most people have no plan for digital death”, 11 Sept 2024: 14,631 Which? members surveyed in April 2024; 76% had no plan for their digital assets, 18% had left access directions, 3% covered them in a will. A survey of members, not a national sample. <a href="https://www.which.co.uk/news/article/most-people-have-no-plan-for-digital-death-which-finds-aCp2c3o0NHXT" rel="noopener" target="_blank">which.co.uk</a></span></li>
+          <li id="s14"><span>Apple Newsroom, “Apple reports first quarter results”, 29 Jan 2026: an installed base of more than 2.5 billion active devices. <a href="https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/" rel="noopener" target="_blank">apple.com/newsroom</a></span></li>
+          <li id="s15"><span>Pew Research Center, Mobile Fact Sheet, survey of US adults conducted 30 Jan–18 Jun 2026: 79% of adults 65 and older own a smartphone. <a href="https://www.pewresearch.org/internet/fact-sheet/mobile/" rel="noopener" target="_blank">pewresearch.org</a></span></li>
+          <li id="s16"><span>US Census Bureau, “Older Adults Outnumber Children in 11 States and Nearly Half of U.S. Counties”, 26 Jun 2025: 61.2 million people aged 65 and older in 2024. <a href="https://www.census.gov/newsroom/press-releases/2025/older-adults-outnumber-children.html" rel="noopener" target="_blank">census.gov</a></span></li>
+          <li id="s17"><span>Google Account Help, “About Inactive Account Manager”: up to 10 trusted contacts; without a plan, Google may delete accounts inactive for at least two years. Read Dec 2026. <a href="https://support.google.com/accounts/answer/3036546" rel="noopener" target="_blank">support.google.com</a></span></li>
+          <li id="s18"><span>Meta Newsroom, “Adding a Legacy Contact”, 12 Feb 2015: a legacy contact can manage a memorialized profile but can't log in or see private messages. <a href="https://about.fb.com/news/2015/02/adding-a-legacy-contact/" rel="noopener" target="_blank">about.fb.com</a></span></li>
+          <li id="s19"><span>Vice, “Why tens of thousands of perfectly good donated iPhones are shredded every year”, April 2019, on CoPIRG Foundation's report “Locked Out”: one Colorado recycler scrapped more than 66,000 reusable iPhones because of activation locks. Old data. <a href="https://www.vice.com/en/article/why-tens-of-thousands-of-perfectly-good-donated-iphones-are-shredded-every-year/" rel="noopener" target="_blank">vice.com</a> · <a href="https://pirg.org/colorado/resources/locked-out/" rel="noopener" target="_blank">CoPIRG</a></span></li>
+          <li id="s20"><span>Apple, iPhone User Guide, “Turn on and set up iPhone” and “Set up Family Sharing”, read Dec 2026: neither setup flow, as documented, mentions recovery contacts or Legacy Contacts. Not tested on a device. <a href="https://support.apple.com/guide/iphone/turn-on-and-set-up-iphone-iph3277cc3e8/ios" rel="noopener" target="_blank">Setup</a> · <a href="https://support.apple.com/guide/iphone/set-up-family-sharing-iph223f61318/ios" rel="noopener" target="_blank">Family Sharing</a></span></li>
+          <li id="s21"><span>Apple, Personal Safety User Guide: tools and strategies for protecting accounts, devices and personal information, including Safety Check to “quickly change what you're sharing”. Read Dec 2026. <a href="https://support.apple.com/guide/personal-safety/welcome/web" rel="noopener" target="_blank">support.apple.com</a></span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <a class="next" href="../doordash-tipping/" style="--n: #ff3008">
+      <div>
+        <span class="mono">Back to the start · Case study 01 · ○ Gig economy</span>
+        <p class="next-title">The Tip Line</p>
+        <p class="next-dek">Where a tip prompt sits in checkout is a pay decision worth hundreds of millions of dollars.</p>
+      </div>
+      <span class="next-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+    </a>
+    <div class="fineprint">
+      <p>An independent portfolio concept by Tejas Venkatesh, first written May 2026 and updated December 2026. It isn't affiliated with or endorsed by Apple, and it uses no internal data. Mom, her family and every screen are illustrative, and the mock-ups are not Apple's interface. The disaster timelines use Apple's published rules and reported cases; where no timeline is published, none is invented.</p>
+      <p><a href="../../#case-studies">All case studies</a> · <a href="../../">Portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/playbook.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>

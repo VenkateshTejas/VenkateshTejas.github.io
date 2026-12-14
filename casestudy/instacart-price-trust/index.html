@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Price, Shown Once — Case study 03 · Tejas Venkatesh</title>
+  <meta name="description" content="Why an Instacart price is hard to trust even after the price tests ended, and a product strategy for showing one delivered price, once, before the cart is built. Starts with a shopping experiment using real prices.">
+  <meta name="theme-color" content="#070914">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="One Price, Shown Once — an independent product strategy case study">
+  <meta property="og:description" content="Instacart fixed the price lottery. It hasn't fixed the receipt. Show the delivered total, and its gap to the shelf, before the first item goes in the cart.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Cpath d='M32 17L47 44H17Z' fill='none' stroke='%2343b02a' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
+  <link rel="stylesheet" href="../assets/playbook.css">
+  <style>
+    /* This playbook's accent: Instacart green, in place of the △ teal */
+    body { --tri: #43b02a; --hi: #ff7a59; --paper: #f4f1e8; --paper-ink: #1b1d24; }
+
+    /* A longer title than most: keep it on two lines */
+    .title { font-size: clamp(2.6rem, 6.2vw, 5.6rem); }
+    @media (max-width: 1080px) { .title { font-size: clamp(2.6rem, 9vw, 5.6rem); } }
+
+    /* ── Hero: the egg price tag ─────────────────────────────── */
+    .ptag { position: relative; width: min(380px, 100%); margin: 0 auto; padding: 22px 22px 20px; border-radius: 20px; background: linear-gradient(170deg, var(--surface-2), var(--surface)); box-shadow: inset 0 0 0 1px var(--line-strong), 0 40px 90px -40px rgba(0, 0, 0, 0.8), 0 0 120px -50px var(--c-soft); }
+    .ptag::before { content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--tri); }
+    .ptag-top { display: flex; justify-content: space-between; gap: 10px; color: var(--dim); font-size: 0.58rem; }
+    .ptag-name { margin: 16px 0 0; font-family: var(--f-display); font-weight: 820; font-size: 1.45rem; line-height: 1; text-transform: uppercase; }
+    .ptag-name span { display: block; margin-top: 6px; color: var(--muted); font-family: var(--f-body); font-size: 0.85rem; font-weight: 500; text-transform: none; }
+    .ptag-price { display: flex; align-items: flex-start; margin: 18px 0 0; font-family: var(--f-display); font-weight: 900; font-stretch: 110%; line-height: 0.8; color: var(--text); font-variant-numeric: tabular-nums; }
+    .ptag-price .cur { margin-top: 0.3em; font-size: 2rem; color: var(--muted); }
+    .ptag-price b { font-size: clamp(5rem, 12vw, 7.4rem); font-weight: 900; }
+    .ptag-price sup { margin-top: 0.12em; font-size: 2.6rem; }
+    .ptag-price.flip b, .ptag-price.flip sup { animation: flip 0.45s var(--ease-out); }
+    @keyframes flip { 0% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: none; } }
+    .ptag-who { margin: 14px 0 0; color: var(--muted); font-size: 0.86rem; min-height: 1.4em; }
+    .ptag-who b { color: var(--tri); font-weight: 700; }
+    .ptag-all { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .ptag-all li { padding: 7px 0; border-radius: 9px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.68rem; text-align: center; transition: background-color 0.3s, color 0.3s, box-shadow 0.3s; }
+    .ptag-all li.is-on { background: color-mix(in oklab, var(--tri) 18%, transparent); box-shadow: inset 0 0 0 1.5px var(--tri); color: var(--text); }
+
+    /* ── Fig 00: Shop with a stranger ────────────────────────── */
+    .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2.4vw, 28px); max-width: 760px; margin: 0 auto; }
+    .mph { min-width: 0; padding: 8px; border-radius: 30px; background: linear-gradient(155deg, #222a42, #0b0f1c 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 80px -40px rgba(0, 0, 0, 0.85); }
+    .mph-screen { display: flex; flex-direction: column; min-height: 470px; overflow: hidden; border-radius: 23px; background: #0a0d18; }
+    .mph-head { display: flex; align-items: center; gap: 9px; padding: 16px 14px 12px; border-bottom: 1px solid var(--line); }
+    .mph-av { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; font-size: 0.72rem; font-weight: 800; }
+    .mph.is-you .mph-av { background: var(--tri); color: var(--ink); font-size: 0.56rem; letter-spacing: 0.02em; }
+    .mph.is-them .mph-av { background: rgba(237, 240, 248, 0.14); color: var(--text); }
+    .mph-head b { display: block; font-size: 0.82rem; line-height: 1.2; }
+    .mph-head > div > span { display: block; color: var(--dim); font-size: 0.66rem; line-height: 1.3; }
+    .mph-store { padding: 8px 14px; color: var(--muted); font-size: 0.64rem; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid var(--line); }
+    .mph-list { flex: 1; margin: 0; padding: 6px 8px; list-style: none; display: grid; align-content: start; gap: 4px; }
+    .mph-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; width: 100%; min-height: 46px; padding: 7px 8px; border: 0; border-radius: 11px; background: transparent; color: var(--text); text-align: left; font: inherit; }
+    button.mph-row { cursor: pointer; transition: background-color 0.2s; }
+    button.mph-row:hover { background: rgba(255, 255, 255, 0.05); }
+    button.mph-row:focus-visible { outline: 2px solid var(--tri); outline-offset: 0; }
+    .mph-row[aria-pressed="true"] { background: color-mix(in oklab, var(--tri) 10%, transparent); }
+    .mph-nm { min-width: 0; font-size: 0.76rem; font-weight: 600; line-height: 1.25; }
+    .mph-nm small { display: block; color: var(--dim); font-size: 0.62rem; font-weight: 500; }
+    .mph-pr { display: grid; justify-items: end; gap: 1px; font-variant-numeric: tabular-nums; font-size: 0.8rem; font-weight: 700; }
+    .mph-pr s { color: var(--dim); font-size: 0.6rem; font-weight: 500; }
+    .mph-add { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: var(--text); font-size: 0.9rem; line-height: 1; vertical-align: middle; transition: background-color 0.2s, transform 0.2s var(--ease-out); }
+    .mph-row[aria-pressed="true"] .mph-add { background: var(--tri); color: var(--ink); transform: rotate(45deg); }
+    .mph-pr-wrap { display: flex; align-items: center; }
+    .mph-row.is-new { animation: slidein 0.45s var(--ease-out); }
+    @keyframes slidein { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+    .mph-hid { color: var(--dim); letter-spacing: 0.1em; }
+    .mph-row.is-up .mph-pr > span:first-child { color: #ff9aa6; }
+    .mph-row.is-down .mph-pr > span:first-child { color: var(--tri); }
+    .diff { justify-self: end; padding: 1px 6px; border-radius: 6px; font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.56rem; font-weight: 600; letter-spacing: 0.02em; }
+    .diff.up { background: rgba(255, 84, 104, 0.16); color: #ff9aa6; }
+    .diff.down { background: color-mix(in oklab, var(--tri) 20%, transparent); color: var(--tri); }
+    .diff.same { background: rgba(255, 255, 255, 0.07); color: var(--muted); }
+    .mph-empty { padding: 30px 12px; color: var(--dim); font-size: 0.74rem; line-height: 1.5; text-align: center; }
+    .mph-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 12px 14px 16px; border-top: 1px dashed var(--line-strong); }
+    .mph-foot span { color: var(--muted); font-size: 0.68rem; }
+    .mph-foot b { font-family: var(--f-display); font-weight: 850; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+    .mph.is-you .mph-foot b { color: var(--tri); }
+    .typing { display: inline-flex; gap: 3px; margin-left: 4px; }
+    .typing i { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+    .motion-ok .typing i { animation: blink 1s infinite; }
+    .motion-ok .typing i:nth-child(2) { animation-delay: 0.15s; }
+    .motion-ok .typing i:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+    .duo-ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px auto 0; }
+    .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+    .verdict-box { max-width: 760px; margin: 20px auto 0; padding: 16px 18px; border-radius: 14px; background: color-mix(in oklab, var(--tri) 8%, var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); color: var(--body); font-size: 0.98rem; line-height: 1.6; }
+    .verdict-box strong { color: var(--text); }
+    .verdict-box .big { display: block; margin-bottom: 4px; color: var(--text); font-family: var(--f-display); font-weight: 820; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.1; text-transform: uppercase; }
+    .spread { max-width: 760px; margin: 18px auto 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+    .spread-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; color: var(--dim); }
+    .spread-h i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }
+    .sp { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 14px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+    .sp-nm { color: var(--body); font-size: 0.8rem; line-height: 1.3; }
+    .sp-track { position: relative; height: 34px; }
+    .sp-track::before { content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 2px; background: rgba(255, 255, 255, 0.1); border-radius: 2px; }
+    .sp-dot { position: absolute; top: 12px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: rgba(237, 240, 248, 0.28); }
+    .sp-dot.you { background: var(--tri); box-shadow: 0 0 0 3px color-mix(in oklab, var(--tri) 30%, transparent); z-index: 2; }
+    .sp-dot.them { background: transparent; box-shadow: inset 0 0 0 2px var(--text); width: 16px; height: 16px; top: 9px; margin-left: -8px; z-index: 3; }
+    .sp-lo, .sp-hi { position: absolute; top: 22px; color: var(--dim); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.56rem; }
+    .sp-lo { left: 0; } .sp-hi { right: 0; }
+    .sp-one { right: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ── Fig 02: Peel the receipt ────────────────────────────── */
+    .guess { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: end; margin-bottom: 22px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); }
+    .guess p { margin: 0; color: var(--body); font-size: 0.95rem; line-height: 1.5; grid-column: 1 / -1; }
+    .guess p strong { color: var(--text); }
+    .guess-v { font-family: var(--f-display); font-weight: 850; font-size: 1.6rem; color: var(--text); font-variant-numeric: tabular-nums; min-width: 4.2ch; text-align: right; }
+    .guess.is-locked .range { opacity: 0.5; pointer-events: none; }
+    .peel { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(20px, 3.4vw, 40px); align-items: start; }
+    .rc-wrap { position: relative; justify-self: center; width: min(360px, 100%); padding-bottom: 14px; }
+    .rcpt { position: relative; padding: 22px 20px 18px; background: var(--paper); color: var(--paper-ink); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.74rem; line-height: 1.5; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+    .rcpt::before, .rcpt::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background-size: 14px 10px; background-repeat: repeat-x; }
+    .rcpt::before { top: -10px; background-image: linear-gradient(135deg, transparent 50%, var(--paper) 50%), linear-gradient(225deg, transparent 50%, var(--paper) 50%); background-position: 0 0, 0 0; }
+    .rcpt::after { bottom: -10px; background-image: linear-gradient(135deg, transparent 50%, var(--paper) 50%), linear-gradient(225deg, transparent 50%, var(--paper) 50%); transform: rotate(180deg); }
+    .rcpt-h { text-align: center; padding-bottom: 10px; border-bottom: 1px dashed rgba(27, 29, 36, 0.35); }
+    .rcpt-h b { display: block; font-size: 0.86rem; letter-spacing: 0.08em; }
+    .rcpt-h span { color: rgba(27, 29, 36, 0.6); font-size: 0.62rem; }
+    .rcpt-ad { margin: 12px 0 4px; padding: 10px 12px; border-radius: 6px; background: #1b1d24; color: var(--paper); }
+    .rcpt-ad .row { display: flex; justify-content: space-between; gap: 10px; }
+    .rcpt-ad .free { color: #7fe06a; font-weight: 600; }
+    .rcpt-ad small { display: block; margin-top: 4px; color: rgba(244, 241, 232, 0.6); font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .rcpt-ad.is-busted .free { text-decoration: line-through; text-decoration-color: var(--hi); text-decoration-thickness: 2px; color: rgba(244, 241, 232, 0.55); }
+    .rcpt-lines { margin: 10px 0 0; padding: 0; list-style: none; }
+    .rl { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 6px; padding: 6px 0; border-bottom: 1px dotted rgba(27, 29, 36, 0.22); }
+    .rl.is-in { animation: print 0.55s var(--ease-out); }
+    @keyframes print { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-6px); } to { opacity: 1; clip-path: inset(0); transform: none; } }
+    .rl i { font-style: normal; color: rgba(27, 29, 36, 0.45); }
+    .rl em { display: block; font-style: normal; color: rgba(27, 29, 36, 0.55); font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .rl b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+    .rl.is-struck b, .rl.is-struck span { text-decoration: line-through; text-decoration-color: rgba(27, 29, 36, 0.6); color: rgba(27, 29, 36, 0.5); }
+    .rl.is-credit b { color: #b2462a; }
+    .rl.is-sel { background: rgba(67, 176, 42, 0.16); box-shadow: -6px 0 0 rgba(67, 176, 42, 0.16), 6px 0 0 rgba(67, 176, 42, 0.16); }
+    .rcpt-tot { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 2px solid #1b1d24; font-size: 0.86rem; font-weight: 600; }
+    .rcpt-tot b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+    .rcpt-credit { display: flex; justify-content: space-between; margin-top: 4px; color: #b2462a; font-size: 0.66rem; }
+    .tab { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; width: 100%; margin-top: 18px; padding: 12px 14px; border: 0; border-radius: 12px; background: var(--tri); color: var(--ink); font: inherit; font-weight: 700; font-size: 0.9rem; text-align: left; cursor: grab; touch-action: none; user-select: none; transition: transform 0.2s var(--ease-out), background-color 0.2s; }
+    .tab:hover { background: color-mix(in oklab, var(--tri) 85%, #fff); }
+    .tab:active { cursor: grabbing; }
+    .tab:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+    .tab small { display: block; font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.58rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.75; }
+    .tab .grip { display: grid; gap: 3px; }
+    .tab .grip i { display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor; opacity: 0.6; }
+    .tab .n { font-family: var(--f-mono); font-size: 0.66rem; opacity: 0.8; }
+    .tab[disabled] { background: rgba(255, 255, 255, 0.08); color: var(--muted); cursor: default; }
+    .layer { padding: 20px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); min-height: 260px; }
+    .layer .mono { color: var(--tri); }
+    .layer h4 { margin: 8px 0 10px; font-family: var(--f-display); font-weight: 820; font-size: 1.35rem; line-height: 1.05; text-transform: uppercase; }
+    .layer p { margin: 0 0 10px; color: var(--body); font-size: 0.93rem; line-height: 1.6; }
+    .layer p strong { color: var(--text); }
+    .layer dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; margin: 14px 0 0; padding-top: 14px; border-top: 1px dashed var(--line-strong); }
+    .layer dt { color: var(--dim); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 3px; }
+    .layer dd { margin: 0; color: var(--body); font-size: 0.88rem; line-height: 1.5; }
+    .layer-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .layer-chips button { padding: 5px 10px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .layer-chips button[aria-pressed="true"] { background: var(--text); color: var(--bg); box-shadow: none; }
+    .layer-chips button[disabled] { opacity: 0.35; cursor: default; }
+    .split { margin-top: 18px; }
+    .split-bar { display: flex; height: 16px; overflow: hidden; border-radius: 8px; background: rgba(255, 255, 255, 0.06); }
+    .split-bar i { display: block; height: 100%; transition: width 0.6s var(--ease-out); }
+    .split-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; color: var(--muted); font-size: 0.78rem; }
+    .split-key span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--k); vertical-align: -1px; }
+    .peel-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+    .peel-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+    /* ── Fig 03: the test that always wins ───────────────────── */
+    .ab-ctl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 28px; margin-bottom: 18px; }
+    .ab-layers { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+    .ab-layers .switch { font-size: 0.82rem; }
+    .ab-chart { min-height: 300px; }
+    .ab-chart .lbl { fill: var(--dim); font-size: 9.5px; text-transform: uppercase; }
+    .ab-chart .tick { fill: var(--dim); font-size: 10px; }
+    .ab-chart .note { font-size: 10.5px; }
+    .ab-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; color: var(--muted); font-size: 0.82rem; }
+    .ab-legend i { display: inline-block; width: 18px; height: 3px; margin-right: 8px; border-radius: 2px; vertical-align: 3px; }
+
+    /* ── Fig 04: the Price Receipt prototype ─────────────────── */
+    .pr-ctl { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 24px; margin-bottom: 20px; }
+    .pr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 3vw, 40px); max-width: 780px; margin: 0 auto; }
+    .pr-col { min-width: 0; }
+    .pr-col > .mono { display: block; margin-bottom: 10px; color: var(--dim); text-align: center; }
+    .pr-col.is-new > .mono { color: var(--tri); }
+    .pr-phone .mph-screen { position: relative; min-height: 540px; }
+    .pr-body { flex: 1; display: grid; align-content: start; gap: 10px; padding: 12px; }
+    .pr-banner { padding: 10px 12px; border-radius: 12px; background: #1d3a17; color: #c9f5bb; font-size: 0.74rem; font-weight: 700; line-height: 1.35; }
+    .pr-banner small { display: block; color: rgba(201, 245, 187, 0.65); font-weight: 500; font-size: 0.6rem; }
+    .pr-total { padding: 12px; border-radius: 12px; background: color-mix(in oklab, var(--tri) 12%, #0d1222); box-shadow: inset 0 0 0 1.5px var(--tri); }
+    .pr-total .mono { color: var(--tri); font-size: 0.52rem; }
+    .pr-total b { display: block; margin-top: 2px; font-family: var(--f-display); font-weight: 860; font-size: 1.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+    .pr-total span { display: block; margin-top: 4px; color: var(--body); font-size: 0.68rem; line-height: 1.35; }
+    .pr-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 8px; font-size: 0.64rem; font-weight: 700; }
+    .pr-badge.is-par { background: color-mix(in oklab, var(--tri) 22%, transparent); color: #a9ec96; }
+    .pr-badge.is-up { background: rgba(242, 181, 68, 0.16); color: var(--gold); }
+    .pr-badge.is-vague { background: rgba(255, 255, 255, 0.06); color: var(--muted); }
+    .pr-lines { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+    .pr-lines li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 2px; border-bottom: 1px solid var(--line); color: var(--body); font-size: 0.7rem; }
+    .pr-lines li b { color: var(--text); font-variant-numeric: tabular-nums; }
+    .pr-lines li.is-late { color: var(--dim); }
+    .pr-lines li.is-late b { color: var(--dim); font-weight: 500; }
+    .pr-small { color: var(--dim); font-size: 0.62rem; line-height: 1.4; }
+    .pr-why { width: 100%; padding: 9px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.07); color: var(--text); font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .pr-why:hover { background: rgba(255, 255, 255, 0.12); }
+    .pr-refund { display: grid; gap: 6px; }
+    .pr-refund .lab { color: var(--muted); font-size: 0.64rem; }
+    .pr-refund .opts { display: flex; gap: 6px; }
+    .pr-refund button { flex: 1; padding: 7px 6px; border: 0; border-radius: 9px; background: rgba(255, 255, 255, 0.06); color: var(--muted); font-size: 0.64rem; font-weight: 700; cursor: pointer; }
+    .pr-refund button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+    .pr-refund .static { padding: 7px 9px; border-radius: 9px; background: rgba(255, 255, 255, 0.06); color: var(--body); font-size: 0.64rem; }
+    .pr-cta { padding: 11px; border-radius: 12px; background: var(--tri); color: var(--ink); font-size: 0.78rem; font-weight: 800; text-align: center; }
+    .pr-col:not(.is-new) .pr-cta { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; padding: 16px 14px 18px; border-radius: 20px 20px 0 0; background: #141a2c; box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 var(--line-strong); transform: translateY(105%); transition: transform 0.4s var(--ease-out); visibility: hidden; }
+    .sheet.is-open { transform: none; visibility: visible; }
+    .sheet::before { content: ""; display: block; width: 36px; height: 4px; margin: -6px auto 12px; border-radius: 4px; background: rgba(255, 255, 255, 0.2); }
+    .sheet h5 { margin: 0 0 8px; font-size: 0.86rem; }
+    .sheet .pr-lines li { font-size: 0.68rem; }
+    .sheet .who { display: block; color: var(--dim); font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .sheet .stamp { margin-top: 10px; padding: 8px 10px; border-radius: 9px; background: color-mix(in oklab, var(--tri) 12%, transparent); color: #c9f5bb; font-size: 0.62rem; line-height: 1.4; }
+    .sheet-x { position: absolute; right: 10px; top: 10px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: var(--text); cursor: pointer; }
+    .pr-same { max-width: 780px; margin: 18px auto 0; text-align: center; color: var(--muted); font-size: 0.92rem; }
+    .pr-same strong { color: var(--text); }
+
+    /* ── What Instacart already does ─────────────────────────── */
+    .exists { margin: clamp(26px, 4vw, 40px) 0; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+    .ex-head, .ex-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); padding: 14px clamp(16px, 2.4vw, 24px); }
+    .ex-head { color: var(--dim); background: rgba(255, 255, 255, 0.025); }
+    .ex-head span:last-child { color: var(--tri); }
+    .ex-row { border-top: 1px solid var(--line); }
+    .ex-row p { margin: 0; color: var(--body); font-size: 0.92rem; line-height: 1.55; }
+    .ex-row p strong { color: var(--text); }
+    .ex-row p:last-child { color: var(--muted); }
+
+    .std { margin: clamp(24px, 3.4vw, 36px) 0 0; padding: clamp(18px, 3vw, 26px); border-radius: var(--radius); background: linear-gradient(180deg, color-mix(in oklab, var(--tri) 9%, var(--surface)), var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); }
+    .std .mono { color: var(--tri); }
+    .std ol { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+    .std li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; color: var(--body); font-size: 0.95rem; line-height: 1.55; }
+    .std li::before { content: counter(s, decimal-leading-zero); color: var(--tri); font-family: var(--f-mono); font-size: 0.72rem; padding-top: 3px; }
+    .std li strong { color: var(--text); }
+
+    @media (max-width: 1080px) {
+      .peel { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .ex-head { display: none; }
+      .ex-row { grid-template-columns: 1fr; gap: 6px; }
+      .ex-row p:last-child::before { content: "Where it stops: "; color: var(--tri); font-weight: 600; }
+      .ab-ctl { grid-template-columns: 1fr; }
+      .peel-out { grid-template-columns: 1fr; }
+      .pr-grid { grid-template-columns: 1fr; max-width: 360px; }
+      .sp { grid-template-columns: 1fr; gap: 2px; }
+      .guess { grid-template-columns: 1fr; }
+      .guess-v { text-align: left; }
+    }
+    @media (max-width: 560px) {
+      .duo { gap: 8px; }
+      .mph { padding: 5px; border-radius: 22px; }
+      .mph-screen { border-radius: 18px; min-height: 430px; }
+      .mph-head { padding: 12px 9px 9px; gap: 7px; }
+      .mph-av { width: 24px; height: 24px; font-size: 0.6rem; }
+      .mph-head b { font-size: 0.7rem; }
+      .mph-head > div > span, .mph-store { font-size: 0.56rem; }
+      .mph-store { padding: 6px 9px; }
+      .mph-list { padding: 4px; }
+      .mph-row { padding: 6px 5px; gap: 4px; min-height: 44px; }
+      .mph-nm { font-size: 0.64rem; }
+      .mph-nm small { display: none; }
+      .mph-pr { font-size: 0.68rem; }
+      .mph-add { width: 18px; height: 18px; margin-left: 4px; font-size: 0.75rem; }
+      .mph-foot { padding: 10px 9px 12px; }
+      .mph-foot b { font-size: 1.05rem; }
+      .mph-foot span { font-size: 0.58rem; }
+      .ptag-all li { font-size: 0.58rem; }
+    }
+  </style>
+</head>
+<body data-accent="tri" data-read-short="5" data-read-full="13">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="g-cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="g-triangle" viewBox="0 0 24 24"><path d="M12 5.2l7.4 12.6H4.6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="g-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="g-square" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9L12 15L5 9"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path fill="currentColor" d="M18.26 3.51a.75.75 0 01.46.69v4.24a.75.75 0 01-.75.75h-4.24a.75.75 0 01-.53-1.28l1.6-1.6a7.25 7.25 0 102.33 11.82 7.2 7.2 0 002.07-6.03.75.75 0 011.49-.19 8.7 8.7 0 01-2.5 7.27A8.75 8.75 0 115.81 6.81a8.74 8.74 0 0110.12-1.63l1.51-1.51a.75.75 0 01.82-.16z"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../" aria-label="Tejas Venkatesh, portfolio home">
+        <span class="brand-mark" aria-hidden="true">TV</span>
+        <span class="brand-name">Tejas Venkatesh</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-sub mono">Case study 03</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Case studies">
+        <a class="tb-link is-quiet" href="../../#case-studies">All case studies</a>
+        <a class="tb-link" href="../ai-agent-approvals/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Chapters">
+    <ol>
+      <li><a href="#stranger">00 <span class="t">Shop with a stranger</span></a></li>
+      <li><a href="#eggs">01 <span class="t">Five prices for eggs</span></a></li>
+      <li><a href="#already">02 <span class="t">What Instacart already does</span></a></li>
+      <li><a href="#receipt">03 <span class="t">Peel the receipt</span></a></li>
+      <li><a href="#test">04 <span class="t">Every layer wins its test</span></a></li>
+      <li><a href="#merger">05 <span class="t">Why now</span></a></li>
+      <li><a href="#plays">06 <span class="t">Three ways to play</span></a></li>
+      <li><a href="#product">07 <span class="t">The Price Receipt</span></a></li>
+      <li><a href="#wont">08 <span class="t">Won't build</span></a></li>
+      <li><a href="#measure">09 <span class="t">How we'd know</span></a></li>
+      <li><a href="#first90">10 <span class="t">First 90 days</span></a></li>
+      <li><a href="#premortem">11 <span class="t">Pre-mortem</span></a></li>
+      <li><a href="#reflect">12 <span class="t">The test window</span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+    <!-- ── Hero ─────────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="kicker">
+          <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>
+          <b>Case study 03</b><span class="dot"></span>Grocery delivery &amp; pricing<span class="dot"></span>Product strategy
+        </p>
+        <h1 class="title" id="title"><span class="ln">One Price,</span><span class="ln">Shown Once</span></h1>
+        <p class="dek">In September 2025, Instacart shoppers adding the same dozen eggs from the same Safeway at the same moment were shown five different prices. Instacart ended the tests two weeks after the findings were published. The deeper problem is still there: an Instacart price arrives in layers, and no single screen says what the convenience costs. <strong>Show one price, once: the delivered total and its gap to the shelf, from the first item in the cart.</strong></p>
+        <dl class="meta">
+          <div><dt>Type</dt><dd>Independent product strategy case study. Not affiliated with or endorsed by Instacart or DoorDash</dd></div>
+          <div><dt>What it shows</dt><dd>Pricing &amp; trust design · Experiment design · Regulatory strategy · Metrics</dd></div>
+          <div><dt>Built from</dt><dd>A 437-shopper price study, an FTC settlement, Instacart's own pricing commitments and merger filings</dd></div>
+          <div><dt>Format</dt><dd><span data-depth="short">5-min read · a shopping experiment · 3 interactive figures</span><span data-depth="full">13-min read · a shopping experiment · 3 interactive figures</span></dd></div>
+        </dl>
+        <a class="scroll-cue mono" href="#stranger">Go shopping first <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+      </div>
+
+      <figure class="hero-art">
+        <div class="ptag" id="ptag">
+          <div class="ptag-top mono"><span>Safeway · Washington, D.C.</span><span>Instacart · Sep 2025</span></div>
+          <p class="ptag-name">Lucerne eggs<span>One dozen, same store, same moment</span></p>
+          <p class="ptag-price" id="ptag-price" aria-hidden="true"><span class="cur">$</span><b id="ptag-d">4</b><sup id="ptag-c">79</sup></p>
+          <p class="ptag-who" id="ptag-who" aria-hidden="true">Shopper 5 saw <b>$4.79</b></p>
+          <ol class="ptag-all" id="ptag-all" aria-label="The five prices shown for the same eggs: $3.99, $4.28, $4.59, $4.69 and $4.79">
+            <li>$3.99</li><li>$4.28</li><li>$4.59</li><li>$4.69</li><li class="is-on">$4.79</li>
+          </ol>
+        </div>
+        <figcaption class="mono">Five shoppers. One carton. Five prices.<a class="fn" href="#s1">1</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- ── 00 Shop with a stranger ──────────────────────────── -->
+    <section class="chapter" id="stranger" aria-labelledby="h-stranger">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">00</span> The experiment</p>
+        <h2 class="ch-title reveal" id="h-stranger">Shop with <em>a stranger</em></h2>
+        <div class="prose reveal">
+          <p class="lede">Before the argument, go shopping. You and a stranger open Instacart at the same Safeway, at the same minute, and add the same groceries.</p>
+        </div>
+
+        <figure class="fig reveal" id="duo-fig" aria-labelledby="duo-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 00 · Playable</p>
+              <h3 class="fig-title" id="duo-title">Same store, same minute, same cart</h3>
+            </div>
+            <span class="tag is-data">Real reported prices</span>
+          </div>
+          <div class="fig-body">
+            <div class="duo">
+              <div class="mph is-you">
+                <div class="mph-screen">
+                  <div class="mph-head"><span class="mph-av" aria-hidden="true">You</span><div><b>Your phone</b><span id="duo-you-sub">Tap items to add them</span></div></div>
+                  <div class="mph-store mono">Safeway · pickup · 6:02 PM</div>
+                  <ul class="mph-list" id="duo-you" aria-label="Shelf. Tap an item to add it to your cart."></ul>
+                  <div class="mph-foot"><span>Your cart</span><b id="duo-you-tot">$0.00</b></div>
+                </div>
+              </div>
+              <div class="mph is-them">
+                <div class="mph-screen">
+                  <div class="mph-head"><span class="mph-av" aria-hidden="true">?</span><div><b>A stranger</b><span id="duo-them-sub">Same store, same minute</span></div></div>
+                  <div class="mph-store mono">Safeway · pickup · 6:02 PM</div>
+                  <ul class="mph-list" id="duo-them" aria-label="The stranger's cart" aria-live="polite"></ul>
+                  <div class="mph-foot"><span>Their cart</span><b id="duo-them-tot">$ ?</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="duo-ctl">
+              <button class="btn btn-ghost btn-sm" type="button" id="duo-all"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Add all seven</button>
+              <button class="btn btn-accent" type="button" id="duo-go" disabled><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><span id="duo-go-l">Add 3 items to check out</span></button>
+              <button class="btn btn-ghost btn-sm" type="button" id="duo-again" hidden><svg class="prompt prompt-tri" aria-hidden="true"><use href="#i-restart"/></svg>Meet another stranger</button>
+            </div>
+            <div class="verdict-box" id="duo-verdict" aria-live="polite" hidden></div>
+            <div id="duo-spread" hidden>
+              <p class="spread-h mono" style="max-width:760px;margin:22px auto 6px"><span>Every price shoppers were shown for these items</span><span><i style="background:var(--tri)"></i>You <i style="box-shadow:inset 0 0 0 2px var(--text);margin-left:10px"></i>Stranger <i style="background:rgba(237,240,248,.28);margin-left:10px"></i>Others</span></p>
+              <ul class="spread" id="duo-spread-list"></ul>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>Real prices, simulated shoppers.</b> Each item's possible prices are the exact sale prices Consumer Reports, Groundwork Collaborative and More Perfect Union reported for it on Instacart at a Safeway in Seattle or Washington, D.C., in September 2025.<a class="fn" href="#s1">1</a> I combined items from different stores onto one shelf. The study found shoppers sorted into price groups that ran higher or lower on most items, so each shopper here gets a random price tier with a little item-to-item jitter. Wheat Thins uses the study's reported shares. Heinz and the saltines had one sale price but different "was" prices. The study used pickup orders, so no fees appear here. Instacart ended these tests on 22 December 2025.<a class="fn" href="#s3">3</a></figcaption>
+        </figure>
+
+        <div class="prose reveal">
+          <p>The prices are real. In September 2025, Consumer Reports, Groundwork Collaborative and More Perfect Union had 437 volunteers fill identical carts on Instacart at the same moment.<a class="fn" href="#s1">1</a></p>
+          <p data-depth="full">Nobody was targeted by name, age or income. The study found no meaningful link to any of that. Each shopper simply landed in a price group.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Same store. Same minute. Same eggs. <strong>Five prices.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 01 Evidence ──────────────────────────────────────── -->
+    <section class="chapter" id="eggs" aria-labelledby="h-eggs">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">01</span> The evidence</p>
+        <h2 class="ch-title reveal" id="h-eggs">Five prices for <em>one dozen eggs</em></h2>
+        <div class="stats reveal">
+          <div class="stat is-accent">
+            <div class="stat-num"><span data-count="74">74</span><span class="u">%</span></div>
+            <div class="stat-label">of grocery items in the study were shown to different shoppers at different prices, with <strong>up to five prices</strong> for one item.</div>
+            <div class="stat-src"><a href="#s1">CR · Groundwork · More Perfect Union · Dec 2025</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><span data-count="23">23</span><span class="u">%</span></div>
+            <div class="stat-label">The widest gap on a single item. Across items that varied, the average gap between the lowest and highest price was 13%.</div>
+            <div class="stat-src"><a href="#s1">Same study</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">~<span data-count="7">7</span><span class="u">%</span></div>
+            <div class="stat-label">How much identical basket totals varied, on average. The authors put that at <strong>about $1,200 a year</strong> for a family of four. Instacart said most customers saw the standard price.</div>
+            <div class="stat-src"><a href="#s1">Same study</a></div>
+          </div>
+        </div>
+        <div class="prose reveal">
+          <p>Days later came a separate problem. On 18 December 2025, Instacart agreed to pay <strong>$60 million</strong> in refunds to settle FTC claims.<a class="fn" href="#s5">5</a> The FTC said ads for "free delivery" left out a mandatory service fee of up to 15%, and that the "100% satisfaction guarantee" usually paid a small credit toward a future order, with the refund option hidden. Instacart denied wrongdoing.<a class="fn" href="#s6">6</a></p>
+          <p>Instacart's side deserves a fair hearing. Retailers set most prices. The tests were randomized and used no personal data, and Instacart notes that stores have long tested prices on their own shelves.<a class="fn" href="#s2">2</a> On 22 December it ended every item price test on the platform,<a class="fn" href="#s3">3</a> and it now publishes a same-price principle: same store, same time, same price.<a class="fn" href="#s4">4</a></p>
+          <p data-depth="full">Two details complicate "retailers set the prices". Target told the researchers it has no business relationship with Instacart and doesn't share prices with it. Instacart then said it starts from Target's public prices and adds an amount to cover its own costs.<a class="fn" href="#s1">1</a> And the study's own limits matter: volunteers weren't a representative sample, 193 of the 437 submissions were clean enough to analyze, and the tests used pickup orders, so no fees were counted.<a class="fn" href="#s1">1</a></p>
+          <p>So the lottery is gone. The thing it exposed isn't. Even with one price per item, an Instacart total is built from layers the customer never sees together.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Instacart fixed the lottery. <strong>It hasn't fixed the receipt.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 02 What Instacart already does ───────────────────── -->
+    <section data-depth="full" class="chapter" id="already" aria-labelledby="h-already">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">02</span> Credit where due</p>
+        <h2 class="ch-title reveal" id="h-already">What Instacart <em>already does</em></h2>
+        <div class="prose reveal">
+          <p>Instacart has published more about pricing than most platforms. Its pricing guide commits to four things: the same price for the same store at the same time, no personalized pricing, no dynamic item pricing, and fees shown before checkout.<a class="fn" href="#s4">4</a> Each one is real progress. Each one stops one step short of a number the customer can check.</p>
+        </div>
+        <div class="exists reveal" role="table" aria-label="What Instacart already does, and where it stops">
+          <div class="ex-head mono" role="row"><span role="columnheader">What Instacart already does</span><span role="columnheader">Where it stops</span></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>A same-price principle:</strong> same store, same time, same item prices, and the same fees to the same address.<a class="fn" href="#s4">4</a></p><p role="cell">It makes customers equal to each other. It doesn't tell any of them what they're paying over the shelf.</p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>A pricing policy on every storefront,</strong> showing whether prices match the store, plus a filter for no-markup retailers.<a class="fn" href="#s4">4</a></p><p role="cell">A label says prices may be higher. It doesn't say by how much, so the customer can't add it up.</p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>Every fee shown before checkout,</strong> with the service fee itemized.<a class="fn" href="#s4">4</a></p><p role="cell">Shown at the end, after the cart is built. And the service fee moves with location, cart and weather.<a class="fn" href="#s7">7</a></p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>No item price tests,</strong> since 22 December 2025, and no personal data in item prices.<a class="fn" href="#s3">3</a></p><p role="cell">Fixed for items. Personalized coupons continue; Instacart says they only ever lower prices.<a class="fn" href="#s4">4</a></p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>An FTC order</strong> that bars misrepresenting delivery costs or the satisfaction guarantee.<a class="fn" href="#s5">5</a></p><p role="cell">A floor: don't mislead. It doesn't make the total easy to see.</p></div>
+        </div>
+        <div class="prose reveal">
+          <p>And the markups themselves have a defense. Instacart says some retailers mark up online prices to help cover same-day picking and delivery, and that it encourages them not to.<a class="fn" href="#s4">4</a> Someone has to pay for a shopper's hour in the aisles. The question isn't whether convenience costs money. It's whether the customer can see how much.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 03 Peel the receipt ──────────────────────────────── -->
+    <section class="chapter" id="receipt" aria-labelledby="h-receipt">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">03</span> The layers</p>
+        <h2 class="ch-title reveal" id="h-receipt">Peel <em>the receipt</em></h2>
+        <div class="prose reveal">
+          <p>Here's a basket that costs $100 on the shelf, delivered through an app like Instacart. First, guess what it really costs. Then peel the receipt one layer at a time.</p>
+        </div>
+
+        <figure class="fig reveal" id="peel-fig" aria-labelledby="peel-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 03 · Interactive</p>
+              <h3 class="fig-title" id="peel-title">What a "free delivery" order costs, layer by layer</h3>
+            </div>
+            <span class="tag is-model">Illustrative order</span>
+          </div>
+          <div class="fig-body">
+            <div class="guess" id="guess">
+              <p><strong>Your guess first.</strong> The ad says the cart is $108.00 with free delivery. How much more than the $100 shelf price will you pay in all?</p>
+              <div class="ctl">
+                <label class="ctl-label mono" for="i-guess">Drag to guess</label>
+                <input class="range" id="i-guess" type="range" min="0" max="40" step="1" value="8">
+              </div>
+              <span class="guess-v" id="o-guess" aria-live="polite">+$8</span>
+            </div>
+            <div class="peel">
+              <div class="rc-wrap">
+                <div class="rcpt" id="rcpt">
+                  <div class="rcpt-h"><b>ORDER #IC-0412</b><span>32 items · delivery · Tue 6:15 PM</span></div>
+                  <div class="rcpt-ad" id="rcpt-ad">
+                    <div class="row"><span>Your cart</span><span>$108.00</span></div>
+                    <div class="row"><span>Delivery</span><span class="free">FREE</span></div>
+                    <small>What the ad and the cart show you</small>
+                  </div>
+                  <ol class="rcpt-lines" id="rcpt-lines" aria-live="polite"></ol>
+                  <div class="rcpt-tot"><span>Charged to card</span><b id="rcpt-tot">$ ?</b></div>
+                  <div class="rcpt-credit" id="rcpt-credit" hidden><span>Came back as store credit</span><span id="rcpt-credit-v">$4.79</span></div>
+                </div>
+                <button class="tab" type="button" id="peel-tab" aria-describedby="peel-hint">
+                  <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span><small id="peel-tab-n">Layer 1 of 7</small><span id="peel-tab-l">Peel: the shelf price</span></span>
+                  <span class="n" aria-hidden="true">↓</span>
+                </button>
+                <p class="ctl-label mono" id="peel-hint" style="margin:8px 0 0;text-align:center">Drag the tab down, or press it</p>
+              </div>
+              <div>
+                <div class="layer" id="layer" aria-live="polite">
+                  <span class="mono">Before you peel</span>
+                  <h4>What you're shown</h4>
+                  <p>A cart of $108.00 and a "free delivery" badge. That's the first number this order puts in front of you. Peel the tab to see what's underneath, and who sets each layer.</p>
+                </div>
+                <div class="layer-chips" id="layer-chips" role="group" aria-label="Jump to a peeled layer"></div>
+                <div class="peel-ctl">
+                  <button class="btn btn-ghost btn-sm" type="button" id="peel-all"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Peel everything</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="peel-reset"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#i-restart"/></svg>Start over</button>
+                </div>
+              </div>
+            </div>
+            <div id="peel-end" hidden>
+              <div class="peel-out" aria-live="polite">
+                <div class="readout"><div class="readout-num" id="pe-ad">$108.00</div><div class="readout-label"><b>The first number you saw.</b> Cart total, "free delivery".</div></div>
+                <div class="readout is-accent"><div class="readout-num" id="pe-true">$124.80</div><div class="readout-label"><b>What you paid.</b> Plus <span id="pe-cred">$4.79</span> you can only spend in the app.</div></div>
+                <div class="readout is-warn"><div class="readout-num" id="pe-guess">+$8</div><div class="readout-label"><b>Your guess vs. the real gap of <span id="pe-gap">$24.80</span>.</b> <span id="pe-guess-l"></span></div></div>
+              </div>
+              <div class="split">
+                <p class="ctl-label mono" style="margin-bottom:8px">Where the $24.80 over the shelf went</p>
+                <div class="split-bar" id="split-bar" aria-hidden="true"><i style="--k:var(--gold);background:var(--gold)"></i><i style="background:var(--tri)"></i><i style="background:var(--crs)"></i></div>
+                <div class="split-key"><span style="--k:var(--gold)">Store markup · $8.00</span><span style="--k:var(--tri)">Instacart service fee · $10.80</span><span style="--k:var(--crs)">Your tip to the shopper · $6.00</span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>An illustrative order, not an Instacart average.</b> The $100 basket, 8% markup, 10% service fee and $6 tip are my round numbers. Markups vary by retailer, and many retailers have none.<a class="fn" href="#s4">4</a> The FTC said service fees ran up to 15%.<a class="fn" href="#s5">5</a> Pickup orders carry no service fee, and Instacart+ members pay no delivery fee on orders of $10 or more, though service fees still apply.<a class="fn" href="#s7">7</a> The price-test layer is shown at zero because those tests have ended.<a class="fn" href="#s3">3</a></figcaption>
+        </figure>
+
+        <div class="prose reveal">
+          <p>No single layer is outrageous, and each has an owner and a reason. Retailers pay for picking. Instacart pays for insurance and support. Shoppers earn tips. The trouble is the order: the customer meets the layers one at a time, and the first number they see is the smallest.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Every layer has a reason. <strong>None of them is on the first screen.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 04 The test that always wins ─────────────────────── -->
+    <section class="chapter" id="test" aria-labelledby="h-test">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">04</span> The model</p>
+        <h2 class="ch-title reveal" id="h-test">Every layer <em>wins its test</em></h2>
+        <div class="prose reveal">
+          <p>If hidden layers cost trust, why does any platform keep them? Because they win experiments. In a field test on StubHub, showing fees only at checkout raised revenue about 21% and made people 14% more likely to buy.<a class="fn" href="#s8">8</a> A two-week A/B test of almost any single layer will say: keep it.</p>
+          <p>The cost, if there is one, comes later, as customers who quietly order less. That's my hypothesis, not a finding. On StubHub, people who saw fees late didn't churn more, though the revenue effect was smaller for experienced users,<a class="fn" href="#s8">8</a> and groceries are about as frequent as shopping gets. So the model below makes the unknown explicit.</p>
+        </div>
+
+        <figure class="fig reveal" id="ab-fig" aria-labelledby="ab-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 04 · Interactive</p>
+              <h3 class="fig-title" id="ab-title">The test that always wins, run for a year</h3>
+            </div>
+            <span class="tag is-model">Illustrative model</span>
+          </div>
+          <div class="fig-body">
+            <div class="ab-ctl">
+              <div class="ctl">
+                <span class="ctl-label mono">Layers kept hidden until checkout</span>
+                <div class="ab-layers" id="ab-layers">
+                  <label class="switch"><input type="checkbox" data-layer="markup" checked> Item markup</label>
+                  <label class="switch"><input type="checkbox" data-layer="fee" checked> Service fee</label>
+                  <label class="switch"><input type="checkbox" data-layer="free" checked> "Free delivery"</label>
+                  <label class="switch"><input type="checkbox" data-layer="credit" checked> Refunds as credit</label>
+                </div>
+                <button class="btn btn-accent btn-sm" type="button" id="ab-one" style="margin-top:14px"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>One price, shown once</button>
+              </div>
+              <div style="display:grid;gap:14px">
+                <div class="ctl">
+                  <label class="ctl-label mono" for="ab-k">What each hidden layer costs in monthly retention: <span class="ctl-value" id="ab-kv">1.0 pts</span></label>
+                  <input class="range" id="ab-k" type="range" min="0" max="3" step="0.25" value="1">
+                </div>
+                <div class="ctl">
+                  <label class="ctl-label mono" for="ab-lift">First-order lift from hiding them all: <span class="ctl-value" id="ab-liftv">14%</span></label>
+                  <input class="range" id="ab-lift" type="range" min="0" max="25" step="1" value="14">
+                </div>
+              </div>
+            </div>
+            <div class="chart ab-chart" id="ab-chart" role="img" aria-label="Two lines showing active customers per month over a year, starting from 100 shoppers who open the app. The layered checkout starts higher and falls faster than the one-price checkout."></div>
+            <div class="ab-legend"><span><i style="background:var(--hi)"></i>Layered checkout</span><span><i style="background:var(--tri)"></i>One price, shown once</span><span><i style="background:rgba(237,240,248,.25);height:10px;vertical-align:-1px"></i>What a two-week test sees</span></div>
+            <div class="readouts" aria-live="polite">
+              <div class="readout"><div class="readout-num" id="ab-r1">+7</div><div class="readout-label"><b>First orders, layered vs one price.</b> This is the result the A/B test reports.</div></div>
+              <div class="readout is-accent"><div class="readout-num" id="ab-r2">+4</div><div class="readout-label"><b>Customer-months over the year, one price vs layered.</b> <span id="ab-r2l"></span></div></div>
+              <div class="readout is-warn"><div class="readout-num" id="ab-r3">0.9</div><div class="readout-label"><b>Break-even, in retention points per layer.</b> Above this, one price wins the year.</div></div>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>Illustrative model, with my assumptions.</b> 100 shoppers open the app. With one price, 50 place a first order. Hiding all four layers lifts that by the slider's amount (default 14%, from the StubHub purchase effect<a class="fn" href="#s8">8</a>), scaled by how many layers are hidden. Each month, 80% of active customers stay with one price. Each hidden layer cuts that by the retention slider. That cost is the unknown: nobody has published it for grocery delivery, and the StubHub study found no extra churn over its ten days.<a class="fn" href="#s8">8</a> The point isn't the default. It's that the answer depends on one measurable number, and a two-week test can't measure it.</figcaption>
+        </figure>
+
+        <div class="prose reveal">
+          <p>Set the retention cost to zero and hidden layers win forever. Nudge it past about one point a month per layer and they lose the year. Everything turns on one number nobody has published, and Instacart has the data to measure it.</p>
+          <p data-depth="full">Instacart's own pricing guide says the perception that online grocery is too expensive is one of the biggest barriers to adoption.<a class="fn" href="#s4">4</a> Layers you can't add up in your head are how that perception gets made.</p>
+          <p data-depth="full">There's survey evidence pointing the same way, though it's about checkout abandonment, not repeat orders. In Baymard Institute's survey of US online shoppers, 40% of abandoned checkouts were blamed on extra costs like shipping, taxes and fees, and 12% on not being able to see or calculate the total up front.<a class="fn" href="#s17">17</a></p>
+          <p data-depth="full">The fairness research explains why the reason matters as much as the amount. In Kahneman, Knetsch and Thaler's classic survey, 82% of people said it was unfair for a hardware store to raise snow-shovel prices after a storm. The same people broadly accepted price rises that passed on higher costs.<a class="fn" href="#s14">14</a> Instacart's service fee can rise in severe weather.<a class="fn" href="#s7">7</a> Framed as pay for a shopper driving through snow, that reads as fair. Unexplained, it reads like the shovel.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Each layer wins its test. <strong>The bill comes due after the test ends.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 05 Why now ───────────────────────────────────────── -->
+    <section class="chapter" id="merger" aria-labelledby="h-merger">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">05</span> Why now</p>
+        <h2 class="ch-title reveal" id="h-merger">A merger <em>about prices</em></h2>
+        <div class="prose reveal">
+          <p>This is now strategy, not PR. On 29 October 2026, DoorDash agreed to buy Instacart for about $17 billion,<a class="fn" href="#s9">9</a> and the Justice Department is reported to be leading the antitrust review.<a class="fn" href="#s10">10</a> A day earlier, the FTC ordered nine companies, Instacart and DoorDash among them, to explain how they use personal data to set prices.<a class="fn" href="#s11">11</a> In December, four senators urged DOJ to scrutinize the deal, warning that the combined company could raise prices and add fees.<a class="fn" href="#s12">12</a></p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat is-accent">
+            <div class="stat-num">$<span data-count="17">17</span><span class="u">B</span></div>
+            <div class="stat-label">DoorDash's offer for Instacart, at least 75% in cash. Expected to close by the end of 2027 or in the first half of 2028.</div>
+            <div class="stat-src"><a href="#s9">DoorDash · 29 Oct 2026</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">$<span data-count="10.5" data-decimals="1">10.5</span><span class="u">B</span></div>
+            <div class="stat-label">Instacart's gross transaction value in Q3 2026 alone, up 15% on a year earlier.</div>
+            <div class="stat-src"><a href="#s13">Instacart · Q3 2026 results</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><span data-count="91.4" data-decimals="1">91.4</span><span class="u">M</span></div>
+            <div class="stat-label">orders in that quarter. Every one of them is a receipt somebody reads.</div>
+            <div class="stat-src"><a href="#s13">Instacart · Q3 2026 results</a></div>
+          </div>
+        </div>
+        <div data-depth="full" class="prose reveal">
+          <p>The rules are moving in one direction. Since May 2025, the FTC's fee rule has required live-event and short-term lodging sellers to show the total price up front, fees included.<a class="fn" href="#s15">15</a> Grocery delivery isn't covered, but the principle is plain. New York now requires a notice when a price is set by an algorithm using personal data.<a class="fn" href="#s16">16</a> The senators' letter says the two companies together take about three of every four dollars Americans spend on delivery apps.<a class="fn" href="#s12">12</a> DoorDash's own case for the deal is that grocery customers still pay a premium for imperfect delivery.<a class="fn" href="#s9">9</a> A price customers can audit is the cleanest way to show that premium falling.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>In a review about prices, <strong>a price customers can check</strong> <em>is an asset.</em></p>
+      </div>
+    </section>
+
+    <!-- ── 06 Three ways to play ────────────────────────────── -->
+    <section class="chapter" id="plays" aria-labelledby="h-plays">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">06</span> Strategy</p>
+        <h2 class="ch-title reveal" id="h-plays">Three ways <em>to play</em></h2>
+        <div class="prose reveal" data-depth="short">
+          <p>I weighed three plays. <strong>Pushing every retailer to in-store prices</strong> is the cleanest answer, but retailers set prices and markups pay for picking, so a mandate would push the cost into fees. I'd keep it as a badge and an incentive. <strong>Cutting fees</strong> buys first orders and leaves the layers hidden. I chose the play that changes what the customer can see, not what they pay: <strong>one price, shown once.</strong></p>
+        </div>
+        <div data-depth="full" class="options">
+          <article class="option reveal">
+            <span class="option-id mono">Option A</span>
+            <h3>In-store prices everywhere</h3>
+            <p>Push every retailer to drop online markups.</p>
+            <dl>
+              <div><dt>Why it's tempting</dt><dd>It removes the biggest layer the customer can't see. Instacart already encourages it and lets customers filter for no-markup stores.<a class="fn" href="#s4">4</a></dd></div>
+              <div><dt>Why not alone</dt><dd>Retailers control their prices, and some markups fund same-day picking. Forced to zero, the cost moves into fees or the retailer leaves.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Adapted: a badge with a number</span>
+          </article>
+          <article class="option reveal d1">
+            <span class="option-id mono">Option B</span>
+            <h3>Cut the fees</h3>
+            <p>Lower service fees, or fold more into the membership.</p>
+            <dl>
+              <div><dt>Why it's tempting</dt><dd>It goes straight at "too expensive". DoorDash says DashPass growth helped cut its US restaurant fees per order by 9% over two years.<a class="fn" href="#s9">9</a></dd></div>
+              <div><dt>Why not</dt><dd>Expensive, easy for rivals to match, and a smaller fee that still arrives at checkout is still a surprise.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Rejected</span>
+          </article>
+          <article class="option is-chosen reveal d2">
+            <span class="option-id mono">Option C</span>
+            <h3>One price, shown once</h3>
+            <p>The delivered total and its gap to the shelf, visible from the first item. Refunds to the card by default. A published, audited standard.</p>
+            <dl>
+              <div><dt>Why it wins</dt><dd>Cheap to build, works with any retailer's pricing choice, goes at the perception Instacart calls a top barrier, and gives the merger review something concrete.</dd></div>
+              <div><dt>The catch</dt><dd>First orders will probably dip, as on StubHub. It needs a long test, and leaders willing to wait for it.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>Chosen</span>
+          </article>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Don't make the price lower first. <strong>Make it legible.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 07 The product ───────────────────────────────────── -->
+    <section class="chapter" id="product" aria-labelledby="h-product">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">07</span> The product</p>
+        <h2 class="ch-title reveal" id="h-product">The Price <em>Receipt</em></h2>
+        <div class="prose reveal">
+          <p class="lede">One number, from the first item to the doorstep: what this cart costs delivered, and how much of that is convenience.</p>
+          <p>Same order, same money, two checkouts. Switch the store, turn on a storm, and open "Why this price?" on the right.</p>
+        </div>
+
+        <figure class="fig reveal" id="pr-fig" aria-labelledby="pr-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 07 · Working prototype</p>
+              <h3 class="fig-title" id="pr-title">Today's checkout vs. the Price Receipt</h3>
+            </div>
+            <span class="tag is-concept">Concept</span>
+          </div>
+          <div class="fig-body">
+            <div class="pr-ctl">
+              <div class="ctl">
+                <span class="ctl-label mono" id="lab-store">The store</span>
+                <div class="seg" role="group" aria-labelledby="lab-store" data-role="store">
+                  <button type="button" data-value="par" aria-pressed="false">Northside · in-store prices</button>
+                  <button type="button" data-value="up" aria-pressed="true">Valley Foods · marks up</button>
+                </div>
+              </div>
+              <label class="switch"><input type="checkbox" id="pr-storm"> Severe weather tonight</label>
+            </div>
+            <div class="pr-grid">
+              <div class="pr-col">
+                <span class="mono">Today · a composite</span>
+                <div class="mph pr-phone">
+                  <div class="mph-screen">
+                    <div class="mph-head"><span class="mph-av" aria-hidden="true" style="background:rgba(237,240,248,.14)">VF</span><div><b class="js-store">Valley Foods</b><span class="js-badge-old">View pricing policy</span></div></div>
+                    <div class="pr-body">
+                      <div class="pr-banner">$0 delivery fee on this order<small>Service fees apply</small></div>
+                      <ul class="pr-lines">
+                        <li><span>32 items</span><b class="js-items">$108.00</b></li>
+                        <li><span>Delivery</span><b>$0.00</b></li>
+                      </ul>
+                      <p class="pr-small">At checkout:</p>
+                      <ul class="pr-lines">
+                        <li class="is-late"><span>Service fee</span><b class="js-fee">$10.80</b></li>
+                        <li class="is-late"><span>Shopper tip</span><b>$6.00</b></li>
+                        <li><span><strong>Total</strong></span><b class="js-total">$124.80</b></li>
+                      </ul>
+                      <div class="pr-refund"><span class="lab">If something's wrong</span><span class="static">Get Instacart credit ✓</span></div>
+                      <div class="pr-cta">Place order</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pr-col is-new">
+                <span class="mono">Proposed · the Price Receipt</span>
+                <div class="mph pr-phone">
+                  <div class="mph-screen">
+                    <div class="mph-head"><span class="mph-av" aria-hidden="true" style="background:var(--tri);color:var(--ink)">VF</span><div><b class="js-store">Valley Foods</b><span><span class="pr-badge is-up" id="pr-badge">About 8% above in-store</span></span></div></div>
+                    <div class="pr-body">
+                      <div class="pr-total" aria-live="polite">
+                        <span class="mono">Delivered total, shown from item 1</span>
+                        <b class="js-total" id="pr-total">$124.80</b>
+                        <span id="pr-over">$24.80 over in-store prices, tip included</span>
+                      </div>
+                      <button class="pr-why" type="button" id="pr-why" aria-expanded="false" aria-controls="pr-sheet">Why this price?</button>
+                      <div class="pr-refund">
+                        <span class="lab" id="lab-refund">If something's wrong, refund to</span>
+                        <div class="opts" role="group" aria-labelledby="lab-refund">
+                          <button type="button" data-refund="card" aria-pressed="true">Your card</button>
+                          <button type="button" data-refund="credit" aria-pressed="false">App credit</button>
+                        </div>
+                        <span class="pr-small" id="pr-refund-note">Default. Back where the money came from.</span>
+                      </div>
+                      <p class="pr-small">Same price for everyone ordering from this store right now.</p>
+                      <div class="pr-cta">Place order · <span class="js-total">$124.80</span></div>
+                    </div>
+                    <div class="sheet" id="pr-sheet" role="dialog" aria-modal="false" aria-labelledby="pr-sheet-h">
+                      <button class="sheet-x" type="button" id="pr-sheet-x" aria-label="Close">✕</button>
+                      <h5 id="pr-sheet-h">Why this price</h5>
+                      <ul class="pr-lines" id="pr-sheet-lines"></ul>
+                      <p class="stamp">This store sets its item prices. Everyone ordering from it right now sees these same prices.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="pr-same" aria-live="polite"><strong>Same total on both phones.</strong> <span id="pr-same-l">Today, the first number you see is $108.00. On the Price Receipt, it's $124.80.</span></p>
+          </div>
+          <figcaption class="fig-foot"><b>A concept, not Instacart's app.</b> The "Today" phone is a composite of the patterns the FTC described in 2025,<a class="fn" href="#s5">5</a> some of which Instacart has since changed. The stores, the 8% markup and the $3 weather fee are illustrative. Instacart's service fee can vary with weather;<a class="fn" href="#s7">7</a> labelling a weather charge as shopper pay is my proposal, and it only works if the money actually goes to the shopper.</figcaption>
+        </figure>
+
+        <div class="prose reveal">
+          <p>Behind the screen sits a public standard the combined company could offer during the review, and be held to after it.</p>
+          <p data-depth="short">Five rules, audited once a year: one price per store and moment, a parity label with a number, the delivered total from the first item, refunds to the original payment by default, and a named reason and recipient for every variable fee.</p>
+        </div>
+        <div data-depth="full" class="std reveal">
+          <span class="mono">The Price Receipt standard</span>
+          <ol>
+            <li><span><strong>One price per store and moment.</strong> Instacart's existing same-price principle, kept and audited.<a class="fn" href="#s4">4</a></span></li>
+            <li><span><strong>A parity label with a number.</strong> "Same as in-store", or "about 8% above in-store", not "may be higher".</span></li>
+            <li><span><strong>The delivered total from the first item,</strong> fees and the default tip included, with the gap to the shelf.</span></li>
+            <li><span><strong>Refunds to the original payment by default.</strong> Credit only when the customer picks it.</span></li>
+            <li><span><strong>Every variable fee names its reason and who gets the money,</strong> checked by an outside auditor once a year.</span></li>
+          </ol>
+        </div>
+
+        <div data-depth="full" class="prose reveal">
+          <h3>Design decisions</h3>
+          <div class="decisions">
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Total first, line items on demand.</strong> The FTC's fee rule for tickets and hotels makes the total the most prominent number and allows itemizing beneath it.<a class="fn" href="#s15">15</a> Same shape here: one number, and a sheet for anyone who wants the parts.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Name the convenience, don't hide it.</strong> "$24.80 over in-store" is a scary number. It's also the number customers are already guessing at, badly. Showing it lets pickup, which has no service fee,<a class="fn" href="#s7">7</a> compete on price, honestly.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>The tip stays the shopper's, and visible.</strong> It's in the total so the number is true, but it stays its own line, editable, and 100% to the shopper.<a class="fn" href="#s7">7</a></p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Variable fees explain themselves.</strong> A storm fee shown as pay for the shopper is the cost-passing kind of rise people accept. An unexplained one is the snow shovel.<a class="fn" href="#s14">14</a></p></div>
+          </div>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>"Free delivery" is a promise about one line. <strong>One price is a promise about the bill.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 08 Won't build ───────────────────────────────────── -->
+    <section data-depth="full" class="chapter" id="wont" aria-labelledby="h-wont">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">08</span> Focus</p>
+        <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
+        <div class="prose">
+          <ul class="wont">
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A "cheaper than the store" guarantee.</strong><span>Retailers set the item prices. Instacart can't promise what it doesn't control, and a broken promise is worse than none.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>One bundled "convenience fee".</strong><span>Collapsing markup, service fee and tip into one charge hides who gets what, and buries the shopper's tip. One total, yes. One opaque line, no.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A ban on variable fees.</strong><span>Distance and weather really do change the cost of a delivery. The fix is a stated reason and recipient, not a flat fee that overcharges the customer next door to the store.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Coupons dressed up as prices.</strong><span>Personalized discounts can stay. They show as discounts on top of the one price, so the shelf price itself never differs between neighbors.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 09 Metrics ───────────────────────────────────────── -->
+    <section class="chapter" id="measure" aria-labelledby="h-measure">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">09</span> Metrics</p>
+        <h2 class="ch-title reveal" id="h-measure">How we'd <em>know</em></h2>
+        <div class="swap reveal">
+          <div class="swap-card is-old"><span class="mono">The usual scorecard</span><p>Checkout conversion</p></div>
+          <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
+          <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Orders with no price surprise</p></div>
+        </div>
+        <div data-depth="full" class="tree">
+          <div class="tree-ns reveal">
+            <div>
+              <span class="mono">North star</span>
+              <h3>No-surprise orders</h3>
+            </div>
+            <p>The share of orders where the customer <strong>saw the delivered total before checkout, was charged within $1 of it</strong> (apart from their own changes and out-of-stock swaps), and raised no price complaint in the next 7 days. Hiding a fee can't raise it.</p>
+          </div>
+          <p class="tree-group mono">Inputs we can move</p>
+          <div class="tree-row">
+            <div class="metric reveal"><span class="dir">Up</span><h4>Total shown early</h4><p>Share of carts where the delivered total is visible from the first item.</p></div>
+            <div class="metric reveal d1"><span class="dir">Up</span><h4>Parity coverage</h4><p>Share of sales from retailers at in-store prices, or labelled with a number.</p></div>
+            <div class="metric reveal d2"><span class="dir">Up</span><h4>Refunds to card</h4><p>Share of refunds paid back to the original payment method.</p></div>
+            <div class="metric reveal d3"><span class="dir">Down</span><h4>Price contacts</h4><p>Support contacts about price or fees, per 1,000 orders.</p></div>
+          </div>
+          <p class="tree-group mono">Guardrails we must not break</p>
+          <div class="tree-row">
+            <div class="metric is-guard reveal"><span class="dir">Guardrail · floor</span><h4>First-order conversion</h4><p>A dip is expected. The floor is agreed before the test starts.</p></div>
+            <div class="metric is-guard reveal d1"><span class="dir">Guardrail · decides</span><h4>90-day reorders</h4><p>The decision metric. If it doesn't beat control, the change doesn't ship.</p></div>
+            <div class="metric is-guard reveal d2"><span class="dir">Guardrail · flat</span><h4>Take rate</h4><p>The standard changes visibility, not what Instacart earns per order.</p></div>
+            <div class="metric is-guard reveal d3"><span class="dir">Guardrail · flat or up</span><h4>Shopper earnings</h4><p>Showing the tip in the total must not shrink it.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 10 First 90 days ─────────────────────────────────── -->
+    <section data-depth="full" class="chapter" id="first90" aria-labelledby="h-first90">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">10</span> Roadmap</p>
+        <h2 class="ch-title reveal" id="h-first90">The first <em>90 days</em></h2>
+        <div class="prose reveal">
+          <p>The riskiest assumption is the one the model exposed: that a price surprise costs repeat orders. If it doesn't, hidden layers are just good business, and this case study is wrong. So the first job is to measure it, with data Instacart already has.</p>
+        </div>
+        <div class="phases">
+          <article class="phase reveal">
+            <div class="phase-when mono"><span>Weeks 0–3</span><span>Measure</span></div>
+            <h3>Price the surprise</h3>
+            <p>For last year's new customers, compare 90-day reorders between first orders whose final total landed well above the first cart total and those that didn't, matched on basket and store. Repeat for no-markup vs markup stores.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>Surprises cost repeat orders at all.</dd></div>
+              <div><dt>Test</dt><dd>Matched comparison on historical orders, read by a data scientist who didn't pick the hypothesis.</dd></div>
+              <div><dt>Go if</dt><dd><strong>Surprised customers reorder measurably less.</strong> If not, stop and put the money into fees or speed.</dd></div>
+            </dl>
+          </article>
+          <article class="phase reveal d1">
+            <div class="phase-when mono"><span>Weeks 3–8</span><span>Holdout</span></div>
+            <h3>Show the total to 5%</h3>
+            <p>A randomized holdout of new customers sees the delivered total and the gap to the shelf from the first item. The decision rule is written down before launch.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>The number doesn't scare people off online grocery altogether.</dd></div>
+              <div><dt>Test</dt><dd>First-order conversion against the agreed floor, 30-day reorders as the early read, 90-day reorders as the decision.</dd></div>
+              <div><dt>Go if</dt><dd><strong>30-day reorders beat control</strong> and conversion stays above the floor.</dd></div>
+            </dl>
+          </article>
+          <article class="phase reveal d2">
+            <div class="phase-when mono"><span>Weeks 8–13</span><span>Standard</span></div>
+            <h3>Refunds, labels, and the pledge</h3>
+            <p>Refunds to card by default. Parity labels with a number at three willing retailers. A draft of the public standard for legal and the deal team.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>Retailers accept a number on their label.</dd></div>
+              <div><dt>Test</dt><dd>Retailer sign-ups, price contacts, refund cost per order.</dd></div>
+              <div><dt>Go if</dt><dd><strong>Three retailers sign</strong>, price contacts fall, and refund costs stay inside budget.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 11 Pre-mortem ────────────────────────────────────── -->
+    <section data-depth="full" class="chapter" id="premortem" aria-labelledby="h-premortem">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">11</span> Pre-mortem</p>
+        <h2 class="ch-title reveal" id="h-premortem">It's 2028. The Price Receipt failed. <em>Why?</em></h2>
+        <div class="premortem">
+          <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>The test was killed in week two.</h3><p>First orders dipped, as StubHub predicts, and nobody waited for the retention read.</p><p class="fix"><b>What I'd do now</b>Pre-register 90-day reorders as the decision metric, agree the conversion floor up front, and get a leader to own the wait.</p></article>
+          <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>The number scared people off.</h3><p>"$24.80 over in-store" read as "online grocery is a rip-off", and customers left for the store.</p><p class="fix"><b>What I'd do now</b>Show what the money buys, offer pickup with no service fee right beside it, and test the wording before the number.</p></article>
+          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>Retailers refused the percentage.</h3><p>A number on the label made their markups easy to compare, so they pulled out.</p><p class="fix"><b>What I'd do now</b>Start with ranges, reward parity stores with placement, as Instacart already does with its no-markup filter, and let the comparison work for the stores that match.</p></article>
+          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>It was only ever a merger promise.</h3><p>Built for the review, it was quietly dropped once the deal closed.</p><p class="fix"><b>What I'd do now</b>Make it pay for itself in reorders first, and put the outside audit in place before anyone needs it.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 12 Reflection ────────────────────────────────────── -->
+    <section class="chapter" id="reflect" aria-labelledby="h-reflect">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">12</span> Reflection</p>
+        <h2 class="ch-title reveal" id="h-reflect">Measure where <em>the harm lands</em></h2>
+        <div class="prose reveal">
+          <p class="lede">The lesson I'd take beyond grocery is about time. A two-week test can see a conversion lift. It can't see a customer deciding, months later, that the app costs more than it looks.</p>
+          <p>If the cost of a decision arrives after the test ends, the test is answering a different question. <strong>The fix is to choose the metric window where the harm would land,</strong> and to be willing to wait for it.</p>
+          <p data-depth="full">That cuts both ways. If Instacart measures the cost of a surprise and finds it near zero, the honest conclusion is that hidden layers are fine, and the money belongs in lower fees or faster delivery. I'd rather be shown wrong by a 90-day test than be right by assumption.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <svg class="glyph" aria-hidden="true"><use href="#g-triangle"/></svg>
+        <p>A price should be <strong>a promise you only make once.</strong></p>
+      </div>
+    </section>
+
+    <section class="chapter depth-cta" data-depth="short" aria-label="The full analysis">
+      <div class="wrap">
+        <div class="depth-card reveal">
+          <div>
+            <span class="mono">You just read the 5-minute version</span>
+            <h2>There's a full analysis behind this</h2>
+            <ul><li>What Instacart already does, and where it stops</li><li>The fairness research</li><li>Three options, weighed</li><li>Design decisions</li><li>What I won't build</li><li>The metric tree</li><li>The first 90 days</li><li>A pre-mortem</li></ul>
+          </div>
+          <button class="btn btn-accent" type="button" data-depth-set="full" data-depth-goto="already">Read the full analysis · 13 min</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Sources ──────────────────────────────────────────── -->
+    <section class="chapter sources" id="sources" aria-labelledby="h-sources">
+      <div class="wrap">
+        <p class="ch-label"><span class="n">↳</span> Sources</p>
+        <h2 class="ch-title" id="h-sources" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Where the evidence comes from</h2>
+        <ol>
+          <li id="s1"><span>Groundwork Collaborative, Consumer Reports and More Perfect Union, “Same Cart, Different Price: Instacart's Price Experiments Cost Families at Checkout”, December 2025: 437 participants in tests at five Safeway and Target stores in September 2025 (193 clean submissions analyzed); 74% of items at multiple prices; up to five prices per item; 13% average high-low gap; up to 23%; basket totals varying about 7% on average; about $1,200 a year for a household of four, based on Instacart's own spending estimate; item prices quoted in Fig 00; Target's and Instacart's statements. <a href="https://groundworkcollaborative.org/wp-content/uploads/2025/12/Same-Cart-Different-Price.pdf" rel="noopener" target="_blank">Report (PDF)</a> · <a href="https://www.consumerreports.org/media-room/press-releases/2025/12/new-report-exposes-instacarts-hidden-price-games/" rel="noopener" target="_blank">CR press release</a></span></li>
+          <li id="s2"><span>Instacart, “The Truth About Pricing Tests on Instacart”, 18 Dec 2025: tests randomized by product category and store, no personal or behavioral data used, comparison with in-store price tests, and the Target pricing explanation. <a href="https://company.instacart.com/updates/the-truth-about-pricing-tests-on-instacart" rel="noopener" target="_blank">company.instacart.com</a></span></li>
+          <li id="s3"><span>Instacart, “Ending Item Price Tests on Instacart”, 22 Dec 2025: all item price tests ended, effective immediately; a commitment to work toward in-store and online price parity. <a href="https://company.instacart.com/updates/ending-item-price-tests-on-instacart" rel="noopener" target="_blank">company.instacart.com</a></span></li>
+          <li id="s4"><span>Instacart, “How Pricing Works on Instacart”, pricing principles and commitments, read December 2026: retailers set item prices and some mark up to offset same-day delivery; the same-price principle; no personalized or dynamic item pricing; fees shown before checkout; a no-markup filter; personalized discounts continue; perceived expense called one of the biggest barriers to online grocery. <a href="https://company.instacart.com/pricing" rel="noopener" target="_blank">company.instacart.com/pricing (PDF)</a></span></li>
+          <li id="s5"><span>Federal Trade Commission, “Instacart to Pay $60 Million in Consumer Refunds to Settle FTC Lawsuit Over Allegations it Engaged in Deceptive Tactics”, 18 Dec 2025: “free delivery” claims despite a service fee of up to 15%; a “100% satisfaction guarantee” that usually paid a small credit, with the refund option hidden; Instacart+ trial disclosures; the proposed order. <a href="https://www.ftc.gov/node/327255" rel="noopener" target="_blank">ftc.gov</a></span></li>
+          <li id="s6"><span>TechCrunch, “Instacart to pay $60M to settle FTC claims it deceived consumers”, 18 Dec 2025, including Instacart's denial of wrongdoing. <a href="https://techcrunch.com/2025/12/18/instacart-to-pay-60m-to-settle-ftc-claims-it-deceived-consumers/" rel="noopener" target="_blank">techcrunch.com</a></span></li>
+          <li id="s7"><span>Instacart Help Center, “Service fee”, read December 2026: covers operating costs; doesn't go to the shopper; varies with location, weather and the cart; no service fee on pickup orders; Instacart+ removes delivery fees on eligible orders of $10 or more, but service fees still apply; 100% of tips go to the shopper. <a href="https://instacart.com/help/article/service-fee" rel="noopener" target="_blank">instacart.com/help</a></span></li>
+          <li id="s8"><span>T. Blake, S. Moshary, K. Sweeney and S. Tadelis, “Price Salience and Product Choice”, <i>Marketing Science</i> 40(4), 2021, as summarized by the Yale Tobin Center: a 2015 StubHub field experiment where back-end fees raised revenue about 21% and the likelihood of buying 14.1%; a smaller revenue effect (15%) for experienced users; back-end users 3.3% less likely to churn in the experiment. <a href="https://tobin.yale.edu/sites/default/files/2022-11/PriceSalience.pdf" rel="noopener" target="_blank">Summary (PDF)</a> · <a href="https://pubsonline.informs.org/doi/10.1287/mksc.2020.1261" rel="noopener" target="_blank">Paper</a></span></li>
+          <li id="s9"><span>DoorDash, press release on the agreement to acquire Instacart, 29 Oct 2026 (SEC exhibit 99.1): $65 a share, about $17 billion in equity value, at least 75% cash, expected to close by the end of 2027 or the first half of 2028; DashPass fees per order down 9%. <a href="https://www.sec.gov/Archives/edgar/data/0001792789/000179278926000062/proddashex991-pressrelease.htm" rel="noopener" target="_blank">sec.gov</a></span></li>
+          <li id="s10"><span>Bloomberg Law, “Justice Department to review DoorDash-Instacart deal”, 16 Nov 2026, citing officials who weren't named. <a href="https://news.bgov.com/antitrust/justice-department-to-review-doordash-instacart-deal" rel="noopener" target="_blank">news.bgov.com</a></span></li>
+          <li id="s11"><span>Federal Trade Commission, 6(b) orders on personalized pricing and compensation to nine companies including Instacart, DoorDash, Target and Walmart, 28 Oct 2026. <a href="https://ftc.gov/news-events/news/press-releases/2026/10/ftc-launches-personalized-pricing-compensation-inquiry" rel="noopener" target="_blank">ftc.gov</a></span></li>
+          <li id="s12"><span>Senators Booker, Klobuchar, Welch and Blumenthal, letter urging DOJ to scrutinize DoorDash's plan to acquire Instacart, 4 Dec 2026: concerns about prices, fees and commissions; about three of every four dollars spent on delivery apps. <a href="https://www.booker.senate.gov/news/press/booker-klobuchar-welch-blumenthal-demand-doj-scrutinize-doordashs-plan-to-acquire-instacart" rel="noopener" target="_blank">booker.senate.gov</a></span></li>
+          <li id="s13"><span>Instacart (Maplebear Inc.), third-quarter 2026 results, 29 Oct 2026 (SEC exhibit 99.1): GTV of $10,528 million, up 15%; 91.4 million orders, up 10%. <a href="https://www.sec.gov/Archives/edgar/data/0001579091/000119312526437014/d24470dex991.htm" rel="noopener" target="_blank">sec.gov</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001579091/000157909126000055/cart-20260930.htm" rel="noopener" target="_blank">10-Q</a></span></li>
+          <li id="s14"><span>D. Kahneman, J. L. Knetsch and R. H. Thaler, “Fairness as a Constraint on Profit Seeking: Entitlements in the Market”, <i>American Economic Review</i> 76(4), 1986: 82% (N = 107) judged the snow-shovel price rise unfair; the principle of dual entitlement; large majorities accepted passing on cost increases. <a href="https://www.jstor.org/stable/1806070" rel="noopener" target="_blank">JSTOR</a></span></li>
+          <li id="s15"><span>Federal Trade Commission, “Rule on Unfair or Deceptive Fees: Frequently Asked Questions”: effective 12 May 2025 for live-event tickets and short-term lodging; the total price must be shown up front and be the most prominent figure. <a href="https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions" rel="noopener" target="_blank">ftc.gov</a></span></li>
+          <li id="s16"><span>Kelley Drye &amp; Warren, “New York's Algorithmic Pricing Disclosure Law Takes Effect”, November 2025: N.Y. Gen. Bus. Law § 349-a, in effect from 10 Nov 2025. <a href="https://www.kelleydrye.com/viewpoints/blogs/ad-law-access/new-yorks-algorithmic-pricing-disclosure-law-takes-effect" rel="noopener" target="_blank">kelleydrye.com</a></span></li>
+          <li id="s17"><span>Baymard Institute, “Cart abandonment rate statistics”, read December 2026: among US online shoppers who abandoned a checkout, 40% cited extra costs and 12% couldn't see or calculate the total up front. <a href="https://baymard.com/lists/cart-abandonment-rate" rel="noopener" target="_blank">baymard.com</a></span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <a class="next" href="../ai-agent-approvals/" style="--n: var(--crs)">
+      <div>
+        <span class="mono">Next · Case study 04 · ✕ AI products</span>
+        <p class="next-title">The Approval Paradox</p>
+        <p class="next-dek">Why asking for permission more often makes AI agents less safe, and the trust system I'd build instead.</p>
+      </div>
+      <span class="next-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+    </a>
+    <div class="fineprint">
+      <p>An independent portfolio concept by Tejas Venkatesh, first written November 2026 and updated December 2026. It isn't affiliated with or endorsed by Instacart (Maplebear Inc.) or DoorDash, and it uses no internal data. The item prices in Fig 00 are as reported by Consumer Reports and its partners; the shoppers, the order in Fig 03, the stores in Fig 07 and every figure in the Fig 04 model are illustrative.</p>
+      <p><a href="../../#case-studies">All case studies</a> · <a href="../../">Portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/playbook.js"></script>
+  <script src="cart.js"></script>
+</body>
+</html>
