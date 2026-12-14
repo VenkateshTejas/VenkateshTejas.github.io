@@ -181,6 +181,107 @@
     r.addEventListener("input", function () { paintRange(r); });
   });
 
+  /* ── Reading depth ───────────────────────────────────────────────
+     Every page opens as a 5-minute read. Blocks marked data-depth="full"
+     appear only in the full analysis; data-depth="short" only in the short
+     read. The choice lasts for the browser session and ?view=full links to it. */
+  (function depth() {
+    if (!document.querySelector("[data-depth]")) return;
+    var root = document.documentElement, KEY = "pb-depth";
+    var shortMin = document.body.getAttribute("data-read-short") || "5";
+    var fullMin = document.body.getAttribute("data-read-full") || "";
+    var topbarH = function () { return (document.querySelector(".topbar") || {}).offsetHeight || 58; };
+    var isFull = function () { return root.classList.contains("is-full"); };
+
+    var dek = document.querySelector(".hero .dek");
+    if (dek && !document.querySelector(".depth")) {
+      var box = el("div", { class: "depth", role: "group", "aria-label": "How much to read" });
+      box.innerHTML =
+        '<button type="button" data-depth-set="short"><b>' + shortMin + "-min read</b><span>The story, the evidence and every interactive</span></button>" +
+        '<button type="button" data-depth-set="full"><b>Full analysis' + (fullMin ? " · " + fullMin + " min" : "") + "</b><span>Plus the options, metrics, roadmap and pre-mortem</span></button>";
+      dek.parentNode.insertBefore(box, dek.nextSibling);
+    }
+    var nav = document.querySelector(".topbar-nav"), tb = null;
+    if (nav) {
+      tb = el("button", { type: "button", class: "tb-link depth-tb" });
+      nav.insertBefore(tb, nav.firstChild);
+      tb.addEventListener("click", function () { set(isFull() ? "short" : "full"); });
+    }
+
+    function hiddenByDepth(node) {
+      var f = node.closest('[data-depth="full"]'), sh = node.closest('[data-depth="short"]');
+      return isFull() ? !!sh : !!f;
+    }
+    /* The block at the top of the screen, so a switch doesn't lose your place. */
+    function anchor() {
+      var y = topbarH() + 24;
+      var n = document.elementFromPoint(window.innerWidth / 2, y);
+      while (n && n !== document.body) {
+        if (n.parentNode && n.parentNode.closest && n.closest("main") && !n.closest("[data-depth]") && n.getBoundingClientRect().height > 0) {
+          if (/^(SECTION|FIGURE|P|H2|H3|ARTICLE)$/.test(n.tagName) || n.classList.contains("reveal")) return n;
+        }
+        n = n.parentNode;
+      }
+      return null;
+    }
+    function apply(mode) {
+      root.classList.toggle("is-full", mode === "full");
+      document.querySelectorAll("[data-depth-set]").forEach(function (b) {
+        if (b.closest(".depth")) b.setAttribute("aria-pressed", String(b.getAttribute("data-depth-set") === mode));
+      });
+      if (tb) {
+        tb.innerHTML = mode === "full"
+          ? '<span class="dot" aria-hidden="true"></span><span class="hide-sm">Back to the </span>' + shortMin + "-min read"
+          : '<span class="dot" aria-hidden="true"></span>Full analysis';
+        tb.setAttribute("aria-label", mode === "full" ? "Switch to the " + shortMin + "-minute read" : "Switch to the full analysis");
+      }
+      var rail = document.querySelector(".rail");
+      if (rail) rail.querySelectorAll("a").forEach(function (a) {
+        var t = document.getElementById(a.getAttribute("href").slice(1));
+        var li = a.closest("li") || a;
+        li.hidden = !!(t && hiddenByDepth(t));
+      });
+    }
+    function set(mode, gotoId) {
+      var a = gotoId ? null : anchor(), before = a ? a.getBoundingClientRect().top : 0;
+      apply(mode);
+      try { sessionStorage.setItem(KEY, mode); } catch (e) {}
+      try {
+        var u = new URL(location.href);
+        if (mode === "full") u.searchParams.set("view", "full"); else u.searchParams.delete("view");
+        history.replaceState(history.state, "", u);
+      } catch (e) {}
+      var target = gotoId && document.getElementById(gotoId);
+      if (target) {
+        /* Layout settles as revealed charts redraw, so land, then correct once. */
+        var land = function () { window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - topbarH() - 16, behavior: "instant" }); };
+        land();
+        requestAnimationFrame(function () { requestAnimationFrame(land); });
+        setTimeout(land, 450);
+      } else if (a) {
+        window.scrollTo({ top: window.scrollY + a.getBoundingClientRect().top - before, behavior: "instant" });
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-depth-set]");
+      if (b) { e.preventDefault(); set(b.getAttribute("data-depth-set"), b.getAttribute("data-depth-goto")); return; }
+      var l = e.target.closest('a[href^="#"]');
+      if (!l) return;
+      var t = document.getElementById(l.getAttribute("href").slice(1));
+      if (t && hiddenByDepth(t)) { e.preventDefault(); set(isFull() ? "short" : "full", t.id); }
+    });
+
+    var q = null, saved = null;
+    try { q = new URLSearchParams(location.search).get("view"); } catch (e) {}
+    try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+    var mode = q === "full" || q === "short" ? q : saved === "full" ? "full" : "short";
+    var h = location.hash && document.getElementById(location.hash.slice(1));
+    if (h && h.closest('[data-depth="full"]')) mode = "full";
+    apply(mode);
+    if (h) setTimeout(function () { h.scrollIntoView(); }, 0);
+  })();
+
   window.PB = {
     svg: svg, el: el, fmt: fmt, clamp: clamp, debounce: debounce, rng: rng,
     onVisible: onVisible, onResize: onResize, tweenNumber: tweenNumber,

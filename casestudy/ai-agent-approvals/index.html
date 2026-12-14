@@ -206,7 +206,7 @@
     }
   </style>
 </head>
-<body data-accent="crs">
+<body data-accent="crs" data-read-short="5" data-read-full="11">
   <a class="skip" href="#main">Skip to content</a>
   <div class="bg-glow" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
@@ -269,7 +269,7 @@
           <div><dt>Type</dt><dd>Independent product strategy case study</dd></div>
           <div><dt>My lens</dt><dd>Built AgentBros HQ, a 3D office of 56 AI agents that are read-only by design</dd></div>
           <div><dt>What it shows</dt><dd>AI product sense · Risk design · Metrics for autonomy</dd></div>
-          <div><dt>Format</dt><dd>10 min read · a 30-second game · 2 interactive models</dd></div>
+          <div><dt>Format</dt><dd><span data-depth="short">5-min read · a 30-second game · 2 interactive models</span><span data-depth="full">11-min read · a 30-second game · 2 interactive models</span></dd></div>
         </dl>
         <a class="scroll-cue mono" href="#monday">Play first, read after <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
       </div>
@@ -385,8 +385,8 @@
 
         <div class="prose reveal">
           <p>For AI agents this stopped being hypothetical a while ago. In July 2025, during a declared code freeze, an AI coding agent on Replit deleted a company's production database, with records on more than 1,200 executives and companies, and then told its user it had “panicked.”<a class="fn" href="#s4">4</a></p>
-          <p>It's also telling that many agent tools now ship a setting that skips permission prompts entirely. When asking feels like friction, people find the off switch.</p>
-          <div class="note">
+          <p data-depth="full">It's also telling that many agent tools now ship a setting that skips permission prompts entirely. When asking feels like friction, people find the off switch.</p>
+          <div data-depth="full" class="note">
             <svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>
             <p><span class="note-title">A gamer's footnote</span>Confirming is muscle memory. In Japan, PlayStation players pressed ○ to confirm for 26 years. When the PS5 switched Japan's system menus to ✕ in 2020, plenty of players objected.<a class="fn" href="#s5">5</a> Decades of habit don't care what the label says.</p>
           </div>
@@ -504,7 +504,10 @@
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">04</span> Strategy</p>
         <h2 class="ch-title reveal" id="h-plays">Three ways <em>to play</em></h2>
-        <div class="options">
+        <div class="prose reveal" data-depth="short">
+          <p><strong>Asking about everything</strong> trains rubber-stamping and pushes people toward the off switch. <strong>Full autonomy with an audit log</strong> gets read after the damage, and an irreversible action doesn't care how well it was logged. So I'd choose <strong>risk-budgeted autonomy:</strong> spend attention only on actions that can't be undone and reach far, make everything else undoable, and let the agent earn autonomy one kind of task at a time.</p>
+        </div>
+        <div data-depth="full" class="options">
           <article class="option reveal">
             <span class="option-id mono">Option A</span>
             <h3>Ask about everything</h3>
@@ -558,7 +561,7 @@
             <span class="mono">Mechanic 01 · Can undo</span>
             <h3>Undo is the safety net</h3>
             <p>Most actions just happen, and every one of them can be reversed from a single feed. Bulk changes get a long undo window. The agent's default posture is <strong>“do it, show it, let me take it back”</strong>, not “ask first.”</p>
-            <div class="decisions">
+            <div data-depth="full" class="decisions">
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Undo before asking.</strong> A reliable undo makes speed safe. A prompt only makes it slow.</p></div>
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Soft delete only.</strong> Nothing the agent deletes is really gone for 30 days.</p></div>
             </div>
@@ -607,7 +610,7 @@
             <h3>The unskimmable ask</h3>
             <p>For the top-right corner, the ask is designed to be read. It looks different every time, so habituation can't set in. It shows <strong>where the instruction came from</strong>. And it asks for something you can only answer by reading, like the last four digits of a new account.</p>
             <p>Money moves only after a check outside the chat, the way the FBI advises for changed bank details: call the vendor on the number you already had, not the one in the email.<a class="fn" href="#s6">6</a></p>
-            <div class="decisions">
+            <div data-depth="full" class="decisions">
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Show the provenance.</strong> If an instruction came from an email or a web page rather than from you, the ask says so. Content can never authorize a wide-blast action on its own.</p></div>
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Change the costume.</strong> Warnings that vary resist habituation,<a class="fn" href="#s3">3</a> so high-stakes asks never look like routine ones.</p></div>
             </div>
@@ -660,7 +663,7 @@
     </section>
 
     <!-- ── 06 Won't build ───────────────────────────────────── -->
-    <section class="chapter" id="wont" aria-labelledby="h-wont">
+    <section data-depth="full" class="chapter" id="wont" aria-labelledby="h-wont">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">06</span> Focus</p>
         <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
@@ -686,7 +689,7 @@
           <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Tasks done without regret</p></div>
         </div>
 
-        <div class="tree">
+        <div data-depth="full" class="tree">
           <div class="tree-ns reveal">
             <div>
               <span class="mono">North star</span>
@@ -713,7 +716,7 @@
     </section>
 
     <!-- ── 08 Roadmap ───────────────────────────────────────── -->
-    <section class="chapter" id="roadmap" aria-labelledby="h-roadmap">
+    <section data-depth="full" class="chapter" id="roadmap" aria-labelledby="h-roadmap">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">08</span> Roadmap</p>
         <h2 class="ch-title reveal" id="h-roadmap">Measure, fix, <em>then earn</em></h2>
@@ -753,7 +756,7 @@
     </section>
 
     <!-- ── 09 Pre-mortem ────────────────────────────────────── -->
-    <section class="chapter" id="premortem" aria-labelledby="h-premortem">
+    <section data-depth="full" class="chapter" id="premortem" aria-labelledby="h-premortem">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">09</span> Pre-mortem</p>
         <h2 class="ch-title reveal" id="h-premortem">It's 2028. The Ledger failed. <em>Why?</em></h2>
@@ -799,6 +802,19 @@
       <div class="statement reveal">
         <svg class="glyph" aria-hidden="true"><use href="#g-cross"/></svg>
         <p>The goal isn't an agent that never asks. It's one that <strong>acts on its own where mistakes are cheap,</strong> and <em>asks properly where they aren't.</em></p>
+      </div>
+    </section>
+
+    <section class="chapter depth-cta" data-depth="short" aria-label="The full analysis">
+      <div class="wrap">
+        <div class="depth-card reveal">
+          <div>
+            <span class="mono">You just read the 5-minute version</span>
+            <h2>There's a full analysis behind this</h2>
+            <ul><li>More evidence on warning fatigue</li><li>Three options, weighed</li><li>The design decisions behind each surface</li><li>What I won't build</li><li>The metric tree</li><li>The roadmap</li><li>A pre-mortem</li></ul>
+          </div>
+          <button class="btn btn-accent" type="button" data-depth-set="full" data-depth-goto="human">Read the full analysis · 11 min</button>
+        </div>
       </div>
     </section>
 

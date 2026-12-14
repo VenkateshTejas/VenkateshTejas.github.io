@@ -243,7 +243,7 @@
     }
   </style>
 </head>
-<body data-accent="sqr">
+<body data-accent="sqr" data-read-short="5" data-read-full="15">
   <a class="skip" href="#main">Skip to content</a>
   <div class="bg-glow" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
@@ -305,7 +305,7 @@
           <div><dt>Type</dt><dd>Independent product strategy case study. Not affiliated with or endorsed by The Home Depot</dd></div>
           <div><dt>My lens</dt><dd>Enterprise migrations at Dell, where problems get found in readiness checks, not on cutover day</dd></div>
           <div><dt>What it shows</dt><dd>Root-cause thinking · Service design · Policy design · Operations metrics</dd></div>
-          <div><dt>Format</dt><dd>15 min read · 4 interactive figures · 1 working prototype · 44 coded complaints</dd></div>
+          <div><dt>Format</dt><dd><span data-depth="short">5-min read · 4 interactive figures · 1 working prototype</span><span data-depth="full">15-min read · 4 interactive figures · 1 working prototype · 44 coded complaints</span></dd></div>
         </dl>
         <a class="scroll-cue mono" href="#tuesday">Start Tuesday, 6:40 PM <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
       </div>
@@ -418,7 +418,7 @@
             <div class="stat-src"><a href="#s3">Home Depot · newsroom</a></div>
           </div>
         </div>
-        <div class="prose reveal">
+        <div data-depth="full" class="prose reveal">
           <p>The same refrigerator is on sale at both stores, often at the same promoted price. What the customer can't compare at checkout is what happens at their door. In a race this close, <strong>the delivery day is the product</strong>, and a failed one is the most expensive way to lose a customer: a second truck, a second afternoon off, and a story they'll tell.</p>
         </div>
       </div>
@@ -432,7 +432,7 @@
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">02</span> The evidence</p>
         <h2 class="ch-title reveal" id="h-real">Is this <em>actually a problem?</em></h2>
-        <div class="prose reveal">
+        <div data-depth="full" class="prose reveal">
           <p>Yes. It's one of the most consistent complaint patterns about the company, and it shows up in independent ratings too. Online reviews skew negative, so I read them as a map of failure modes, not as a failure rate.</p>
         </div>
         <div class="stats reveal">
@@ -453,7 +453,7 @@
           </div>
         </div>
         <div class="prose reveal">
-          <p>Across big and bulky deliveries generally, a 2022 survey of 1,500 consumers found 58% of deliveries were rescheduled and 44% arrived outside the scheduled window.<a class="fn" href="#s9">9</a> To be fair to Home Depot, the bar is rising: J.D. Power's 2026 study found satisfaction with delivery and installation <strong>improved</strong> across home-improvement retailers, while trust and value for money fell.<a class="fn" href="#s11">11</a> Getting delivery right is how you earn trust back.</p>
+          <p data-depth="full">Across big and bulky deliveries generally, a 2022 survey of 1,500 consumers found 58% of deliveries were rescheduled and 44% arrived outside the scheduled window.<a class="fn" href="#s9">9</a> To be fair to Home Depot, the bar is rising: J.D. Power's 2026 study found satisfaction with delivery and installation <strong>improved</strong> across home-improvement retailers, while trust and value for money fell.<a class="fn" href="#s11">11</a> Getting delivery right is how you earn trust back.</p>
           <p>Ratings say customers are unhappy. They don't say why. So I read the most recent reviews on two sites, kept the 44 about delivering or installing a major appliance, and coded each one by what broke the first visit.<a class="fn" href="#s13">13</a></p>
         </div>
 
@@ -511,7 +511,7 @@
 
         <div class="prose reveal">
           <p>The split held on both sites. About half of the complaints are about <strong>the truck</strong>: late, missing, or carrying the wrong model. One in five was <strong>knowable before it left</strong>: a doorway, an outlet, a water valve, a gate. One in three happened <strong>at the door</strong>: damage found on unboxing, or an install gone wrong. The installs read worst: two gas leaks, a charred junction box and a flooded kitchen.</p>
-          <p>That changed my plan. I started this case study expecting most failures to be knowable at checkout. They weren't, so the product grew a second half (chapter 07), and timing got an owner of its own (chapter 06).</p>
+          <p data-depth="full">That changed my plan. I started this case study expecting most failures to be knowable at checkout. They weren't, so the product grew a second half (chapter 07), and timing got an owner of its own (chapter 06).</p>
         </div>
       </div>
       <div class="statement reveal">
@@ -524,11 +524,14 @@
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">03</span> Root cause</p>
         <h2 class="ch-title reveal" id="h-decided">Decided at checkout. <em>Discovered at the door.</em></h2>
-        <div class="prose reveal">
+        <div class="prose reveal" data-depth="short">
+          <p>Home Depot already publishes the checklists: measure the doorways, check the outlet, have the shut-off valves ready.<a class="fn" href="#s5">5</a> The gap is that nothing collects the answers, so the crew learns them at the door. Try it with a fridge.</p>
+        </div>
+        <div data-depth="full" class="prose reveal">
           <p>Home Depot's own delivery guidance says outlets, water and gas shut-off valves and cabinetry must be ready and up to code <strong>before</strong> the delivery,<a class="fn" href="#s5">5</a> that gas appliances can't be installed without a working shut-off valve close by,<a class="fn" href="#s5">5</a> and that the delivery agent isn't a licensed plumber or electrician.<a class="fn" href="#s6">6</a> Manufacturers add that an appliance that won't fit through the home's path can't be installed at all.<a class="fn" href="#s12">12</a> Every one of those facts exists before the truck leaves. And to be fair, Home Depot already asks customers to check most of them.</p>
         </div>
 
-        <div class="exists reveal" role="table" aria-label="What Home Depot already does, and where it breaks">
+        <div data-depth="full" class="exists reveal" role="table" aria-label="What Home Depot already does, and where it breaks">
           <div class="ex-head mono" role="row"><span role="columnheader">What Home Depot already does</span><span role="columnheader">Where it breaks</span></div>
           <div class="ex-row" role="row"><p role="cell"><strong>A Home Delivery Checklist:</strong> check the specs, and measure the doorways, hallways and stairs.<a class="fn" href="#s5">5</a></p><p role="cell">It's a page the customer has to find. Nothing records whether they did it.</p></div>
           <div class="ex-row" role="row"><p role="cell"><strong>Installation checklists and measuring guides</strong> for each type of appliance.<a class="fn" href="#s5">5</a></p><p role="cell">The customer grades their own answers, and the answers never reach the crew.</p></div>
@@ -538,11 +541,11 @@
           <div class="ex-row" role="row"><p role="cell"><strong>48 hours to report damage</strong> or defects.<a class="fn" href="#s4">4</a></p><p role="cell">Counted from delivery day, even when the install happens days later (chapter 00).</p></div>
         </div>
 
-        <div class="prose reveal">
+        <div data-depth="full" class="prose reveal">
           <p>So the gap isn't information. It's that the answers don't go anywhere. From the outside, I couldn't find a step that records what the customer found, or puts it on the crew's job sheet. Here are the seven ways a first visit fails, sorted by when they could be caught.</p>
         </div>
 
-        <div class="modes">
+        <div data-depth="full" class="modes">
           <article class="mode is-know reveal"><span class="mono">01 · Fit</span><h3>The path is too narrow</h3><p>A doorway, a hallway turn or a stair landing the box can't clear.</p><span class="knowable k-yes">Knowable before dispatch</span></article>
           <article class="mode is-know reveal d1"><span class="mono">02 · Connections</span><h3>The hookups don't match</h3><p>3-prong vs 4-prong outlets, a missing gas valve, no water shut-off for the ice maker, the wrong vent.</p><span class="knowable k-yes">Knowable before dispatch</span></article>
           <article class="mode is-know reveal d2"><span class="mono">03 · Access</span><h3>Nobody mentioned the stairs</h3><p>A flight of steps, an elevator to reserve, a guarded gate, a road the truck can't use.</p><span class="knowable k-yes">Knowable before dispatch</span></article>
@@ -656,7 +659,7 @@
     </section>
 
     <!-- ── 05 Who owns working ──────────────────────────────── -->
-    <section class="chapter" id="owns" aria-labelledby="h-owns">
+    <section data-depth="full" class="chapter" id="owns" aria-labelledby="h-owns">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">05</span> The system</p>
         <h2 class="ch-title reveal" id="h-owns">Who owns <em>“working”?</em></h2>
@@ -678,10 +681,13 @@
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">06</span> Strategy</p>
         <h2 class="ch-title reveal" id="h-plays">Three ways <em>to play</em></h2>
-        <div class="prose reveal">
+        <div class="prose reveal" data-depth="short">
+          <p>I weighed three plays. <strong>Better tracking and ETAs</strong> is necessary, because it owns the timing half, but it can't stop a dryer that won't connect. <strong>Bringing delivery in-house</strong> is too slow and costly when about 90% of big and bulky goods move through third parties.<a class="fn" href="#s2">2</a> So I chose the cheapest play that covers the failures nobody owns: <strong>close the readiness loop.</strong></p>
+        </div>
+        <div data-depth="full" class="prose reveal">
           <p>The complaints split the work in two. Timing is the biggest group, but it's also where Home Depot already invests: evening-before texts, 4-hour windows, order tracking,<a class="fn" href="#s5">5</a> and a whole industry of dispatch software to buy from. The knowable failures and the bad installs have no obvious owner. That's where a product can win.</p>
         </div>
-        <div class="options">
+        <div data-depth="full" class="options">
           <article class="option reveal">
             <span class="option-id mono">Option A</span>
             <h3>Better tracking &amp; ETAs</h3>
@@ -778,7 +784,7 @@
           <figcaption class="fig-foot"><b>A synthetic prototype.</b> It isn't connected to any real order, store or delivery partner, and the likelihood figure is illustrative. The real version would accept photos for every question, because a photo of an outlet is easier to give, and harder to get wrong, than a description of one.</figcaption>
         </figure>
 
-        <div class="prose reveal">
+        <div data-depth="full" class="prose reveal">
           <h3>The rest of the delivery day</h3>
           <div class="decisions">
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>An honest ETA, not a four-hour window.</strong> Half the complaints were the truck itself. Show where it actually is and how many stops are ahead, so nobody gets marked “missed” while they're standing at the door. This is Option A, and it ships with the check.</p></div>
@@ -793,7 +799,7 @@
     </section>
 
     <!-- ── 08 Won't build ───────────────────────────────────── -->
-    <section class="chapter" id="wont" aria-labelledby="h-wont">
+    <section data-depth="full" class="chapter" id="wont" aria-labelledby="h-wont">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">08</span> Focus</p>
         <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
@@ -818,7 +824,7 @@
           <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
           <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Working on the first visit</p></div>
         </div>
-        <div class="tree">
+        <div data-depth="full" class="tree">
           <div class="tree-ns reveal">
             <div>
               <span class="mono">North star</span>
@@ -845,7 +851,7 @@
     </section>
 
     <!-- ── 10 First 90 days ─────────────────────────────────── -->
-    <section class="chapter" id="first90" aria-labelledby="h-first90">
+    <section data-depth="full" class="chapter" id="first90" aria-labelledby="h-first90">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">10</span> Roadmap</p>
         <h2 class="ch-title reveal" id="h-first90">The first <em>90 days</em></h2>
@@ -902,7 +908,7 @@
     </section>
 
     <!-- ── 11 Pre-mortem ────────────────────────────────────── -->
-    <section class="chapter" id="premortem" aria-labelledby="h-premortem">
+    <section data-depth="full" class="chapter" id="premortem" aria-labelledby="h-premortem">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">11</span> Pre-mortem</p>
         <h2 class="ch-title reveal" id="h-premortem">It's 2028. Ready Check failed. <em>Why?</em></h2>
@@ -923,12 +929,25 @@
         <div class="prose reveal">
           <p class="lede">At Dell I worked on enterprise migrations for clients that needed zero downtime. The discipline those projects run on is simple: you don't discover dependencies during the cutover. You find them in the readiness assessment, well before it.</p>
           <p>An appliance delivery is a cutover in someone's kitchen. <strong>The outlet, the doorway and the water valve are its dependencies.</strong> Today they're discovered live, on the customer's afternoon off. Ready Check moves that discovery to where it belongs: before anything ships.</p>
-          <p>The complaints also showed me where the analogy stops. In a migration, most surprises are dependencies you could have mapped. In a delivery, half of them are the truck itself. So the readiness check is the part I'd own, proof of working is how I'd close it, and honest ETAs are the part I'd insist ships with it.</p>
+          <p data-depth="full">The complaints also showed me where the analogy stops. In a migration, most surprises are dependencies you could have mapped. In a delivery, half of them are the truck itself. So the readiness check is the part I'd own, proof of working is how I'd close it, and honest ETAs are the part I'd insist ships with it.</p>
         </div>
       </div>
       <div class="statement reveal">
         <svg class="glyph" aria-hidden="true"><use href="#g-square"/></svg>
         <p>Don't make the second truck faster. <strong>Make it unnecessary.</strong></p>
+      </div>
+    </section>
+
+    <section class="chapter depth-cta" data-depth="short" aria-label="The full analysis">
+      <div class="wrap">
+        <div class="depth-card reveal">
+          <div>
+            <span class="mono">You just read the 5-minute version</span>
+            <h2>There's a full analysis behind this</h2>
+            <ul><li>What Home Depot already does, and where it breaks</li><li>Seven failure modes</li><li>Who owns “working”</li><li>Three options, weighed</li><li>What I won't build</li><li>The metric tree</li><li>The first 90 days and five interview questions</li><li>A pre-mortem</li></ul>
+          </div>
+          <button class="btn btn-accent" type="button" data-depth-set="full" data-depth-goto="decided">Read the full analysis · 15 min</button>
+        </div>
       </div>
     </section>
 

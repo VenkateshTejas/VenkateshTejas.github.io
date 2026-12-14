@@ -611,3 +611,48 @@ a { color: inherit; }
   .next { grid-template-columns: 1fr; }
   .tb-link .hide-sm { display: none; }
 }
+
+/* ── Reading depth: a 5-minute read by default, the full analysis on demand ── */
+html:not(.is-full) [data-depth="full"] { display: none !important; }
+html.is-full [data-depth="short"] { display: none !important; }
+
+.depth {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; max-width: 560px; margin: 26px 0 0;
+  padding: 4px; border-radius: 16px; background: rgba(255, 255, 255, 0.035); box-shadow: inset 0 0 0 1px var(--line);
+}
+.depth button {
+  display: grid; gap: 3px; padding: 11px 14px; border: 0; border-radius: 12px; background: transparent;
+  color: var(--muted); font: inherit; text-align: left; cursor: pointer; transition: background-color 0.2s, color 0.2s;
+}
+.depth button:hover { background: rgba(255, 255, 255, 0.05); }
+.depth button b { color: var(--text); font-size: 0.95rem; font-weight: 700; }
+.depth button span { font-size: 0.78rem; line-height: 1.35; }
+.depth button[aria-pressed="true"] { background: var(--text); color: rgba(7, 9, 20, 0.66); }
+.depth button[aria-pressed="true"] b { color: var(--bg); }
+.depth button:focus-visible, .depth-tb:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+
+.depth-tb { border: 0; background: transparent; color: var(--text); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+.depth-tb .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+
+.depth-cta { padding-top: clamp(56px, 8vw, 96px); }
+.depth-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 36px; align-items: center;
+  padding: clamp(22px, 3.4vw, 36px); border-radius: var(--radius);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--c) 10%, var(--surface)), var(--surface));
+  box-shadow: inset 0 0 0 1px var(--c-line);
+}
+.depth-card .mono { color: var(--c); }
+.depth-card h2 { margin: 8px 0 0; font-family: var(--f-display); font-weight: 850; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.05; text-transform: uppercase; }
+.depth-card ul { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.depth-card li { padding: 6px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line); color: var(--body); font-size: 0.85rem; }
+.depth-card .btn { justify-self: end; }
+.depth-skip { margin: 18px 0 0; padding: 12px 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.depth-skip button { padding: 0; border: 0; background: none; color: var(--c); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .depth { grid-template-columns: 1fr; }
+  .depth-card { grid-template-columns: 1fr; }
+  .depth-card .btn { justify-self: start; }
+  .depth-tb .hide-sm { display: none; }
+  .topbar-nav .tb-link.is-quiet { display: none; }
+}
