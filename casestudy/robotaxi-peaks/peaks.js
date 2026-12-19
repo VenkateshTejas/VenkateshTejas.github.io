@@ -30,161 +30,180 @@
   function css(v) { return getComputedStyle(document.body).getPropertyValue(v).trim(); }
 
   /* ════════════════════════════════════════════════════════════
-     0. Hero: one week in New York, robots for the base, people for the peak
+     0. Hero: a live fleet. 60 robotaxis sized at 70% of the peak run
+        through New York's real week; drivers are called in when they run out.
      ════════════════════════════════════════════════════════════ */
   (function hero() {
-    var host = $("hero-week");
-    if (!host) return;
-    var v = DATA.nyc, W = 460, H = 250, x0 = 10, x1 = 450, yb = 206, yt = 34, CAP = 70;
-    var s = svg("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-labelledby": "hero-week-t" }, host);
-    svg("title", { id: "hero-week-t" }, s).textContent = "One week of New York ride-hail trips, hour by hour. Robotaxis sized at 70% of the busiest hour carry everything below a line; people carry the peaks above it.";
-    var X = function (i) { return x0 + (x1 - x0) * i / 167; };
-    var Y = function (val) { return yb - (yb - yt) * val / 100; };
-    var line = v.map(function (val, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(val).toFixed(1); }).join(" ");
-    var area = line + " L" + x1 + " " + yb + " L" + x0 + " " + yb + " Z";
-    var defs = svg("defs", null, s);
-    var cb = svg("clipPath", { id: "hw-below" }, defs); svg("rect", { x: 0, y: Y(CAP), width: W, height: yb - Y(CAP) + 2 }, cb);
-    var ca = svg("clipPath", { id: "hw-above" }, defs); svg("rect", { x: 0, y: 0, width: W, height: Y(CAP) }, ca);
-    svg("line", { class: "hw-base", x1: x0, y1: yb, x2: x1, y2: yb }, s);
-    svg("path", { class: "hw-robot", d: area, "clip-path": "url(#hw-below)" }, s);
-    svg("path", { class: "hw-people", d: area, "clip-path": "url(#hw-above)" }, s);
-    svg("path", { class: "hw-line", d: line, pathLength: 1 }, s);
-    svg("line", { class: "hw-cap", x1: x0, y1: Y(CAP), x2: x1, y2: Y(CAP) }, s);
-    var t1 = svg("text", { class: "hw-l hw-l-people", x: 300, y: 24 }, s); t1.textContent = "PEOPLE · THE PEAKS";
-    var t2 = svg("text", { class: "hw-l hw-l-robot-in", x: x0 + 8, y: yb - 12 }, s); t2.textContent = "ROBOTS · THE BASE";
-    DAYS.forEach(function (d, k) {
-      var t = svg("text", { class: "hw-day", x: X(24 * k + 12), y: yb + 18, "text-anchor": "middle" }, s); t.textContent = d.toUpperCase();
-    });
+    var root = $("fleet-live");
+    if (!root) return;
+    var CARS = 60, CAP = 70, PEOPLE_MAX = Math.round((100 - CAP) / CAP * CARS);
+    var v = DATA.nyc, carsBox = $("fl-cars"), peopleBox = $("fl-people");
+    var tEl = $("fl-time"), sEl = $("fl-state"), prog = $("fl-prog"), btn = $("fl-play");
+    var cars = [], people = [], i;
+    for (i = 0; i < CARS; i++) cars.push(el("i", { class: "car" }, carsBox));
+    for (i = 0; i < PEOPLE_MAX; i++) people.push(el("i", { class: "pp" }, peopleBox));
+    /* light the cars in a fixed, scattered order so the fleet looks alive */
+    var order = cars.map(function (_, k) { return k; }), rnd = PB.rng(7);
+    for (i = order.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
+    var rank = []; order.forEach(function (c, k) { rank[c] = k; });
+
+    function show(h) {
+      var d = v[h], busy = Math.round(Math.min(d, CAP) / CAP * CARS), need = Math.round(Math.max(0, d - CAP) / CAP * CARS);
+      cars.forEach(function (c, k) { c.classList.toggle("on", rank[k] < busy); });
+      people.forEach(function (p, k) { p.classList.toggle("on", k < need); });
+      tEl.textContent = hourLabel(h);
+      sEl.innerHTML = need > 0 ? "<b>All 60 robots busy.</b> " + need + " drivers cover the rest."
+        : busy < CARS * 0.35 ? "<b>" + (CARS - busy) + " of 60 robots parked.</b> Nobody needs a ride."
+        : "<b>" + busy + " of 60 robots busy.</b>";
+      prog.style.width = ((h + 1) / 168 * 100) + "%";
+    }
+
+    var h = 139, timer = null, running = false, visible = false, wanted = !PB.reduce;
+    function tick() {
+      h = (h + 1) % 168; show(h);
+      var hold = h === 139 || h === 27 ? 1400 : 95;   /* pause on the peak (Sat 7 PM) and the trough (Tue 3 AM) */
+      timer = setTimeout(tick, hold);
+    }
+    function sync() {
+      var go = wanted && visible && !document.hidden;
+      if (go && !running) { running = true; timer = setTimeout(tick, 600); }
+      if (!go && running) { running = false; clearTimeout(timer); }
+      btn.setAttribute("aria-pressed", String(wanted));
+      btn.textContent = wanted ? "Pause" : "Play the week";
+    }
+    btn.addEventListener("click", function () { wanted = !wanted; sync(); });
+    document.addEventListener("visibilitychange", sync);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; sync(); }).observe(root);
+    } else { visible = true; }
+    show(h); sync();
   })();
 
   /* ════════════════════════════════════════════════════════════
-     1. One week of rides (real trip records)
+     1. One week of rides as a heatmap (real trip records)
      ════════════════════════════════════════════════════════════ */
   (function week() {
-    var host = $("week-chart");
+    var host = $("week-heat");
     if (!host) return;
-    var city = "nyc", hover = null;
-    var seg = document.querySelector('[data-role="week-city"]');
-    var tip = $("week-tip");
-
-    function draw() {
-      host.innerHTML = "";
-      var v = DATA[city], W = Math.max(300, host.clientWidth), H = W < 520 ? 210 : 250;
-      var m = { l: 34, r: 8, t: 18, b: 26 };
-      var X = function (i) { return m.l + (W - m.l - m.r) * i / 167; };
-      var Y = function (val) { return H - m.b - (H - m.t - m.b) * val / 100; };
-      var s = svg("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": "Trips by hour of the week in " + CITY[city] + ", as a share of the busiest hour." }, host);
-      [0, 25, 50, 75, 100].forEach(function (g) {
-        svg("line", { class: "grid", x1: m.l, x2: W - m.r, y1: Y(g), y2: Y(g) }, s);
-        var t = svg("text", { class: "axis", x: m.l - 6, y: Y(g) + 3, "text-anchor": "end" }, s); t.textContent = g;
-      });
-      for (var k = 0; k < 7; k++) {
-        if (k) svg("line", { class: "day-sep", x1: X(24 * k), x2: X(24 * k), y1: m.t, y2: H - m.b }, s);
-        if (k >= 4) svg("rect", { class: "wkend", x: X(24 * k + 17), y: m.t, width: X(24 * k + 23) - X(24 * k + 17), height: H - m.t - m.b }, s);
-        var t = svg("text", { class: "axis", x: X(24 * k + 12), y: H - 8, "text-anchor": "middle" }, s); t.textContent = W < 420 ? DAYS[k][0] : DAYS[k];
-      }
-      var line = v.map(function (val, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(val).toFixed(1); }).join(" ");
-      svg("path", { class: "wk-area", d: line + " L" + X(167) + " " + Y(0) + " L" + X(0) + " " + Y(0) + " Z" }, s);
-      svg("path", { class: "wk-line", d: line }, s);
-      var pk = argmax(v), tr = argmin(v);
-      [[pk, "pk"], [tr, "tr"]].forEach(function (p) {
-        svg("circle", { class: "wk-dot wk-" + p[1], cx: X(p[0]), cy: Y(v[p[0]]), r: 4.5 }, s);
-      });
-      if (hover !== null) {
-        svg("line", { class: "wk-hover", x1: X(hover), x2: X(hover), y1: m.t, y2: H - m.b }, s);
-        svg("circle", { class: "wk-dot wk-h", cx: X(hover), cy: Y(v[hover]), r: 4 }, s);
-      }
-      var hit = svg("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent", style: "cursor:crosshair;touch-action:pan-y" }, s);
-      function pick(ev) {
-        var r = s.getBoundingClientRect();
-        var i = Math.round(((ev.clientX - r.left) * (W / r.width) - m.l) / (W - m.l - m.r) * 167);
-        hover = PB.clamp(i, 0, 167); draw(); say();
-      }
-      hit.addEventListener("pointermove", pick);
-      hit.addEventListener("pointerdown", pick);
-      hit.addEventListener("pointerleave", function () { hover = null; draw(); say(); });
+    var city = "nyc", outline = false, cells = [];
+    var tip = $("week-tip"), sw = $("i-over");
+    var corner = el("span", { class: "hm-corner" }, host);
+    for (var h = 0; h < 24; h++) {
+      el("span", { class: "hm-hour mono", text: h % 3 ? "" : (h === 0 ? "12a" : h === 12 ? "12p" : h < 12 ? h + "a" : (h - 12) + "p") }, host);
     }
+    for (var d = 0; d < 7; d++) {
+      el("span", { class: "hm-day mono", text: DAYS[d] }, host);
+      for (h = 0; h < 24; h++) {
+        var c = el("span", { class: "hm-cell", "data-i": d * 24 + h }, host);
+        cells.push(c);
+      }
+    }
+    corner.textContent = "";
 
-    function say() {
-      var v = DATA[city], pk = argmax(v), tr = argmin(v);
+    function paint() {
+      var v = DATA[city], pk = argmax(v), tr = argmin(v), over = 0;
+      cells.forEach(function (c, i) {
+        var t = Math.pow(v[i] / 100, 1.35);
+        c.style.setProperty("--a", (6 + 94 * t).toFixed(1) + "%");
+        c.classList.toggle("is-pk", i === pk);
+        c.classList.toggle("is-tr", i === tr);
+        var isOver = v[i] > 70;
+        if (isOver) over++;
+        c.classList.toggle("is-over", outline && isOver);
+      });
       $("wk-peak").textContent = hourLabel(pk);
       $("wk-trough").textContent = hourLabel(tr);
       PB.tweenNumber($("wk-ratio"), v[pk] / v[tr], { decimals: 1, suffix: "×", duration: 500 });
       var avg = v.reduce(function (a, b) { return a + b; }, 0) / 168;
       $("wk-util").textContent = Math.round(avg) + "%";
-      if (hover === null) {
-        tip.innerHTML = "Hover or tap the chart to read any hour. <b>" + CITY[city] + "'s</b> busiest hour has " + (v[pk] / v[tr]).toFixed(1) + "× the trips of its quietest.";
-      } else {
-        var val = v[hover];
-        tip.innerHTML = "<b>" + hourLabel(hover, true) + ":</b> " + Math.round(val) + "% of the week's busiest hour" +
-          (hover === pk ? ", the peak." : val < 25 ? ". A fleet sized for the peak is mostly parked." : val > 85 ? ". Near the peak." : ".");
-      }
+      host.setAttribute("aria-label", "Heatmap of " + CITY[city] + " ride-hail trips by day and hour. Busiest " + hourLabel(pk, true) + ", quietest " + hourLabel(tr, true) + ".");
+      say(null, over);
     }
-    seg.addEventListener("pb:change", function (e) { city = e.detail; hover = null; draw(); say(); });
-    PB.onResize(host, draw);
-    draw(); say();
+    function say(i, over) {
+      var v = DATA[city], pk = argmax(v), tr = argmin(v);
+      if (i === null || i === undefined) {
+        tip.innerHTML = outline
+          ? "<b>" + over + " of 168 hours</b> are above 70% of the peak in " + CITY[city] + ". A fleet sized at 70% runs short only then, and those are the hours a reserve covers."
+          : "Tap or hover any hour. In " + CITY[city] + ", the brightest cell has <b>" + (v[pk] / v[tr]).toFixed(1) + "×</b> the rides of the darkest.";
+        return;
+      }
+      var val = v[i];
+      tip.innerHTML = "<b>" + hourLabel(i, true) + ":</b> " + Math.round(val) + "% of the week's busiest hour" +
+        (i === pk ? ", the peak." : i === tr ? ", the quietest hour of the week." : val > 70 ? ". A fleet at 70% would need help here." : val < 25 ? ". Most of a peak-sized fleet would be parked." : ".");
+    }
+    function pick(e) {
+      var c = e.target.closest(".hm-cell");
+      cells.forEach(function (x) { x.classList.remove("is-h"); });
+      if (!c) { say(null, cells.filter(function (x, k) { return DATA[city][k] > 70; }).length); return; }
+      c.classList.add("is-h"); say(+c.getAttribute("data-i"));
+    }
+    host.addEventListener("pointerover", pick);
+    host.addEventListener("pointerdown", pick);
+    host.addEventListener("pointerleave", function () { cells.forEach(function (x) { x.classList.remove("is-h"); }); paint(); });
+    document.querySelector('[data-role="week-city"]').addEventListener("pb:change", function (e) { city = e.detail; paint(); });
+    sw.addEventListener("change", function () { outline = sw.checked; paint(); });
+    paint();
   })();
 
   /* ════════════════════════════════════════════════════════════
-     2. What 61 rider comments say (coded sample, see robotaxi-feedback-coding.csv)
+     2. What 61 rider comments say, placed along the ride
+        (coded sample, see robotaxi-feedback-coding.csv)
      ════════════════════════════════════════════════════════════ */
-  (function voc() {
-    var fig = $("voc");
-    if (!fig) return;
-    var N = 61;
-    /* Counts are comments with that theme (a comment can carry two). Examples are
-       paraphrases from the coding sheet; ids match it. */
-    var T = {
-      curb: { n: 21, name: "At the curb: odd stops, long walks, detours", fix: "A person for exceptions", ex: [
-        [24, "Waymo · Sep 2026", "The car stopped about 300 feet away, in a left-turn lane."],
-        [26, "Waymo · Los Angeles · Sep 2026", "Service stopped picking her up at home and told her to walk to a main street."],
-        [44, "Tesla · Austin · Jun 2026", "Drop-offs across the street or in an alley, blocking a truck, with open curb nearby."],
-        [56, "Zoox · Las Vegas · Apr 2026", "Fixed stops only; the car came and left with no alert after a 30-minute wait."]] },
-      wait: { n: 15, name: "Long waits at busy times and events", fix: "People for the peak", ex: [
+  (function journey() {
+    var root = $("journey");
+    if (!root) return;
+    /* Comments touching each stage, by sentiment (a comment can touch two stages).
+       Examples are paraphrases from the coding sheet; ids match it. */
+    var ST = [
+      { k: "book", name: "Book", sub: "Price, coverage", pos: 5, mix: 5, neg: 5, ex: [
+        [12, "Waymo · Sep 2026", "Over $40 for a 5-mile ride is too expensive."],
+        [52, "Tesla · Bay Area · Mar 2026", "The cheapest option, but twice no cars at high demand."],
+        [50, "Tesla · Houston · Oct 2026", "Had to walk a long way to the nearest usable pickup point."],
+        [58, "Apollo Go · Wuhan · Jul 2024", "Far cheaper than ride-hail with a driver, so rides often."]] },
+      { k: "wait", name: "Wait", sub: "Busy hours, events", pos: 0, mix: 6, neg: 9, ex: [
         [22, "Waymo · San Francisco · May 2026", "Slowest of ten pickups: 18 minutes, Friday evening in SoMa, after a high-demand warning."],
         [36, "Waymo · Scottsdale · 2025", "App said demand was very high, no ride for 30+ minutes. Switched to Lyft."],
         [42, "Tesla · Austin · Jun 2026", "Waits often up to 30 minutes; the app sometimes blocked booking for high demand."],
         [55, "Zoox · Las Vegas · Nov 2025", "Sunday evening: a 44-minute estimate and about a 30-minute wait."]] },
-      safe: { n: 15, name: "Felt safe, calm and private", fix: "Keep: it's the core promise", ex: [
+      { k: "curb", name: "Curb", sub: "Pickup, drop-off", pos: 0, mix: 4, neg: 17, ex: [
+        [24, "Waymo · Sep 2026", "The car stopped about 300 feet away, in a left-turn lane."],
+        [26, "Waymo · Los Angeles · Sep 2026", "Service stopped picking her up at home and told her to walk to a main street."],
+        [44, "Tesla · Austin · Jun 2026", "Drop-offs across the street or in an alley, blocking a truck, with open curb nearby."],
+        [10, "Waymo · Nashville · Oct 2026", "Dropped far from the venue and missed the event."]] },
+      { k: "ride", name: "Ride", sub: "The drive itself", pos: 14, mix: 4, neg: 9, ex: [
         [19, "Waymo · May 2025", "Feels safer and more relaxing than Uber or Lyft; values the privacy."],
         [33, "Waymo · Phoenix · Jan 2026", "Airport ride felt completely safe; would pay a bit more, but worries about being stranded."],
-        [23, "Waymo · San Francisco · May 2026", "Patient, safe driving; the week cost within about 5% of Uber: cheaper off-peak, dearer at surge."],
-        [53, "Zoox · Las Vegas · Jan 2025", "Felt confident around crash scenes, with a few hard brakes."]] },
-      stuck: { n: 11, name: "Stuck or stranded: freezes, loops, stress events", fix: "A reserve for stress events", ex: [
-        [29, "Waymo · San Francisco · Dec 2025", "Citywide blackout: the car froze mid-ride; the rider gave up on support after about 3 minutes on hold."],
-        [30, "Waymo · San Francisco · Jul 2026", "July 4 fireworks: the car stalled, and a five-minute trip took an hour on foot."],
-        [48, "Tesla · Texas · May 2026", "The car failed the same left turn four times until remote help guided it."],
-        [61, "Apollo Go · Wuhan · Mar 2026", "Mass outage: stopped on an elevated highway, no help for about 1.5 hours."]] },
-      help: { n: 11, name: "No one to help when something went wrong", fix: "A human on the line, fast", ex: [
+        [29, "Waymo · San Francisco · Dec 2025", "Citywide blackout: the car froze mid-ride."],
+        [30, "Waymo · San Francisco · Jul 2026", "July 4 fireworks: the car stalled, and a five-minute trip took an hour on foot."]] },
+      { k: "after", name: "After", sub: "Help, refunds", pos: 1, mix: 1, neg: 9, ex: [
         [31, "Waymo · Bay Area · May 2026", "The car swerved through a freeway work zone; the call button went unanswered."],
-        [10, "Waymo · Nashville · Oct 2026", "Dropped far from the venue and missed the event; support didn't help."],
         [2, "Waymo · Orlando · Oct 2026", "Liked the rides, but a disputed $100 cleaning fee and unanswered emails."],
-        [27, "Waymo · Sep 2026", "Hundreds of trips; flagging a bad stop to support got the car redirected."]] },
-      price: { n: 9, name: "Price: depends on the platform and the hour", fix: "Price by the hour", ex: [
-        [12, "Waymo · Sep 2026", "Over $40 for a 5-mile ride is too expensive."],
-        [52, "Tesla · Bay Area · Mar 2026", "The cheapest option, but waits often double Uber's and twice no cars at high demand."],
-        [58, "Apollo Go · Wuhan · Jul 2024", "Far cheaper than ride-hail with a driver, so rides often."]] },
-      cover: { n: 6, name: "Not served here: map edges, freeways, airports", fix: "Drivers beyond the map", ex: [
-        [50, "Tesla · Houston · Oct 2026", "Had to walk a long way to the nearest usable pickup point."],
-        [35, "Waymo · San Francisco · Nov 2025", "A freeway trip took 10 minutes instead of 27, but freeway access was limited."],
-        [59, "Apollo Go · Wuhan · May 2025", "Impressive on expressways, but airport routes weren't available."]] }
-    };
-    var bars = fig.querySelectorAll(".vbar"), list = $("voc-ex-list"), head = $("voc-ex-h");
-    function show(k) {
-      bars.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-k") === k)); });
-      head.textContent = T[k].name + " · summarized";
-      list.innerHTML = "";
-      T[k].ex.forEach(function (e) { el("li", { html: "<span>#" + e[0] + " · " + e[1] + "</span>" + e[2] }, list); });
-    }
-    bars.forEach(function (b) {
-      var k = b.getAttribute("data-k"), t = T[k];
-      b.querySelector(".vbar-n").textContent = t.n + " of " + N + " · " + Math.round(t.n / N * 100) + "%";
-      b.addEventListener("click", function () { show(k); });
+        [61, "Apollo Go · Wuhan · Mar 2026", "Stopped on an elevated highway, no help for about 1.5 hours, still charged."],
+        [27, "Waymo · Sep 2026", "Flagging a bad stop to support got the car redirected."]] }
+    ];
+    var stagesBox = $("jr-stages"), list = $("jr-ex-list"), head = $("jr-ex-h");
+    var btns = {};
+    ST.forEach(function (s, idx) {
+      var b = el("button", { type: "button", class: "jr-stage", "aria-pressed": "false", "aria-label": s.name + ": " + s.pos + " praising, " + (s.neg + s.mix) + " with trouble" }, stagesBox);
+      var up = el("span", { class: "jr-up" }, b), k;
+      for (k = 0; k < s.pos; k++) el("i", { class: "d d-pos", style: "--k:" + k }, up);
+      el("span", { class: "jr-node", html: "<b>" + s.name + "</b><small>" + s.sub + "</small>" }, b);
+      var dn = el("span", { class: "jr-dn" }, b);
+      for (k = 0; k < s.neg; k++) el("i", { class: "d d-neg", style: "--k:" + k }, dn);
+      for (k = 0; k < s.mix; k++) el("i", { class: "d d-mix", style: "--k:" + (s.neg + k) }, dn);
+      el("span", { class: "jr-n mono", text: s.pos + " ▲ · " + (s.neg + s.mix) + " ▼" }, b);
+      b.addEventListener("click", function () { show(idx); });
+      btns[idx] = b;
     });
-    PB.onVisible(fig, function () {
-      bars.forEach(function (b) { b.querySelector(".vbar-track i").style.width = (T[b.getAttribute("data-k")].n / 21 * 100) + "%"; });
-    }, { threshold: 0.2 });
-    show("curb");
+    function show(idx) {
+      var s = ST[idx];
+      Object.keys(btns).forEach(function (k) { btns[k].setAttribute("aria-pressed", String(+k === idx)); });
+      head.textContent = s.name + " · " + s.pos + " praising, " + (s.neg + s.mix) + " with trouble · summarized";
+      list.innerHTML = "";
+      s.ex.forEach(function (e) { el("li", { html: "<span>#" + e[0] + " · " + e[1] + "</span>" + e[2] }, list); });
+    }
+    PB.onVisible(root, function () { root.classList.add("is-in"); }, { threshold: 0.25 });
+    show(2);
   })();
 
   /* ════════════════════════════════════════════════════════════
@@ -259,7 +278,8 @@
     if (!host) return;
     var st = { city: "nyc", f: 1, people: false, flex: 0, storm: false, view: "serve" };
     var iF = $("i-fleet"), iFlex = $("i-flex"), iPeople = $("i-people"), iStorm = $("i-storm");
-    var hover = null, last = null;
+    var hover = null, last = null, geom = null, dragging = false;
+    var rain = $("fleet-rain");
 
     function read() {
       st.f = +iF.value / 100; st.flex = +iFlex.value / 100;
@@ -282,6 +302,11 @@
         ? "The cost of serving one more ride in each hour of the week."
         : "Rides in each hour of the week, split into robots, people and missed rides.");
       if (st.storm) svg("rect", { class: "storm", x: X(M.STORM[0]), y: m.t, width: bw * (M.STORM[1] - M.STORM[0] + 1), height: H - m.t - m.b }, s);
+      rain.hidden = !st.storm;
+      if (st.storm) {
+        rain.style.left = X(M.STORM[0]) + "px"; rain.style.width = bw * (M.STORM[1] - M.STORM[0] + 1) + "px";
+        rain.style.top = m.t + "px"; rain.style.height = (H - m.t - m.b) + "px";
+      }
       var grid = cost ? [0, 10, 20, 30, 40] : [0, 0.25, 0.5, 0.75, 1, 1.25].map(function (g) { return g * r.peak; });
       grid.forEach(function (g, k) {
         svg("line", { class: "grid", x1: m.l, x2: W - m.r, y1: Y(g), y2: Y(g) }, s);
@@ -311,12 +336,16 @@
       if (!cost) {
         var capY = Y(st.f * r.peak);
         svg("line", { class: "cap-line", x1: m.l, x2: W - m.r, y1: capY, y2: capY }, s);
-        var tl = svg("text", { class: "cap-l", x: W - m.r - 4, y: capY - 6, "text-anchor": "end" }, s);
-        tl.textContent = fmt(r.vehicles) + " ROBOTAXIS";
-      }
+        var hg = svg("g", { class: "cap-handle" }, s), hw = 150;
+        svg("rect", { x: W - m.r - hw - 2, y: capY - 12, width: hw, height: 24, rx: 12 }, hg);
+        var tl = svg("text", { class: "cap-l", x: W - m.r - 2 - hw / 2, y: capY + 4, "text-anchor": "middle" }, hg);
+        tl.textContent = "⇕ " + fmt(r.vehicles) + " ROBOTAXIS";
+        geom = { capY: capY, m: m, H: H, maxV: maxV, peak: r.peak };
+      } else { geom = null; }
       if (hover !== null) svg("rect", { class: "hover-col", x: X(hover), y: m.t, width: bw, height: H - m.t - m.b }, s);
       var hit = svg("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent", style: "cursor:crosshair;touch-action:pan-y" }, s);
       function pick(ev) {
+        if (dragging) return;
         var b = s.getBoundingClientRect();
         hover = PB.clamp(Math.floor(((ev.clientX - b.left) * (W / b.width) - m.l) / bw), 0, 167);
         draw(); note();
@@ -374,6 +403,24 @@
         : "<b>Driver-hours a week.</b> Switch on people for the peak to see them.";
       draw(); note();
     }
+
+    /* Drag the robot-fleet line itself (the slider does the same, for keyboards and touch) */
+    function yIn(e) { return e.clientY - host.getBoundingClientRect().top; }
+    function near(e) { return geom && Math.abs(yIn(e) - geom.capY) < 16; }
+    host.addEventListener("pointerdown", function (e) {
+      if (!near(e)) return;
+      dragging = true; hover = null; host.setPointerCapture(e.pointerId); host.classList.add("is-drag"); e.preventDefault();
+    });
+    host.addEventListener("pointermove", function (e) {
+      host.classList.toggle("near-line", !!near(e) || dragging);
+      if (!dragging || !geom) return;
+      var g = geom, val = (g.H - g.m.b - yIn(e)) / (g.H - g.m.t - g.m.b) * g.maxV;
+      var f = PB.clamp(Math.round(val / g.peak * 20) * 5, 30, 120);
+      if (+iF.value !== f) { iF.value = f; PB.paintRange(iF); update(); }
+    });
+    function endDrag() { if (!dragging) return; dragging = false; host.classList.remove("is-drag"); }
+    host.addEventListener("pointerup", endDrag);
+    host.addEventListener("pointercancel", endDrag);
 
     [iF, iFlex].forEach(function (x) { x.addEventListener("input", update); });
     [iPeople, iStorm].forEach(function (x) { x.addEventListener("change", update); });
