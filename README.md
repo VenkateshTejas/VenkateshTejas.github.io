@@ -33,7 +33,7 @@ portfolio/
 ├── index.css           # Design tokens, layout and components
 ├── script.js           # Navigation, collapsibles, reveals, resume viewer, tic-tac-toe
 ├── gl.js               # Three.js scenes (hero shapes + section items)
-├── casestudy/          # Case study pages: appliance-delivery/, home-batteries/, ai-agent-approvals/, blood-supply/
+├── casestudy/          # Nine case study pages (robotaxi-peaks/, doordash-tipping/, home-batteries/, …) sharing assets/
 │                       #   (shared assets/ + one folder per study; /casestudy/ redirects to /#case-studies)
 ├── favicon.svg
 └── pictures/           # Player card photo, logos and resume
@@ -45,7 +45,7 @@ portfolio/
 - **Education** - Save files with real progress bars (Training · Cricket)
 - **Experience** - Career-mode timeline: LG Energy Solution Vertech, Dell, TCS, Accenture (Career mode · Football)
 - **Projects** - Mission log with expandable details (Missions · Tactical shooter)
-- **Case Studies** - Product strategy case studies, four with their own interactive pages under `/casestudy/` (Challenges · Badminton)
+- **Case Studies** - Nine product strategy case studies, each with its own interactive page under `/casestudy/` (Challenges · Badminton)
 - **Leadership** - Rotaract rank progression (Ranked · Pickleball)
 - **Let's Play** - Tic-tac-toe against me (Versus)
 

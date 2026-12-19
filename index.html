@@ -612,6 +612,40 @@
         <p class="cases-intro">Real problems, worked through the way I&rsquo;d work them as a product manager: <strong>question the scoreboard, choose where to play, decide what not to build, and say how we&rsquo;d know.</strong></p>
 
         <ol class="quests">
+          <li class="quest quest--study" id="cs-robotaxi">
+            <div class="quest-row">
+              <div class="quest-id">
+                <h3 class="quest-title">Who Drives the Peak?</h3>
+                <p class="quest-date">December 2026</p>
+                <p class="quest-meta">5 min read · 3 interactives + prototype</p>
+              </div>
+              <div class="quest-brief">
+                <p class="quest-summary">Robotaxis are proving safer, but every fleet lives the same week: parked at 3&nbsp;AM, short at rush hour, paused in a storm. Using real New York and Chicago trip records, I modeled how big a robot fleet should be and designed the human half of the hybrid: a paid reserve of drivers for the peaks and the edges.</p>
+                <ul class="chips">
+                  <li>Product Strategy</li>
+                  <li>Unit Economics</li>
+                  <li>Marketplace Design</li>
+                  <li>Pricing</li>
+                  <li>Workforce Strategy</li>
+                </ul>
+              </div>
+              <div class="quest-actions">
+                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-robotaxi">
+                  <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
+                </button>
+                <a href="casestudy/robotaxi-peaks/" class="quest-link" aria-label="Read the Who Drives the Peak? case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              </div>
+            </div>
+            <div class="quest-details" id="q-robotaxi">
+              <div class="quest-details-inner">
+                <p>Aggregated four weeks of public <strong>New York and Chicago ride-hail trip records</strong> by hour of the week: the busiest hour has 10.4&times; and 14.6&times; the trips of the quietest, so a fleet sized for the peak could be busy at most 49&ndash;59% of the time.</p>
+                <p>Built a <strong>fleet model</strong> on that real demand: robots at about 60&ndash;70% of the peak, with people covering the rest, is the cheapest network and serves every ride. It also shows when a robot ride should cost less: when the fleet is idle.</p>
+                <p>Coded <strong>61 public rider comments</strong>: the top issues were the curb, waits at busy times and stress events like a blackout, all places where a person helps.</p>
+                <p>Designed <strong>Peak Reserve</strong>, a working two-app prototype: drivers book peak blocks ahead with a guaranteed hourly floor, riders see both fleets with honest arrival times, and drivers get first shot at depot and accessible-vehicle jobs.</p>
+              </div>
+            </div>
+          </li>
+
           <li class="quest quest--study" id="cs-tipping">
             <div class="quest-row">
               <div class="quest-id">

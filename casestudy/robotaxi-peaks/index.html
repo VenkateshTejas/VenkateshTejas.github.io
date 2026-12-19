@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who Drives the Peak? — Case study 01 · Tejas Venkatesh</title>
+  <meta name="description" content="Robotaxis are safer and growing fast, but every fleet faces the same week: idle at 3 AM, short at rush hour, paused in a storm. An independent product strategy for a hybrid network where riders, drivers and operators all win.">
+  <meta name="theme-color" content="#070914">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Who Drives the Peak? — an independent product strategy case study">
+  <meta property="og:description" content="Robots for the base, people for the peak. Pay both like they matter.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Cpath d='M32 15l17 29H15z' fill='none' stroke='%23ffc629' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
+  <link rel="stylesheet" href="../assets/playbook.css">
+  <style>
+    /* This case study's accent: taxi yellow, with the △ glyph (△ means "adapted": a hybrid) */
+    body { --c: #ffc629; --taxi: #ffc629; --person: #e9edf7; }
+
+    /* ── Hero: one week, robots below the line, people above ─── */
+    .hero-week { width: min(470px, 100%); margin: 0 auto; }
+    .hero-week svg { width: 100%; height: auto; overflow: visible; }
+    .hw-base { stroke: rgba(237, 240, 248, 0.18); stroke-width: 1.5; }
+    .hw-robot { fill: color-mix(in oklab, var(--taxi) 62%, transparent); }
+    .hw-people { fill: color-mix(in oklab, var(--person) 30%, transparent); }
+    .hw-line { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; }
+    .hw-cap { stroke: var(--taxi); stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .hw-l { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.1em; }
+    .hw-l-robot-in { fill: var(--ink); font-weight: 600; }
+    .hw-l-people { fill: var(--person); }
+    .hw-day { fill: var(--dim); font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.12em; }
+    .motion-ok .hw-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hw-draw 2.6s var(--ease-out) 0.3s forwards; }
+    .motion-ok .hw-robot, .motion-ok .hw-people { opacity: 0; animation: hw-fade 1.2s var(--ease-out) 1.6s forwards; }
+    @keyframes hw-draw { to { stroke-dashoffset: 0; } }
+    @keyframes hw-fade { to { opacity: 1; } }
+    .hero-cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--dim); }
+    .hero-cap b { color: var(--taxi); font-weight: 500; }
+
+    /* ── Shared chart bits ─────────────────────────────────── */
+    .chart .grid { stroke: rgba(237, 240, 248, 0.07); }
+    .chart .day-sep { stroke: rgba(237, 240, 248, 0.12); stroke-dasharray: 2 4; }
+    .chart .axis { fill: var(--dim); font-size: 10px; }
+    .wk-area { fill: color-mix(in oklab, var(--taxi) 14%, transparent); }
+    .wk-line { fill: none; stroke: var(--taxi); stroke-width: 2; stroke-linejoin: round; }
+    .wkend { fill: rgba(255, 255, 255, 0.035); }
+    .wk-dot { stroke: var(--bg); stroke-width: 2; }
+    .wk-pk { fill: var(--text); }
+    .wk-tr { fill: var(--muted); }
+    .wk-h { fill: var(--taxi); }
+    .wk-hover { stroke: rgba(237, 240, 248, 0.4); stroke-width: 1; }
+    .chart-tip { margin: 12px 0 0; min-height: 3em; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+    .chart-tip b { color: var(--text); }
+    .chart-tip .miss { color: #ff9aa6; }
+
+    /* ── Seven questions ──────────────────────────────────── */
+    .answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: clamp(28px, 4vw, 44px) 0; }
+    .answer { display: flex; flex-direction: column; gap: 10px; padding: clamp(18px, 2.4vw, 24px); border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+    .answer.is-wide { grid-column: 1 / -1; background: linear-gradient(180deg, color-mix(in oklab, var(--c) 10%, var(--surface)), var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); }
+    .answer-q { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--dim); }
+    .answer h3 { margin: 0; font-family: var(--f-display); font-weight: 830; font-stretch: 98%; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.02; text-transform: uppercase; text-wrap: balance; }
+    .answer p { margin: 0; color: var(--body); font-size: 0.95rem; line-height: 1.58; }
+    .answer p strong { color: var(--text); }
+    .verdict-chip { flex: none; padding: 4px 9px; border-radius: 7px; font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .v-yes { background: color-mix(in oklab, var(--tri) 18%, transparent); color: var(--tri); }
+    .v-mixed { background: color-mix(in oklab, var(--gold) 18%, transparent); color: var(--gold); }
+    .v-not { background: rgba(255, 84, 104, 0.12); color: #ff9aa6; }
+    .v-c { background: color-mix(in oklab, var(--c) 20%, transparent); color: var(--c); }
+
+    /* ── Coded feedback ───────────────────────────────────── */
+    .voc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(18px, 3vw, 32px); align-items: start; }
+    .voc-bars { display: grid; gap: 8px; }
+    .vbar { display: grid; gap: 7px; width: 100%; padding: 12px 14px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s; }
+    .vbar:hover { background: rgba(255, 255, 255, 0.05); }
+    .vbar:focus-visible { outline: 2px solid var(--k); outline-offset: 2px; }
+    .vbar[aria-pressed="true"] { background: color-mix(in oklab, var(--k) 9%, transparent); box-shadow: inset 0 0 0 1.5px var(--k); }
+    .vbar.k-edge { --k: var(--taxi); }
+    .vbar.k-keep { --k: var(--tri); }
+    .vbar.k-other { --k: var(--crs); }
+    .vbar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .vbar-top b { font-size: 0.92rem; font-weight: 700; line-height: 1.3; }
+    .vbar-n { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .vbar-track { display: block; height: 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+    .vbar-track i { display: block; width: 0; height: 100%; border-radius: 6px; background: var(--k); transition: width 0.7s var(--ease-out); }
+    .vbar-own { color: var(--dim); }
+    .vbar-own em { font-style: normal; color: var(--k); }
+    .voc-ex { padding: 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
+    .voc-ex > .mono { color: var(--dim); }
+    .voc-ex ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+    .voc-ex li { display: grid; gap: 3px; color: var(--body); font-size: 0.92rem; line-height: 1.5; }
+    .voc-ex li span { color: var(--dim); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .voc-hint { margin: 16px 0 0; color: var(--dim); }
+
+    /* ── Fixed vs flexible ────────────────────────────────── */
+    .twofleets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: clamp(26px, 4vw, 40px) 0; }
+    .tf { padding: clamp(18px, 2.4vw, 24px); border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+    .tf .mono { color: var(--k); }
+    .tf h3 { margin: 8px 0 12px; font-family: var(--f-display); font-weight: 830; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1; text-transform: uppercase; }
+    .tf ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .tf li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; color: var(--body); font-size: 0.92rem; line-height: 1.5; }
+    .tf li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; border-radius: 2px; background: var(--k); }
+    .tf.k-robot { --k: var(--taxi); }
+    .tf.k-human { --k: var(--person); }
+
+    /* ── Fleet model ──────────────────────────────────────── */
+    .fleet-ctl { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px 28px; margin-bottom: 16px; align-items: end; }
+    .fleet-ctl > * { min-width: 0; }
+    .fleet-ctl .btn { max-width: 100%; white-space: normal; text-align: left; line-height: 1.35; }
+    .fleet-ctl .sw-row { display: flex; flex-wrap: wrap; gap: 12px 22px; }
+    .fleet-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .b-robot { fill: color-mix(in oklab, var(--taxi) 78%, transparent); }
+    .b-person { fill: color-mix(in oklab, var(--person) 70%, transparent); }
+    .b-missed { fill: rgba(255, 84, 104, 0.22); stroke: var(--cir); stroke-width: 0.8; }
+    .b-idle { fill: color-mix(in oklab, var(--taxi) 78%, transparent); }
+    .b-car { fill: var(--cir); }
+    .storm { fill: color-mix(in oklab, var(--crs) 12%, transparent); }
+    .cap-line { stroke: var(--taxi); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .cap-l { fill: var(--taxi); font-size: 10px; }
+    .cap-arrow { fill: none; stroke: var(--cir); stroke-width: 1.4; }
+    .hover-col { fill: rgba(255, 255, 255, 0.08); }
+    .f-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; color: var(--muted); font-size: 0.82rem; }
+    .f-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 3px; vertical-align: -1px; }
+    .readouts.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .mix { display: flex; height: 8px; margin-top: 10px; border-radius: 5px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
+    .mix i { display: block; height: 100%; transition: width 0.5s var(--ease-out); }
+    .mix i:nth-child(1) { background: var(--taxi); }
+    .mix i:nth-child(2) { background: var(--person); }
+    .mix i:nth-child(3) { background: var(--cir); }
+
+    /* ── Stakeholders ─────────────────────────────────────── */
+    .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: clamp(28px, 4vw, 44px) 0; }
+    .person { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+    .person .mono { color: var(--dim); }
+    .person h3 { margin: 0; font-family: var(--f-display); font-weight: 800; font-stretch: 96%; font-size: 1.1rem; line-height: 1.1; text-transform: uppercase; }
+    .person dl { margin: 4px 0 0; display: grid; gap: 8px; }
+    .person dt { color: var(--dim); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .person dd { margin: 2px 0 0; color: var(--body); font-size: 0.88rem; line-height: 1.5; }
+    .person dd strong { color: var(--text); }
+    .person .win dt { color: var(--c); }
+
+    /* ── Prototype ────────────────────────────────────────── */
+    .proto-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .proto-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 36px); justify-items: center; }
+    .proto-col { display: grid; gap: 10px; justify-items: center; width: 100%; }
+    .proto-col > .mono { color: var(--dim); }
+    .proto .phone { width: min(300px, 100%); aspect-ratio: auto; height: 500px; }
+    .pr-body { flex: 1; overflow-y: auto; padding: 6px 14px 16px; display: grid; gap: 10px; align-content: start; scrollbar-width: thin; }
+    .pr-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .pr-top b { font-size: 0.9rem; }
+    .pr-top span { color: var(--muted); font-size: 0.6rem; text-align: right; }
+    .pr-banner { padding: 9px 11px; border-radius: 11px; font-size: 0.68rem; line-height: 1.4; }
+    .pr-banner.is-info { background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--body); }
+    .pr-banner.is-warn { background: color-mix(in oklab, var(--crs) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--crs) 50%, transparent); color: var(--text); }
+    .pr-opts { display: grid; gap: 8px; }
+    .pr-opt { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 10px; border: 0; border-radius: 13px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: box-shadow 0.2s, background-color 0.2s; }
+    .pr-opt[aria-checked="true"] { background: color-mix(in oklab, var(--c) 10%, transparent); box-shadow: inset 0 0 0 1.5px var(--c); }
+    .pr-opt.is-off { opacity: 0.45; cursor: not-allowed; }
+    .pr-ico { width: 30px; height: 30px; border-radius: 9px; position: relative; }
+    .pr-ico-robot { background: color-mix(in oklab, var(--taxi) 22%, transparent); }
+    .pr-ico-robot::after { content: ""; position: absolute; inset: 9px 6px; border-radius: 4px 4px 2px 2px; background: var(--taxi); }
+    .pr-ico-person { background: rgba(255, 255, 255, 0.1); }
+    .pr-ico-person::before { content: ""; position: absolute; left: 11px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--person); }
+    .pr-ico-person::after { content: ""; position: absolute; left: 8px; top: 16px; width: 14px; height: 8px; border-radius: 7px 7px 2px 2px; background: var(--person); }
+    .pr-k { display: grid; gap: 2px; min-width: 0; }
+    .pr-k b { font-size: 0.76rem; line-height: 1.25; }
+    .pr-k em { font-style: normal; color: var(--c); font-size: 0.6rem; line-height: 1.3; }
+    .pr-eta { display: grid; justify-items: end; gap: 2px; color: var(--muted); font-size: 0.62rem; white-space: nowrap; }
+    .pr-eta b { color: var(--text); font-size: 0.8rem; }
+    .pr-cta { padding: 11px; border: 0; border-radius: 12px; background: var(--c); color: var(--ink); font-size: 0.76rem; font-weight: 800; cursor: default; }
+    .pr-foot, .pr-line { margin: 0; color: var(--muted); font-size: 0.64rem; line-height: 1.45; }
+    .pr-card { display: grid; gap: 6px; padding: 12px; border-radius: 14px; background: #0d1222; box-shadow: inset 0 0 0 1px var(--line-strong); }
+    .pr-card .mono { color: var(--dim); font-size: 0.52rem; }
+    .pr-card p { margin: 0; color: var(--body); font-size: 0.68rem; line-height: 1.4; }
+    .pr-floor { display: flex; align-items: baseline; gap: 8px; }
+    .pr-floor b { font-family: var(--f-display); font-weight: 860; font-size: 1.7rem; color: var(--c); font-variant-numeric: tabular-nums; }
+    .pr-floor span { color: var(--muted); font-size: 0.62rem; }
+    .pr-commit { margin-top: 4px; padding: 10px; border: 0; border-radius: 11px; background: var(--c); color: var(--ink); font-size: 0.72rem; font-weight: 800; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+    .pr-commit.is-on { background: color-mix(in oklab, var(--tri) 22%, transparent); color: var(--tri); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tri) 50%, transparent); }
+    .pr-ladder { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); }
+    .pr-ladder .mono { color: var(--tri); font-size: 0.52rem; }
+    .pr-ladder p { margin: 4px 0 0; color: var(--body); font-size: 0.66rem; line-height: 1.4; }
+
+    /* ── Interview questions ──────────────────────────────── */
+    .interview { margin-top: clamp(28px, 4vw, 44px); padding: clamp(20px, 3vw, 30px); border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+    .interview-h h3 { margin: 0; font-family: var(--f-display); font-weight: 830; font-size: clamp(1.2rem, 2vw, 1.5rem); text-transform: uppercase; }
+    .interview-h p { margin: 8px 0 0; max-width: 62ch; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+    .interview ol { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: q; display: grid; gap: 14px; }
+    .interview li { counter-increment: q; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 12px; row-gap: 3px; }
+    .interview li::before { content: counter(q, decimal-leading-zero); grid-row: span 2; padding-top: 2px; color: var(--c); font-family: var(--f-mono); font-size: 0.75rem; }
+    .interview li strong { color: var(--text); font-size: 0.98rem; font-weight: 650; line-height: 1.45; }
+    .interview li span { color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
+
+    @media (max-width: 1080px) {
+      .voc, .fleet-ctl { grid-template-columns: 1fr; }
+      .readouts.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .answers, .twofleets, .people, .proto-grid { grid-template-columns: 1fr; }
+      .readouts.cols-4 { grid-template-columns: 1fr; }
+      .vbar-top { flex-direction: column; gap: 2px; }
+      .proto .phone { height: 500px; }
+    }
+  </style>
+</head>
+<body data-read-short="5" data-read-full="16">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="g-cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="g-triangle" viewBox="0 0 24 24"><path d="M12 5.2l7.4 12.6H4.6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="g-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="g-square" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9L12 15L5 9"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../" aria-label="Tejas Venkatesh, portfolio home">
+        <span class="brand-mark" aria-hidden="true">TV</span>
+        <span class="brand-name">Tejas Venkatesh</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-sub mono">Case study 01</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Case studies">
+        <a class="tb-link is-quiet" href="../../#case-studies">All case studies</a>
+        <a class="tb-link" href="../doordash-tipping/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Chapters">
+    <ol>
+      <li><a href="#friday">00 <span class="t">Friday, 6:30 PM</span></a></li>
+      <li><a href="#answers">01 <span class="t">Straight answers</span></a></li>
+      <li><a href="#real">02 <span class="t">Is the peak real?</span></a></li>
+      <li><a href="#fixed">03 <span class="t">Fixed fleet, moving demand</span></a></li>
+      <li><a href="#model">04 <span class="t">Size the fleet</span></a></li>
+      <li><a href="#who">05 <span class="t">Who wins</span></a></li>
+      <li><a href="#plays">06 <span class="t">Three ways to play</span></a></li>
+      <li><a href="#reserve">07 <span class="t">Peak Reserve</span></a></li>
+      <li><a href="#wont">08 <span class="t">Won't build</span></a></li>
+      <li><a href="#measure">09 <span class="t">How we'd know</span></a></li>
+      <li><a href="#first90">10 <span class="t">First 90 days</span></a></li>
+      <li><a href="#premortem">11 <span class="t">Pre-mortem</span></a></li>
+      <li><a href="#burst">12 <span class="t">Owned and burst</span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+    <!-- ── Hero ─────────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="kicker">
+          <svg class="prompt prompt-c" aria-hidden="true"><use href="#g-triangle"/></svg>
+          <b>Case study 01</b><span class="dot"></span>Autonomous mobility<span class="dot"></span>Product strategy
+        </p>
+        <h1 class="title" id="title"><span class="ln">Who Drives</span><span class="ln">the Peak?</span></h1>
+        <p class="dek">Robotaxis are proving safer than human drivers, and they're spreading city by city. But every fleet lives the same week: parked at 3 AM, short at rush hour, paused in a storm. In New York, the busiest hour has 10 times the rides of the quietest. A fleet big enough for Saturday night sits idle most of Tuesday. <strong>Size the robots for the steady demand, build a paid reserve of people for the peaks, and price each hour honestly, so riders, drivers and operators all come out ahead.</strong></p>
+        <dl class="meta">
+          <div><dt>Type</dt><dd>Independent product strategy case study. Not affiliated with or endorsed by any company named</dd></div>
+          <div><dt>Built on</dt><dd>Real hourly trip records from NYC and Chicago, 61 coded public rider comments, and cited industry data</dd></div>
+          <div><dt>What it shows</dt><dd>Systems thinking · Unit economics · Marketplace design · Pricing · Workforce strategy</dd></div>
+          <div><dt>Format</dt><dd><span data-depth="short">5-min read · 3 interactive figures · 1 working prototype</span><span data-depth="full">16-min read · 3 interactive figures · 1 working prototype · 61 coded comments</span></dd></div>
+        </dl>
+        <a class="scroll-cue mono" href="#friday">Start Friday, 6:30 PM <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+      </div>
+
+      <figure class="hero-art">
+        <div class="hero-week" id="hero-week"></div>
+        <figcaption class="hero-cap mono"><span>New York · one real week</span><span><b>- -</b> robots at 70%</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ── 00 Friday ────────────────────────────────────────── -->
+    <section class="chapter" id="friday" aria-labelledby="h-friday">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">00</span> The rider's story</p>
+        <h2 class="ch-title reveal" id="h-friday">Same city. <em>Different hour.</em></h2>
+        <div class="prose reveal">
+          <p class="lede">Meet Sam. Sam is fictional, but both of Sam's rides are built from public data and rider comments.</p>
+          <p><strong>Tuesday, 2:10 PM.</strong> Sam opens a robotaxi app in San Francisco. A car is two minutes away. The ride is calm, quiet and private, the things riders praise most. Dozens of identical cars sit parked or circle nearby with nobody inside.</p>
+          <p><strong>Friday, 6:30 PM.</strong> Same app, same city. "High demand." The wait says 18 minutes and the price is up. That matches public data: robotaxi waits in the Bay Area spike in the 4–6 PM rush, while early mornings are often faster than Uber.<a class="fn" href="#s4">4</a> Then it starts to rain. Sam opens another app and gets a human driver in four minutes.</p>
+          <p>Nothing broke on Friday. The fleet was the right size for a Tuesday afternoon. <strong>The problem isn't the robot. It's the shape of the week.</strong></p>
+        </div>
+
+        <figure class="fig reveal" id="week" aria-labelledby="week-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 01 · Interactive · Real data</p>
+              <h3 class="fig-title" id="week-title">One week of rides, hour by hour</h3>
+            </div>
+            <div class="seg" role="group" aria-label="City" data-role="week-city">
+              <button type="button" data-value="nyc" aria-pressed="true">New York</button>
+              <button type="button" data-value="chi" aria-pressed="false">Chicago</button>
+            </div>
+          </div>
+          <div class="fig-body">
+            <div class="chart" id="week-chart"></div>
+            <p class="chart-tip" id="week-tip" aria-live="polite"></p>
+            <div class="readouts">
+              <div class="readout"><div class="readout-num" id="wk-peak">Sat 7 PM</div><div class="readout-label"><b>Busiest hour.</b> Weekend evenings are 100 on this scale.</div></div>
+              <div class="readout is-accent"><div class="readout-num" id="wk-ratio">10.4×</div><div class="readout-label"><b>Busiest vs quietest hour</b> (<span id="wk-trough">Tue 3 AM</span>).</div></div>
+              <div class="readout"><div class="readout-num" id="wk-util">59%</div><div class="readout-label"><b>The average hour, against the peak.</b> The best a fleet sized for the peak could ever be busy.</div></div>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>Real trip records.</b> Every Uber, Lyft and other app-based ride in New York (high-volume for-hire vehicles) and Chicago (rideshare), grouped by hour of the week, 5 Oct to 1 Nov 2025: 4.9 million rides a week in New York and 1.9 million in Chicago. A second four-week window in New York gave the same 10.5× ratio. Shading marks weekend evenings.<a class="fn" href="#s1">1</a> <a href="hour_of_week_demand_oct2025.csv">Download the hourly data (CSV)</a>.</figcaption>
+        </figure>
+      </div>
+      <div class="statement reveal">
+        <p>A fleet sized for Saturday night is <strong>parked for most of the week.</strong> <em>A fleet sized for Tuesday leaves Saturday stranded.</em></p>
+      </div>
+    </section>
+
+    <!-- ── 01 Straight answers ──────────────────────────────── -->
+    <section class="chapter" id="answers" aria-labelledby="h-answers">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">01</span> The big questions</p>
+        <h2 class="ch-title reveal" id="h-answers">Seven questions, <em>straight answers</em></h2>
+        <div class="prose reveal">
+          <p>Before the strategy, the questions everyone asks about robotaxis, answered from the evidence as it stands in December 2026. Where the evidence is mixed, I say so.</p>
+        </div>
+        <div class="answers">
+          <article class="answer reveal">
+            <div class="answer-q mono"><span>01 · Safety</span><span class="verdict-chip v-yes">Yes, so far</span></div>
+            <h3>Is it safer?</h3>
+            <p>The best independent study, by the IIHS, found Waymo had <strong>81% fewer injury crashes</strong> than human drivers in the same cities.<a class="fn" href="#s6">6</a> Waymo's own data, over 339 million driverless miles, shows 84% fewer injury crashes and 95% fewer serious ones,<a class="fn" href="#s5">5</a> and insurance claims tell the same story.<a class="fn" href="#s7">7</a> Newer fleets don't have enough miles to compare yet.<a class="fn" href="#s25">25</a> The honest limits: the gap varies by city (35% better in San Francisco, about even in Austin's small sample), and 2026 brought recalls for floods and freeway work zones.<a class="fn" href="#s10">10</a></p>
+          </article>
+          <article class="answer reveal d1">
+            <div class="answer-q mono"><span>02 · Availability</span><span class="verdict-chip v-mixed">Growing, uneven</span></div>
+            <h3>Can people actually get one?</h3>
+            <p>More of them every month: Waymo serves 14 US metros and over 1,400 square miles.<a class="fn" href="#s32">32</a> But only <strong>5% of US adults</strong> have ridden in one,<a class="fn" href="#s8">8</a> service areas still leave out some neighborhoods, freeways and airports, and there's no driverless wheelchair-accessible vehicle yet.<a class="fn" href="#s22">22</a> And at rush hour, waits stretch.</p>
+          </article>
+          <article class="answer reveal">
+            <div class="answer-q mono"><span>03 · Jobs</span><span class="verdict-chip v-mixed">Not yet, locally yes</span></div>
+            <h3>Is it taking driving jobs?</h3>
+            <p>Not at national scale yet: robotaxis are about <strong>0.1% of rideshare trips worldwide</strong>.<a class="fn" href="#s2">2</a> But where they run, it shows. In Los Angeles, driver hours fell 17.8% over two years in one driver-app dataset.<a class="fn" href="#s17">17</a> Uber reports more drivers, earning more per hour, in Austin and Atlanta, where it runs both.<a class="fn" href="#s2">2</a> Both can be true. Total demand is still growing, and the hours are moving.</p>
+          </article>
+          <article class="answer reveal d1">
+            <div class="answer-q mono"><span>04 · New work</span><span class="verdict-chip v-mixed">Some, different</span></div>
+            <h3>Is it creating jobs?</h3>
+            <p>Yes, but fewer per car, and different. Lyft's new robotaxi depot in Nashville is hiring <strong>70+ full-time staff</strong>, and half of its first hires were current or former Lyft drivers.<a class="fn" href="#s15">15</a> Remote help is lean: Waymo has about 70 remote assistants on duty for its whole fleet.<a class="fn" href="#s16">16</a> The hands-on jobs (depots, cleaning, charging, field techs) are the ones that stay local.</p>
+          </article>
+          <article class="answer reveal">
+            <div class="answer-q mono"><span>05 · Ownership</span><span class="verdict-chip v-not">Not proven yet</span></div>
+            <h3>Can you buy a robotaxi that earns for you?</h3>
+            <p>Not yet in a way anyone can check. Tesla has said customer-owned cars could join its robotaxi fleet <strong>around mid-2027</strong>, but hasn't published how owners would be paid.<a class="fn" href="#s20">20</a> One working-paper model finds small fleets cost more per mile until they reach about 50 vehicles,<a class="fn" href="#s21">21</a> which points to pooled ownership, not one car per person.</p>
+          </article>
+          <article class="answer reveal d1">
+            <div class="answer-q mono"><span>06 · Price</span><span class="verdict-chip v-c">Cheaper when idle</span></div>
+            <h3>Should it be cheaper than a human ride?</h3>
+            <p>Today it often isn't: in late 2025, a Bay Area Waymo averaged <strong>$19.69 against Uber's $17.47</strong>, and riders still waited longer.<a class="fn" href="#s3">3</a> The answer depends on the hour. At 3 AM, a robot ride costs little more than energy and wear, because the car is idle anyway. At 7 PM on Saturday, it costs a car that sits idle most of the week. Chapter 04 shows why.</p>
+          </article>
+          <article class="answer is-wide reveal">
+            <div class="answer-q mono"><span>07 · Reality check</span><span class="verdict-chip v-c">Yes, slowly</span></div>
+            <h3>Is this really how it's going to be?</h3>
+            <p>Yes, but slowly, one city at a time. Uber's CEO talks about the majority of trips going to robots on a <strong>15–20 year</strong> horizon,<a class="fn" href="#s19">19</a> and Lyft's CEO sees "zero likelihood" of robots replacing drivers in any reasonable time frame.<a class="fn" href="#s18">18</a> So for the next decade at least, every city will run on robots and people together. <strong>The hybrid isn't a phase to rush through. It's the product to design well.</strong> That's what the rest of this page is about.</p>
+          </article>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Safer, yes. Cheaper, sometimes. Everywhere, not yet. <strong>The next ten years are hybrid,</strong> <em>so design the hybrid.</em></p>
+      </div>
+    </section>
+
+    <!-- ── 02 Is the peak real? ─────────────────────────────── -->
+    <section class="chapter" id="real" aria-labelledby="h-real">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">02</span> The evidence</p>
+        <h2 class="ch-title reveal" id="h-real">Is the peak <em>a real problem?</em></h2>
+        <div class="prose reveal">
+          <p>Yes. It shows up in trip data, in company disclosures, and in what riders write.</p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat is-accent">
+            <div class="stat-num"><span data-count="14.6" data-decimals="1">14.6</span><span class="u">×</span></div>
+            <div class="stat-label">Chicago's busiest ride-hail hour vs its quietest (New York: <strong>10.4×</strong>). In Austin, Uber says daily troughs fall to <strong>about 5%</strong> of the weekly peak.</div>
+            <div class="stat-src"><a href="#s1">Trip records, Oct 2025</a> · <a href="#s2">Uber, Feb 2026</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><span data-count="5.7" data-decimals="1">5.7</span><span class="u">min</span></div>
+            <div class="stat-label">Average Bay Area robotaxi wait, against <strong>3.2 for Uber</strong>, with the gap concentrated in the 4–6 PM rush.</div>
+            <div class="stat-src"><a href="#s3">Obi via TechCrunch</a> · <a href="#s4">SingularityHub, 2026</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">~<span data-count="46">46</span><span class="u">%</span></div>
+            <div class="stat-label">of Waymo's California miles had no passenger (2023–25), about the same as human ride-hail. Idle cars still drive to the next rider, or to a depot.</div>
+            <div class="stat-src"><a href="#s13">Findings, 2026</a> · <a href="#s14">Fehr &amp; Peers</a></div>
+          </div>
+        </div>
+        <div class="prose reveal">
+          <p data-depth="full">The industry already knows this. Uber's investor letter puts it in one line: <strong>"A fixed-supply network cannot match the utilization of a hybrid-supply network."</strong><a class="fn" href="#s2">2</a> Lyft's CEO talks about a hybrid network too.<a class="fn" href="#s18">18</a> Agreeing on the idea is the easy part. My argument is that the human half of the hybrid hasn't been designed yet. It still runs the way ride-hail ran in 2019: surge pricing after the fact, no forecast and no guarantee for drivers, and "high demand, try later" for riders.</p>
+          <p>Trip data shows the shape of demand. It doesn't show where riders feel it. So I read 61 recent public rider comments about Waymo, Tesla, Zoox and Apollo Go, and coded each one by what it was about.<a class="fn" href="#s26">26</a></p>
+        </div>
+
+        <figure class="fig reveal" id="voc" aria-labelledby="voc-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 02 · Interactive</p>
+              <h3 class="fig-title" id="voc-title">What 61 rider comments are about</h3>
+            </div>
+            <span class="tag is-data">Coded sample</span>
+          </div>
+          <div class="fig-body">
+            <div class="voc">
+              <div class="voc-bars">
+                <button class="vbar k-edge" type="button" data-k="curb" aria-pressed="true">
+                  <span class="vbar-top"><b>At the curb: odd stops, long walks, detours</b><span class="vbar-n mono">21 of 61</span></span>
+                  <span class="vbar-track"><i></i></span>
+                  <span class="vbar-own mono">Who helps: <em>a person for exceptions</em></span>
+                </button>
+                <button class="vbar k-edge" type="button" data-k="wait" aria-pressed="false">
+                  <span class="vbar-top"><b>Long waits at busy times and events</b><span class="vbar-n mono">15 of 61</span></span>
+                  <span class="vbar-track"><i></i></span>
+                  <span class="vbar-own mono">Who helps: <em>people for the peak</em></span>
+                </button>
+                <button class="vbar k-keep" type="button" data-k="safe" aria-pressed="false">
+                  <span class="vbar-top"><b>Felt safe, calm and private</b><span class="vbar-n mono">15 of 61</span></span>
+                  <span class="vbar-track"><i></i></span>
+                  <span class="vbar-own mono">Keep: <em>the core promise</em></span>
+                </button>
+                <button class="vbar k-edge" type="button" data-k="stuck" aria-pressed="false">
+                  <span class="vbar-top"><b>Stuck or stranded: freezes, loops, stress events</b><span class="vbar-n mono">11 of 61</span></span>
+                  <span class="vbar-track"><i></i></span>
+                  <span class="vbar-own mono">Who helps: <em>a reserve for stress events</em></span>
+                </button>
+                <button class="vbar k-edge" type="button" data-k="help" aria-pressed="false">
+                  <span class="vbar-top"><b>No one to help when something went wrong</b><span class="vbar-n mono">11 of 61</span></span>
+                  <span class="vbar-track"><i></i></span>
+                  <span class="vbar-own mono">Who helps: <em>a human on the line, fast</em></span>
+                </button>
+                <button class="vbar k-other" type="button" data-k="price" aria-pressed="false">
+                  <span class="vbar-top"><b>Price: depends on the platform and the hour</b><span class="vbar-n mono">9 of 61</span></span>
+                  <span class="vbar-track"><i></i></span>
+                  <span class="vbar-own mono">Fix: <em>price each hour honestly</em></span>
+                </button>
+                <button class="vbar k-other" type="button" data-k="cover" aria-pressed="false">
+                  <span class="vbar-top"><b>Not served here: map edges, freeways, airports</b><span class="vbar-n mono">6 of 61</span></span>
+                  <span class="vbar-track"><i></i></span>
+                  <span class="vbar-own mono">Who helps: <em>drivers beyond the map</em></span>
+                </button>
+              </div>
+              <div class="voc-ex" aria-live="polite">
+                <span class="mono" id="voc-ex-h">At the curb · summarized</span>
+                <ul id="voc-ex-list"></ul>
+                <p class="voc-hint mono">Tap a bar to see its comments</p>
+              </div>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>Method.</b> 61 public comments from 2024 to December 2026 (57 from 2025–26): Trustpilot and App Store reviews, and riders or reporters quoted in news coverage. Each was coded with up to two themes, so the bars add up to more than 61. Reddit couldn't be read for this sample. Review sites and news over-represent bad rides: Waymo's App Store rating is 5.0 stars across about 296,000 ratings. So treat this as a map of where rides go wrong, not how often. <a href="robotaxi-feedback-coding.csv">See the coding sheet (CSV)</a>.</figcaption>
+        </figure>
+
+        <div class="prose reveal">
+          <p>This sample changed my thesis. I expected "Friday night" to dominate. It didn't. The top complaint was <strong>the curb</strong>, and the worst stories came from <strong>stress events</strong>: a citywide blackout,<a class="fn" href="#s11">11</a> July 4 fireworks,<a class="fn" href="#s12">12</a> flash floods. What the edges have in common: the busy hour, the strange stop, the storm, the moment nobody answers. Every one of them is a place where a person helps.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>The robot handles the ordinary ride. <strong>The trouble lives at the edges:</strong> <em>the peak, the curb and the storm.</em></p>
+      </div>
+    </section>
+
+    <!-- ── 03 Fixed fleet, moving demand ────────────────────── -->
+    <section class="chapter" id="fixed" aria-labelledby="h-fixed">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">03</span> Root cause</p>
+        <h2 class="ch-title reveal" id="h-fixed">A fixed fleet. <em>Demand that moves.</em></h2>
+        <div class="prose reveal" data-depth="short">
+          <p>A robotaxi costs about the same whether it's carrying riders or parked: the vehicle, the depot, insurance, remote help. A driver is paid only when there's work. That makes them good at opposite things. <strong>Robots are cheapest when they run all day. People are naturally flexible.</strong></p>
+        </div>
+        <div data-depth="full" class="prose reveal">
+          <p>A robotaxi's costs are mostly fixed. The vehicle, the sensors, the depot space, insurance and the remote-assistance team cost about the same whether the car does 10 rides a day or 30. Analyst estimates for Waymo's cost today run from about $1.40 to $2 per mile, and they fall steeply as trips per car rise.<a class="fn" href="#s27">27</a> A human driver is the opposite. On a ride-hail network, drivers are paid per trip and choose their own hours, and most drive part-time: 70–74% of Uber drivers in Chicago and Philadelphia drove under 30 hours a week.<a class="fn" href="#s29">29</a></p>
+        </div>
+        <div data-depth="full" class="twofleets">
+          <div class="tf k-robot reveal"><span class="mono">The robot fleet</span><h3>Fixed cost, steady work</h3>
+            <ul><li>Costs about the same parked or busy, so every idle hour raises the cost of every ride.</li><li>Calm, consistent, private: the ride people praise.</li><li>Pauses as a whole fleet when conditions change: floods, blackouts, a freeway order.<a class="fn" href="#s9">9</a></li><li>Takes months to add: vehicles, depots, permits.</li></ul></div>
+          <div class="tf k-human reveal d1"><span class="mono">The people</span><h3>Flexible cost, peaky work</h3>
+            <ul><li>Paid when there's work, so they can show up for three hours on Friday and nothing on Tuesday.</li><li>Handle what software still finds hard: odd curbs, ramps and luggage, flooded streets, a rider who needs help.</li><li>Already in every city, beyond every service map.</li><li>Today, called with surge pricing after the peak arrives, with no forecast and no promise.</li></ul></div>
+        </div>
+        <div class="prose reveal">
+          <p>Put those two facts on the same week and the trade-off is plain. Size the robot fleet for the peak, and you pay for cars that sit idle most of the week. Size it for the average, and Friday leaves riders stranded. <strong>The question isn't robots or people. It's where to draw the line between them.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 04 Size the fleet ────────────────────────────────── -->
+    <section class="chapter" id="model" aria-labelledby="h-model">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">04</span> The model</p>
+        <h2 class="ch-title reveal" id="h-model">Size the fleet. <em>Draw the line.</em></h2>
+        <div class="prose reveal">
+          <p>Here's a real week of New York or Chicago demand, scaled to 100,000 rides. Drag the robot fleet's size. Switch on people for the peak. Let some riders take a cheaper ride an hour or two earlier or later. Then add a Friday-night storm that pauses the robots. Switch to "Cost of the next ride" to answer the price question.</p>
+        </div>
+
+        <figure class="fig reveal" id="fleet" aria-labelledby="fleet-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 03 · Interactive</p>
+              <h3 class="fig-title" id="fleet-title">How many robots, and who covers the rest?</h3>
+            </div>
+            <span class="tag is-model">Real demand · illustrative costs</span>
+          </div>
+          <div class="fig-body">
+            <div class="fleet-top">
+              <div class="seg" role="group" aria-label="City" data-role="fleet-city">
+                <button type="button" data-value="nyc" aria-pressed="true">New York</button>
+                <button type="button" data-value="chi" aria-pressed="false">Chicago</button>
+              </div>
+              <div class="seg" role="group" aria-label="What to show" data-role="fleet-view">
+                <button type="button" data-value="serve" aria-pressed="true">Who serves each hour</button>
+                <button type="button" data-value="cost" aria-pressed="false">Cost of the next ride</button>
+              </div>
+            </div>
+            <div class="fleet-ctl">
+              <div class="ctl">
+                <label class="ctl-label mono" for="i-fleet">Robot fleet: <span class="ctl-value" id="o-fleet">100% of the busiest hour</span></label>
+                <input class="range" id="i-fleet" type="range" min="30" max="120" step="5" value="100">
+              </div>
+              <div class="ctl">
+                <label class="ctl-label mono" for="i-flex">Riders who'll shift up to 3 hours for a cheaper ride: <span class="ctl-value" id="o-flex">0%</span></label>
+                <input class="range" id="i-flex" type="range" min="0" max="20" step="5" value="0">
+              </div>
+              <div class="sw-row">
+                <label class="switch"><input type="checkbox" id="i-people"> People for the peak</label>
+                <label class="switch"><input type="checkbox" id="i-storm"> Friday storm pauses the robots</label>
+              </div>
+              <div><button class="btn btn-ghost btn-sm" type="button" id="fleet-preset">Try my recommendation: 70%, people on, 10% flexible</button></div>
+            </div>
+            <div class="chart" id="fleet-chart"></div>
+            <div class="f-legend" id="fleet-legend">
+              <span><i style="background:var(--taxi)"></i>Robots</span>
+              <span><i style="background:var(--person)"></i>People</span>
+              <span><i style="background:rgba(255,84,104,.25);box-shadow:inset 0 0 0 1px var(--cir)"></i>Missed rides</span>
+              <span><i style="background:color-mix(in oklab, var(--crs) 30%, transparent)"></i>Storm</span>
+            </div>
+            <div class="f-legend" id="cost-legend" hidden>
+              <span><i style="background:var(--taxi)"></i>A robot is idle: ~$4</span>
+              <span><i style="background:var(--person)"></i>A driver takes it: ~$15</span>
+              <span><i style="background:var(--cir)"></i>It needs another robotaxi</span>
+            </div>
+            <p class="chart-tip" id="fleet-note" aria-live="polite"></p>
+            <div class="readouts cols-4" aria-live="polite">
+              <div class="readout is-accent"><div class="readout-num" id="r-tpd">21.1</div><div class="readout-label" id="r-tpd-l"></div></div>
+              <div class="readout"><div class="readout-num" id="r-cost">$11.09</div><div class="readout-label" id="r-cost-l"></div></div>
+              <div class="readout is-good"><div class="readout-num" id="r-served">100%</div><div class="readout-label" id="r-served-l"></div><div class="mix" id="r-mix" aria-hidden="true"><i></i><i></i><i></i></div></div>
+              <div class="readout"><div class="readout-num" id="r-hours">0</div><div class="readout-label" id="r-hours-l"></div></div>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>Real demand, illustrative costs.</b> Demand is the real hourly shape from Fig 01. A busy car, robot or driver, completes 1.5 rides an hour. A robotaxi costs $150 a day whether busy or not (vehicle, depot, insurance, remote help) plus $4 a ride, which puts a fleet doing 21 rides a day at about $1.10 a mile, inside today's analyst range.<a class="fn" href="#s27">27</a> A driver earns $15 a ride at peak; drivers receive roughly 60–80% of what riders pay, depending on how it's measured.<a class="fn" href="#s28">28</a> The storm is Friday 4 PM to midnight, with 25% more demand and every robot paused. The model ignores charging (it fits in the idle hours), traffic and minute-by-minute spikes, which make real peaks sharper. Change any cost, and the cheapest line moves, but it stays well below the peak.</figcaption>
+        </figure>
+
+        <div class="prose reveal">
+          <p>Three things fall out of the model. First, <strong>the last few percent of rides are the most expensive</strong>. In New York, a fleet at 70% of the peak serves 93% of rides on its own, and serving the other 7% takes 43% more cars. Second, <strong>the cheapest network is hybrid</strong>. With people covering the peak, the overall cost per ride bottoms out with robots at about 60–70% of the peak in New York and 50–60% in Chicago, below a robots-only fleet sized for the peak. That held for every driver cost I tried between $12 and $18 a ride. Third, <strong>a robot ride should cost less when the fleet is idle</strong>. Switch to "Cost of the next ride": an extra ride at 3 AM costs about $4, while an extra ride at 7 PM on Saturday costs a driver, or a whole extra robotaxi.</p>
+          <p data-depth="full">To be fair to the robots-only case: one practitioner's fleet model finds that a mature robotaxi fleet, with cheap vehicles and off-peak discounts, can profitably cover 98–99% of demand by itself, and that hybrids matter most while fleets ramp up.<a class="fn" href="#s31">31</a> I take that seriously. It's why off-peak pricing is part of my answer. But the ramp-up is the next decade in most cities, and storms, events and accessible rides don't go away when vehicles get cheaper.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Should robot rides be cheaper? <strong>Yes, at 3 PM on a Tuesday.</strong> <em>Not at 7 PM on a Saturday.</em></p>
+      </div>
+    </section>
+
+    <!-- ── 05 Who wins ──────────────────────────────────────── -->
+    <section data-depth="full" class="chapter" id="who" aria-labelledby="h-who">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">05</span> The system</p>
+        <h2 class="ch-title reveal" id="h-who">Who wins, <em>who could lose</em></h2>
+        <div class="prose reveal">
+          <p>A hybrid only lasts if every party is better off in it than outside it. Here's where each one stands today, and what would make it a win.</p>
+        </div>
+        <div class="people">
+          <article class="person reveal"><span class="mono">01 · Riders</span><h3>Safer rides, uneven access</h3>
+            <dl><div><dt>Today</dt><dd>Fewer injury crashes,<a class="fn" href="#s6">6</a> and more women feel safe from harassment without a driver (20.7% vs 12.6% in one LA survey).<a class="fn" href="#s23">23</a> But peak waits, curb trouble and gaps in coverage.</dd></div>
+            <div class="win"><dt>Win</dt><dd><strong>Never a dead end.</strong> One request, both fleets, honest arrival times, and cheaper robot rides off-peak.</dd></div></dl></article>
+          <article class="person reveal d1"><span class="mono">02 · Drivers</span><h3>Hours moving, no map</h3>
+            <dl><div><dt>Today</dt><dd>Fewer hours where robots run,<a class="fn" href="#s17">17</a> and no forecast of which hours will still pay.</dd></div>
+            <div class="win"><dt>Win</dt><dd><strong>Fewer, better hours.</strong> Peak hours are a driver's busiest and best-paid. A guaranteed floor for committing to them, plus a path into local fleet jobs.</dd></div></dl></article>
+          <article class="person reveal d2"><span class="mono">03 · Robotaxi operators</span><h3>Great product, idle hours</h3>
+            <dl><div><dt>Today</dt><dd>The safety record and rider love are real. But cars sit idle off-peak, and riders churn when the peak goes unserved.</dd></div>
+            <div class="win"><dt>Win</dt><dd><strong>Busier cars.</strong> A fleet sized for steady demand does more rides per car. Uber says its hybrid markets do about 30% more trips per vehicle.<a class="fn" href="#s2">2</a></dd></div></dl></article>
+          <article class="person reveal"><span class="mono">04 · Ride-hail networks</span><h3>The demand, the drivers</h3>
+            <dl><div><dt>Today</dt><dd>Own both sides of the hybrid, but the driver side runs on surge pricing, not planning.</dd></div>
+            <div class="win"><dt>Win</dt><dd><strong>A reason to exist in a robot future:</strong> running the reserve and blending both fleets, as Lyft and Waymo now do with one fleet in Nashville.<a class="fn" href="#s15">15</a></dd></div></dl></article>
+          <article class="person reveal d1"><span class="mono">05 · Cities</span><h3>Safety gains, curb strain</h3>
+            <dl><div><dt>Today</dt><dd>36,640 US road deaths in 2025.<a class="fn" href="#s24">24</a> Every safer mile helps. But blocked responders and stalled cars in stress events.<a class="fn" href="#s30">30</a></dd></div>
+            <div class="win"><dt>Win</dt><dd><strong>A plan for the bad night.</strong> A reserve that keeps people moving when robots pause, and shared data on peak service.</dd></div></dl></article>
+          <article class="person reveal d2"><span class="mono">06 · Riders with disabilities</span><h3>The biggest unlock, not yet</h3>
+            <dl><div><dt>Today</dt><dd>Wheelchair-accessible rides are driven manually, and some robotaxis can't take a wheelchair at all.<a class="fn" href="#s22">22</a></dd></div>
+            <div class="win"><dt>Win</dt><dd><strong>The human layer serves them now,</strong> at robot prices, with trained drivers, while accessible robotaxis are built.</dd></div></dl></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 06 Three ways to play ────────────────────────────── -->
+    <section class="chapter" id="plays" aria-labelledby="h-plays">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">06</span> Strategy</p>
+        <h2 class="ch-title reveal" id="h-plays">Three ways <em>to play</em></h2>
+        <div class="prose reveal" data-depth="short">
+          <p>I weighed three plays. <strong>Build robots for the peak</strong> serves everyone, but leaves cars idle about half the week. <strong>Price the peak away</strong> with surge pricing balances the books by turning riders away at the worst moments. So I chose the play that uses each kind of supply for what it's best at: <strong>robots for the base, a paid reserve of people for the peaks and the edges, and prices that change by the hour.</strong></p>
+        </div>
+        <div data-depth="full" class="options">
+          <article class="option reveal">
+            <span class="option-id mono">Option A</span>
+            <h3>Robots for the peak</h3>
+            <p>Grow the fleet until it covers Saturday night on its own.</p>
+            <dl>
+              <div><dt>Why it's tempting</dt><dd>One product, one experience, and it's where every fleet is heading eventually.</dd></div>
+              <div><dt>Why not now</dt><dd>At New York's demand shape, a fleet sized for the peak is busy at most 59% of the time. And a storm pauses all of it at once.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Rejected for this decade</span>
+          </article>
+          <article class="option reveal d1">
+            <span class="option-id mono">Option B</span>
+            <h3>Price the peak away</h3>
+            <p>Let surge pricing cut peak demand down to the fleet's size.</p>
+            <dl>
+              <div><dt>Why it's tempting</dt><dd>No new supply, and the margin on each peak ride goes up.</dd></div>
+              <div><dt>Why not alone</dt><dd>It turns riders away when they need a ride most, and they learn to open another app. Shifting flexible riders to quieter hours helps at the edges, so it's part of Option C.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Adapted: off-peak discounts</span>
+          </article>
+          <article class="option is-chosen reveal d2">
+            <span class="option-id mono">Option C</span>
+            <h3>Peak Reserve</h3>
+            <p>Robots sized for steady demand. A reserve of drivers booked ahead for the peaks, stress events and the edges, with a guaranteed hourly floor. One request that sees both fleets. Prices that drop when robots are idle.</p>
+            <dl>
+              <div><dt>Why it wins</dt><dd>It's the cheapest network in the model, the most reliable for riders, and the only one that gives drivers a forecast and a future. It works for a network, a robotaxi operator, or both together.</dd></div>
+              <div><dt>The catch</dt><dd>Drivers have to show up for blocks they commit to, and operators have to share their fleet forecast with the reserve.</dd></div>
+            </dl>
+            <span class="verdict"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>Chosen</span>
+          </article>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Don't build robots for Saturday night. <strong>Book people for it, on Tuesday.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 07 Peak Reserve ──────────────────────────────────── -->
+    <section class="chapter" id="reserve" aria-labelledby="h-reserve">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">07</span> The product</p>
+        <h2 class="ch-title reveal" id="h-reserve">Peak <em>Reserve</em></h2>
+        <div class="prose reveal">
+          <p class="lede">Power grids already solved this. They run big plants all day, and pay smaller "peaker" plants to stand ready for the hottest afternoons, with a payment for being available, not just for the power they produce. Peak Reserve does the same for rides.</p>
+          <p>Three parts. <strong>For riders:</strong> one request that sees both fleets, with honest arrival times and no "try again later." <strong>For drivers:</strong> a forecast of the hours robots will be short, and a guaranteed hourly floor for booking them ahead. <strong>For the future:</strong> a ladder from driving into the local jobs robot fleets need. Switch scenarios and see both apps.</p>
+        </div>
+
+        <figure class="fig reveal proto" id="proto" aria-labelledby="proto-title">
+          <div class="fig-head">
+            <div>
+              <p class="fig-id mono">Fig 04 · Working prototype</p>
+              <h3 class="fig-title" id="proto-title">One request, two fleets: the rider's app and the driver's</h3>
+            </div>
+            <span class="tag is-concept">Concept</span>
+          </div>
+          <div class="fig-body">
+            <div class="proto-head">
+              <div class="seg" role="group" aria-label="Scenario" data-role="proto-scn">
+                <button type="button" data-value="tue" aria-pressed="false">Tuesday afternoon</button>
+                <button type="button" data-value="fri" aria-pressed="true">Friday rush</button>
+                <button type="button" data-value="storm" aria-pressed="false">Storm pause</button>
+                <button type="button" data-value="wav" aria-pressed="false">Wheelchair ride</button>
+              </div>
+            </div>
+            <div class="proto-grid">
+              <div class="proto-col">
+                <span class="mono">The rider</span>
+                <div class="phone"><div class="phone-screen">
+                  <span class="phone-island" aria-hidden="true"></span>
+                  <div class="phone-status" aria-hidden="true"><span class="pr-clock">6:30 PM</span><i></i></div>
+                  <div class="pr-body" id="pr-rider" aria-live="polite"></div>
+                </div></div>
+              </div>
+              <div class="proto-col">
+                <span class="mono">The driver</span>
+                <div class="phone"><div class="phone-screen">
+                  <span class="phone-island" aria-hidden="true"></span>
+                  <div class="phone-status" aria-hidden="true"><span class="pr-clock">6:30 PM</span><i></i></div>
+                  <div class="pr-body" id="pr-driver" aria-live="polite"></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="fig-foot"><b>A synthetic prototype.</b> It isn't connected to any real service, and every price, wait, floor and forecast is illustrative. The wheelchair scenario reflects how accessible rides work today: Waymo offers wheelchair-accessible vehicles driven manually for riders who can't use its driverless cars.<a class="fn" href="#s22">22</a> In other words, a piece of the human layer already exists. Peak Reserve makes it a product.</figcaption>
+        </figure>
+
+        <div data-depth="full" class="prose reveal">
+          <h3>The design decisions</h3>
+          <div class="decisions">
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Pay for readiness, not just rides.</strong> A reserve block carries an hourly floor: if rides come in below it, the platform tops it up. That's what makes a forecast worth acting on, and it costs little when the forecast is right, because peak hours are when drivers are busiest anyway.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Book on Tuesday for Friday.</strong> Peaks are predictable: the same hours every week, plus events and weather forecasts. Release blocks days ahead, and add short-notice call-ups for storms and blackouts, when robots pause and demand rises at the same time.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Honest choice for riders.</strong> Show both fleets' real arrival times and prices, and default to whichever arrives first. Riders who want a robot can wait for one, and nobody hits a dead end.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Cheaper robot rides when robots are idle.</strong> Show it as a reward ("off-peak, 20% less"), not as surge. It fills the quiet hours, and it moves flexible trips like errands and airport runs out of the peak.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>The edges go to people.</strong> Accessible rides, curb trouble, freeways and airports when robots can't serve them, and a live human for riders who are stuck. Each one is a reserve role with its own training.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>A ladder, not a farewell.</strong> Drivers interview first for depot, field-tech and accessible-vehicle roles, as Lyft's Nashville depot already does,<a class="fn" href="#s15">15</a> and the share of hires who came from driving is published.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <p>Robots for the base. People for the peak. <strong>Pay both like they matter.</strong></p>
+      </div>
+    </section>
+
+    <!-- ── 08 Won't build ───────────────────────────────────── -->
+    <section data-depth="full" class="chapter" id="wont" aria-labelledby="h-wont">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">08</span> Focus</p>
+        <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
+        <div class="prose">
+          <ul class="wont">
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A robot fleet sized for Saturday night.</strong><span>It serves every ride and leaves about half the fleet idle most of the week. Grow the robot share as costs fall, not ahead of them.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Surge pricing as the only plan for the peak.</strong><span>Higher prices at the worst moment turn riders away, and they teach people to keep a second app open. Prices should vary by hour, but supply has to show up too.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>"Buy a robotaxi and quit driving," pitched to drivers today.</strong><span>Owner earnings haven't been published, and small fleets cost more per mile. If ownership comes, it should be pooled, at fleet scale, with the revenue split published before anyone buys in.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Remote supervision as the main career path for drivers.</strong><span>It's lean (about 70 agents on duty for a fleet of thousands), it shrinks as software improves, and it can be done from anywhere.<a class="fn" href="#s16">16</a> The lasting local jobs are hands-on: depots, field techs, accessible vehicles.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A promise that drivers are needed forever.</strong><span>It isn't honest, and drivers can tell. The honest promise: a forecast of which hours will still need you, a floor when you commit to them, and first shot at the jobs that come next.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 09 Metrics ───────────────────────────────────────── -->
+    <section class="chapter" id="measure" aria-labelledby="h-measure">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">09</span> Metrics</p>
+        <h2 class="ch-title reveal" id="h-measure">How we'd <em>know</em></h2>
+        <div class="swap reveal">
+          <div class="swap-card is-old"><span class="mono">The usual scorecard</span><p>Rides per robot per day</p></div>
+          <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
+          <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Rides served on time in the hardest hours</p></div>
+        </div>
+        <div data-depth="full" class="tree">
+          <div class="tree-ns reveal">
+            <div>
+              <span class="mono">North star</span>
+              <h3>Hardest-hour reliability</h3>
+            </div>
+            <p>The share of ride requests in the week's 20 busiest hours, and in every stress event, that are <strong>picked up within 10 minutes</strong>, by robot or by person. It can't be gamed by shrinking the service area or blocking bookings, because a blocked request counts as a miss.</p>
+          </div>
+          <p class="tree-group mono">Inputs we can move</p>
+          <div class="tree-row">
+            <div class="metric reveal"><span class="dir">Up</span><h4>Rides per robotaxi</h4><p>Trips per vehicle per day, as the robots stop chasing the peak.</p></div>
+            <div class="metric reveal d1"><span class="dir">Up</span><h4>Reserve fill rate</h4><p>Reserve blocks booked and kept, against the forecast need.</p></div>
+            <div class="metric reveal d2"><span class="dir">Up</span><h4>Earnings per reserve hour</h4><p>Driver pay in reserve blocks, against the city's median hourly pay.</p></div>
+            <div class="metric reveal d3"><span class="dir">Down</span><h4>Time to a human</h4><p>Minutes from a stuck ride or a curb problem to a person who can fix it.</p></div>
+          </div>
+          <p class="tree-group mono">Guardrails we must not break</p>
+          <div class="tree-row">
+            <div class="metric is-guard reveal"><span class="dir">Guardrail · no regression</span><h4>Safety</h4><p>Injury crashes per million miles, across both fleets.</p></div>
+            <div class="metric is-guard reveal d1"><span class="dir">Guardrail · watch</span><h4>Off-peak driver pay</h4><p>Reserve hours shouldn't drain pay from everyone else's hours.</p></div>
+            <div class="metric is-guard reveal d2"><span class="dir">Guardrail · down</span><h4>Empty miles</h4><p>Robots and reserve drivers shouldn't cruise around waiting.</p></div>
+            <div class="metric is-guard reveal d3"><span class="dir">Guardrail · flat</span><h4>Peak price</h4><p>The average peak fare shouldn't rise to pay for the reserve.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 10 First 90 days ─────────────────────────────────── -->
+    <section data-depth="full" class="chapter" id="first90" aria-labelledby="h-first90">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">10</span> Roadmap</p>
+        <h2 class="ch-title reveal" id="h-first90">The first <em>90 days</em></h2>
+        <div class="prose reveal">
+          <p>The riskiest assumption is about people: that drivers will commit to blocks instead of keeping total flexibility, and that a floor will bring them out. I found no public data on how many drivers already drive mainly at peaks. So the first step is to measure, and to talk to drivers and riders.</p>
+        </div>
+        <div class="phases">
+          <article class="phase reveal">
+            <div class="phase-when mono"><span>Weeks 0–3</span><span>Audit</span></div>
+            <h3>Map the misses</h3>
+            <p>In one city, pull every request from the 20 busiest hours of the week and the last three stress events: who served it, how long it took, and which requests were blocked or abandoned.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>Enough rides go unserved or late at peak to justify a reserve.</dd></div>
+              <div><dt>Test</dt><dd>Miss rate by hour, zone and cause, against off-peak.</dd></div>
+              <div><dt>Go if</dt><dd><strong>Peak waits run at least 50% above off-peak,</strong> or more than 5% of peak requests are missed.</dd></div>
+            </dl>
+          </article>
+          <article class="phase reveal d1">
+            <div class="phase-when mono"><span>Weeks 3–8</span><span>Pilot</span></div>
+            <h3>Book Friday on Tuesday</h3>
+            <p>Offer 3-hour Friday and Saturday evening blocks with an hourly floor to about 150 drivers in two zones, and compare with two matched zones.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>Drivers commit, and show up, for a floor.</dd></div>
+              <div><dt>Test</dt><dd>Blocks booked and kept, peak waits, and top-up cost.</dd></div>
+              <div><dt>Go if</dt><dd><strong>85%+ of booked blocks are kept,</strong> peak waits fall by a quarter, and top-ups stay under 10% of reserve pay.</dd></div>
+            </dl>
+          </article>
+          <article class="phase reveal d2">
+            <div class="phase-when mono"><span>Weeks 8–13</span><span>Pricing + ladder</span></div>
+            <h3>Fill the quiet hours</h3>
+            <p>Test off-peak robot discounts, add weather call-ups, and open the first depot and accessible-vehicle roles with drivers interviewing first.</p>
+            <dl>
+              <div><dt>Riskiest assumption</dt><dd>Discounts move trips into idle hours, not just cut revenue.</dd></div>
+              <div><dt>Test</dt><dd>Rides per robot in off-peak hours, and revenue per robot day.</dd></div>
+              <div><dt>Go if</dt><dd><strong>Rides per robot rise</strong> and revenue per robot day doesn't fall.</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="interview reveal">
+          <div class="interview-h">
+            <h3>Six questions before any code</h3>
+            <p>Eight to ten ride-hail drivers (full-time and part-time, in a robotaxi city if possible) and eight to ten riders who've used both. Thirty minutes each. Don't pitch the reserve until question four. The full script is in the project folder.</p>
+          </div>
+          <ol>
+            <li><strong>For drivers: "Walk me through last week. Which hours did you drive, and why those?"</strong><span>Whether drivers already concentrate on peaks, the data gap from above.</span></li>
+            <li><strong>For drivers: "Since robotaxis arrived, what's changed in your week?"</strong><span>Which hours and trips moved, in their words.</span></li>
+            <li><strong>For drivers: "What would it take for you to commit to Friday 5 to 8, a week ahead?"</strong><span>The floor that works, and what flexibility is worth to them.</span></li>
+            <li><strong>For drivers: "If a depot near you hired drivers first, would you apply? What would stop you?"</strong><span>Whether the ladder is real or just nice to say.</span></li>
+            <li><strong>For riders: "Tell me about the last time you couldn't get a ride when you needed one."</strong><span>Which edges hurt most: the peak, the curb, the storm or support.</span></li>
+            <li><strong>For riders: "If the app showed a robot in 16 minutes and a driver in 4, which would you pick, and why?"</strong><span>Whether riders want the choice, or just the fastest car.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 11 Pre-mortem ────────────────────────────────────── -->
+    <section data-depth="full" class="chapter" id="premortem" aria-labelledby="h-premortem">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">11</span> Pre-mortem</p>
+        <h2 class="ch-title reveal" id="h-premortem">It's 2029. Peak Reserve failed. <em>Why?</em></h2>
+        <div class="premortem">
+          <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>Drivers didn't show up.</h3><p>They booked blocks and then drove for whoever paid more that night.</p><p class="fix"><b>What I'd do now</b>Set the floor from the audit, not a guess. Reward kept blocks with first pick of future blocks, and keep blocks short (three hours), so committing doesn't cost a whole evening.</p></article>
+          <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>The reserve cost too much.</h3><p>The forecast ran high, and the platform paid floors for hours nobody needed.</p><p class="fix"><b>What I'd do now</b>Start with the most predictable peaks only. Book a little under the forecast and top up with call-ups. Track top-up cost weekly as a guardrail.</p></article>
+          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>The two fleets never talked.</h3><p>The robotaxi operator wouldn't share its fleet forecast with the network running the reserve.</p><p class="fix"><b>What I'd do now</b>Share only what the reserve needs: expected shortfall by zone and hour, not fleet internals. Write it into the partnership terms, the way Nashville's single fleet already serves both apps.</p></article>
+          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>Drivers felt used.</h3><p>The reserve read as "fill-in work until we replace you."</p><p class="fix"><b>What I'd do now</b>Lead with the ladder and publish its numbers: hires from driving, pay, and training places. Co-design the floor with driver groups, and be honest about where robot hours are growing.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 12 Reflection ────────────────────────────────────── -->
+    <section class="chapter" id="burst" aria-labelledby="h-burst">
+      <div class="wrap">
+        <p class="ch-label reveal"><span class="n">12</span> Reflection</p>
+        <h2 class="ch-title reveal" id="h-burst">Own the base, <em>burst for the peak</em></h2>
+        <div class="prose reveal">
+          <p class="lede">I came to this from enterprise infrastructure at Dell, where the same trade-off is decades old. You run steady workloads on capacity you own, because owned capacity is cheapest when it's busy. When demand spikes, you burst to capacity you rent by the hour. And when you migrate, you run old and new side by side until the new system has earned every workload.</p>
+          <p>A robotaxi fleet is owned capacity. Drivers are the capacity you can call on for the peak. <strong>The mistake would be treating the hybrid as an awkward phase before the "real" product.</strong> In infrastructure, the hybrid became the product.</p>
+          <p data-depth="full">Where the analogy stops: servers don't have rent to pay. Burst capacity in a data center is a contract. Burst capacity on the road is a person who needs to know their Friday is worth showing up for. That's why the reserve pays a floor, why it publishes a forecast, and why it comes with a ladder.</p>
+        </div>
+      </div>
+      <div class="statement reveal">
+        <svg class="glyph" aria-hidden="true"><use href="#g-triangle"/></svg>
+        <p>The future isn't robots or people. <strong>It's knowing which hour belongs to which.</strong></p>
+      </div>
+    </section>
+
+    <section class="chapter depth-cta" data-depth="short" aria-label="The full analysis">
+      <div class="wrap">
+        <div class="depth-card reveal">
+          <div>
+            <span class="mono">You just read the 5-minute version</span>
+            <h2>There's a full analysis behind this</h2>
+            <ul><li>Fixed vs flexible supply</li><li>The robots-only counter-case</li><li>Who wins, who could lose</li><li>Three options, weighed</li><li>Six design decisions</li><li>What I won't build</li><li>The metric tree</li><li>The first 90 days and six interview questions</li><li>A pre-mortem</li></ul>
+          </div>
+          <button class="btn btn-accent" type="button" data-depth-set="full" data-depth-goto="fixed">Read the full analysis · 16 min</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Sources ──────────────────────────────────────────── -->
+    <section class="chapter sources" id="sources" aria-labelledby="h-sources">
+      <div class="wrap">
+        <p class="ch-label"><span class="n">↳</span> Sources</p>
+        <h2 class="ch-title" id="h-sources" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Where the evidence comes from</h2>
+        <ol>
+          <li id="s1"><span>NYC Taxi &amp; Limousine Commission, High Volume For-Hire Vehicle trip records 2025, and City of Chicago, Transportation Network Providers trips 2025–, grouped by hour of the week for 5 Oct–1 Nov 2025 (New York also checked for 7 Sep–4 Oct 2025). My own aggregation. <a href="https://data.cityofnewyork.us/resource/nt46-nv3c.json" rel="noopener" target="_blank">NYC open data</a> · <a href="https://data.cityofchicago.org/resource/6dvr-xwnh.json" rel="noopener" target="_blank">Chicago open data</a> · <a href="hour_of_week_demand_oct2025.csv">Hourly data (CSV)</a></span></li>
+          <li id="s2"><span>Uber, Q4 2025 Prepared Remarks, 4 Feb 2026: Austin Monday demand about 45% of Saturday and daily troughs about 5% of intra-week peaks; "A fixed-supply network cannot match the utilization of a hybrid-supply network"; autonomous trips about 0.1% of global rideshare trips; human drivers and their hourly earnings up in Austin and Atlanta; about 30% more trips per vehicle in its hybrid markets (company claims). <a href="https://s23.q4cdn.com/407969754/files/doc_earnings/2025/q4/transcript/Uber-Q4-25-Prepared-Remarks.pdf" rel="noopener" target="_blank">uber.com (PDF)</a></span></li>
+          <li id="s3"><span>TechCrunch, "The price gap between Waymo and Uber is narrowing", 27 Jan 2026, on Obi data (94,000+ simulated Bay Area requests, 27 Nov 2025–1 Jan 2026): average waits Uber 3.15, Lyft 5.14, Waymo 5.74, Tesla 15.32 minutes; average prices Waymo $19.69, Uber $17.47, Lyft $15.47. <a href="https://techcrunch.com/2026/01/27/the-price-gap-between-waymo-and-uber-is-narrowing" rel="noopener" target="_blank">techcrunch.com</a></span></li>
+          <li id="s4"><span>SingularityHub, on the same Obi data, 2 Feb 2026: Waymo's waits reflect a capacity crunch in the 4–6 PM rush, with off-peak waits often shorter than Uber's. <a href="https://singularityhub.com/2026/02/02/waymo-closes-in-on-uber-and-lyft-prices-as-more-riders-say-they-trust-robotaxis/" rel="noopener" target="_blank">singularityhub.com</a></span></li>
+          <li id="s5"><span>Waymo Safety Impact hub, data through September 2026: 339.1M rider-only miles; 84% fewer any-injury crashes and 95% fewer serious-injury-or-worse crashes than a human benchmark (company data and benchmark). <a href="https://waymo.com/safety/impact/" rel="noopener" target="_blank">waymo.com</a></span></li>
+          <li id="s6"><span>IIHS, "Waymo's driverless cars crash less often than people", 23 Jul 2026: about 50M miles, 68% fewer police-reportable crashes and 81% fewer injury crashes than human drivers in the same cities; San Francisco 35% fewer, Austin 4% more (small sample). <a href="https://www.iihs.org/news/detail/waymos-driverless-cars-crash-less-often-than-people" rel="noopener" target="_blank">iihs.org</a></span></li>
+          <li id="s7"><span>Waymo and Swiss Re, 220.7M-mile insurance claims study, Dec 2026: 95.2% fewer bodily-injury and 93.7% fewer property-damage claims than insured human drivers (company-published). <a href="https://waymo.com/blog/2026/12/swissre220milestudy/" rel="noopener" target="_blank">waymo.com</a></span></li>
+          <li id="s8"><span>Pew Research Center, 1 Jul 2026 (survey of 5,119 adults, 17–23 Feb 2026): 5% of US adults have ridden in a driverless car; 71% would not be comfortable doing so. <a href="https://www.pewresearch.org/short-reads/2026/07/01/5-of-americans-say-theyve-ridden-in-a-driverless-car/" rel="noopener" target="_blank">pewresearch.org</a></span></li>
+          <li id="s9"><span>TechCrunch, 17 Nov 2026: the California DMV restricted Waymo's driverless freeway operations (order dated 11 Nov 2026), and Waymo temporarily restricted freeway rides in its other markets. <a href="https://techcrunch.com/2026/11/17/waymo-suspends-freeway-rides-nationwide-after-california-dmv-order/" rel="noopener" target="_blank">techcrunch.com</a></span></li>
+          <li id="s10"><span>Texas Public Radio, 13 May 2026: Waymo recalls about 3,800 robotaxis after a San Antonio flooding incident; NHTSA recall 26E035 (Jun 2026) on freeway work zones. <a href="https://www.tpr.org/text/news/2026-05-13/waymo-recalls-almost-3-800-robotaxis-after-flooding-incident-in-san-antonio" rel="noopener" target="_blank">tpr.org</a> · <a href="https://static.nhtsa.gov/odi/rcl/2026/RCAK-26E035-6843.pdf" rel="noopener" target="_blank">NHTSA (PDF)</a></span></li>
+          <li id="s11"><span>Waymo, "Autonomously navigating the real world", Dec 2025, on the San Francisco power outage of 20 Dec 2025 and the fleet update that followed. <a href="https://waymo.com/blog/2025/12/autonomously-navigating-the-real-world/" rel="noopener" target="_blank">waymo.com</a></span></li>
+          <li id="s12"><span>ABC7 News, July 2026: Waymo vehicles clog the Presidio on the night of July 4 fireworks. <a href="https://abc7news.com/post/waymo-fleet-clogs-presidio-july-4-fireworks-leaving-vehicles-stranded-towed/19455862/" rel="noopener" target="_blank">abc7news.com</a></span></li>
+          <li id="s13"><span>Abdelhalim, "Millions of trips, Waymo empty miles: California's first thousand days of commercial robotaxi service", <i>Findings</i>, 18 May 2026: about 54% of miles carried a passenger, Aug 2023–Dec 2025. <a href="https://findingspress.org/article/161870-millions-of-trips-waymo-empty-miles-california-s-first-thousand-days-of-commercial-robotaxi-service" rel="noopener" target="_blank">findingspress.org</a></span></li>
+          <li id="s14"><span>Fehr &amp; Peers for Uber and Lyft (Sept 2018 data, six metros), as summarized by Planetizen: 54–62% of ride-hail miles carry a passenger. <a href="https://www.planetizen.com/node/105626" rel="noopener" target="_blank">planetizen.com</a></span></li>
+          <li id="s15"><span>Lyft, Flexdrive Nashville AV depot, 2 Oct 2026: more than 70 full-time positions, with priority interviews for current and former drivers; and Lyft, 15 Apr 2026: half of the full-time roles filled so far went to current or former Lyft drivers. <a href="https://www.lyft.com/blog/posts/flexdrive-nashville-av-depot" rel="noopener" target="_blank">Oct 2026</a> · <a href="https://www.lyft.com/blog/posts/flexdrive-lyft-av-fleet-nashville" rel="noopener" target="_blank">Apr 2026</a></span></li>
+          <li id="s16"><span>Reuters via Yahoo Finance, 17 Feb 2026: Waymo told Sen. Markey it has about 70 remote assistance agents on duty at any time; Futurism, 23 Feb 2026, on half of them working from the Philippines. <a href="https://finance.yahoo.com/news/waymo-defends-remote-assistance-workers-215835737.html" rel="noopener" target="_blank">Reuters</a> · <a href="https://futurism.com/advanced-transport/waymo-remote-operators" rel="noopener" target="_blank">Futurism</a></span></li>
+          <li id="s17"><span>LAist, 22 Oct 2026, on Gridwise driver-app data: in Los Angeles, rideshare driver hours fell 17.8% and quarterly pay 14.7% from Q2 2024 to Q2 2026. Descriptive, opt-in data, disputed by Uber. <a href="https://laist.com/news/transportation/waymo-economics-la-uber-lyft-drivers-report-gridwise" rel="noopener" target="_blank">laist.com</a></span></li>
+          <li id="s18"><span>Fortune, 17 Nov 2025: Lyft CEO David Risher sees "zero likelihood in any reasonable time frame" of robots replacing human drivers, and describes a hybrid network. <a href="https://fortune.com/2025/11/17/lyft-ceo-david-risher-zero-likelihood-self-driving-cars-replace-humans/" rel="noopener" target="_blank">fortune.com</a></span></li>
+          <li id="s19"><span>Fortune, 23 Feb 2026: Uber CEO Dara Khosrowshahi on the majority of trips eventually being fulfilled by robots, "15 to 20 years from now". <a href="https://fortune.com/2026/02/23/uber-ceo-dara-khosrowshahi-robotaxis-autonomous-vehicles-diary-of-a-ceo-podcast/" rel="noopener" target="_blank">fortune.com</a></span></li>
+          <li id="s20"><span>Electrek, 21 Oct 2026: on Tesla's Q3 2026 call, AI chief Ashok Elluswamy gave about Q2 2027 for unsupervised driving in customer cars, starting with owners adding cars to Tesla's managed robotaxi fleet. <a href="https://electrek.co/2026/10/21/tesla-unsupervised-fsd-q2-2027-robotaxi-fleet/" rel="noopener" target="_blank">electrek.co</a></span></li>
+          <li id="s21"><span>Stout Street Capital, robotaxi working paper (data through July 2026): a 7-vehicle operator at about $2.43 per occupied mile against about $1.95 at 50+ vehicles. A model, not peer-reviewed. <a href="https://www.stoutstreetcapital.com/papers/robotaxi/read/" rel="noopener" target="_blank">stoutstreetcapital.com</a></span></li>
+          <li id="s22"><span>Waymo Help, accessibility: wheelchair-accessible vehicles, driven manually, for riders who can't ride in its fully autonomous cars; Streetsblog USA, 10 Sep 2026, on Zoox's vehicle not accommodating wheelchairs. <a href="https://support.google.com/waymo/answer/10656347" rel="noopener" target="_blank">Waymo Help</a> · <a href="https://usa.streetsblog.org/2026/09/10/waymos-nevada-rollout-violates-accessibility-law-disability-activist-claims" rel="noopener" target="_blank">Streetsblog</a></span></li>
+          <li id="s23"><span>USC LABarometer survey, reported by the Daily Trojan, 19 Aug 2026: 20.7% of women in LA County feel safe from harassment in a Waymo, against 12.6% in Uber or Lyft. <a href="https://dailytrojan.com/2026/08/19/usc-research-on-waymo/" rel="noopener" target="_blank">dailytrojan.com</a></span></li>
+          <li id="s24"><span>NHTSA, early estimate of 2025 traffic fatalities: 36,640 deaths, down 6.7%. <a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813800" rel="noopener" target="_blank">crashstats.nhtsa.dot.gov</a></span></li>
+          <li id="s25"><span>Electrek, 17 Dec 2026, comparing Tesla Robotaxi and Waymo crash rates from NHTSA reports (background for the safety answer). <a href="https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/" rel="noopener" target="_blank">electrek.co</a></span></li>
+          <li id="s26"><span>My own coding of 61 public rider comments (Trustpilot, the App Store, and riders or reporters quoted in news coverage), 2024–Dec 2026, with up to two themes each. Summaries are in my words, with no reviewer names; Waymo's App Store rating checked Dec 2026. <a href="robotaxi-feedback-coding.csv">Coding sheet (CSV)</a> · <a href="https://apps.apple.com/us/app/waymo/id1343524838" rel="noopener" target="_blank">App Store</a></span></li>
+          <li id="s27"><span>Tech Economics, "Robotaxi per mile, honest edition", 26 May 2026, citing Morgan Stanley estimates of Waymo's all-in cost per mile (about $1.40–$2.00) and component ranges. Analyst estimates, reported second-hand. <a href="https://techeconomics.substack.com/p/robotaxi-per-mile-honest-edition" rel="noopener" target="_blank">techeconomics.substack.com</a></span></li>
+          <li id="s28"><span>Uber, "Understanding Uber's share of driver earnings": Uber keeps about 21% of what riders pay by its own method; NELP, July 2025, estimates about 40% on average by another. <a href="https://medium.com/uber-under-the-hood/understanding-ubers-share-of-driver-earnings-899d5eb733bd" rel="noopener" target="_blank">Uber</a> · <a href="https://www.nelp.org/app/uploads/2025/07/Unpacking-Uber-Lyfts-Take-Rates-July-2025-Update.pdf" rel="noopener" target="_blank">NELP (PDF)</a></span></li>
+          <li id="s29"><span>HR&amp;A Advisors for Uber, earnings benchmarking (2024 data), Nov 2025: 70% of Chicago and 74% of Philadelphia drivers drove under 30 hours a week. Commissioned by Uber. <a href="https://www.hraadvisors.com/wp-content/uploads/2025/11/HRA_Uber-Earnings-Benchmarking-Report_FINAL_ALT.pdf" rel="noopener" target="_blank">hraadvisors.com (PDF)</a></span></li>
+          <li id="s30"><span>TechCrunch, 8 Jul 2026, on NHTSA's letter asking autonomous-vehicle companies to stop interfering with first responders; SF Standard, 10 Jul 2026, on San Francisco fire department reports. <a href="https://techcrunch.com/2026/07/08/feds-demand-autonomous-vehicle-companies-stop-interfering-with-first-responders/" rel="noopener" target="_blank">techcrunch.com</a> · <a href="https://sfstandard.com/2026/07/10/waymo-robotaxi-emergency-response/" rel="noopener" target="_blank">sfstandard.com</a></span></li>
+          <li id="s31"><span>Platform Aeronaut, "AV rideshare fleet sizing", 2 Feb 2026: a practitioner model in which a mature robotaxi fleet with off-peak pricing profitably covers 98–99% of demand, with hybrids mattering mostly during ramp-up. Not peer-reviewed. <a href="https://www.platformaeronaut.com/p/av-rideshare-fleet-sizing-why-the" rel="noopener" target="_blank">platformaeronaut.com</a></span></li>
+          <li id="s32"><span>Electrek, 13 May 2026: Waymo expands to over 1,400 square miles across its US cities; robotaxistats.com on 14 metros open to riders as of Oct 2026. <a href="https://electrek.co/2026/05/13/waymo-expands-coverage-1400-square-miles-11-cities/" rel="noopener" target="_blank">electrek.co</a> · <a href="https://www.robotaxistats.com/services/waymo/" rel="noopener" target="_blank">robotaxistats.com</a></span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <a class="next" href="../doordash-tipping/" style="--n: #ff3008">
+      <div>
+        <span class="mono">Next · Case study 02 · ○ Gig economy</span>
+        <p class="next-title">The Tip Line</p>
+        <p class="next-dek">New York's delivery rules show how checkout design shapes courier pay. A checkout that shows couriers' guaranteed pay and asks for the tip once.</p>
+      </div>
+      <span class="next-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+    </a>
+    <div class="fineprint">
+      <p>An independent portfolio concept by Tejas Venkatesh, December 2026. It isn't affiliated with or endorsed by Waymo, Uber, Lyft, Tesla, Zoox or any company named, and it uses no internal data. Sam, every price and wait in the prototype, and every cost in the fleet model are illustrative. The demand shapes are real public trip records, and the comment coding is a map of where rides go wrong, not how often. It's written from public information with respect for the teams working on this problem, and offers an idea to test, not a verdict.</p>
+      <p><a href="../../#case-studies">All case studies</a> · <a href="../../">Portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/playbook.js"></script>
+  <script src="peaks.js"></script>
+</body>
+</html>
