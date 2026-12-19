@@ -150,7 +150,7 @@
         renderThem(false);
         var row = themList.querySelector('[data-id="' + id + '"]');
         if (row && on && !reduce) row.classList.add("is-new");
-        themSub.textContent = cart.length ? cart.length + " in cart · prices hidden" : "Same store, same minute";
+        themSub.textContent = cart.length ? cart.length + " in cart · prices at checkout" : "Same store, same minute";
       }, reduce ? 0 : 450));
       updateCtl();
     }
@@ -162,7 +162,7 @@
     all.addEventListener("click", function () {
       ITEMS.forEach(function (it) { if (cart.indexOf(it.id) < 0) cart.push(it.id); });
       renderShelf(); renderThem(false);
-      themSub.textContent = cart.length + " in cart · prices hidden";
+      themSub.textContent = cart.length + " in cart · prices at checkout";
       updateCtl();
     });
 
@@ -201,7 +201,7 @@
       else if (d > 0) big = "The stranger paid " + money(d) + " more (" + pct.toFixed(1) + "%)";
       else big = "You paid " + money(-d) + " more (" + (-d / b * 100).toFixed(1) + "%)";
       verdict.innerHTML = '<span class="big">' + big + "</span>" +
-        "<strong>" + differ + " of " + cart.length + " items</strong> had different prices for the two of you. Same store, same minute, same cart. Neither of you did anything differently: each was placed in a price group at random. In the study, identical baskets varied by <strong>about 7%</strong> on average." + FN(1) +
+        "<strong>" + differ + " of " + cart.length + " items</strong> had different prices for the two of you. Same store, same minute, same cart. Neither of you did anything differently: each was placed in a price group at random. In the study, identical baskets varied by <strong>about 7%</strong> on average." + FN(1) + " Instacart ended these tests in December 2025." + FN(3) +
         (Math.abs(d) < 0.005 ? " Meet another stranger and try again." : "");
       verdict.hidden = false;
       drawSpread();
@@ -252,32 +252,32 @@
     var L = [
       { key: "shelf", tab: "the shelf price", line: "Same items, in the store", amt: SHELF,
         head: "The shelf price", who: "The store",
-        body: "These 32 items ring up at <strong>$100.00</strong> at the register. Every other layer sits on top of this number, and it's the one number the order never shows you.",
+        body: "These 32 items ring up at <strong>$100.00</strong> at the register. Every other layer sits on top of this number, and it's the one number this order doesn't put on screen.",
         said: "Instacart says retail partners, not Instacart, set item prices on its marketplace." + FN(4) },
       { key: "markup", tab: "the item markup", line: "Item markup", sub: "8% over in-store", amt: MARK,
-        head: "The item markup", who: "The retailer. For Target, Instacart added an amount over Target's public prices itself." + FN(1),
-        body: "Some retailers price items higher online than in the aisle, to help pay for same-day picking. Here, 8%. The storefront has a pricing policy label, but the cart only shows marked-up prices, so <strong>the $8 is invisible</strong>.",
+        head: "The item markup", who: "The retailer, in most cases. For Target, which doesn't share prices with Instacart, Instacart starts from Target's public prices and adds an amount to cover its costs." + FN(1),
+        body: "Some retailers price items higher online than in the aisle, to help pay for same-day picking. Here, 8%. The storefront has a pricing policy label, but the cart shows only the final item prices, so <strong>the $8 doesn't appear as a number of its own</strong>.",
         said: "Instacart encourages a no-markup strategy and lets customers filter for no-markup stores." + FN(4) },
       { key: "test", tab: "the price test", line: "Price test", sub: "ended 22 Dec 2025", amt: 0, struck: true,
         head: "The price test (ended)", who: "The retailer, using Instacart's Eversight tools",
-        body: "Until December 2025, some retailers that already marked up also ran randomized tests, so an item could cost up to 23% more than a neighbor paid, and baskets varied about 7%." + FN(1) + " <strong>Zero here, because the tests are over.</strong>",
+        body: "Until December 2025, some retailers that already marked up also ran randomized tests, so an item could cost up to 23% more than a neighbor paid, and baskets varied about 7%." + FN(1) + " <strong>Zero here, because Instacart ended the tests.</strong>",
         said: "Instacart ended all item price tests on 22 December 2025." + FN(3) },
       { key: "fee", tab: "the service fee", line: "Service fee", sub: "10% of the cart", amt: FEE,
         head: "The service fee", who: "Instacart",
         body: "Pays for running the platform: insurance, background checks, support. It doesn't go to your shopper, and it changes with your location, the cart and the weather." + FN(7) + " Here, <strong>10% of the cart</strong>, shown at checkout.",
-        said: "The FTC said service fees reached up to 15% of the order." + FN(5) },
+        said: "The FTC's 2025 complaint put service fees at up to 15% of the order." + FN(5) },
       { key: "free", tab: "“free delivery”", line: "Delivery fee", sub: "“free”", amt: 0,
-        head: "“Free delivery”", who: "Instacart: first-order offers, or Instacart+ on orders over $10" + FN(7),
-        body: "The delivery fee really is $0. But the order wasn't free to deliver: the service fee you just peeled covers much of the same work. <strong>That gap between the badge and the bill</strong> is what the FTC objected to.",
-        said: "FTC: “free delivery” claims were deceptive because a mandatory service fee applied." + FN(5) + " Instacart says all fees are shown before checkout." + FN(4) },
+        head: "“Free delivery”", who: "Instacart: first-order offers, or Instacart+ on orders of $10 or more" + FN(7),
+        body: "The delivery fee really is $0. Delivering the order still costs something, and the service fee you just peeled covers much of that work. <strong>A badge about one line can read like a promise about the whole bill.</strong>",
+        said: "“Free delivery” offers shown alongside a mandatory service fee were part of the FTC complaint Instacart resolved in December 2025; Instacart denied wrongdoing." + FN(5) + FN(6) + " Instacart says all fees are shown before checkout." + FN(4) },
       { key: "tip", tab: "the tip", line: "Shopper tip", sub: "your choice", amt: TIP,
         head: "The tip", who: "You",
         body: "The one layer you choose, and the only one that goes entirely to the person who shopped. It belongs in the total, because it's part of what the order costs, but <strong>it's yours to set</strong>.",
         said: "Instacart says 100% of tips go to the shopper." + FN(7) },
       { key: "credit", tab: "the refund", line: "Refund: missing eggs", sub: "as app credit", amt: -CREDIT, credit: true,
-        head: "The refund that stays in the app", who: "Instacart's support flow",
+        head: "A refund as app credit", who: "Instacart's support flow",
         body: "The eggs never arrived. You're refunded $4.79, <strong>as credit toward your next order</strong>. Your card still paid the full total.",
-        said: "FTC: the guarantee usually paid a small credit, and the refund option was hidden from the self-service menu." + FN(5) }
+        said: "How the satisfaction guarantee's credits and refunds were presented was also part of the 2025 FTC complaint. Instacart denied wrongdoing, and the order bars misrepresenting the guarantee." + FN(5) + FN(6) }
     ];
     var n = 0, sel = -1, guessLocked = false;
     var tab = $("peel-tab"), tabN = $("peel-tab-n"), tabL = $("peel-tab-l"), tot = $("rcpt-tot");
@@ -488,9 +488,9 @@
       var diff = sum(d.one) - sum(d.lay), r2 = $("ab-r2"), r2l = $("ab-r2l");
       r2.textContent = (diff >= 0.5 ? "+" : diff <= -0.5 ? "−" : "") + Math.round(Math.abs(diff));
       r2.parentNode.className = "readout " + (diff >= 0.5 ? "is-good" : diff <= -0.5 ? "is-bad" : "");
-      r2l.textContent = !h ? "Nothing hidden: both checkouts are the same." :
+      r2l.textContent = !h ? "Nothing shown late: both checkouts are the same." :
         diff >= 0.5 ? "One price ends the year ahead" + (cross > 0 ? ", after losing the first " + (cross - 1) + " month" + (cross > 2 ? "s" : "") + "." : ".") :
-        diff <= -0.5 ? "At this setting, layered ends the year ahead. Hiding wins." : "Dead even at this setting.";
+        diff <= -0.5 ? "At this setting, the layered checkout ends the year ahead." : "Dead even at this setting.";
       var be = breakEven(lift, h);
       $("ab-r3").textContent = be === null ? "—" : be.toFixed(1);
     }
@@ -541,7 +541,7 @@
       badge.className = "pr-badge " + c.S.cls;
       badge.textContent = c.S.badge;
       $("pr-over").textContent = money(c.over) + " over in-store prices, tip included" + (c.storm ? ", storm pay too" : "");
-      $("pr-same-l").textContent = "Today, the first number you see is " + money(c.items) + ". On the Price Receipt, it's " + money(c.total) + ".";
+      $("pr-same-l").textContent = "On the layered checkout, the first number you see is " + money(c.items) + ". On the Price Receipt, it's " + money(c.total) + ".";
       var rows = [
         ["Items at in-store prices", SHELF, "The store's shelf"]
       ];

@@ -1,5 +1,5 @@
 /* Case study 07 — The Second Truck
-   Interactives: the 48-hour trap, "Will it fit?", the hidden fleet,
+   Interactives: the 48-hour window, "Will it fit?", the second fleet,
    and the Ready Check prototype with a live crew job sheet.
    Everything is illustrative and runs in the browser. */
 (function () {
@@ -9,7 +9,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   /* ════════════════════════════════════════════════════════════
-     1. The 48-hour trap
+     1. The 48-hour window
      ════════════════════════════════════════════════════════════ */
   (function clock() {
     var input = $("i-install");
@@ -49,13 +49,13 @@
       verdict.className = "clock-verdict " + (rule === "new" || inside ? "is-good" : "is-bad");
       var msg;
       if (sameVisit) {
-        msg = "<b>Installed at delivery.</b> The 48 hours cover everything, and Priya takes one afternoon off.";
+        msg = "<b>Installed at delivery.</b> This is the case the policy is built for: the 48 hours cover everything, and Priya takes one afternoon off.";
       } else if (rule === "new") {
-        msg = "<b>The 48 hours start at installation, " + label(h) + ".</b> Anything found when it's first switched on is covered. Priya still takes " + afternoons + " afternoons off, which is why the real fix is getting it right the first time.";
+        msg = "<b>The 48 hours start at installation, " + label(h) + ".</b> Anything found when it's first switched on is covered. Priya still takes " + afternoons + " afternoons off, which is why the bigger win is getting it right the first time.";
       } else if (inside) {
-        msg = "<b>Installed inside the window, with " + (48 - h) + " hours to spare.</b> Covered, barely. Priya takes " + afternoons + " afternoons off.";
+        msg = "<b>Installed inside the window, with " + (48 - h) + " hours to spare.</b> Still covered by the 48 hours. Priya takes " + afternoons + " afternoons off.";
       } else {
-        msg = "<b>Installed " + (h - 48) + " hours after the damage window closed.</b> A dent behind the panel or a dead control board found at installation becomes a store-desk or warranty conversation, not a quick exchange. And Priya takes " + afternoons + " afternoons off.";
+        msg = "<b>Installed " + (h - 48) + " hours after the 48 hours ended.</b> This is the split-visit edge case. A dent behind the panel or a dead control board found at installation still has a path, through the store's Special Services desk or the warranty, but it's a longer conversation than a quick exchange. And Priya takes " + afternoons + " afternoons off.";
       }
       verdict.innerHTML = msg;
     }
@@ -209,10 +209,10 @@
         text = "It clears the opening, but only " + (doorsOff.checked ? "with the fridge doors off" : "") + (doorsOff.checked && hinges.checked ? " and " : "") + (hinges.checked ? "with the house door off its hinges" : "") + ". That's 20–35 extra minutes, and the crew has to know <strong>before</strong> it arrives.";
       } else {
         cls = "r-no"; head = "Won't fit. Second truck";
-        if (!doorsOff.checked && fitsDoorsOff) text = "It won't clear " + inch(opening) + " on its " + inch(narrow) + " side. It would with the fridge doors off, if anyone had planned for it.";
+        if (!doorsOff.checked && fitsDoorsOff) text = "It won't clear " + inch(opening) + " on its " + inch(narrow) + " side. It would with the fridge doors off, if the crew knew to plan for it.";
         else if (!hinges.checked && fitsHinges) text = "Still too wide for " + inch(opening) + ". Taking the house door off its hinges would add 1½″, enough to get through.";
-        else if (fitsBoth && !(doorsOff.checked && hinges.checked)) text = "Too wide for " + inch(opening) + " on its " + inch(narrow) + " side. It would just clear with the fridge doors off <strong>and</strong> the house door off its hinges: two jobs nobody brings tools for unless they're told.";
-        else text = "The narrowest side is " + inch(narrow) + ", and the opening is " + inch(opening) + ". Unless it's a different fridge (counter-depth is about 24″ without doors), this is a failed delivery.";
+        else if (fitsBoth && !(doorsOff.checked && hinges.checked)) text = "Too wide for " + inch(opening) + " on its " + inch(narrow) + " side. It would just clear with the fridge doors off <strong>and</strong> the house door off its hinges: two jobs a crew brings tools for only when it's told in advance.";
+        else text = "The narrowest side is " + inch(narrow) + ", and the opening is " + inch(opening) + ". Unless it's a different fridge (counter-depth is about 24″ without doors), this becomes a second trip.";
       }
       out.className = "fit-out " + cls;
       out.innerHTML = "<b>" + head + "</b>" + text;
@@ -226,7 +226,7 @@
   })();
 
   /* ════════════════════════════════════════════════════════════
-     3. The hidden fleet
+     3. The second fleet
      ════════════════════════════════════════════════════════════ */
   (function fleet() {
     var grid = $("homes");
@@ -242,7 +242,7 @@
     push("ok", 100 - kinds.length);
     var r = PB.rng(42);
     for (var i = kinds.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = kinds[i]; kinds[i] = kinds[j]; kinds[j] = t; }
-    var LABEL = { ok: "worked first time", fit: "failed: didn't fit through the door", conn: "failed: hookups didn't match", access: "failed: gate, road or stairs", inst: "failed: installed wrong", damage: "failed: arrived damaged", timing: "failed: late, no-show or wrong order" };
+    var LABEL = { ok: "worked first time", fit: "second trip: didn't fit through the door", conn: "second trip: hookups didn't match", access: "second trip: gate, road or stairs", inst: "second trip: installed wrong", damage: "second trip: arrived damaged", timing: "second trip: late, no-show or wrong order" };
     var KNOW = { fit: 1, conn: 1, access: 1 };
     var cells = kinds.map(function (k) {
       var c = PB.el("span", { class: "home", title: LABEL[k] }, grid);

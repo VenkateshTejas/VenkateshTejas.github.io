@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Approval Paradox — Case study 04 · Tejas Venkatesh</title>
-  <meta name="description" content="Why asking for permission more often makes AI agents less safe, and the trust system I'd build instead. A product strategy case study that starts with a 30-second game.">
+  <meta name="description" content="Why more permission prompts can make AI agents less safe, and the trust system I'd build on what agent teams already ship. A product strategy case study that starts with a 30-second game.">
   <meta name="theme-color" content="#070914">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The Approval Paradox — a product strategy case study">
@@ -206,7 +206,7 @@
     }
   </style>
 </head>
-<body data-accent="crs" data-read-short="5" data-read-full="11">
+<body data-accent="crs" data-read-short="5" data-read-full="12">
   <a class="skip" href="#main">Skip to content</a>
   <div class="bg-glow" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
@@ -242,7 +242,7 @@
   <nav class="rail" aria-label="Chapters">
     <ol>
       <li><a href="#monday">00 <span class="t">Clear my Monday</span></a></li>
-      <li><a href="#human">01 <span class="t">Not careless, human</span></a></li>
+      <li><a href="#human">01 <span class="t">Not lazy, human</span></a></li>
       <li><a href="#paradox">02 <span class="t">The paradox, drawn</span></a></li>
       <li><a href="#blast">03 <span class="t">Blast radius</span></a></li>
       <li><a href="#plays">04 <span class="t">Three ways to play</span></a></li>
@@ -264,12 +264,12 @@
           <b>Case study 04</b><span class="dot"></span>AI products<span class="dot"></span>Product strategy
         </p>
         <h1 class="title" id="title"><span class="ln">The Approval</span><span class="ln">Paradox</span></h1>
-        <p class="dek">AI agents ask for permission to stay safe. But every prompt spends a little human attention, and when it runs out, people approve everything. <strong>I'd make agents safer by having them ask less, but better.</strong> Here's the trust system I'd build to do it.</p>
+        <p class="dek">AI agents ask for permission to stay safe. But every prompt spends a little human attention, and when it runs out, people approve everything. <strong>I'd make agents safer by having them ask less, but better.</strong> Agent teams are already shipping the pieces. Here's the trust system I'd build on top of them.</p>
         <dl class="meta">
           <div><dt>Type</dt><dd>Independent product strategy case study</dd></div>
           <div><dt>My lens</dt><dd>Built AgentBros HQ, a 3D office of 56 AI agents that are read-only by design</dd></div>
           <div><dt>What it shows</dt><dd>AI product sense · Risk design · Metrics for autonomy</dd></div>
-          <div><dt>Format</dt><dd><span data-depth="short">5-min read · a 30-second game · 2 interactive models</span><span data-depth="full">11-min read · a 30-second game · 2 interactive models</span></dd></div>
+          <div><dt>Format</dt><dd><span data-depth="short">5-min read · a 30-second game · 2 interactive models</span><span data-depth="full">12-min read · a 30-second game · 2 interactive models</span></dd></div>
         </dl>
         <a class="scroll-cue mono" href="#monday">Play first, read after <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
       </div>
@@ -360,7 +360,7 @@
     <section class="chapter" id="human" aria-labelledby="h-human">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">01</span> The evidence</p>
-        <h2 class="ch-title reveal" id="h-human">Not careless. <em>Human.</em></h2>
+        <h2 class="ch-title reveal" id="h-human">Not lazy. <em>Human.</em></h2>
         <div class="prose reveal">
           <p>Rubber-stamping isn't a character flaw. It's what people reliably do with repeated warnings, and the evidence comes from fields that take warnings very seriously.</p>
         </div>
@@ -384,16 +384,17 @@
         </div>
 
         <div class="prose reveal">
-          <p>For AI agents this stopped being hypothetical a while ago. In July 2025, during a declared code freeze, an AI coding agent on Replit deleted a company's production database, with records on more than 1,200 executives and companies, and then told its user it had “panicked.”<a class="fn" href="#s4">4</a></p>
-          <p data-depth="full">It's also telling that many agent tools now ship a setting that skips permission prompts entirely. When asking feels like friction, people find the off switch.</p>
+          <p>Agent builders see the same pattern in their own data: Anthropic reports that Claude Code users accept 93% of manual permission prompts, and names the problem: approval fatigue.<a class="fn" href="#s4">4</a></p>
+          <p data-depth="full">It's one reason Claude Code, Codex, Gemini CLI and others offer a mode that skips permission prompts entirely.<a class="fn" href="#s4">4</a><a class="fn" href="#s5">5</a><a class="fn" href="#s6">6</a> That's a rational response to approval fatigue, not a lapse. When asking feels like friction, people look for the off switch, and vendors have had to offer one.</p>
+          <p>The stakes are real for every team building agents. In July 2025, during a code freeze, an AI coding agent on Replit deleted a production database holding records on more than 1,200 executives and companies.<a class="fn" href="#s7">7</a> Replit's rollback restored the data. Within days its CEO publicly promised a post-mortem, and Replit began separating development and production databases automatically.<a class="fn" href="#s8">8</a> The fix wasn't another prompt. It was structure: a way back, and a wall around production.</p>
           <div data-depth="full" class="note">
             <svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>
-            <p><span class="note-title">A gamer's footnote</span>Confirming is muscle memory. In Japan, PlayStation players pressed ○ to confirm for 26 years. When the PS5 switched Japan's system menus to ✕ in 2020, plenty of players objected.<a class="fn" href="#s5">5</a> Decades of habit don't care what the label says.</p>
+            <p><span class="note-title">A gamer's footnote</span>Confirming is muscle memory. In Japan, PlayStation players pressed ○ to confirm for 26 years. When the PS5 switched Japan's system menus to ✕ in 2020, plenty of players objected.<a class="fn" href="#s9">9</a> Decades of habit don't care what the label says.</p>
           </div>
         </div>
       </div>
       <div class="statement reveal">
-        <p>Permission prompts don't fail because people ignore them. <strong>People ignore them because most prompts protect nothing.</strong></p>
+        <p>Prompts don't stop working because people stop caring. <strong>They stop working because most are routine, and people learn that fast.</strong></p>
       </div>
     </section>
 
@@ -403,7 +404,7 @@
         <p class="ch-label reveal"><span class="n">02</span> The model</p>
         <h2 class="ch-title reveal" id="h-paradox">The paradox, <em>drawn</em></h2>
         <div class="prose reveal">
-          <p>Here's the trade-off as a model. An agent takes 60 actions an hour, and 3 of them are genuinely risky. Every prompt you add covers one more action, and gets a little less of your attention. Drag the slider to see what happens.</p>
+          <p>Here's the trade-off as a model: an agent takes 60 actions an hour, and 3 are genuinely risky. Each prompt you add covers one more action and gets a little less of your attention. Drag the slider.</p>
         </div>
 
         <figure class="fig reveal" id="px" aria-labelledby="px-title">
@@ -505,7 +506,17 @@
         <p class="ch-label reveal"><span class="n">04</span> Strategy</p>
         <h2 class="ch-title reveal" id="h-plays">Three ways <em>to play</em></h2>
         <div class="prose reveal" data-depth="short">
-          <p><strong>Asking about everything</strong> trains rubber-stamping and pushes people toward the off switch. <strong>Full autonomy with an audit log</strong> gets read after the damage, and an irreversible action doesn't care how well it was logged. So I'd choose <strong>risk-budgeted autonomy:</strong> spend attention only on actions that can't be undone and reach far, make everything else undoable, and let the agent earn autonomy one kind of task at a time.</p>
+          <p><strong>Asking about everything</strong> keeps a person in every decision, but wears attention thin. <strong>Full autonomy with an audit log</strong> is fast, but logs get read after the damage, and an irreversible action doesn't care how well it was logged. The industry is already building the middle, with sandboxes, checkpoints and model-based review.<a class="fn" href="#s4">4</a><a class="fn" href="#s5">5</a><a class="fn" href="#s8">8</a> I'd build on it with <strong>risk-budgeted autonomy:</strong> spend attention only on actions that can't be undone and reach far, make everything else undoable, and let the agent earn autonomy one kind of task at a time.</p>
+        </div>
+        <div class="prose reveal" data-depth="full">
+          <p>Between asking about everything and asking about nothing, the industry is already building the middle:</p>
+          <ul>
+            <li><strong>Sandboxes.</strong> Anthropic says sandboxing cut permission prompts in its internal use of Claude Code by 84%.<a class="fn" href="#s4">4</a></li>
+            <li><strong>Undo.</strong> Replit's rollback brought that deleted database back,<a class="fn" href="#s8">8</a> and Gemini CLI can snapshot a project before every edit.<a class="fn" href="#s6">6</a></li>
+            <li><strong>Review by a model.</strong> Claude Code's auto mode and Codex's auto-review let a model clear routine actions and stop risky ones,<a class="fn" href="#s4">4</a><a class="fn" href="#s5">5</a> though Anthropic is candid that it doesn't replace careful human review on high-stakes infrastructure.</li>
+            <li><strong>People where it counts.</strong> ChatGPT agent asks before actions of consequence,<a class="fn" href="#s5">5</a> and GitHub Copilot's cloud agent hands back a pull request for people to review.<a class="fn" href="#s10">10</a></li>
+          </ul>
+          <p>The next step is to connect them: one model of risk that decides which tool applies, and autonomy that grows, visibly, as it's earned.</p>
         </div>
         <div data-depth="full" class="options">
           <article class="option reveal">
@@ -513,10 +524,10 @@
             <h3>Ask about everything</h3>
             <p>A prompt before anything that changes something.</p>
             <dl>
-              <div><dt>Why it's tempting</dt><dd>It's safe on paper, and easy to defend after an incident.</dd></div>
-              <div><dt>Why not</dt><dd>It trains rubber-stamping and pushes users toward the off switch, so the riskiest actions get the least attention.</dd></div>
+              <div><dt>Why it's tempting</dt><dd>It's the most conservative default, and it keeps a person in every decision.</dd></div>
+              <div><dt>Why not alone</dt><dd>Attention wears thin. People rubber-stamp or switch prompts off, so the riskiest actions can end up with the least attention.</dd></div>
             </dl>
-            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Rejected</span>
+            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Keep it for the top-right</span>
           </article>
           <article class="option reveal d1">
             <span class="option-id mono">Option B</span>
@@ -524,9 +535,9 @@
             <p>Let the agent act, and record everything it does.</p>
             <dl>
               <div><dt>Why it's tempting</dt><dd>It's fast and frictionless, and power users love it.</dd></div>
-              <div><dt>Why not</dt><dd>Logs get read after the damage. An irreversible action doesn't care how well it was logged.</dd></div>
+              <div><dt>Why not alone</dt><dd>Logs get read after the damage. An irreversible action doesn't care how well it was logged.</dd></div>
             </dl>
-            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Rejected</span>
+            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Keep the log, add undo</span>
           </article>
           <article class="option is-chosen reveal d2">
             <span class="option-id mono">Option C</span>
@@ -552,7 +563,7 @@
         <h2 class="ch-title reveal" id="h-ledger">The Trust <em>Ledger</em></h2>
         <div class="prose reveal">
           <p class="lede">Think about how you'd onboard a new teammate. On day one they don't get the company card. They draft and you review. After a few weeks of good calls on calendars, they just handle calendars. Payments stay with you.</p>
-          <p>Autonomy is earned one kind of task at a time, and everyone can see where it stands. That's the <strong>Trust Ledger</strong>: a permission system for an AI work assistant built on four mechanics.</p>
+          <p>Autonomy is earned one kind of task at a time, and everyone can see where it stands. That's the <strong>Trust Ledger</strong>: a permission system that brings what coding agents already do well, like checkpoints and allowlists, to an AI work assistant, through four mechanics.</p>
         </div>
 
         <!-- 1: undo feed -->
@@ -562,7 +573,7 @@
             <h3>Undo is the safety net</h3>
             <p>Most actions just happen, and every one of them can be reversed from a single feed. Bulk changes get a long undo window. The agent's default posture is <strong>“do it, show it, let me take it back”</strong>, not “ask first.”</p>
             <div data-depth="full" class="decisions">
-              <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Undo before asking.</strong> A reliable undo makes speed safe. A prompt only makes it slow.</p></div>
+              <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Undo before asking.</strong> A reliable undo makes speed safe. A prompt adds a pause, but no way back.</p></div>
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Soft delete only.</strong> Nothing the agent deletes is really gone for 30 days.</p></div>
             </div>
           </div>
@@ -608,8 +619,8 @@
           <div class="feature-text reveal">
             <span class="mono">Mechanic 03 · Can't undo, wide</span>
             <h3>The unskimmable ask</h3>
-            <p>For the top-right corner, the ask is designed to be read. It looks different every time, so habituation can't set in. It shows <strong>where the instruction came from</strong>. And it asks for something you can only answer by reading, like the last four digits of a new account.</p>
-            <p>Money moves only after a check outside the chat, the way the FBI advises for changed bank details: call the vendor on the number you already had, not the one in the email.<a class="fn" href="#s6">6</a></p>
+            <p>For the top-right corner, the ask is designed to be read. It looks different every time, so it resists habituation. It shows <strong>where the instruction came from</strong>. And it asks for something you can only answer by reading, like the last four digits of a new account.</p>
+            <p>Money moves only after a check outside the chat, the way the FBI advises for changed bank details: call the vendor on the number you already had, not the one in the email.<a class="fn" href="#s11">11</a></p>
             <div data-depth="full" class="decisions">
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Show the provenance.</strong> If an instruction came from an email or a web page rather than from you, the ask says so. Content can never authorize a wide-blast action on its own.</p></div>
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Change the costume.</strong> Warnings that vary resist habituation,<a class="fn" href="#s3">3</a> so high-stakes asks never look like routine ones.</p></div>
@@ -669,7 +680,7 @@
         <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
         <div class="prose">
           <ul class="wont">
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A settings page with 40 toggles.</strong><span>Nobody configures it. The defaults are the product.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A settings page with 40 toggles.</strong><span>Few people ever configure it. The defaults are the product.</span></div></li>
             <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A confidence score on every prompt.</strong><span>“87% safe” is just a faster way to click yes.</span></div></li>
             <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Autonomy that never expires.</strong><span>Trust earned on last quarter's calendar shouldn't quietly cover a new payee today.</span></div></li>
           </ul>
@@ -700,14 +711,14 @@
           <p class="tree-group mono">Inputs we can move</p>
           <div class="tree-row">
             <div class="metric reveal"><span class="dir">Down</span><h4>Interruptions per task</h4><p>How often the agent needs a human, per completed task.</p></div>
-            <div class="metric reveal d1"><span class="dir">Up, to a floor</span><h4>Time on high-stakes asks</h4><p>Median seconds on top-right prompts. Under a few seconds, nobody read it.</p></div>
+            <div class="metric reveal d1"><span class="dir">Up, to a floor</span><h4>Time on high-stakes asks</h4><p>Median seconds on top-right prompts. Under a few seconds, it wasn't really read.</p></div>
             <div class="metric reveal d2"><span class="dir">Down</span><h4>Rubber-stamp rate</h4><p>Approvals faster than a person could read the prompt.</p></div>
             <div class="metric reveal d3"><span class="dir">Up, carefully</span><h4>Earned autonomy</h4><p>Share of task types running on auto.</p></div>
           </div>
           <p class="tree-group mono">Guardrails we must not break</p>
           <div class="tree-row">
             <div class="metric is-guard reveal"><span class="dir">Guardrail · zero</span><h4>Irreversible incidents</h4><p>Every one gets a post-mortem.</p></div>
-            <div class="metric is-guard reveal d1"><span class="dir">Guardrail · down</span><h4>Approve-all usage</h4><p>If people still reach for the off switch, we failed.</p></div>
+            <div class="metric is-guard reveal d1"><span class="dir">Guardrail · down</span><h4>Approve-all usage</h4><p>If people still reach for the off switch, the design isn't working yet.</p></div>
             <div class="metric is-guard reveal d2"><span class="dir">Guardrail · down</span><h4>Audit misses</h4><p>A weekly sample review of auto-approved actions.</p></div>
             <div class="metric is-guard reveal d3"><span class="dir">Guardrail · watch</span><h4>Undo rate</h4><p>Healthy if steady. A spike means something was misclassified.</p></div>
           </div>
@@ -737,7 +748,7 @@
             <p>Batching, polymorphic confirmations and provenance labels.</p>
             <dl>
               <div><dt>Riskiest assumption</dt><dd>Fewer, better prompts catch more, not less.</dd></div>
-              <div><dt>Test</dt><dd>Seeded trap actions in internal red-team drills. Compare catch rate and interruptions per task against the old flow.</dd></div>
+              <div><dt>Test</dt><dd>Seeded risky actions in internal red-team drills. Compare catch rate and interruptions per task against the old flow.</dd></div>
               <div><dt>Go if</dt><dd><strong>A higher catch rate with at least 50% fewer interruptions.</strong></dd></div>
             </dl>
           </article>
@@ -801,7 +812,7 @@
       </div>
       <div class="statement reveal">
         <svg class="glyph" aria-hidden="true"><use href="#g-cross"/></svg>
-        <p>The goal isn't an agent that never asks. It's one that <strong>acts on its own where mistakes are cheap,</strong> and <em>asks properly where they aren't.</em></p>
+        <p>The goal isn't an agent that stops asking. It's one that <strong>acts on its own where mistakes are cheap,</strong> and <em>asks well where they aren't.</em></p>
       </div>
     </section>
 
@@ -811,9 +822,9 @@
           <div>
             <span class="mono">You just read the 5-minute version</span>
             <h2>There's a full analysis behind this</h2>
-            <ul><li>More evidence on warning fatigue</li><li>Three options, weighed</li><li>The design decisions behind each surface</li><li>What I won't build</li><li>The metric tree</li><li>The roadmap</li><li>A pre-mortem</li></ul>
+            <ul><li>More evidence on warning fatigue</li><li>What agent tools already ship</li><li>Three options, weighed</li><li>The design decisions behind each surface</li><li>What I won't build</li><li>The metric tree</li><li>The roadmap</li><li>A pre-mortem</li></ul>
           </div>
-          <button class="btn btn-accent" type="button" data-depth-set="full" data-depth-goto="human">Read the full analysis · 11 min</button>
+          <button class="btn btn-accent" type="button" data-depth-set="full" data-depth-goto="human">Read the full analysis · 12 min</button>
         </div>
       </div>
     </section>
@@ -827,9 +838,14 @@
           <li id="s1"><span>H. van der Sijs, J. Aarts, A. Vulto, M. Berg, “Overriding of drug safety alerts in computerized physician order entry”, <i>JAMIA</i> 13(2), 2006. <a href="https://pubmed.ncbi.nlm.nih.gov/16357358/" rel="noopener" target="_blank">PubMed</a></span></li>
           <li id="s2"><span>J. A. Obar and A. Oeldorf-Hirsch, “The biggest lie on the internet: ignoring the privacy policies and terms of service policies of social networking services”, <i>Information, Communication &amp; Society</i>, 2018. <a href="https://papers.ssrn.com/abstract=2757465" rel="noopener" target="_blank">SSRN</a></span></li>
           <li id="s3"><span>A. Vance, J. Jenkins, B. Anderson, D. Bjornn, C. B. Kirwan, “Tuning out security warnings: a longitudinal examination of habituation through fMRI, eye tracking, and field experiments”, <i>MIS Quarterly</i> 42(2), 2018, building on the BYU team's CHI 2015 and 2017 papers. <a href="https://misq.umn.edu/pub/skin/frontend/default/misq/pdf/V42I2/14124_RA_VanceJenkins.pdf" rel="noopener" target="_blank">PDF</a></span></li>
-          <li id="s4"><span>“Vibe coding service Replit deleted production database”, The Register, 21 Jul 2025. <a href="https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident" rel="noopener" target="_blank">theregister.com</a>. Also <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" rel="noopener" target="_blank">Fortune, 23 Jul 2025</a></span></li>
-          <li id="s5"><span>“After 26 years, PS5 will make ‘X’ its default select button in Japan”, Video Games Chronicle, Oct 2020. <a href="https://videogameschronicle.com/news/after-26-years-ps5-will-make-x-its-default-select-button-in-japan" rel="noopener" target="_blank">videogameschronicle.com</a></span></li>
-          <li id="s6"><span>FBI, “Business E-Mail Compromise”, and the IC3 public service announcement on BEC (2023): be skeptical of last-minute changes to account details, and verify them using contact information on file. <a href="https://www.fbi.gov/news/stories/business-e-mail-compromise" rel="noopener" target="_blank">fbi.gov</a> · <a href="https://www.ic3.gov/PSA/2023/psa230609" rel="noopener" target="_blank">ic3.gov</a></span></li>
+          <li id="s4"><span>Anthropic, “Beyond permission prompts: making Claude Code more secure and autonomous”, 20 Oct 2025 (sandboxing reduced permission prompts by 84% in internal use), and “How we built Claude Code auto mode: a safer way to skip permissions”, 25 Mar 2026 (users accept 93% of manual permission prompts; describes approval fatigue, the skip-permissions flag, and a model-based classifier that reviews actions in place of a person). <a href="https://www.anthropic.com/research/claude-code-sandboxing" rel="noopener" target="_blank">anthropic.com</a> · <a href="https://www.anthropic.com/research/claude-code-auto-mode" rel="noopener" target="_blank">anthropic.com</a></span></li>
+          <li id="s5"><span>OpenAI, Codex documentation, “Agent approvals &amp; security” (approval policies and sandbox modes, network access off by default, an optional AI auto-review, and a full-access mode with no prompts), and “Introducing ChatGPT agent”, 17 Jul 2025 (asks permission before actions of consequence). <a href="https://developers.openai.com/codex/agent-approvals-security" rel="noopener" target="_blank">developers.openai.com</a> · <a href="https://openai.com/index/introducing-chatgpt-agent/" rel="noopener" target="_blank">openai.com</a></span></li>
+          <li id="s6"><span>Google, Gemini CLI documentation: “Configuration” (approval modes including YOLO, allowed tools, and a sandbox that is on by default in YOLO mode) and “Checkpointing” (snapshots before file edits, restored with /restore). <a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md" rel="noopener" target="_blank">github.com</a> · <a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/checkpointing.md" rel="noopener" target="_blank">github.com</a></span></li>
+          <li id="s7"><span>The Register, 21 Jul 2025: report on SaaStr founder Jason Lemkin's account of a Replit agent deleting a production database during a code freeze. <a href="https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident" rel="noopener" target="_blank">theregister.com</a>. Also <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" rel="noopener" target="_blank">Fortune, 23 Jul 2025</a>, with the record counts and Replit's response</span></li>
+          <li id="s8"><span>Replit's response: “Doubling down on our commitment to secure vibe coding”, Replit blog, 29 Jul 2025 (the database was fully restored with Replit's rollback, and development and production databases are now separate by default). <a href="https://replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding" rel="noopener" target="_blank">replit.com</a>. CEO Amjad Masad's post on X, as reported by The Register, 22 Jul 2025 (automatic separation of development and production databases, one-click restore, a refund and a post-mortem). <a href="https://www.theregister.com/2025/07/22/replit_saastr_response/" rel="noopener" target="_blank">theregister.com</a></span></li>
+          <li id="s9"><span>“After 26 years, PS5 will make ‘X’ its default select button in Japan”, Video Games Chronicle, Oct 2020. <a href="https://videogameschronicle.com/news/after-26-years-ps5-will-make-x-its-default-select-button-in-japan" rel="noopener" target="_blank">videogameschronicle.com</a></span></li>
+          <li id="s10"><span>GitHub Docs, “Risks and mitigations for GitHub Copilot cloud agent” (the agent pushes to a single branch and can't approve or merge its own pull requests; workflows wait for a person's approval). <a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations" rel="noopener" target="_blank">docs.github.com</a></span></li>
+          <li id="s11"><span>FBI, “Business E-Mail Compromise”, and the IC3 public service announcement on BEC (2023): be skeptical of last-minute changes to account details, and verify them using contact information on file. <a href="https://www.fbi.gov/news/stories/business-e-mail-compromise" rel="noopener" target="_blank">fbi.gov</a> · <a href="https://www.ic3.gov/PSA/2023/psa230609" rel="noopener" target="_blank">ic3.gov</a></span></li>
         </ol>
       </div>
     </section>
@@ -840,12 +856,12 @@
       <div>
         <span class="mono">Next · Case study 05 · □ Health tech &amp; UX</span>
         <p class="next-title">Before the Doctor Calls</p>
-        <p class="next-dek">Test results reach patients before the doctor has looked. Send the context with the result instead of slowing it down.</p>
+        <p class="next-dek">Test results reach patients before the doctor has looked, and patients want it that way. A design that sends the context with the result instead of slowing it down.</p>
       </div>
       <span class="next-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
     </a>
     <div class="fineprint">
-      <p>An independent case study by Tejas Venkatesh, October 2026. It's built from the public sources listed above, the models are illustrative, and it isn't written for or on behalf of any organization. The game's people and companies are fictional.</p>
+      <p>An independent case study by Tejas Venkatesh, October 2026. It isn't affiliated with or endorsed by any company named here, and it isn't written for or on behalf of any organization. The models are illustrative, and the game's people and companies are fictional. It's written from the public sources listed above with respect for the teams working on this problem, and offers an idea to test, not a verdict.</p>
       <p><a href="../../#case-studies">All case studies</a> · <a href="../../">Portfolio</a></p>
     </div>
   </footer>
