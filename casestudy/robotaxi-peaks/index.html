@@ -18,37 +18,47 @@
     /* This case study's accent: taxi yellow, with the △ glyph (△ means "adapted": a hybrid) */
     body { --c: #ffc629; --taxi: #ffc629; --person: #e9edf7; }
 
-    /* ── Hero: one week, robots below the line, people above ─── */
-    .hero-week { width: min(470px, 100%); margin: 0 auto; }
-    .hero-week svg { width: 100%; height: auto; overflow: visible; }
-    .hw-base { stroke: rgba(237, 240, 248, 0.18); stroke-width: 1.5; }
-    .hw-robot { fill: color-mix(in oklab, var(--taxi) 62%, transparent); }
-    .hw-people { fill: color-mix(in oklab, var(--person) 30%, transparent); }
-    .hw-line { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; }
-    .hw-cap { stroke: var(--taxi); stroke-width: 1.5; stroke-dasharray: 5 5; }
-    .hw-l { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.1em; }
-    .hw-l-robot-in { fill: var(--ink); font-weight: 600; }
-    .hw-l-people { fill: var(--person); }
-    .hw-day { fill: var(--dim); font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.12em; }
-    .motion-ok .hw-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hw-draw 2.6s var(--ease-out) 0.3s forwards; }
-    .motion-ok .hw-robot, .motion-ok .hw-people { opacity: 0; animation: hw-fade 1.2s var(--ease-out) 1.6s forwards; }
-    @keyframes hw-draw { to { stroke-dashoffset: 0; } }
-    @keyframes hw-fade { to { opacity: 1; } }
+    /* ── Hero: a live fleet running through the week ───────── */
+    .fleet-live { width: min(440px, 100%); margin: 0 auto; padding: 20px; border-radius: 22px; background: linear-gradient(180deg, var(--surface-2), var(--surface)); box-shadow: inset 0 0 0 1px var(--line), 0 40px 90px -50px rgba(0, 0, 0, 0.8); }
+    .fl-clock { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .fl-clock b { font-family: var(--f-display); font-weight: 880; font-stretch: 110%; font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+    .fl-clock button { padding: 6px 11px; border: 0; border-radius: 9px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--muted); font-family: var(--f-mono); font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+    .fl-clock button:hover { color: var(--text); }
+    .fl-week { position: relative; height: 4px; margin: 14px 0 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .fl-week i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--taxi); border-radius: 3px; }
+    .fl-days { display: grid; grid-template-columns: repeat(7, 1fr); color: var(--dim); font-family: var(--f-mono); font-size: 0.52rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .fl-state { min-height: 2.8em; margin: 12px 0 14px; color: var(--muted); font-size: 0.86rem; line-height: 1.4; }
+    .fl-state b { color: var(--text); font-weight: 650; }
+    .fl-h { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--dim); }
+    .fl-h span:first-child { color: var(--taxi); }
+    .fl-cars { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px 7px; }
+    .car { position: relative; aspect-ratio: 1.7; border-radius: 6px 6px 4px 4px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1.2px rgba(237, 240, 248, 0.18); transition: background-color 0.35s, box-shadow 0.35s; }
+    .car::before { content: ""; position: absolute; left: 24%; right: 24%; top: 18%; height: 30%; border-radius: 3px 3px 1px 1px; background: rgba(237, 240, 248, 0.12); }
+    .car.on { background: var(--taxi); box-shadow: 0 0 12px -3px color-mix(in oklab, var(--taxi) 70%, transparent); }
+    .car.on::before { background: rgba(11, 15, 28, 0.55); }
+    .fl-people { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+    .pp { position: relative; aspect-ratio: 0.8; opacity: 0.16; transition: opacity 0.3s, transform 0.3s var(--ease-out); transform: translateY(3px); }
+    .pp::before { content: ""; position: absolute; left: 30%; right: 30%; top: 0; aspect-ratio: 1; border-radius: 50%; background: var(--person); }
+    .pp::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 46%; border-radius: 8px 8px 2px 2px; background: var(--person); }
+    .pp.on { opacity: 1; transform: none; }
+    .fl-sep { height: 1px; margin: 16px 0 12px; background: var(--line); }
     .hero-cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--dim); }
-    .hero-cap b { color: var(--taxi); font-weight: 500; }
 
     /* ── Shared chart bits ─────────────────────────────────── */
     .chart .grid { stroke: rgba(237, 240, 248, 0.07); }
     .chart .day-sep { stroke: rgba(237, 240, 248, 0.12); stroke-dasharray: 2 4; }
     .chart .axis { fill: var(--dim); font-size: 10px; }
-    .wk-area { fill: color-mix(in oklab, var(--taxi) 14%, transparent); }
-    .wk-line { fill: none; stroke: var(--taxi); stroke-width: 2; stroke-linejoin: round; }
-    .wkend { fill: rgba(255, 255, 255, 0.035); }
-    .wk-dot { stroke: var(--bg); stroke-width: 2; }
-    .wk-pk { fill: var(--text); }
-    .wk-tr { fill: var(--muted); }
-    .wk-h { fill: var(--taxi); }
-    .wk-hover { stroke: rgba(237, 240, 248, 0.4); stroke-width: 1; }
+    .heat { display: grid; grid-template-columns: 34px repeat(24, minmax(0, 1fr)); gap: 3px; user-select: none; touch-action: pan-y; }
+    .hm-hour { color: var(--dim); font-size: 0.52rem; letter-spacing: 0.04em; text-align: left; white-space: nowrap; }
+    .hm-day { align-self: center; color: var(--muted); font-size: 0.56rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .hm-cell { aspect-ratio: 1.3; min-height: 10px; border-radius: 4px; background: color-mix(in oklab, var(--taxi) var(--a, 10%), #121829); cursor: pointer; transition: background-color 0.5s, box-shadow 0.2s, transform 0.15s; }
+    .hm-cell.is-pk { box-shadow: 0 0 0 2px var(--text); }
+    .hm-cell.is-tr { box-shadow: inset 0 0 0 1.5px var(--muted); }
+    .hm-cell.is-over { box-shadow: inset 0 0 0 2px var(--person), 0 0 0 1px rgba(7, 9, 20, 0.6); }
+    .hm-cell.is-h { transform: scale(1.25); box-shadow: 0 0 0 2px var(--text), 0 6px 14px rgba(0, 0, 0, 0.5); position: relative; z-index: 1; }
+    .heat-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; margin-top: 14px; }
+    .heat-scale { display: flex; align-items: center; gap: 8px; color: var(--dim); font-size: 0.58rem; }
+    .heat-scale i { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in oklab, var(--taxi) 6%, #121829), var(--taxi)); }
     .chart-tip { margin: 12px 0 0; min-height: 3em; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
     .chart-tip b { color: var(--text); }
     .chart-tip .miss { color: #ff9aa6; }
@@ -67,29 +77,35 @@
     .v-not { background: rgba(255, 84, 104, 0.12); color: #ff9aa6; }
     .v-c { background: color-mix(in oklab, var(--c) 20%, transparent); color: var(--c); }
 
-    /* ── Coded feedback ───────────────────────────────────── */
-    .voc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(18px, 3vw, 32px); align-items: start; }
-    .voc-bars { display: grid; gap: 8px; }
-    .vbar { display: grid; gap: 7px; width: 100%; padding: 12px 14px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s; }
-    .vbar:hover { background: rgba(255, 255, 255, 0.05); }
-    .vbar:focus-visible { outline: 2px solid var(--k); outline-offset: 2px; }
-    .vbar[aria-pressed="true"] { background: color-mix(in oklab, var(--k) 9%, transparent); box-shadow: inset 0 0 0 1.5px var(--k); }
-    .vbar.k-edge { --k: var(--taxi); }
-    .vbar.k-keep { --k: var(--tri); }
-    .vbar.k-other { --k: var(--crs); }
-    .vbar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .vbar-top b { font-size: 0.92rem; font-weight: 700; line-height: 1.3; }
-    .vbar-n { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .vbar-track { display: block; height: 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
-    .vbar-track i { display: block; width: 0; height: 100%; border-radius: 6px; background: var(--k); transition: width 0.7s var(--ease-out); }
-    .vbar-own { color: var(--dim); }
-    .vbar-own em { font-style: normal; color: var(--k); }
-    .voc-ex { padding: 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
+    /* ── Ride journey map ─────────────────────────────────── */
+    .jr-wrap { position: relative; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+    .jr-stages { position: relative; display: grid; grid-template-columns: repeat(5, minmax(96px, 1fr)); gap: 8px; min-width: 520px; }
+    .jr-stages::before { content: ""; position: absolute; left: 6%; right: 6%; top: 144px; height: 2px; background: repeating-linear-gradient(90deg, rgba(237, 240, 248, 0.28) 0 10px, transparent 10px 18px); }
+    .jr-stage { position: relative; display: grid; grid-template-rows: 104px auto 124px auto; justify-items: center; gap: 8px; padding: 10px 4px; border: 0; border-radius: 16px; background: transparent; color: var(--text); font: inherit; cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s; }
+    .jr-stage:hover { background: rgba(255, 255, 255, 0.03); }
+    .jr-stage[aria-pressed="true"] { background: color-mix(in oklab, var(--c) 7%, transparent); box-shadow: inset 0 0 0 1.5px var(--c-line); }
+    .jr-stage:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+    .jr-up, .jr-dn { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: 76px; }
+    .jr-up { align-content: flex-end; flex-wrap: wrap-reverse; }
+    .jr-dn { align-content: flex-start; }
+    .jr-stage .d { width: 12px; height: 12px; border-radius: 50%; }
+    .d-pos { background: var(--tri); }
+    .d-neg { background: var(--cir); }
+    .d-mix { box-shadow: inset 0 0 0 1.5px var(--muted); }
+    .motion-ok .jr-stage .d { opacity: 0; transform: scale(0.3); transition: opacity 0.4s, transform 0.5s var(--ease-out); transition-delay: calc(var(--k) * 28ms); }
+    .motion-ok .journey.is-in .jr-stage .d { opacity: 1; transform: none; }
+    .jr-node { position: relative; z-index: 1; display: grid; gap: 1px; justify-items: center; padding: 8px 12px; border-radius: 12px; background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--line-strong); text-align: center; }
+    .jr-node b { font-family: var(--f-display); font-weight: 830; font-size: 1rem; text-transform: uppercase; line-height: 1; }
+    .jr-node small { color: var(--muted); font-size: 0.62rem; white-space: nowrap; }
+    .jr-n { color: var(--dim); font-size: 0.56rem; }
+    .jr-axis { position: absolute; left: 0; top: 10px; bottom: 10px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+    .jr-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 4px 0 16px; color: var(--muted); font-size: 0.82rem; }
+    .jr-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; vertical-align: -1px; }
+    .voc-ex { margin-top: 16px; padding: 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
     .voc-ex > .mono { color: var(--dim); }
-    .voc-ex ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
-    .voc-ex li { display: grid; gap: 3px; color: var(--body); font-size: 0.92rem; line-height: 1.5; }
+    .voc-ex ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+    .voc-ex li { display: grid; gap: 3px; align-content: start; color: var(--body); font-size: 0.92rem; line-height: 1.5; }
     .voc-ex li span { color: var(--dim); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; }
-    .voc-hint { margin: 16px 0 0; color: var(--dim); }
 
     /* ── Fixed vs flexible ────────────────────────────────── */
     .twofleets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: clamp(26px, 4vw, 40px) 0; }
@@ -115,7 +131,18 @@
     .b-car { fill: var(--cir); }
     .storm { fill: color-mix(in oklab, var(--crs) 12%, transparent); }
     .cap-line { stroke: var(--taxi); stroke-width: 1.5; stroke-dasharray: 5 4; }
-    .cap-l { fill: var(--taxi); font-size: 10px; }
+    .cap-l { fill: var(--ink); font-size: 10px; font-weight: 600; }
+    .cap-handle rect { fill: var(--taxi); filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45)); }
+    .fleet-chart-wrap { position: relative; }
+    #fleet-chart.near-line, #fleet-chart.near-line rect { cursor: ns-resize !important; }
+    #fleet-chart.is-drag .cap-line { stroke-width: 2.5; stroke-dasharray: none; }
+    .drag-hint { margin: 0 0 10px; color: var(--dim); }
+    .drag-hint b { color: var(--taxi); font-weight: 500; }
+    .rain { position: absolute; pointer-events: none; border-radius: 4px; overflow: hidden;
+      background-image: linear-gradient(100deg, transparent 46%, rgba(160, 190, 255, 0.55) 47% 52%, transparent 53%);
+      background-size: 9px 26px; }
+    .motion-ok .rain { animation: rain 0.55s linear infinite; }
+    @keyframes rain { from { background-position: 0 0; } to { background-position: -4px 26px; } }
     .cap-arrow { fill: none; stroke: var(--cir); stroke-width: 1.4; }
     .hover-col { fill: rgba(255, 255, 255, 0.08); }
     .f-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; color: var(--muted); font-size: 0.82rem; }
@@ -191,14 +218,17 @@
     .interview li span { color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
 
     @media (max-width: 1080px) {
-      .voc, .fleet-ctl { grid-template-columns: 1fr; }
+      .fleet-ctl { grid-template-columns: 1fr; }
       .readouts.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
+      .voc-ex ul { grid-template-columns: 1fr; }
+      .heat { grid-template-columns: 28px repeat(24, minmax(0, 1fr)); gap: 2px; }
+      .hm-cell { border-radius: 2px; aspect-ratio: 0.75; }
+      .hm-hour { font-size: 0.46rem; }
       .answers, .twofleets, .people, .proto-grid { grid-template-columns: 1fr; }
       .readouts.cols-4 { grid-template-columns: 1fr; }
-      .vbar-top { flex-direction: column; gap: 2px; }
       .proto .phone { height: 500px; }
     }
   </style>
@@ -270,8 +300,18 @@
       </div>
 
       <figure class="hero-art">
-        <div class="hero-week" id="hero-week"></div>
-        <figcaption class="hero-cap mono"><span>New York · one real week</span><span><b>- -</b> robots at 70%</span></figcaption>
+        <div class="fleet-live" id="fleet-live" role="img" aria-label="Sixty robotaxis, sized at 70% of New York's busiest hour, light up as a clock runs through a real week of demand. Most are parked overnight; on Friday and Saturday evenings all are busy and drivers are called in for the rest.">
+          <div class="fl-clock"><b id="fl-time" aria-hidden="true">Sat 7 PM</b><button type="button" id="fl-play" aria-pressed="false">Play the week</button></div>
+          <div class="fl-week" aria-hidden="true"><i id="fl-prog"></i></div>
+          <div class="fl-days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          <p class="fl-state" id="fl-state" aria-hidden="true"></p>
+          <div class="fl-h mono" aria-hidden="true"><span>Robotaxis</span><span>60</span></div>
+          <div class="fl-cars" id="fl-cars" aria-hidden="true"></div>
+          <div class="fl-sep" aria-hidden="true"></div>
+          <div class="fl-h mono" aria-hidden="true"><span style="color:var(--person)">Drivers called in</span><span>when robots run out</span></div>
+          <div class="fl-people" id="fl-people" aria-hidden="true"></div>
+        </div>
+        <figcaption class="hero-cap mono"><span>New York's real demand, hour by hour</span><span>Robots sized at 70% of peak</span></figcaption>
       </figure>
     </section>
 
@@ -291,7 +331,7 @@
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 01 · Interactive · Real data</p>
-              <h3 class="fig-title" id="week-title">One week of rides, hour by hour</h3>
+              <h3 class="fig-title" id="week-title">One week of rides, every hour as a cell</h3>
             </div>
             <div class="seg" role="group" aria-label="City" data-role="week-city">
               <button type="button" data-value="nyc" aria-pressed="true">New York</button>
@@ -299,7 +339,11 @@
             </div>
           </div>
           <div class="fig-body">
-            <div class="chart" id="week-chart"></div>
+            <div class="heat" id="week-heat" role="img"></div>
+            <div class="heat-foot">
+              <span class="heat-scale mono"><span>Quiet</span><i></i><span>Busiest</span></span>
+              <label class="switch"><input type="checkbox" id="i-over"> Outline the hours a fleet at 70% can't cover</label>
+            </div>
             <p class="chart-tip" id="week-tip" aria-live="polite"></p>
             <div class="readouts">
               <div class="readout"><div class="readout-num" id="wk-peak">Sat 7 PM</div><div class="readout-label"><b>Busiest hour.</b> Weekend evenings are 100 on this scale.</div></div>
@@ -307,7 +351,7 @@
               <div class="readout"><div class="readout-num" id="wk-util">59%</div><div class="readout-label"><b>The average hour, against the peak.</b> The best a fleet sized for the peak could ever be busy.</div></div>
             </div>
           </div>
-          <figcaption class="fig-foot"><b>Real trip records.</b> Every Uber, Lyft and other app-based ride in New York (high-volume for-hire vehicles) and Chicago (rideshare), grouped by hour of the week, 5 Oct to 1 Nov 2025: 4.9 million rides a week in New York and 1.9 million in Chicago. A second four-week window in New York gave the same 10.5× ratio. Shading marks weekend evenings.<a class="fn" href="#s1">1</a> <a href="hour_of_week_demand_oct2025.csv">Download the hourly data (CSV)</a>.</figcaption>
+          <figcaption class="fig-foot"><b>Real trip records.</b> Every Uber, Lyft and other app-based ride in New York (high-volume for-hire vehicles) and Chicago (rideshare), grouped by hour of the week, 5 Oct to 1 Nov 2025: 4.9 million rides a week in New York and 1.9 million in Chicago. A second four-week window in New York gave the same 10.5× ratio. Each cell is one hour; the brighter, the busier.<a class="fn" href="#s1">1</a> <a href="hour_of_week_demand_oct2025.csv">Download the hourly data (CSV)</a>.</figcaption>
         </figure>
       </div>
       <div class="statement reveal">
@@ -400,61 +444,30 @@
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 02 · Interactive</p>
-              <h3 class="fig-title" id="voc-title">What 61 rider comments are about</h3>
+              <h3 class="fig-title" id="voc-title">Where 61 rider comments land on the ride</h3>
             </div>
             <span class="tag is-data">Coded sample</span>
           </div>
           <div class="fig-body">
-            <div class="voc">
-              <div class="voc-bars">
-                <button class="vbar k-edge" type="button" data-k="curb" aria-pressed="true">
-                  <span class="vbar-top"><b>At the curb: odd stops, long walks, detours</b><span class="vbar-n mono">21 of 61</span></span>
-                  <span class="vbar-track"><i></i></span>
-                  <span class="vbar-own mono">Who helps: <em>a person for exceptions</em></span>
-                </button>
-                <button class="vbar k-edge" type="button" data-k="wait" aria-pressed="false">
-                  <span class="vbar-top"><b>Long waits at busy times and events</b><span class="vbar-n mono">15 of 61</span></span>
-                  <span class="vbar-track"><i></i></span>
-                  <span class="vbar-own mono">Who helps: <em>people for the peak</em></span>
-                </button>
-                <button class="vbar k-keep" type="button" data-k="safe" aria-pressed="false">
-                  <span class="vbar-top"><b>Felt safe, calm and private</b><span class="vbar-n mono">15 of 61</span></span>
-                  <span class="vbar-track"><i></i></span>
-                  <span class="vbar-own mono">Keep: <em>the core promise</em></span>
-                </button>
-                <button class="vbar k-edge" type="button" data-k="stuck" aria-pressed="false">
-                  <span class="vbar-top"><b>Stuck or stranded: freezes, loops, stress events</b><span class="vbar-n mono">11 of 61</span></span>
-                  <span class="vbar-track"><i></i></span>
-                  <span class="vbar-own mono">Who helps: <em>a reserve for stress events</em></span>
-                </button>
-                <button class="vbar k-edge" type="button" data-k="help" aria-pressed="false">
-                  <span class="vbar-top"><b>No one to help when something went wrong</b><span class="vbar-n mono">11 of 61</span></span>
-                  <span class="vbar-track"><i></i></span>
-                  <span class="vbar-own mono">Who helps: <em>a human on the line, fast</em></span>
-                </button>
-                <button class="vbar k-other" type="button" data-k="price" aria-pressed="false">
-                  <span class="vbar-top"><b>Price: depends on the platform and the hour</b><span class="vbar-n mono">9 of 61</span></span>
-                  <span class="vbar-track"><i></i></span>
-                  <span class="vbar-own mono">Fix: <em>price each hour honestly</em></span>
-                </button>
-                <button class="vbar k-other" type="button" data-k="cover" aria-pressed="false">
-                  <span class="vbar-top"><b>Not served here: map edges, freeways, airports</b><span class="vbar-n mono">6 of 61</span></span>
-                  <span class="vbar-track"><i></i></span>
-                  <span class="vbar-own mono">Who helps: <em>drivers beyond the map</em></span>
-                </button>
-              </div>
-              <div class="voc-ex" aria-live="polite">
-                <span class="mono" id="voc-ex-h">At the curb · summarized</span>
-                <ul id="voc-ex-list"></ul>
-                <p class="voc-hint mono">Tap a bar to see its comments</p>
-              </div>
+            <div class="jr-legend">
+              <span><i style="background:var(--tri)"></i>Praise</span>
+              <span><i style="background:var(--cir)"></i>Trouble</span>
+              <span><i style="box-shadow:inset 0 0 0 1.5px var(--muted)"></i>Mixed</span>
+              <span class="mono" style="color:var(--dim)">One dot per comment · tap a stage</span>
+            </div>
+            <div class="jr-wrap">
+              <div class="journey" id="journey"><div class="jr-stages" id="jr-stages"></div></div>
+            </div>
+            <div class="voc-ex" aria-live="polite">
+              <span class="mono" id="jr-ex-h">Curb · summarized</span>
+              <ul id="jr-ex-list"></ul>
             </div>
           </div>
-          <figcaption class="fig-foot"><b>Method.</b> 61 public comments from 2024 to December 2026 (57 from 2025–26): Trustpilot and App Store reviews, and riders or reporters quoted in news coverage. Each was coded with up to two themes, so the bars add up to more than 61. Reddit couldn't be read for this sample. Review sites and news over-represent bad rides: Waymo's App Store rating is 5.0 stars across about 296,000 ratings. So treat this as a map of where rides go wrong, not how often. <a href="robotaxi-feedback-coding.csv">See the coding sheet (CSV)</a>.</figcaption>
+          <figcaption class="fig-foot"><b>Method.</b> 61 public comments from 2024 to December 2026 (57 from 2025–26): Trustpilot and App Store reviews, and riders or reporters quoted in news coverage. Each was coded with up to two themes and placed on the stage of the ride it describes, so a comment can appear twice and the dots add up to more than 61. Reddit couldn't be read for this sample. Review sites and news over-represent bad rides: Waymo's App Store rating is 5.0 stars across about 296,000 ratings. So treat this as a map of where rides go wrong, not how often. <a href="robotaxi-feedback-coding.csv">See the coding sheet (CSV)</a>.</figcaption>
         </figure>
 
         <div class="prose reveal">
-          <p>This sample changed my thesis. I expected "Friday night" to dominate. It didn't. The top complaint was <strong>the curb</strong>, and the worst stories came from <strong>stress events</strong>: a citywide blackout,<a class="fn" href="#s11">11</a> July 4 fireworks,<a class="fn" href="#s12">12</a> flash floods. What the edges have in common: the busy hour, the strange stop, the storm, the moment nobody answers. Every one of them is a place where a person helps.</p>
+          <p>Look at where the dots fall. <strong>The praise lives in the ride itself.</strong> The trouble lives before and after it: the wait, the curb, the help desk. This sample also changed my thesis. I expected "Friday night" to dominate. It didn't. The top complaint was <strong>the curb</strong>, and the worst stories came from <strong>stress events</strong>: a citywide blackout,<a class="fn" href="#s11">11</a> July 4 fireworks,<a class="fn" href="#s12">12</a> flash floods. What the edges have in common: the busy hour, the strange stop, the storm, the moment nobody answers. Every one of them is a place where a person helps.</p>
         </div>
       </div>
       <div class="statement reveal">
@@ -491,7 +504,7 @@
         <p class="ch-label reveal"><span class="n">04</span> The model</p>
         <h2 class="ch-title reveal" id="h-model">Size the fleet. <em>Draw the line.</em></h2>
         <div class="prose reveal">
-          <p>Here's a real week of New York or Chicago demand, scaled to 100,000 rides. Drag the robot fleet's size. Switch on people for the peak. Let some riders take a cheaper ride an hour or two earlier or later. Then add a Friday-night storm that pauses the robots. Switch to "Cost of the next ride" to answer the price question.</p>
+          <p>Here's a real week of New York or Chicago demand, scaled to 100,000 rides. Drag the yellow line to size the robot fleet. Switch on people for the peak. Let some riders take a cheaper ride an hour or two earlier or later. Then add a Friday-night storm that pauses the robots. Switch to "Cost of the next ride" to answer the price question.</p>
         </div>
 
         <figure class="fig reveal" id="fleet" aria-labelledby="fleet-title">
@@ -528,7 +541,8 @@
               </div>
               <div><button class="btn btn-ghost btn-sm" type="button" id="fleet-preset">Try my recommendation: 70%, people on, 10% flexible</button></div>
             </div>
-            <div class="chart" id="fleet-chart"></div>
+            <p class="drag-hint mono"><b>⇕</b> Drag the yellow line to resize the robot fleet</p>
+            <div class="fleet-chart-wrap"><div class="chart" id="fleet-chart"></div><div class="rain" id="fleet-rain" hidden></div></div>
             <div class="f-legend" id="fleet-legend">
               <span><i style="background:var(--taxi)"></i>Robots</span>
               <span><i style="background:var(--person)"></i>People</span>
