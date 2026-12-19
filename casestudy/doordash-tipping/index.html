@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Tip Line — Case study 01 · Tejas Venkatesh</title>
-  <meta name="description" content="When New York's delivery apps moved the tip prompt to after checkout, average tips fell from $3.66 to $0.93 in a week. An independent product strategy case study on designing a checkout where couriers' pay is fair and predictable and customers trust the price.">
+  <meta name="description" content="New York's delivery-pay rules produced rare public data on how checkout design shapes courier pay: tips fell when the prompt moved after checkout and recovered when it returned. An independent product strategy case study on a checkout that shows couriers' guaranteed pay, asks for the tip once, and keeps customers' trust in the price.">
   <meta name="theme-color" content="#070914">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The Tip Line — an independent product strategy case study">
-  <meta property="og:description" content="Where the tip button sits is a pay decision worth hundreds of millions of dollars. Design it like pay.">
+  <meta property="og:description" content="Where the tip is asked is a pay decision. A checkout idea that shows couriers' guaranteed pay and asks for the tip once.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23ff3008' stroke-width='6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -289,7 +289,7 @@
     <ol>
       <li><a href="#experiment">00 <span class="t">You're the experiment</span></a></li>
       <li><a href="#tipline">01 <span class="t">The tip line</span></a></li>
-      <li><a href="#half">02 <span class="t">Half right</span></a></li>
+      <li><a href="#half">02 <span class="t">Two things are true</span></a></li>
       <li><a href="#friday">03 <span class="t">A courier's Friday</span></a></li>
       <li><a href="#parties">04 <span class="t">Four parties, one screen</span></a></li>
       <li><a href="#plays">05 <span class="t">Three ways to play</span></a></li>
@@ -311,10 +311,10 @@
           <b>Case study 01</b><span class="dot"></span>Gig economy &amp; checkout design<span class="dot"></span>Product strategy
         </p>
         <h1 class="title" id="title"><span class="ln">The Tip</span><span class="ln">Line</span></h1>
-        <p class="dek">In December 2023, DoorDash and Uber Eats moved New York's tip prompt from checkout to after it. Within a week, the average tip fell from $3.66 a delivery to $0.93. DoorDash says customers simply tip less now that couriers earn a minimum wage, and the data says that's half right. <strong>Where the tip button sits is a pay decision worth hundreds of millions of dollars, so design it like pay: guaranteed, visible, and asked for once, honestly.</strong></p>
+        <p class="dek">New York's delivery-pay rules produced some of the clearest public data anywhere on how checkout design shapes courier pay. Since the city's pay floor began, couriers' hourly earnings, tips included, have risen from $10.48 to $27.32, by the city's count. Tips fell when the prompt moved after checkout, and recovered when it returned. <strong>Where the tip is asked is a pay decision, and DoorDash's strongest story, the guaranteed pay it funds, belongs right where customers decide.</strong> Pay &amp; Tip shows it: one card that explains the pay and asks for the tip once, built to hold conversion and support courier retention.</p>
         <dl class="meta">
-          <div><dt>Type</dt><dd>Independent product strategy case study. Not affiliated with or endorsed by DoorDash</dd></div>
-          <div><dt>What it shows</dt><dd>Reading a natural experiment · Steelmanning the company · Checkout design · Two-sided marketplace metrics</dd></div>
+          <div><dt>Type</dt><dd>Independent product strategy case study. Not affiliated with or endorsed by DoorDash or Uber Eats</dd></div>
+          <div><dt>What it shows</dt><dd>Reading a natural experiment · Working within real constraints · Checkout design · Two-sided marketplace metrics</dd></div>
           <div><dt>Format</dt><dd><span data-depth="short">5-min read · a 1-minute experiment · 3 interactive figures</span><span data-depth="full">13-min read · a 1-minute experiment · 3 interactive figures · 20 sources</span></dd></div>
           <div><dt>Data</dt><dd>New York City's published delivery-app data, 2023–2026</dd></div>
         </dl>
@@ -440,7 +440,7 @@
                   <h3 id="g-head"></h3>
                   <p id="g-sub" style="margin-top:12px"></p>
                   <div class="cmp-bars" id="g-bars" style="margin-top:16px"></div>
-                  <p class="g-moral" style="margin-top:16px">New York's customers and couriers were the same people the week after the change as the week before. <strong>The screen changed.</strong> One order proves nothing about you. About 3.3 million a week<a class="fn" href="#s3">3</a> say a lot about the screen.</p>
+                  <p class="g-moral" style="margin-top:16px">New York's customers and couriers were the same people the week after the change as the week before. <strong>The screen changed.</strong> So did pay, and chapter 02 separates the two. One order proves nothing about you. About 3.3 million a week<a class="fn" href="#s3">3</a> say a lot about the screen.</p>
                   <div class="g-foot" style="margin-top:16px">
                     <button class="btn btn-ghost btn-sm" type="button" id="g-swap"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#i-restart"/></svg><span id="g-swap-l">Try the other arm</span></button>
                     <a class="link" href="#tipline">See what happened in New York</a>
@@ -464,18 +464,18 @@
         <p class="ch-label reveal"><span class="n">01</span> The evidence</p>
         <h2 class="ch-title reveal" id="h-tipline">The tip <em>line</em></h2>
         <div class="prose reveal">
-          <p>On December 4, 2023, New York City began enforcing a minimum pay rate for app delivery workers: $17.96 an hour before tips.<a class="fn" href="#s4">4</a> That same week, Uber Eats and DoorDash took the tip off checkout for New York customers. DoorDash moved it to after the order, where it stayed available for 30 days.<a class="fn" href="#s7">7</a></p>
+          <p>On December 4, 2023, New York City began enforcing a minimum pay rate for app delivery workers: $17.96 an hour before tips.<a class="fn" href="#s4">4</a> DoorDash raised pay to the new rate that month,<a class="fn" href="#s5">5</a> and when the city later found unpaid and underpaid time, DoorDash settled, agreed to repay workers and owned its mistakes publicly.<a class="fn" href="#s5">5</a><a class="fn" href="#s6">6</a> The week the floor began, Uber Eats and DoorDash moved the tip prompt to after the order, where DoorDash kept it open for 30 days.<a class="fn" href="#s7">7</a></p>
         </div>
 
         <div class="stats reveal">
           <div class="stat is-accent">
             <div class="stat-num">−<span data-count="75">75</span><span class="u">%</span></div>
-            <div class="stat-label">Average tip per delivery on Uber Eats and DoorDash, <strong>$3.66 to $0.93</strong> in the first week after the tip left checkout.</div>
+            <div class="stat-label">Average tip per delivery on Uber Eats and DoorDash, <strong>$3.66 to $0.93</strong> in the first week with the tip after checkout.</div>
             <div class="stat-src"><a href="#s1">NYC DCWP · Jan 2026</a></div>
           </div>
           <div class="stat">
             <div class="stat-num">$<span data-count="554">554</span><span class="u">M</span></div>
-            <div class="stat-label">Tips the city estimates couriers lost to the change, in data through mid-2025. About <strong>$5,800 a year</strong> per worker today.</div>
+            <div class="stat-label">The city's estimate of the fall in tips through mid-2025, about <strong>$5,800 a year</strong> per worker at the time. Part of it reflects higher pay (chapter 02).</div>
             <div class="stat-src"><a href="#s1">NYC DCWP · Jan 2026</a></div>
           </div>
           <div class="stat">
@@ -512,22 +512,22 @@
         </figure>
 
         <div class="prose reveal">
-          <p>Then the city changed the rule, not the pay. From January 26, 2026, apps had to offer a tip at or before checkout, with a selectable 10% option, a custom amount and no tip still allowed.<a class="fn" href="#s3">3</a> Tips nearly doubled, and the city found no measurable effect on demand: about 3.3 million orders a week.<a class="fn" href="#s3">3</a></p>
+          <p>Then the city changed the tipping rule, not the pay. From January 26, 2026, apps had to offer a tip at or before checkout, with a selectable 10% option, a custom amount and no tip still allowed.<a class="fn" href="#s3">3</a> The apps brought the prompt back, tips nearly doubled, and the city found no measurable effect on demand: about 3.3 million orders a week.<a class="fn" href="#s3">3</a></p>
         </div>
       </div>
       <div class="statement reveal">
-        <p>The food, the couriers and the customers didn't change. <strong>The button moved.</strong></p>
+        <p>Same food, same couriers, same demand. <strong>The button moved, and tips nearly doubled.</strong></p>
       </div>
     </section>
 
     <!-- ── 02 Half right ────────────────────────────────────── -->
     <section class="chapter" id="half" aria-labelledby="h-half">
       <div class="wrap">
-        <p class="ch-label reveal"><span class="n">02</span> The steelman</p>
-        <h2 class="ch-title reveal" id="h-half">Both sides are <em>half right</em></h2>
+        <p class="ch-label reveal"><span class="n">02</span> The constraints</p>
+        <h2 class="ch-title reveal" id="h-half">Two things are <em>true</em></h2>
         <div class="prose reveal">
-          <p>DoorDash deserves a fair hearing. It called the city's findings<a class="fn" href="#s2">2</a> "flat out wrong", and its policy chief said moving the tip after checkout is how tipping works in much of life.<a class="fn" href="#s9">9</a> Its argument: couriers now earn a guaranteed minimum, so customers reasonably tip less, which, it notes, the city's own 2022 study had anticipated.<a class="fn" href="#s8">8</a> And couriers' hourly earnings including tips did rise, from $10.48 to $27.32.<a class="fn" href="#s3">3</a></p>
-          <p>The city's numbers contain a fair test. Apps that kept the tip at checkout, under the same pay rule, averaged $2.17, not $3.66.<a class="fn" href="#s1">1</a> So part of the fall looks like the crowd-out DoorDash describes. Seattle saw it too: when base pay per delivery more than doubled, falling tips offset more than a third of the raise.<a class="fn" href="#s10">10</a> The rest of the fall tracks the button.</p>
+          <p>Start with DoorDash's view, because the data partly supports it. Its argument is that couriers now earn a guaranteed minimum, so customers reasonably tip less, a shift the city's own 2022 study anticipated.<a class="fn" href="#s8">8</a> Its head of North America public policy adds that tipping after checkout is how tipping works in much of life, and the company disputed the city's findings.<a class="fn" href="#s2">2</a><a class="fn" href="#s9">9</a> Couriers' hourly earnings including tips did rise, from $10.48 to $27.32.<a class="fn" href="#s3">3</a></p>
+          <p>The city's numbers contain a fair test. Apps that kept the tip at checkout, under the same pay rule, averaged $2.17, not $3.66.<a class="fn" href="#s1">1</a> So part of the fall looks like the crowd-out DoorDash describes. Seattle saw it too: when base pay per delivery more than doubled, falling tips offset more than a third of the raise.<a class="fn" href="#s10">10</a> The rest of the fall tracks the button. Pay and placement both move tips, which is what makes this hard.</p>
         </div>
 
         <figure class="fig reveal" id="split-fig" aria-labelledby="split-title">
@@ -547,14 +547,14 @@
             <div class="split-key">
               <div><b>$0.76</b><span>Still tipped on Uber Eats and DoorDash, with the tip after checkout.</span></div>
               <div class="k-btn"><b>$1.41</b><span>The button. The gap to the $2.17 that apps asking at checkout kept, under the same pay rule.</span></div>
-              <div class="k-pay"><b>$1.49</b><span>Everything else: higher pay, or rival apps' different customers. The button can't explain it.</span></div>
+              <div class="k-pay"><b>$1.49</b><span>Everything else: higher pay, or other apps' different customers. The button can't explain it.</span></div>
             </div>
           </div>
-          <figcaption class="fig-foot"><b>A comparison, not a trial.</b> Rival apps have different customers, menus and order sizes, and the city doesn't say how their tips moved before December 2023, so treat this split as an estimate with wide error bars. It still points the same way as the 2026 rules: once the tip was back at checkout, the average landed at $2.29, close to the $2.17 the checkout-tip apps had been getting.<a class="fn" href="#s1">1</a><a class="fn" href="#s3">3</a></figcaption>
+          <figcaption class="fig-foot"><b>A comparison, not a trial.</b> Other apps have different customers, menus and order sizes, and the city doesn't say how their tips moved before December 2023, so treat this split as an estimate with wide error bars. It still points the same way as the 2026 rules: once the tip was back at checkout, the average landed at $2.29, close to the $2.17 the checkout-tip apps had been getting.<a class="fn" href="#s1">1</a><a class="fn" href="#s3">3</a></figcaption>
         </figure>
       </div>
       <div class="statement reveal">
-        <p>On the city's own numbers, <em>the button explains about half the drop.</em></p>
+        <p>Higher pay explains part of the drop. <em>Where the tip is asked explains about half.</em></p>
       </div>
     </section>
 
@@ -622,7 +622,7 @@
         </figure>
 
         <div class="prose reveal">
-          <p>The pay floor did its job: pay became large and predictable. Tips became small, but a dollar a delivery adds up. The city estimates the 2026 tipping rules are worth about $184 million a year to workers, about $2,287 each.<a class="fn" href="#s3">3</a></p>
+          <p>The pay floor did its job: pay became large and predictable, and DoorDash funds it.<a class="fn" href="#s15">15</a> Tips became small, but a dollar a delivery adds up. The city estimates the 2026 tipping rules are worth about $184 million a year to workers, about $2,287 each.<a class="fn" href="#s3">3</a></p>
         </div>
       </div>
       <div class="statement reveal">
@@ -641,22 +641,22 @@
         <div class="people">
           <article class="person reveal"><span class="mono">01 · The courier</span><h3>Wants a predictable night</h3><p>Sees the guaranteed pay for an offer before accepting it, and gets 100% of tips on top. DoorDash says base pay doesn't change with the tip.<a class="fn" href="#s14">14</a> The tip is the part they can't plan on.</p></article>
           <article class="person reveal d1"><span class="mono">02 · The customer</span><h3>Wants to trust the total</h3><p>76% of Americans who get food delivered say they always or often tip.<a class="fn" href="#s19">19</a> In a DoorDash-commissioned poll, 94% of New Yorkers said customers should choose how much to tip.<a class="fn" href="#s20">20</a> Both can be true.</p></article>
-          <article class="person is-key reveal d2"><span class="mono">03 · DoorDash</span><h3>Has to keep people ordering</h3><p>Its annual report says minimum earnings rules have made it raise consumer fees, and higher fees could reduce demand.<a class="fn" href="#s15">15</a> It pays for the floor, and it owns the screen that decides the tip.</p></article>
-          <article class="person reveal d3"><span class="mono">04 · The city</span><h3>Enforces the floor</h3><p>DCWP sets the minimum, audits app data, and in September 2026 won a record $131.5 million settlement from DoorDash over unpaid and underpaid time for 260,000+ workers.<a class="fn" href="#s5">5</a> DoorDash's response: "Simply put, we screwed up."<a class="fn" href="#s6">6</a></p></article>
+          <article class="person is-key reveal d2"><span class="mono">03 · DoorDash</span><h3>Has to keep people ordering</h3><p>Its annual report says minimum earnings rules have made it raise consumer fees, and higher fees could reduce demand.<a class="fn" href="#s15">15</a> It funds the floor and designs the screen where the tip is decided, so it carries both the cost and the best chance to explain it.</p></article>
+          <article class="person reveal d3"><span class="mono">04 · The city</span><h3>Enforces the floor</h3><p>DCWP sets the minimum and audits app data. In September 2026 it reached a $131.5 million settlement with DoorDash over unpaid and underpaid time for 260,000+ workers, most of it going directly to them.<a class="fn" href="#s5">5</a> DoorDash apologized and said Dashers "should be paid in full, on time, every time."<a class="fn" href="#s6">6</a></p></article>
         </div>
 
         <div class="prose reveal">
-          <h3>DoorDash has been here before</h3>
-          <p>None of this is new to the company, which is why I read its history as evidence of what it knows, not as a gotcha.</p>
+          <h3>How DoorDash's tipping design has evolved</h3>
+          <p>DoorDash has worked on tipping design for years, and that history is useful: it shows how much the company already understands about where a tip sits.</p>
         </div>
         <div class="history reveal">
-          <div class="h-row"><span class="mono">2017–2019</span><p><strong>Tips counted toward guaranteed pay.</strong> DoorDash paid a small base and topped up to a guaranteed minimum, so a customer's tip partly paid DoorDash's share. After a public backlash in July 2019, it promised couriers would get every tip on top of base pay.<a class="fn" href="#s12">12</a></p></div>
-          <div class="h-row"><span class="mono">Nov 2023</span><p><strong>A warning at checkout.</strong> DoorDash tested a prompt telling customers that orders with no tip might take longer to deliver, because couriers choose which offers to accept.<a class="fn" href="#s13">13</a> The company knows a pre-checkout tip is information, not just thanks.</p></div>
-          <div class="h-row"><span class="mono">Dec 2023</span><p><strong>New York: tip after checkout.</strong> A month later, with the pay floor in force, the tip left New York's checkout.<a class="fn" href="#s7">7</a> DoorDash says it followed the city's own 2022 suggestion.<a class="fn" href="#s8">8</a></p></div>
-          <div class="h-row"><span class="mono">Jan 2024</span><p><strong>Seattle: a $4.99 fee.</strong> When Seattle's pay law took effect, DoorDash added a $4.99 fee to every Seattle order, and delivery apps moved the tip prompt to the end of the order.<a class="fn" href="#s11">11</a></p></div>
+          <div class="h-row"><span class="mono">2017–2019</span><p><strong>Tips counted toward guaranteed pay.</strong> DoorDash paid a small base and topped up to a guaranteed minimum, so a customer's tip could count toward that minimum. After public criticism in July 2019, DoorDash changed the model: couriers get every tip on top of base pay,<a class="fn" href="#s12">12</a> and base pay doesn't change with the tip.<a class="fn" href="#s14">14</a></p></div>
+          <div class="h-row"><span class="mono">Nov 2023</span><p><strong>A checkout message test.</strong> DoorDash tested a message telling some customers that orders with no tip might take longer to deliver, because couriers choose which offers to accept.<a class="fn" href="#s13">13</a> It reflects a real insight: a tip chosen before the order is information for the courier, not just thanks.</p></div>
+          <div class="h-row"><span class="mono">Dec 2023</span><p><strong>New York: tip after checkout.</strong> A month later, as the pay floor took effect, the tip moved to after checkout in New York, with 30 days to add one.<a class="fn" href="#s7">7</a> DoorDash says the city's own 2022 study suggested this approach.<a class="fn" href="#s8">8</a></p></div>
+          <div class="h-row"><span class="mono">Jan 2024</span><p><strong>Seattle: a $4.99 fee.</strong> When Seattle's pay law took effect, DoorDash added a $4.99 fee to every Seattle order, citing the law's costs, and delivery apps moved the tip prompt to the end of the order.<a class="fn" href="#s11">11</a></p></div>
         </div>
         <div class="prose reveal" style="margin-top:28px">
-          <p>Read together, the pattern looks consistent and rational: where DoorDash funds the courier's pay, the tip gets quieter and the fee louder. Where tips fund more of it, the tip gets louder. That's a pricing strategy, and it explains why the button became a policy fight.</p>
+          <p>Read together, the history shows a trade-off every delivery app faces under a pay floor: the floor raises fees, and every extra prompt at checkout competes with conversion. In both cities, the first answer was the same: higher fees and a tip prompt later in the order.<a class="fn" href="#s7">7</a><a class="fn" href="#s11">11</a> That trade-off, more than any single decision, is why the tip prompt became a policy question.</p>
         </div>
       </div>
     </section>
@@ -667,38 +667,38 @@
         <p class="ch-label reveal"><span class="n">05</span> Strategy</p>
         <h2 class="ch-title reveal" id="h-plays">Three ways <em>to play</em></h2>
         <div class="prose reveal" data-depth="short">
-          <p>I weighed three plays. <strong>Fighting the rule</strong> already failed: the apps sued, and the city says the courts sided with it.<a class="fn" href="#s3">3</a> <strong>Complying at the floor and recovering costs through fees</strong>, as DoorDash did in Seattle with a $4.99 fee,<a class="fn" href="#s11">11</a> protects margin but teaches customers to distrust the total. So I chose the third: <strong>make pay and tip one honest decision at checkout.</strong></p>
+          <p>I weighed three plays. <strong>Contesting the rules</strong> leaves the product question open, and by the city's account the courts have sided with it.<a class="fn" href="#s3">3</a> <strong>Complying and recovering costs through fees</strong>, as DoorDash did in Seattle with a $4.99 fee,<a class="fn" href="#s11">11</a> is necessary, but alone it asks customers to trust a total they can't see into. So I chose the third: <strong>make pay and tip one clear decision at checkout.</strong></p>
         </div>
         <div data-depth="full" class="prose reveal">
-          <p>The question isn't whether DoorDash can afford the floor. It's who funds each dollar of courier take-home, and whether the customer can see it. Each option answers that differently.</p>
+          <p>For any delivery app under a pay floor, the question is who funds each dollar of courier take-home, and whether the customer can see it. Each option answers that differently.</p>
         </div>
         <div data-depth="full" class="options">
           <article class="option reveal">
             <span class="option-id mono">Option A</span>
-            <h3>Fight the rules</h3>
-            <p>Litigate and lobby against tipping mandates and pay floors city by city.</p>
+            <h3>Contest the rules</h3>
+            <p>Challenge tipping mandates and pay floors in court and in policy debates, city by city.</p>
             <dl>
-              <div><dt>Why it's tempting</dt><dd>Every new city rule raises costs, and DoorDash's own poll says New Yorkers don't want the city deciding how they tip.<a class="fn" href="#s20">20</a></dd></div>
-              <div><dt>Why not</dt><dd>By the city's account it lost in court,<a class="fn" href="#s3">3</a> it keeps the company cast as the villain in every coverage cycle, and each fight invites a stricter rule. It also leaves the product question unanswered.</dd></div>
+              <div><dt>The case for it</dt><dd>Every new city rule raises costs, and DoorDash's own poll says New Yorkers don't want the city deciding how they tip.<a class="fn" href="#s20">20</a></dd></div>
+              <div><dt>Why not</dt><dd>By the city's account the courts have sided with the city so far,<a class="fn" href="#s3">3</a> each round keeps the debate in the headlines, and each fight can invite a stricter rule. It also leaves the product question open.</dd></div>
             </dl>
-            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Rejected</span>
+            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Set aside</span>
           </article>
           <article class="option reveal d1">
             <span class="option-id mono">Option B</span>
             <h3>Comply at the floor, raise fees</h3>
             <p>Offer the required tip option and nothing more, and recover the pay floor through consumer fees.</p>
             <dl>
-              <div><dt>Why it's tempting</dt><dd>It's cheap to ship, and the fees are real costs: DoorDash pays for the floor, and its 10-K says so.<a class="fn" href="#s15">15</a></dd></div>
-              <div><dt>Why not alone</dt><dd>A fee named after the city turns a price into a political message, and a minimum tip screen keeps the regulator watching every default. Fees will rise anyway, so they need explaining, not hiding.</dd></div>
+              <div><dt>The case for it</dt><dd>It's cheap to ship, and the fees are real costs: DoorDash pays for the floor, and its 10-K says so.<a class="fn" href="#s15">15</a></dd></div>
+              <div><dt>Why not alone</dt><dd>On their own, fees turn a price into a policy debate, and a minimum tip screen keeps the regulator watching every default. Fees will rise anyway, so they need explaining.</dd></div>
             </dl>
             <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Necessary: fees, explained</span>
           </article>
           <article class="option is-chosen reveal d2">
             <span class="option-id mono">Option C</span>
             <h3>Pay &amp; Tip</h3>
-            <p>One card at checkout: what the courier is guaranteed, an honest ask for a tip with No tip as an equal choice, and fees you can open.</p>
+            <p>One card at checkout: what the courier is guaranteed, a single clear ask for a tip with No tip as an equal choice, and fees you can open.</p>
             <dl>
-              <div><dt>Why it wins</dt><dd>It complies by design, not by minimum. It gives couriers back the tip the button took, without guilt prompts, and it turns DoorDash's biggest cost into something the customer can see and credit it for.</dd></div>
+              <div><dt>Why it wins</dt><dd>It meets the rules by design, not by minimum. It aims to win back the tips that placement explains, without pressure, and it turns DoorDash's biggest cost into something customers can see and credit it for. A more predictable night could also help courier retention, which the pilot can track.</dd></div>
               <div><dt>The catch</dt><dd>Showing the floor might make some customers tip less, the Seattle effect.<a class="fn" href="#s10">10</a> That's the riskiest assumption, and the first thing to test.</dd></div>
             </dl>
             <span class="verdict"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>Chosen</span>
@@ -706,7 +706,7 @@
         </div>
       </div>
       <div class="statement reveal">
-        <p>Don't hide the tip or nag for it. <strong>Explain the pay, then ask once.</strong></p>
+        <p>Placement moves the tip, and pressure costs trust. <strong>Explain the pay, then ask once.</strong></p>
       </div>
     </section>
 
@@ -716,7 +716,7 @@
         <p class="ch-label reveal"><span class="n">06</span> The product</p>
         <h2 class="ch-title reveal" id="h-paytip">Pay &amp; <em>Tip</em></h2>
         <div class="prose reveal">
-          <p class="lede">One card, right above Place order. It tells you what your courier is guaranteed, then asks once whether to add a tip, with No tip as an equal button.</p>
+          <p class="lede">The pieces already exist: DoorDash shows couriers their guaranteed pay before they accept, passes on 100% of tips<a class="fn" href="#s14">14</a> and keeps a 30-day add-a-tip.<a class="fn" href="#s7">7</a> Pay &amp; Tip puts them on one card above Place order: what your courier is guaranteed, then one ask for a tip, with No tip as an equal button.</p>
           <p>Asking for a tip before the service can feel manipulative: at a smoothie chain, tips were 75% higher when customers were asked after they got their order.<a class="fn" href="#s17">17</a> But a courier chooses whether to take the job, so in delivery a tip at checkout is information.<a class="fn" href="#s18">18</a> Ask before the order, and remove the pressure. Toggle the two screens.</p>
         </div>
 
@@ -754,17 +754,17 @@
         <div data-depth="full" class="prose reveal">
           <h3>The design decisions, and what they're based on</h3>
           <div class="decisions">
-            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Show the floor before the ask.</strong> “At least $22.13 an hour, before tips” tells the customer the courier is already paid, which is DoorDash's best argument and currently invisible. It may crowd some tips out, as Seattle suggests,<a class="fn" href="#s10">10</a> so it ships behind a test with and without the line.</p></div>
-            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Ask once, with no preselection the first time.</strong> Defaults move tips a lot, and very high suggestions push more people to tip nothing.<a class="fn" href="#s16">16</a> A first-time choice with No tip as an equal button avoids both the high-default backlash and the low-default trick the city flagged.<a class="fn" href="#s3">3</a> After that, it remembers your last choice, so regulars pay with one tap.</p></div>
-            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>No guilt copy.</strong> Pre-service asks backfire when they feel like pressure.<a class="fn" href="#s17">17</a> So no “orders without tips may take longer”.<a class="fn" href="#s13">13</a> The copy states facts: what's guaranteed, and that tips go 100% to the courier.<a class="fn" href="#s14">14</a></p></div>
-            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Fees you can open.</strong> One tap shows each fee and states that tips never fund the courier's guaranteed pay, the lesson of 2019.<a class="fn" href="#s12">12</a> Fees are where DoorDash recovers the floor,<a class="fn" href="#s15">15</a> so they're where trust is won or lost.</p></div>
-            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>The courier sees both numbers.</strong> The offer shows guaranteed pay and the tip separately, so take-home is predictable before accepting. Wait times for no-tip orders become a guardrail metric (chapter 08), because honest No tip has to mean no penalty.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Show the floor before the ask.</strong> “At least $22.13 an hour, before tips” tells the customer the courier is already paid, which is DoorDash's strongest story, told at the moment of the ask. It may crowd some tips out, as Seattle suggests,<a class="fn" href="#s10">10</a> so it ships behind a test with and without the line.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Ask once, with no preselection the first time.</strong> Defaults move tips a lot, and very high suggestions push more people to tip nothing.<a class="fn" href="#s16">16</a> A first-time choice with No tip as an equal button avoids both the high-default backlash and the below-10% defaults the city flagged.<a class="fn" href="#s3">3</a> After that, it remembers your last choice, so regulars pay with one tap.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>No pressure copy.</strong> Pre-service asks backfire when they feel like pressure.<a class="fn" href="#s17">17</a> So no “orders without tips may take longer”,<a class="fn" href="#s13">13</a> even though it describes a real dispatch dynamic. The copy states facts: what's guaranteed, and that tips go 100% to the courier.<a class="fn" href="#s14">14</a></p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Fees you can open.</strong> One tap shows each fee and states that tips never fund the courier's guaranteed pay, the principle DoorDash adopted in 2019.<a class="fn" href="#s12">12</a> Fees are where DoorDash recovers the cost of the floor,<a class="fn" href="#s15">15</a> so they're where trust is won or lost.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>The courier sees both numbers.</strong> DoorDash already shows guaranteed pay on the offer;<a class="fn" href="#s14">14</a> this keeps it and lists the tip separately, so take-home is predictable before accepting. Wait times for no-tip orders become a guardrail metric (chapter 08), because a real No tip has to mean no penalty.</p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Keep the 30-day add-a-tip.</strong> DoorDash already lets customers tip after delivery.<a class="fn" href="#s7">7</a> That's good for great service. It's a second chance, not the only one.</p></div>
           </div>
         </div>
       </div>
       <div class="statement reveal">
-        <p>Asked honestly, a tip is a choice. <strong>Hidden, it's a pay cut nobody chose.</strong></p>
+        <p>Asked at checkout, a tip is a choice. <strong>Asked afterwards, it becomes an afterthought.</strong></p>
       </div>
     </section>
 
@@ -775,10 +775,10 @@
         <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
         <div class="prose">
           <ul class="wont">
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A guilt warning for no-tip orders.</strong><span>DoorDash tested one in 2023.<a class="fn" href="#s13">13</a> It may cut zero-tip orders, but it frames the tip as a ransom on speed, and it's exactly the pressure that makes pre-order asks backfire.<a class="fn" href="#s17">17</a></span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A slower-delivery message for no-tip orders.</strong><span>DoorDash tested one in 2023,<a class="fn" href="#s13">13</a> and it points at something real: couriers choose which offers to take. But it can read as pressure, the kind that makes pre-order asks backfire,<a class="fn" href="#s17">17</a> so Pay &amp; Tip handles the same risk with a no-tip wait-time guardrail instead.</span></div></li>
             <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A high preselected default.</strong><span>It would raise the average for a while. It also pushes more people to tip nothing,<a class="fn" href="#s16">16</a> and it's the first thing a regulator or a journalist screenshots.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Tips that count toward guaranteed pay.</strong><span>The 2019 model. New York's floor excludes tips, so it wouldn't even count,<a class="fn" href="#s5">5</a> and it cost DoorDash a news cycle it didn't need.<a class="fn" href="#s12">12</a></span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A fee named after the city.</strong><span>A $4.99 Seattle fee<a class="fn" href="#s11">11</a> explains a cost by blaming someone. Pay &amp; Tip explains the same cost by showing who it pays.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Tips that count toward guaranteed pay.</strong><span>The model DoorDash itself retired in 2019.<a class="fn" href="#s12">12</a> New York's floor excludes tips, so it wouldn't count anyway.<a class="fn" href="#s5">5</a></span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A fee explained only by the rule.</strong><span>DoorDash's in-app note for its $4.99 Seattle fee pointed to the new regulations.<a class="fn" href="#s11">11</a> That tells customers why a cost exists. Pay &amp; Tip explains the same cost by showing who it pays.</span></div></li>
           </ul>
         </div>
       </div>
@@ -795,7 +795,7 @@
           <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Courier take-home per active hour, at flat conversion</p></div>
         </div>
         <div class="prose reveal" data-depth="short">
-          <p>Conversion alone rewards hiding the tip. Take-home alone rewards nagging. Steering by take-home per hour, with conversion as a hard guardrail, rewards only the design that does both.</p>
+          <p>Conversion alone favors a quieter tip prompt; take-home alone favors a pushier one. Steering by take-home per hour, with conversion as a hard guardrail and courier retention as the long-run check, rewards only a design that serves both.</p>
         </div>
         <div data-depth="full" class="tree">
           <div class="tree-ns reveal">
@@ -803,7 +803,7 @@
               <span class="mono">North star</span>
               <h3>Take-home per active hour</h3>
             </div>
-            <p>Pay plus tips per hour a courier is on a delivery, <strong>counted only in weeks when checkout conversion stays within its guardrail.</strong> It rises when tips come back honestly and falls if the design scares customers off, so neither hiding nor nagging can win it.</p>
+            <p>Pay plus tips per hour a courier is on a delivery, <strong>counted only in weeks when checkout conversion stays within its guardrail.</strong> It rises when tips come back without pressure and falls if the design scares customers off, so neither a quieter nor a pushier prompt can win it. Over a quarter, courier retention shows whether the predictability pays off.</p>
           </div>
           <p class="tree-group mono">Inputs we can move</p>
           <div class="tree-row">
@@ -874,8 +874,8 @@
         <div class="premortem">
           <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>The pay line killed tips.</h3><p>Customers read “at least $22.13 an hour” and decided the courier was fine without them.</p><p class="fix"><b>What I'd do now</b>Test with and without the line before shipping (weeks 3–8). Say “at least” and “before tips”, and drop the line if it costs couriers money.</p></article>
           <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>Conversion fell.</h3><p>A required choice at the last tap felt like a toll, and some customers abandoned.</p><p class="fix"><b>What I'd do now</b>Require the choice only on the first order, remember it after, and keep conversion as a hard stop on the test.</p></article>
-          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>No-tip customers waited longer.</h3><p>Couriers skipped no-tip offers, so “honest No tip” became a slower tier.</p><p class="fix"><b>What I'd do now</b>Track no-tip wait time as a guardrail from day one, and adjust dispatch before customers notice.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>The city called it a trick.</h3><p>The regulator read the guaranteed-pay line as a way to discourage tipping.</p><p class="fix"><b>What I'd do now</b>Show DCWP the design and the test results first. The pitch is the same as the metric: more take-home, with nobody pushed.</p></article>
+          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>No-tip customers waited longer.</h3><p>Couriers skipped no-tip offers, so a penalty-free No tip became a slower tier.</p><p class="fix"><b>What I'd do now</b>Track no-tip wait time as a guardrail from day one, and adjust dispatch before customers notice.</p></article>
+          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>The city read it as discouraging tips.</h3><p>The regulator saw the guaranteed-pay line as a way to lower tipping.</p><p class="fix"><b>What I'd do now</b>Show DCWP the design and the test results first. The pitch is the same as the metric: more take-home, with no one pressured.</p></article>
         </div>
       </div>
     </section>
@@ -887,13 +887,13 @@
         <h2 class="ch-title reveal" id="h-pay">A tip is <em>pay</em></h2>
         <div class="prose reveal">
           <p class="lede">Tipping feels like manners. In app delivery it's part of a pay system, and the most powerful setting in that system turned out to be where one button sits.</p>
-          <p>New York ran the experiment no company would run on itself: same city, same couriers, same customers, two placements. <strong>Once a city guarantees the pay, the checkout's job changes from extracting a tip to explaining the price.</strong> Explain it honestly, then ask once.</p>
-          <p data-depth="full">I started this case study expecting a villain. The data made me split the drop in two, and the product is better for it: Pay &amp; Tip has to work even if customers, knowing the courier is paid, choose to tip less. That's the version worth shipping.</p>
+          <p>New York ran an experiment no single company could run on its own: same city, same couriers, same customers, two placements. <strong>Once pay is guaranteed, the checkout's job changes: explain the price first, then ask for the tip once.</strong></p>
+          <p data-depth="full">I started this case study expecting a simple story. The data made me split the drop in two, and the product is better for it: Pay &amp; Tip has to work even if customers, knowing the courier is paid, choose to tip less. That's the version worth piloting.</p>
         </div>
       </div>
       <div class="statement reveal">
         <svg class="glyph" aria-hidden="true"><use href="#g-circle"/></svg>
-        <p>Where the button sits decides who gets paid. <em>Design it like pay.</em></p>
+        <p>Where the button sits shapes what couriers take home. <em>Design it like pay.</em></p>
       </div>
     </section>
 
@@ -903,7 +903,7 @@
           <div>
             <span class="mono">You just read the 5-minute version</span>
             <h2>There's a full analysis behind this</h2>
-            <ul><li>Four parties in one checkout</li><li>DoorDash's tipping history, 2017–2024</li><li>Three options, weighed</li><li>Six design decisions and their research</li><li>What I won't build</li><li>The metric tree</li><li>The first 90 days</li><li>A pre-mortem</li></ul>
+            <ul><li>Four parties in one checkout</li><li>How DoorDash's tipping design evolved, 2017–2024</li><li>Three options, weighed</li><li>Six design decisions and their research</li><li>What I won't build</li><li>The metric tree</li><li>The first 90 days</li><li>A pre-mortem</li></ul>
           </div>
           <button class="btn btn-accent" type="button" data-depth-set="full" data-depth-goto="parties">Read the full analysis · 13 min</button>
         </div>
@@ -916,19 +916,19 @@
         <p class="ch-label"><span class="n">↳</span> Sources</p>
         <h2 class="ch-title" id="h-sources" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Where the evidence comes from</h2>
         <ol>
-          <li id="s1"><span>NYC Department of Consumer and Worker Protection (DCWP), “Uber Eats and DoorDash Engineered a $550 Million Pay Cut. NYC Is Fighting Back.”, January 2026: weekly average tips of $3.71, $3.70, $3.69 and $3.66 before the December 2023 change and $0.93, $0.91, $1.01 and $0.96 after; $0.76 currently; $2.17 on apps with a tip option at checkout; a $554 million decrease in tips, about $5,800 a year per worker; average pay from $5.05 to $21.04 an hour; tipping rules effective 26 Jan 2026 with a selectable 10% option. Data from July 2023 to June 2025. <a href="https://www.nyc.gov/assets/dca/downloads/pdf/workers/Delivery-Worker-Tipping-Report.pdf" rel="noopener" target="_blank">nyc.gov (PDF)</a></span></li>
-          <li id="s2"><span>NYC DCWP, “DCWP Report Shows Uber and DoorDash Drove $550 Million in Delivery Worker Pay Losses”, press release, 13 Jan 2026. <a href="https://www.nyc.gov/site/dca/news/005-26/dcwp-report-shows-uber-doordash-drove-550-million-delivery-worker-pay-losses" rel="noopener" target="_blank">nyc.gov</a></span></li>
-          <li id="s3"><span>NYC DCWP, “Delivery apps tried to take away workers' tips…”, July 2026, and press release “Mayor Mamdani Delivers More Than $100 Million to Delivery Workers Since January”, 29 Jul 2026: tips from $1.18 to $2.29 per delivery in the four weeks before and after 26 Jan 2026; $104 million more since January, on pace for $184 million a year, $2,287 per average worker; a tip option before or during checkout with at least a 10% option, a custom amount and no tip allowed; apps at times defaulted below 10% in NYC; no discernible impact on demand, 3.3 million orders a week; hourly earnings including tips from $10.48 to $27.32; the apps sued and, per Majority Leader Shaun Abreu, the judges sided with the city. <a href="https://www.nyc.gov/content/dam/nycgov/nyc-main/pdf/2026/Delivery-App-Report.pdf" rel="noopener" target="_blank">report (PDF)</a> · <a href="https://www.nyc.gov/site/dca/news/056-26/mayor-mamdani-delivers-more-100-million-delivery-workers-since-january" rel="noopener" target="_blank">press release</a></span></li>
+          <li id="s1"><span>NYC Department of Consumer and Worker Protection (DCWP), report on delivery worker tipping, January 2026: weekly average tips of $3.71, $3.70, $3.69 and $3.66 before the December 2023 change and $0.93, $0.91, $1.01 and $0.96 after; $0.76 currently; $2.17 on apps with a tip option at checkout; a $554 million decrease in tips, about $5,800 a year per worker; average pay from $5.05 to $21.04 an hour; tipping rules effective 26 Jan 2026 with a selectable 10% option. Data from July 2023 to June 2025. <a href="https://www.nyc.gov/assets/dca/downloads/pdf/workers/Delivery-Worker-Tipping-Report.pdf" rel="noopener" target="_blank">nyc.gov (PDF)</a></span></li>
+          <li id="s2"><span>NYC DCWP, press release announcing its delivery worker tipping report and its $550 million estimate, 13 Jan 2026. <a href="https://www.nyc.gov/site/dca/news/005-26/dcwp-report-shows-uber-doordash-drove-550-million-delivery-worker-pay-losses" rel="noopener" target="_blank">nyc.gov</a></span></li>
+          <li id="s3"><span>NYC DCWP, report on delivery worker earnings under the 2026 tipping rules, July 2026, and accompanying press release, 29 Jul 2026: tips from $1.18 to $2.29 per delivery in the four weeks before and after 26 Jan 2026; $104 million more since January, on pace for $184 million a year, $2,287 per average worker; a tip option before or during checkout with at least a 10% option, a custom amount and no tip allowed; apps at times defaulted below 10% in NYC; no discernible impact on demand, 3.3 million orders a week; hourly earnings including tips from $10.48 to $27.32 since enforcement began in December 2023; the apps sued and, per Majority Leader Shaun Abreu, the judges sided with the city. <a href="https://www.nyc.gov/content/dam/nycgov/nyc-main/pdf/2026/Delivery-App-Report.pdf" rel="noopener" target="_blank">report (PDF)</a> · <a href="https://www.nyc.gov/site/dca/news/056-26/mayor-mamdani-delivers-more-100-million-delivery-workers-since-january" rel="noopener" target="_blank">press release</a></span></li>
           <li id="s4"><span>NYC DCWP, Minimum Pay Rate for Delivery Workers ($19.56 from April 2024, $21.44 from April 2025, $22.13 from April 2026), and “Mayor Adams Announces Full Minimum Pay Rate… Is Now in Effect”, 1 Apr 2025 (enforcement of the first $17.96 rate began December 2023). <a href="https://www.nyc.gov/site/dca/workers/Delivery-Worker-Public-Hearing-Minimum-Pay-Rate.page" rel="noopener" target="_blank">rate page</a> · <a href="https://www.nyc.gov/site/dca/news/009-25/mayor-adams-full-minimum-pay-rate-app-based-restaurant-delivery-workers-now-in" rel="noopener" target="_blank">April 2025 release</a></span></li>
-          <li id="s5"><span>NYC DCWP, “Mayor Mamdani Wins Record $131.5 Million for DoorDash Delivery Workers”, 22 Sep 2026: more than 260,000 workers; unpaid, late and underpaid trip and on-call time; minimum pay of $22.13 an hour, excluding tips. <a href="https://www.nyc.gov/site/dca/news/065-26/mayor-mamdani-wins-record-131-5-million-doordash-delivery-workers" rel="noopener" target="_blank">nyc.gov</a></span></li>
-          <li id="s6"><span>ABC7 New York, “‘We screwed up.’ DoorDash admits mistakes in $131.5M settlement over NYC worker pay”, 22 Sep 2026 (DoorDash statement). <a href="https://abc7ny.com/post/doordash-pay-1315m-underpaying-nyc-delivery-workers/19857512" rel="noopener" target="_blank">abc7ny.com</a></span></li>
+          <li id="s5"><span>NYC DCWP, press release on its $131.5 million settlement with DoorDash, 22 Sep 2026: more than 260,000 workers; more than $115 million directly to workers, about 200% of what they were underpaid; unpaid, late and underpaid trip and on-call time; DoorDash raised hourly pay to the minimum rate in December 2023; minimum pay of $22.13 an hour, excluding tips. <a href="https://www.nyc.gov/site/dca/news/065-26/mayor-mamdani-wins-record-131-5-million-doordash-delivery-workers" rel="noopener" target="_blank">nyc.gov</a></span></li>
+          <li id="s6"><span>ABC7 New York, report on DoorDash's NYC settlement, 22 Sep 2026, including DoorDash's full statement acknowledging its mistakes and apologizing to affected Dashers. <a href="https://abc7ny.com/post/doordash-pay-1315m-underpaying-nyc-delivery-workers/19857512" rel="noopener" target="_blank">abc7ny.com</a></span></li>
           <li id="s7"><span>DoorDash, “An Update On The DoorDash Experience in NYC”, 4 Dec 2023: tip option moved to after checkout, available for up to 30 days; at least $29.93 per hour of active time before tips, reviewed weekly; fees to rise. <a href="https://about.doordash.com/en-us/news/nyc-platform-experience" rel="noopener" target="_blank">about.doordash.com</a></span></li>
-          <li id="s8"><span>DoorDash, “Myth vs. Fact: Debunking the False Claims Coming out of NYC”, 13 Jan 2026: tipping after delivery as DCWP's 2022 study suggested; Dashers keep 100% of tips; earnings up by over $1 billion. <a href="https://about.doordash.com/en-us/news/myth-vs-fact-debunking-false-claims-nyc" rel="noopener" target="_blank">about.doordash.com</a></span></li>
-          <li id="s9"><span>Bloomberg, “DoorDash, Uber Cost Drivers $550 Million in Tips, NYC Says”, republished by Insurance Journal, 16 Jan 2026: a DoorDash spokesperson called the findings “flat out wrong”; statement from John Horton, head of North America public policy. <a href="https://www.insurancejournal.com/news/east/2026/01/16/854450.htm" rel="noopener" target="_blank">insurancejournal.com</a></span></li>
+          <li id="s8"><span>DoorDash, “Myth vs. Fact: Debunking the False Claims Coming out of NYC”, 13 Jan 2026: tipping after delivery as DCWP's 2022 study suggested, quoting the study's expectation that consumers could tip less in light of workers' higher pay; Dashers keep 100% of tips; earnings up by over $1 billion. <a href="https://about.doordash.com/en-us/news/myth-vs-fact-debunking-false-claims-nyc" rel="noopener" target="_blank">about.doordash.com</a></span></li>
+          <li id="s9"><span>Bloomberg, report on the city's January 2026 tipping findings and the companies' responses, republished by Insurance Journal, 16 Jan 2026: a DoorDash spokesperson disputed the findings; statement from John Horton, head of North America public policy, on tipping after checkout. <a href="https://www.insurancejournal.com/news/east/2026/01/16/854450.htm" rel="noopener" target="_blank">insurancejournal.com</a></span></li>
           <li id="s10"><span>A. Garin, B. K. Kovak and Y. An, commentary in Fortune, 19 Mar 2026, summarizing NBER Working Paper 34545: base pay per delivery from about $5 to over $12; lower tips offset more than a third of the increase; monthly earnings barely changed. <a href="https://fortune.com/2026/03/19/why-seattle-gig-workers-uber-doordash-didnt-make-more-money/" rel="noopener" target="_blank">fortune.com</a> · <a href="https://doi.org/10.3386/w34545" rel="noopener" target="_blank">NBER w34545</a></span></li>
-          <li id="s11"><span>KUOW, “Seattle has a new gig worker minimum wage. Who's benefiting and who's footing the bill?”, 22 Feb 2024: DoorDash's $4.99 fee on all Seattle orders; apps removed the upfront tip prompt, which moved to the end of the order. <a href="https://www.kuow.org/stories/seattle-has-a-new-gig-worker-minimum-wage-who-s-benefiting-and-who-s-footing-the-bill" rel="noopener" target="_blank">kuow.org</a></span></li>
+          <li id="s11"><span>KUOW, “Seattle has a new gig worker minimum wage. Who's benefiting and who's footing the bill?”, 22 Feb 2024: DoorDash's $4.99 fee on all Seattle orders, which its in-app message attributed to new Seattle regulations and which delivery companies say is needed to afford the new minimum; apps removed the upfront tip prompt, which moved to the end of the order. <a href="https://www.kuow.org/stories/seattle-has-a-new-gig-worker-minimum-wage-who-s-benefiting-and-who-s-footing-the-bill" rel="noopener" target="_blank">kuow.org</a></span></li>
           <li id="s12"><span>Fortune, report on DoorDash's tipping change, 24 Jul 2019: under the 2017 model tips were absorbed into a guaranteed minimum; CEO Tony Xu announced couriers would receive tips on top of pay. <a href="https://fortune.com/2019/07/24/doordash-changes-tipping/" rel="noopener" target="_blank">fortune.com</a></span></li>
-          <li id="s13"><span>NBC DFW, “DoorDash warns customers that orders without a tip may take longer to deliver”, 1 Nov 2023: a test of a no-tip warning at checkout in some regions. <a href="https://www.nbcdfw.com/news/national-international/doordash-warns-customers-that-orders-without-a-tip-may-take-longer-to-deliver/3375592/" rel="noopener" target="_blank">nbcdfw.com</a></span></li>
+          <li id="s13"><span>NBC DFW, report on a DoorDash checkout test, 1 Nov 2023: in some regions, a message told customers that orders without a tip may take longer to deliver. <a href="https://www.nbcdfw.com/news/national-international/doordash-warns-customers-that-orders-without-a-tip-may-take-longer-to-deliver/3375592/" rel="noopener" target="_blank">nbcdfw.com</a></span></li>
           <li id="s14"><span>DoorDash Help, “How Dasher Pay Works”: base pay doesn't change with the tip, Dashers receive 100% of tips, and the guaranteed minimum is shown before accepting an offer. Read December 2026. <a href="https://help.doordash.com/dashers/s/article/How-is-Dasher-pay-calculated?language=en_US" rel="noopener" target="_blank">help.doordash.com</a></span></li>
           <li id="s15"><span>DoorDash, Inc., Form 10-K for fiscal year 2025, Item 1A Risk Factors: minimum earnings standards, including New York City's from December 2023, have caused and may cause higher consumer fees, which could reduce demand. <a href="https://ir.doordash.com/financials/sec-filings/default.aspx" rel="noopener" target="_blank">ir.doordash.com</a></span></li>
           <li id="s16"><span>K. Haggag and G. Paci, “Default Tips”, <i>American Economic Journal: Applied Economics</i> 6(3), 2014: in over 13 million NYC taxi rides, default tip suggestions substantially raise tips, and very high suggestions lead more riders to leave no card tip. <a href="https://www.aeaweb.org/articles?id=10.1257/app.6.3.1" rel="noopener" target="_blank">aeaweb.org</a></span></li>
@@ -946,12 +946,12 @@
       <div>
         <span class="mono">Next · Case study 02 · △ Climate &amp; energy</span>
         <p class="next-title">One Battery, Two Bosses</p>
-        <p class="next-dek">Why two in three US home batteries sit out the grid's hardest nights, and why the fix is a promise, not a payment.</p>
+        <p class="next-dek">Two in three US home batteries aren't yet enrolled to help on the grid's hardest nights. Building on today's programs, why the next step is a promise, not a bigger payment.</p>
       </div>
       <span class="next-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
     </a>
     <div class="fineprint">
-      <p>An independent portfolio concept by Tejas Venkatesh, December 2026. It isn't affiliated with or endorsed by DoorDash, and it uses no internal data. Lucky Basil, the orders, the fees, the courier's shift and both checkout screens are illustrative. Tip averages, pay rates and settlement figures come from New York City's published data and the sources above.</p>
+      <p>An independent portfolio concept by Tejas Venkatesh, December 2026. It isn't affiliated with or endorsed by DoorDash or Uber Eats, and it uses no internal data. Lucky Basil, the orders, the fees, the courier's shift and both checkout screens are illustrative. Tip averages, pay rates and settlement figures come from New York City's published data and the sources above. It's written from public information with respect for the teams working on this problem, and offers an idea to test, not a verdict.</p>
       <p><a href="../../#case-studies">All case studies</a> · <a href="../../">Portfolio</a></p>
     </div>
   </footer>

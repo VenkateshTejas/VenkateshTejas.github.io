@@ -295,7 +295,7 @@
       if (storm.checked && res.outAt !== null) {
         out.night.textContent = "Dark at " + timeLabel(res.outAt);
         nightCard.classList.add("is-bad");
-        out.nightL.innerHTML = "<b>How the night ends.</b> The battery did its job for the grid, and the family paid for it.";
+        out.nightL.innerHTML = "<b>How the night ends.</b> The battery worked as designed for the grid, but the reserve wasn't sized for a night without power.";
       } else if (storm.checked) {
         out.night.textContent = "Lights on";
         nightCard.classList.add("is-good");
@@ -303,7 +303,7 @@
       } else {
         out.night.textContent = state.mode === "promise" ? "Promise kept" : "Normal night";
         if (state.mode === "promise") nightCard.classList.add("is-good");
-        out.nightL.innerHTML = "<b>How the night ends.</b> " + (state.mode === "promise" ? "A preview at 2 PM, a receipt at 9 PM, and the floor never touched." : "The event ran on schedule. Nobody told the owner anything.");
+        out.nightL.innerHTML = "<b>How the night ends.</b> " + (state.mode === "promise" ? "A preview at 2 PM, a receipt at 9 PM, and the floor never touched." : "The event ran on schedule and stopped at the reserve.");
       }
     }
 

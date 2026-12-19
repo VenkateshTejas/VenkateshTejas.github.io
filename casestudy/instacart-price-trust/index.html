@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>One Price, Shown Once — Case study 03 · Tejas Venkatesh</title>
-  <meta name="description" content="Why an Instacart price is hard to trust even after the price tests ended, and a product strategy for showing one delivered price, once, before the cart is built. Starts with a shopping experiment using real prices.">
+  <meta name="description" content="How an online grocery total comes together, what Instacart has already changed, and a product idea that builds on it: one delivered price, shown once, from the first item in the cart. Starts with a shopping experiment using real 2025 prices.">
   <meta name="theme-color" content="#070914">
   <meta property="og:type" content="article">
   <meta property="og:title" content="One Price, Shown Once — an independent product strategy case study">
-  <meta property="og:description" content="Instacart fixed the price lottery. It hasn't fixed the receipt. Show the delivered total, and its gap to the shelf, before the first item goes in the cart.">
+  <meta property="og:description" content="Instacart took the price tests out. The next step is the receipt: show the delivered total, and its gap to the shelf, from the first item in the cart.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Cpath d='M32 17L47 44H17Z' fill='none' stroke='%2343b02a' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -244,7 +244,7 @@
     @media (max-width: 720px) {
       .ex-head { display: none; }
       .ex-row { grid-template-columns: 1fr; gap: 6px; }
-      .ex-row p:last-child::before { content: "Where it stops: "; color: var(--tri); font-weight: 600; }
+      .ex-row p:last-child::before { content: "The next step: "; color: var(--tri); font-weight: 600; }
       .ab-ctl { grid-template-columns: 1fr; }
       .peel-out { grid-template-columns: 1fr; }
       .pr-grid { grid-template-columns: 1fr; max-width: 360px; }
@@ -307,7 +307,7 @@
   <nav class="rail" aria-label="Chapters">
     <ol>
       <li><a href="#stranger">00 <span class="t">Shop with a stranger</span></a></li>
-      <li><a href="#eggs">01 <span class="t">Five prices for eggs</span></a></li>
+      <li><a href="#eggs">01 <span class="t">Five prices, then one</span></a></li>
       <li><a href="#already">02 <span class="t">What Instacart already does</span></a></li>
       <li><a href="#receipt">03 <span class="t">Peel the receipt</span></a></li>
       <li><a href="#test">04 <span class="t">Every layer wins its test</span></a></li>
@@ -331,11 +331,11 @@
           <b>Case study 03</b><span class="dot"></span>Grocery delivery &amp; pricing<span class="dot"></span>Product strategy
         </p>
         <h1 class="title" id="title"><span class="ln">One Price,</span><span class="ln">Shown Once</span></h1>
-        <p class="dek">In September 2025, Instacart shoppers adding the same dozen eggs from the same Safeway at the same moment were shown five different prices. Instacart ended the tests two weeks after the findings were published. The deeper problem is still there: an Instacart price arrives in layers, and no single screen says what the convenience costs. <strong>Show one price, once: the delivered total and its gap to the shelf, from the first item in the cart.</strong></p>
+        <p class="dek">An online grocery total is built from legitimate parts (store prices, any markup, fees, the tip, refunds) that arrive at different moments. That makes it hard to judge, and can feed the perception Instacart names as a top barrier to online grocery: that it's too expensive. Instacart has moved fast, ending item price tests within two weeks of a 2025 study and publishing a same-price principle. <strong>The next step is the receipt: one delivered total, and its gap to the shelf, from the first item.</strong> Together, DoorDash and Instacart could make it the industry standard.</p>
         <dl class="meta">
           <div><dt>Type</dt><dd>Independent product strategy case study. Not affiliated with or endorsed by Instacart or DoorDash</dd></div>
           <div><dt>What it shows</dt><dd>Pricing &amp; trust design · Experiment design · Regulatory strategy · Metrics</dd></div>
-          <div><dt>Built from</dt><dd>A 437-shopper price study, an FTC settlement, Instacart's own pricing commitments and merger filings</dd></div>
+          <div><dt>Built from</dt><dd>Instacart's published pricing commitments, a 437-shopper price study, and public merger and regulatory filings</dd></div>
           <div><dt>Format</dt><dd><span data-depth="short">5-min read · a shopping experiment · 3 interactive figures</span><span data-depth="full">13-min read · a shopping experiment · 3 interactive figures</span></dd></div>
         </dl>
         <a class="scroll-cue mono" href="#stranger">Go shopping first <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
@@ -351,7 +351,7 @@
             <li>$3.99</li><li>$4.28</li><li>$4.59</li><li>$4.69</li><li class="is-on">$4.79</li>
           </ol>
         </div>
-        <figcaption class="mono">Five shoppers. One carton. Five prices.<a class="fn" href="#s1">1</a></figcaption>
+        <figcaption class="mono">One carton, five prices, in a 2025 study.<a class="fn" href="#s1">1</a> Instacart ended item price tests that December.<a class="fn" href="#s3">3</a></figcaption>
       </figure>
     </section>
 
@@ -361,7 +361,7 @@
         <p class="ch-label reveal"><span class="n">00</span> The experiment</p>
         <h2 class="ch-title reveal" id="h-stranger">Shop with <em>a stranger</em></h2>
         <div class="prose reveal">
-          <p class="lede">Before the argument, go shopping. You and a stranger open Instacart at the same Safeway, at the same minute, and add the same groceries.</p>
+          <p class="lede">Before the analysis, a short trip back to September 2025. You and a stranger open Instacart at the same Safeway, at the same minute, and add the same groceries.</p>
         </div>
 
         <figure class="fig reveal" id="duo-fig" aria-labelledby="duo-title">
@@ -407,11 +407,11 @@
 
         <div class="prose reveal">
           <p>The prices are real. In September 2025, Consumer Reports, Groundwork Collaborative and More Perfect Union had 437 volunteers fill identical carts on Instacart at the same moment.<a class="fn" href="#s1">1</a></p>
-          <p data-depth="full">Nobody was targeted by name, age or income. The study found no meaningful link to any of that. Each shopper simply landed in a price group.</p>
+          <p data-depth="full">No shopper was singled out by name, age or income. The study found no meaningful link to any of them, and Instacart says the tests used no personal data.<a class="fn" href="#s2">2</a> Each shopper simply landed in a price group.</p>
         </div>
       </div>
       <div class="statement reveal">
-        <p>Same store. Same minute. Same eggs. <strong>Five prices.</strong></p>
+        <p>Same store. Same minute. Same eggs. <strong>Customers expect one price.</strong></p>
       </div>
     </section>
 
@@ -419,11 +419,11 @@
     <section class="chapter" id="eggs" aria-labelledby="h-eggs">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">01</span> The evidence</p>
-        <h2 class="ch-title reveal" id="h-eggs">Five prices for <em>one dozen eggs</em></h2>
+        <h2 class="ch-title reveal" id="h-eggs">Five prices, <em>then one</em></h2>
         <div class="stats reveal">
           <div class="stat is-accent">
             <div class="stat-num"><span data-count="74">74</span><span class="u">%</span></div>
-            <div class="stat-label">of grocery items in the study were shown to different shoppers at different prices, with <strong>up to five prices</strong> for one item.</div>
+            <div class="stat-label">of grocery items in the September 2025 tests were shown to different shoppers at different prices, with <strong>up to five prices</strong> for one item.</div>
             <div class="stat-src"><a href="#s1">CR · Groundwork · More Perfect Union · Dec 2025</a></div>
           </div>
           <div class="stat">
@@ -438,35 +438,35 @@
           </div>
         </div>
         <div class="prose reveal">
-          <p>Days later came a separate problem. On 18 December 2025, Instacart agreed to pay <strong>$60 million</strong> in refunds to settle FTC claims.<a class="fn" href="#s5">5</a> The FTC said ads for "free delivery" left out a mandatory service fee of up to 15%, and that the "100% satisfaction guarantee" usually paid a small credit toward a future order, with the refund option hidden. Instacart denied wrongdoing.<a class="fn" href="#s6">6</a></p>
-          <p>Instacart's side deserves a fair hearing. Retailers set most prices. The tests were randomized and used no personal data, and Instacart notes that stores have long tested prices on their own shelves.<a class="fn" href="#s2">2</a> On 22 December it ended every item price test on the platform,<a class="fn" href="#s3">3</a> and it now publishes a same-price principle: same store, same time, same price.<a class="fn" href="#s4">4</a></p>
-          <p data-depth="full">Two details complicate "retailers set the prices". Target told the researchers it has no business relationship with Instacart and doesn't share prices with it. Instacart then said it starts from Target's public prices and adds an amount to cover its own costs.<a class="fn" href="#s1">1</a> And the study's own limits matter: volunteers weren't a representative sample, 193 of the 437 submissions were clean enough to analyze, and the tests used pickup orders, so no fees were counted.<a class="fn" href="#s1">1</a></p>
-          <p>So the lottery is gone. The thing it exposed isn't. Even with one price per item, an Instacart total is built from layers the customer never sees together.</p>
+          <p>The study was useful, and Instacart responded quickly. It pointed out that retailers set most prices, that the tests were randomized and used no personal data, and that stores have long tested prices on their own shelves.<a class="fn" href="#s2">2</a> On 22 December 2025, within two weeks of the report, it ended every item price test on the platform,<a class="fn" href="#s3">3</a> and it now publishes a same-price principle: same store, same time, same price.<a class="fn" href="#s4">4</a></p>
+          <p data-depth="full">Two details add nuance. Arrangements differ by retailer: Target told the researchers it has no business relationship with Instacart and doesn't share prices with it, and Instacart explained that for Target it starts from Target's public prices and adds an amount to cover its own costs.<a class="fn" href="#s1">1</a> And the study's own limits matter: volunteers weren't a representative sample, 193 of the 437 submissions were clean enough to analyze, and the tests used pickup orders, so no fees were counted.<a class="fn" href="#s1">1</a></p>
+          <p>On 18 December 2025, Instacart also resolved an FTC complaint about how fees, refunds and Instacart+ trials were presented. It agreed to $60 million in consumer refunds and to an order that bars misrepresenting delivery costs or its satisfaction guarantee, and it denied wrongdoing.<a class="fn" href="#s5">5</a><a class="fn" href="#s6">6</a></p>
+          <p>So item prices are now the same for everyone at the same store and time. The next opportunity is the total, built from several parts the customer meets on different screens.</p>
         </div>
       </div>
       <div class="statement reveal">
-        <p>Instacart fixed the lottery. <strong>It hasn't fixed the receipt.</strong></p>
+        <p>Instacart took the price tests out. <strong>The next step is the receipt.</strong></p>
       </div>
     </section>
 
     <!-- ── 02 What Instacart already does ───────────────────── -->
     <section data-depth="full" class="chapter" id="already" aria-labelledby="h-already">
       <div class="wrap">
-        <p class="ch-label reveal"><span class="n">02</span> Credit where due</p>
+        <p class="ch-label reveal"><span class="n">02</span> The foundation</p>
         <h2 class="ch-title reveal" id="h-already">What Instacart <em>already does</em></h2>
         <div class="prose reveal">
-          <p>Instacart has published more about pricing than most platforms. Its pricing guide commits to four things: the same price for the same store at the same time, no personalized pricing, no dynamic item pricing, and fees shown before checkout.<a class="fn" href="#s4">4</a> Each one is real progress. Each one stops one step short of a number the customer can check.</p>
+          <p>Instacart has put its pricing commitments in writing. Its public pricing guide commits to four things: the same price for the same store at the same time, no personalized pricing, no dynamic item pricing, and fees shown before checkout.<a class="fn" href="#s4">4</a> Each one is real progress, and together they're most of what a single delivered price needs. The next step is connecting them into one number the customer can check.</p>
         </div>
-        <div class="exists reveal" role="table" aria-label="What Instacart already does, and where it stops">
-          <div class="ex-head mono" role="row"><span role="columnheader">What Instacart already does</span><span role="columnheader">Where it stops</span></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>A same-price principle:</strong> same store, same time, same item prices, and the same fees to the same address.<a class="fn" href="#s4">4</a></p><p role="cell">It makes customers equal to each other. It doesn't tell any of them what they're paying over the shelf.</p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>A pricing policy on every storefront,</strong> showing whether prices match the store, plus a filter for no-markup retailers.<a class="fn" href="#s4">4</a></p><p role="cell">A label says prices may be higher. It doesn't say by how much, so the customer can't add it up.</p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>Every fee shown before checkout,</strong> with the service fee itemized.<a class="fn" href="#s4">4</a></p><p role="cell">Shown at the end, after the cart is built. And the service fee moves with location, cart and weather.<a class="fn" href="#s7">7</a></p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>No item price tests,</strong> since 22 December 2025, and no personal data in item prices.<a class="fn" href="#s3">3</a></p><p role="cell">Fixed for items. Personalized coupons continue; Instacart says they only ever lower prices.<a class="fn" href="#s4">4</a></p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>An FTC order</strong> that bars misrepresenting delivery costs or the satisfaction guarantee.<a class="fn" href="#s5">5</a></p><p role="cell">A floor: don't mislead. It doesn't make the total easy to see.</p></div>
+        <div class="exists reveal" role="table" aria-label="What Instacart already does, and the next step for each">
+          <div class="ex-head mono" role="row"><span role="columnheader">What Instacart already does</span><span role="columnheader">The next step</span></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>A same-price principle:</strong> same store, same time, same item prices, and the same fees to the same address.<a class="fn" href="#s4">4</a></p><p role="cell">Show each customer what the order costs over the shelf, not only that it matches a neighbor's.</p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>A pricing policy on every storefront,</strong> showing whether prices match the store, plus a filter for no-markup retailers.<a class="fn" href="#s4">4</a></p><p role="cell">Put a number on the label, such as “about 8% above in-store”, so customers can add it up.</p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>Every fee shown before checkout,</strong> with the service fee itemized.<a class="fn" href="#s4">4</a></p><p role="cell">Show fees from the first item, while the cart is being built, with a reason for any that vary. The service fee moves with location, cart and weather.<a class="fn" href="#s7">7</a></p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>No item price tests,</strong> since 22 December 2025, and no personal data in item prices.<a class="fn" href="#s3">3</a></p><p role="cell">Already done for items. Personalized coupons continue, and Instacart says they only ever lower prices.<a class="fn" href="#s4">4</a></p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>Commitments on delivery costs and refunds,</strong> under the order that resolved the 2025 FTC complaint: no misrepresenting delivery costs or the satisfaction guarantee.<a class="fn" href="#s5">5</a></p><p role="cell">Build above that floor: a total that's easy to see, not only accurate.</p></div>
         </div>
         <div class="prose reveal">
-          <p>And the markups themselves have a defense. Instacart says some retailers mark up online prices to help cover same-day picking and delivery, and that it encourages them not to.<a class="fn" href="#s4">4</a> Someone has to pay for a shopper's hour in the aisles. The question isn't whether convenience costs money. It's whether the customer can see how much.</p>
+          <p>The markups have a reason, too. Instacart says some retailers mark up online prices to help cover same-day picking and delivery, and that it encourages them not to.<a class="fn" href="#s4">4</a> Someone has to pay for a shopper's hour in the aisles. The question isn't whether convenience costs money. It's whether the customer can see how much.</p>
         </div>
       </div>
     </section>
@@ -484,13 +484,13 @@
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 03 · Interactive</p>
-              <h3 class="fig-title" id="peel-title">What a "free delivery" order costs, layer by layer</h3>
+              <h3 class="fig-title" id="peel-title">How a $108 cart becomes the final total, layer by layer</h3>
             </div>
             <span class="tag is-model">Illustrative order</span>
           </div>
           <div class="fig-body">
             <div class="guess" id="guess">
-              <p><strong>Your guess first.</strong> The ad says the cart is $108.00 with free delivery. How much more than the $100 shelf price will you pay in all?</p>
+              <p><strong>Your guess first.</strong> The app shows a $108.00 cart with free delivery. How much more than the $100 shelf price will you pay in all?</p>
               <div class="ctl">
                 <label class="ctl-label mono" for="i-guess">Drag to guess</label>
                 <input class="range" id="i-guess" type="range" min="0" max="40" step="1" value="8">
@@ -504,7 +504,7 @@
                   <div class="rcpt-ad" id="rcpt-ad">
                     <div class="row"><span>Your cart</span><span>$108.00</span></div>
                     <div class="row"><span>Delivery</span><span class="free">FREE</span></div>
-                    <small>What the ad and the cart show you</small>
+                    <small>What the cart shows you first</small>
                   </div>
                   <ol class="rcpt-lines" id="rcpt-lines" aria-live="polite"></ol>
                   <div class="rcpt-tot"><span>Charged to card</span><b id="rcpt-tot">$ ?</b></div>
@@ -543,25 +543,25 @@
               </div>
             </div>
           </div>
-          <figcaption class="fig-foot"><b>An illustrative order, not an Instacart average.</b> The $100 basket, 8% markup, 10% service fee and $6 tip are my round numbers. Markups vary by retailer, and many retailers have none.<a class="fn" href="#s4">4</a> The FTC said service fees ran up to 15%.<a class="fn" href="#s5">5</a> Pickup orders carry no service fee, and Instacart+ members pay no delivery fee on orders of $10 or more, though service fees still apply.<a class="fn" href="#s7">7</a> The price-test layer is shown at zero because those tests have ended.<a class="fn" href="#s3">3</a></figcaption>
+          <figcaption class="fig-foot"><b>An illustrative order, not an Instacart average.</b> The $100 basket, 8% markup, 10% service fee and $6 tip are my round numbers. Markups vary by retailer, and many retailers have none.<a class="fn" href="#s4">4</a> The FTC's 2025 complaint put service fees at up to 15%.<a class="fn" href="#s5">5</a> Pickup orders carry no service fee, and Instacart+ members pay no delivery fee on orders of $10 or more, though service fees still apply.<a class="fn" href="#s7">7</a> The price-test layer is shown at zero because those tests have ended.<a class="fn" href="#s3">3</a></figcaption>
         </figure>
 
         <div class="prose reveal">
-          <p>No single layer is outrageous, and each has an owner and a reason. Retailers pay for picking. Instacart pays for insurance and support. Shoppers earn tips. The trouble is the order: the customer meets the layers one at a time, and the first number they see is the smallest.</p>
+          <p>Each layer is legitimate, with an owner and a reason. Retailers pay for picking. Instacart pays for insurance and support. Shoppers earn tips. The opportunity is in the sequence: the customer meets the layers one at a time, and the first number they see is the smallest.</p>
         </div>
       </div>
       <div class="statement reveal">
-        <p>Every layer has a reason. <strong>None of them is on the first screen.</strong></p>
+        <p>Every layer has a reason. <strong>Shown together, they make sense.</strong></p>
       </div>
     </section>
 
     <!-- ── 04 The test that always wins ─────────────────────── -->
     <section class="chapter" id="test" aria-labelledby="h-test">
       <div class="wrap">
-        <p class="ch-label reveal"><span class="n">04</span> The model</p>
+        <p class="ch-label reveal"><span class="n">04</span> Why this is hard</p>
         <h2 class="ch-title reveal" id="h-test">Every layer <em>wins its test</em></h2>
         <div class="prose reveal">
-          <p>If hidden layers cost trust, why does any platform keep them? Because they win experiments. In a field test on StubHub, showing fees only at checkout raised revenue about 21% and made people 14% more likely to buy.<a class="fn" href="#s8">8</a> A two-week A/B test of almost any single layer will say: keep it.</p>
+          <p>If showing costs late can hurt trust, why is it so common across online retail? Because it wins experiments. In a field test on StubHub, showing fees only at checkout raised revenue about 21% and made people 14% more likely to buy.<a class="fn" href="#s8">8</a> A two-week A/B test of almost any single layer will say: keep it. That's a blind spot of short tests, not of any one company.</p>
           <p>The cost, if there is one, comes later, as customers who quietly order less. That's my hypothesis, not a finding. On StubHub, people who saw fees late didn't churn more, though the revenue effect was smaller for experienced users,<a class="fn" href="#s8">8</a> and groceries are about as frequent as shopping gets. So the model below makes the unknown explicit.</p>
         </div>
 
@@ -576,7 +576,7 @@
           <div class="fig-body">
             <div class="ab-ctl">
               <div class="ctl">
-                <span class="ctl-label mono">Layers kept hidden until checkout</span>
+                <span class="ctl-label mono">Layers shown later in checkout</span>
                 <div class="ab-layers" id="ab-layers">
                   <label class="switch"><input type="checkbox" data-layer="markup" checked> Item markup</label>
                   <label class="switch"><input type="checkbox" data-layer="fee" checked> Service fee</label>
@@ -587,11 +587,11 @@
               </div>
               <div style="display:grid;gap:14px">
                 <div class="ctl">
-                  <label class="ctl-label mono" for="ab-k">What each hidden layer costs in monthly retention: <span class="ctl-value" id="ab-kv">1.0 pts</span></label>
+                  <label class="ctl-label mono" for="ab-k">What each layer shown late costs in monthly retention: <span class="ctl-value" id="ab-kv">1.0 pts</span></label>
                   <input class="range" id="ab-k" type="range" min="0" max="3" step="0.25" value="1">
                 </div>
                 <div class="ctl">
-                  <label class="ctl-label mono" for="ab-lift">First-order lift from hiding them all: <span class="ctl-value" id="ab-liftv">14%</span></label>
+                  <label class="ctl-label mono" for="ab-lift">First-order lift with all four shown late: <span class="ctl-value" id="ab-liftv">14%</span></label>
                   <input class="range" id="ab-lift" type="range" min="0" max="25" step="1" value="14">
                 </div>
               </div>
@@ -604,18 +604,18 @@
               <div class="readout is-warn"><div class="readout-num" id="ab-r3">0.9</div><div class="readout-label"><b>Break-even, in retention points per layer.</b> Above this, one price wins the year.</div></div>
             </div>
           </div>
-          <figcaption class="fig-foot"><b>Illustrative model, with my assumptions.</b> 100 shoppers open the app. With one price, 50 place a first order. Hiding all four layers lifts that by the slider's amount (default 14%, from the StubHub purchase effect<a class="fn" href="#s8">8</a>), scaled by how many layers are hidden. Each month, 80% of active customers stay with one price. Each hidden layer cuts that by the retention slider. That cost is the unknown: nobody has published it for grocery delivery, and the StubHub study found no extra churn over its ten days.<a class="fn" href="#s8">8</a> The point isn't the default. It's that the answer depends on one measurable number, and a two-week test can't measure it.</figcaption>
+          <figcaption class="fig-foot"><b>Illustrative model, with my assumptions.</b> 100 shoppers open the app. With one price, 50 place a first order. Showing all four layers late lifts that by the slider's amount (default 14%, from the StubHub purchase effect<a class="fn" href="#s8">8</a>), scaled by how many are shown late. Each month, 80% of active customers stay with one price. Each late layer cuts that by the retention slider. That cost is the unknown: I couldn't find a published figure for grocery delivery, and the StubHub study found no extra churn over its ten days.<a class="fn" href="#s8">8</a> The point isn't the default. It's that the answer depends on one measurable number, and a two-week test can't measure it.</figcaption>
         </figure>
 
         <div class="prose reveal">
-          <p>Set the retention cost to zero and hidden layers win forever. Nudge it past about one point a month per layer and they lose the year. Everything turns on one number nobody has published, and Instacart has the data to measure it.</p>
-          <p data-depth="full">Instacart's own pricing guide says the perception that online grocery is too expensive is one of the biggest barriers to adoption.<a class="fn" href="#s4">4</a> Layers you can't add up in your head are how that perception gets made.</p>
-          <p data-depth="full">There's survey evidence pointing the same way, though it's about checkout abandonment, not repeat orders. In Baymard Institute's survey of US online shoppers, 40% of abandoned checkouts were blamed on extra costs like shipping, taxes and fees, and 12% on not being able to see or calculate the total up front.<a class="fn" href="#s17">17</a></p>
-          <p data-depth="full">The fairness research explains why the reason matters as much as the amount. In Kahneman, Knetsch and Thaler's classic survey, 82% of people said it was unfair for a hardware store to raise snow-shovel prices after a storm. The same people broadly accepted price rises that passed on higher costs.<a class="fn" href="#s14">14</a> Instacart's service fee can rise in severe weather.<a class="fn" href="#s7">7</a> Framed as pay for a shopper driving through snow, that reads as fair. Unexplained, it reads like the shovel.</p>
+          <p>Set the retention cost to zero and the layered checkout wins every month. Nudge it past about one point a month per layer and it loses the year. Everything turns on one number I couldn't find published for grocery, and Instacart has the data to measure it.</p>
+          <p data-depth="full">Instacart's own pricing guide says the perception that online grocery is too expensive is one of the biggest barriers to adoption.<a class="fn" href="#s4">4</a> A total that's hard to add up in your head is one way that perception forms.</p>
+          <p data-depth="full">There's survey evidence pointing the same way, though it's about checkout abandonment, not repeat orders. In Baymard Institute's survey of US online shoppers who had abandoned a checkout, 40% cited extra costs like shipping, taxes and fees, and 12% said they couldn't see or calculate the total up front.<a class="fn" href="#s17">17</a></p>
+          <p data-depth="full">The fairness research explains why the reason matters as much as the amount. In Kahneman, Knetsch and Thaler's classic survey, 82% of people said it was unfair for a hardware store to raise snow-shovel prices after a storm. The same people broadly accepted price rises that passed on higher costs.<a class="fn" href="#s14">14</a> Instacart's service fee can rise in severe weather.<a class="fn" href="#s7">7</a> A weather charge that says what it pays for, like a shopper driving through snow, is the kind of rise people accept. Without a reason attached, even a fair charge can read like the shovel.</p>
         </div>
       </div>
       <div class="statement reveal">
-        <p>Each layer wins its test. <strong>The bill comes due after the test ends.</strong></p>
+        <p>Each layer wins its test. <strong>The open question is what happens after it ends.</strong></p>
       </div>
     </section>
 
@@ -623,11 +623,11 @@
     <section class="chapter" id="merger" aria-labelledby="h-merger">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">05</span> Why now</p>
-        <h2 class="ch-title reveal" id="h-merger">A merger <em>about prices</em></h2>
+        <h2 class="ch-title reveal" id="h-merger">A chance <em>to set the standard</em></h2>
         <div class="prose reveal">
-          <p>This is now strategy, not PR. On 29 October 2026, DoorDash agreed to buy Instacart for about $17 billion,<a class="fn" href="#s9">9</a> and the Justice Department is reported to be leading the antitrust review.<a class="fn" href="#s10">10</a> A day earlier, the FTC ordered nine companies, Instacart and DoorDash among them, to explain how they use personal data to set prices.<a class="fn" href="#s11">11</a> In December, four senators urged DOJ to scrutinize the deal, warning that the combined company could raise prices and add fees.<a class="fn" href="#s12">12</a></p>
+          <p>The merger raises the stakes. On 29 October 2026, DoorDash agreed to buy Instacart for about $17 billion,<a class="fn" href="#s9">9</a> and the Justice Department is reported to be leading the antitrust review.<a class="fn" href="#s10">10</a> A day earlier, the FTC launched an inquiry into personalized pricing, with orders to nine companies, Instacart and DoorDash among them.<a class="fn" href="#s11">11</a> In December, four senators asked DOJ to scrutinize the deal, citing concerns about prices, fees and commissions.<a class="fn" href="#s12">12</a> For the combined company, that's a chance to set the industry's standard for price transparency.</p>
         </div>
-        <div class="stats reveal">
+        <div data-depth="full" class="stats reveal">
           <div class="stat is-accent">
             <div class="stat-num">$<span data-count="17">17</span><span class="u">B</span></div>
             <div class="stat-label">DoorDash's offer for Instacart, at least 75% in cash. Expected to close by the end of 2027 or in the first half of 2028.</div>
@@ -645,7 +645,7 @@
           </div>
         </div>
         <div data-depth="full" class="prose reveal">
-          <p>The rules are moving in one direction. Since May 2025, the FTC's fee rule has required live-event and short-term lodging sellers to show the total price up front, fees included.<a class="fn" href="#s15">15</a> Grocery delivery isn't covered, but the principle is plain. New York now requires a notice when a price is set by an algorithm using personal data.<a class="fn" href="#s16">16</a> The senators' letter says the two companies together take about three of every four dollars Americans spend on delivery apps.<a class="fn" href="#s12">12</a> DoorDash's own case for the deal is that grocery customers still pay a premium for imperfect delivery.<a class="fn" href="#s9">9</a> A price customers can audit is the cleanest way to show that premium falling.</p>
+          <p>The rules are moving in one direction. Since May 2025, the FTC's fee rule has required live-event and short-term lodging sellers to show the total price up front, fees included.<a class="fn" href="#s15">15</a> Grocery delivery isn't covered, but the principle is plain. New York now requires a notice when a price is set by an algorithm using personal data.<a class="fn" href="#s16">16</a> The senators' letter puts the two companies' combined share at about three of every four dollars Americans spend on delivery apps.<a class="fn" href="#s12">12</a> DoorDash's own case for the deal is that grocery customers still pay a premium for imperfect delivery.<a class="fn" href="#s9">9</a> A price customers can audit is the cleanest way to show that premium falling.</p>
         </div>
       </div>
       <div class="statement reveal">
@@ -659,7 +659,7 @@
         <p class="ch-label reveal"><span class="n">06</span> Strategy</p>
         <h2 class="ch-title reveal" id="h-plays">Three ways <em>to play</em></h2>
         <div class="prose reveal" data-depth="short">
-          <p>I weighed three plays. <strong>Pushing every retailer to in-store prices</strong> is the cleanest answer, but retailers set prices and markups pay for picking, so a mandate would push the cost into fees. I'd keep it as a badge and an incentive. <strong>Cutting fees</strong> buys first orders and leaves the layers hidden. I chose the play that changes what the customer can see, not what they pay: <strong>one price, shown once.</strong></p>
+          <p>I weighed three plays. <strong>Mandating in-store prices</strong> would push costs into fees, so I'd keep it as a badge. <strong>Cutting fees</strong> buys first orders but still shows the total in pieces. I chose the play that builds on what Instacart already publishes and changes what customers see, not what they pay: <strong>one price, shown once.</strong></p>
         </div>
         <div data-depth="full" class="options">
           <article class="option reveal">
@@ -713,7 +713,7 @@
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 07 · Working prototype</p>
-              <h3 class="fig-title" id="pr-title">Today's checkout vs. the Price Receipt</h3>
+              <h3 class="fig-title" id="pr-title">A layered checkout vs. the Price Receipt</h3>
             </div>
             <span class="tag is-concept">Concept</span>
           </div>
@@ -730,7 +730,7 @@
             </div>
             <div class="pr-grid">
               <div class="pr-col">
-                <span class="mono">Today · a composite</span>
+                <span class="mono">Layered checkout · a composite</span>
                 <div class="mph pr-phone">
                   <div class="mph-screen">
                     <div class="mph-head"><span class="mph-av" aria-hidden="true" style="background:rgba(237,240,248,.14)">VF</span><div><b class="js-store">Valley Foods</b><span class="js-badge-old">View pricing policy</span></div></div>
@@ -785,13 +785,13 @@
                 </div>
               </div>
             </div>
-            <p class="pr-same" aria-live="polite"><strong>Same total on both phones.</strong> <span id="pr-same-l">Today, the first number you see is $108.00. On the Price Receipt, it's $124.80.</span></p>
+            <p class="pr-same" aria-live="polite"><strong>Same total on both phones.</strong> <span id="pr-same-l">On the layered checkout, the first number you see is $108.00. On the Price Receipt, it's $124.80.</span></p>
           </div>
-          <figcaption class="fig-foot"><b>A concept, not Instacart's app.</b> The "Today" phone is a composite of the patterns the FTC described in 2025,<a class="fn" href="#s5">5</a> some of which Instacart has since changed. The stores, the 8% markup and the $3 weather fee are illustrative. Instacart's service fee can vary with weather;<a class="fn" href="#s7">7</a> labelling a weather charge as shopper pay is my proposal, and it only works if the money actually goes to the shopper.</figcaption>
+          <figcaption class="fig-foot"><b>A concept, not Instacart's app.</b> The layered phone is a composite of the patterns described in the FTC's 2025 complaint,<a class="fn" href="#s5">5</a> not a screenshot of Instacart's app. The order that resolved the complaint now sets rules for how delivery costs and refunds are presented. The stores, the 8% markup and the $3 weather fee are illustrative. Instacart's service fee can vary with weather;<a class="fn" href="#s7">7</a> labelling a weather charge as shopper pay is my proposal, and it only works if the money actually goes to the shopper.</figcaption>
         </figure>
 
         <div class="prose reveal">
-          <p>Behind the screen sits a public standard the combined company could offer during the review, and be held to after it.</p>
+          <p>Behind the screen sits a public standard, built on Instacart's existing pricing principles, that the combined company could publish during the review and keep long after it.</p>
           <p data-depth="short">Five rules, audited once a year: one price per store and moment, a parity label with a number, the delivered total from the first item, refunds to the original payment by default, and a named reason and recipient for every variable fee.</p>
         </div>
         <div data-depth="full" class="std reveal">
@@ -809,14 +809,14 @@
           <h3>Design decisions</h3>
           <div class="decisions">
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Total first, line items on demand.</strong> The FTC's fee rule for tickets and hotels makes the total the most prominent number and allows itemizing beneath it.<a class="fn" href="#s15">15</a> Same shape here: one number, and a sheet for anyone who wants the parts.</p></div>
-            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Name the convenience, don't hide it.</strong> "$24.80 over in-store" is a scary number. It's also the number customers are already guessing at, badly. Showing it lets pickup, which has no service fee,<a class="fn" href="#s7">7</a> compete on price, honestly.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Name the convenience.</strong> “$24.80 over in-store” is a big number to show. It's also the number customers are already estimating, often badly. Showing it lets pickup, which has no service fee,<a class="fn" href="#s7">7</a> compete on price in plain view.</p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>The tip stays the shopper's, and visible.</strong> It's in the total so the number is true, but it stays its own line, editable, and 100% to the shopper.<a class="fn" href="#s7">7</a></p></div>
-            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Variable fees explain themselves.</strong> A storm fee shown as pay for the shopper is the cost-passing kind of rise people accept. An unexplained one is the snow shovel.<a class="fn" href="#s14">14</a></p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Variable fees explain themselves.</strong> A storm fee shown as pay for the shopper is the cost-passing kind of rise people accept. One without a reason risks reading like the snow shovel.<a class="fn" href="#s14">14</a></p></div>
           </div>
         </div>
       </div>
       <div class="statement reveal">
-        <p>"Free delivery" is a promise about one line. <strong>One price is a promise about the bill.</strong></p>
+        <p>“$0 delivery” is a promise about one line. <strong>One price is a promise about the whole bill.</strong></p>
       </div>
     </section>
 
@@ -828,7 +828,7 @@
         <div class="prose">
           <ul class="wont">
             <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A "cheaper than the store" guarantee.</strong><span>Retailers set the item prices. Instacart can't promise what it doesn't control, and a broken promise is worse than none.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>One bundled "convenience fee".</strong><span>Collapsing markup, service fee and tip into one charge hides who gets what, and buries the shopper's tip. One total, yes. One opaque line, no.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>One bundled "convenience fee".</strong><span>Combining markup, service fee and tip into one charge blurs who gets what, and makes the shopper's tip harder to see. One total, yes. One opaque line, no.</span></div></li>
             <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A ban on variable fees.</strong><span>Distance and weather really do change the cost of a delivery. The fix is a stated reason and recipient, not a flat fee that overcharges the customer next door to the store.</span></div></li>
             <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Coupons dressed up as prices.</strong><span>Personalized discounts can stay. They show as discounts on top of the one price, so the shelf price itself never differs between neighbors.</span></div></li>
           </ul>
@@ -852,7 +852,7 @@
               <span class="mono">North star</span>
               <h3>No-surprise orders</h3>
             </div>
-            <p>The share of orders where the customer <strong>saw the delivered total before checkout, was charged within $1 of it</strong> (apart from their own changes and out-of-stock swaps), and raised no price complaint in the next 7 days. Hiding a fee can't raise it.</p>
+            <p>The share of orders where the customer <strong>saw the delivered total before checkout, was charged within $1 of it</strong> (apart from their own changes and out-of-stock swaps), and raised no price complaint in the next 7 days. Showing a fee late can't raise it.</p>
           </div>
           <p class="tree-group mono">Inputs we can move</p>
           <div class="tree-row">
@@ -878,7 +878,7 @@
         <p class="ch-label reveal"><span class="n">10</span> Roadmap</p>
         <h2 class="ch-title reveal" id="h-first90">The first <em>90 days</em></h2>
         <div class="prose reveal">
-          <p>The riskiest assumption is the one the model exposed: that a price surprise costs repeat orders. If it doesn't, hidden layers are just good business, and this case study is wrong. So the first job is to measure it, with data Instacart already has.</p>
+          <p>The riskiest assumption is the one the model exposed: that a price surprise costs repeat orders. If it doesn't, showing costs in stages is simply good business, and this case study is wrong. So if I were on the team, the first thing I'd do is measure it, with data Instacart already has.</p>
         </div>
         <div class="phases">
           <article class="phase reveal">
@@ -921,10 +921,10 @@
         <p class="ch-label reveal"><span class="n">11</span> Pre-mortem</p>
         <h2 class="ch-title reveal" id="h-premortem">It's 2028. The Price Receipt failed. <em>Why?</em></h2>
         <div class="premortem">
-          <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>The test was killed in week two.</h3><p>First orders dipped, as StubHub predicts, and nobody waited for the retention read.</p><p class="fix"><b>What I'd do now</b>Pre-register 90-day reorders as the decision metric, agree the conversion floor up front, and get a leader to own the wait.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>The number scared people off.</h3><p>"$24.80 over in-store" read as "online grocery is a rip-off", and customers left for the store.</p><p class="fix"><b>What I'd do now</b>Show what the money buys, offer pickup with no service fee right beside it, and test the wording before the number.</p></article>
+          <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>The test was killed in week two.</h3><p>First orders dipped, as StubHub predicts, and the test ended before the retention read came in.</p><p class="fix"><b>What I'd do now</b>Pre-register 90-day reorders as the decision metric, agree the conversion floor up front, and get a leader to own the wait.</p></article>
+          <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>The number scared people off.</h3><p>“$24.80 over in-store” read as “online grocery isn't worth it”, and customers went back to the store.</p><p class="fix"><b>What I'd do now</b>Show what the money buys, offer pickup with no service fee right beside it, and test the wording before the number.</p></article>
           <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>Retailers refused the percentage.</h3><p>A number on the label made their markups easy to compare, so they pulled out.</p><p class="fix"><b>What I'd do now</b>Start with ranges, reward parity stores with placement, as Instacart already does with its no-markup filter, and let the comparison work for the stores that match.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>It was only ever a merger promise.</h3><p>Built for the review, it was quietly dropped once the deal closed.</p><p class="fix"><b>What I'd do now</b>Make it pay for itself in reorders first, and put the outside audit in place before anyone needs it.</p></article>
+          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>It stayed a merger commitment.</h3><p>Built for the review, it lost its owner once the deal closed.</p><p class="fix"><b>What I'd do now</b>Make it pay for itself in reorders first, and put the outside audit in place before anyone needs it.</p></article>
         </div>
       </div>
     </section>
@@ -933,11 +933,11 @@
     <section class="chapter" id="reflect" aria-labelledby="h-reflect">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">12</span> Reflection</p>
-        <h2 class="ch-title reveal" id="h-reflect">Measure where <em>the harm lands</em></h2>
+        <h2 class="ch-title reveal" id="h-reflect">Measure where <em>the cost lands</em></h2>
         <div class="prose reveal">
           <p class="lede">The lesson I'd take beyond grocery is about time. A two-week test can see a conversion lift. It can't see a customer deciding, months later, that the app costs more than it looks.</p>
-          <p>If the cost of a decision arrives after the test ends, the test is answering a different question. <strong>The fix is to choose the metric window where the harm would land,</strong> and to be willing to wait for it.</p>
-          <p data-depth="full">That cuts both ways. If Instacart measures the cost of a surprise and finds it near zero, the honest conclusion is that hidden layers are fine, and the money belongs in lower fees or faster delivery. I'd rather be shown wrong by a 90-day test than be right by assumption.</p>
+          <p>If the cost of a decision arrives after the test ends, the test is answering a different question. <strong>The fix is to choose the metric window where the cost would land,</strong> and to be willing to wait for it.</p>
+          <p data-depth="full">That cuts both ways. If Instacart measures the cost of a surprise and finds it near zero, the honest conclusion is that showing costs in stages is fine, and the money belongs in lower fees or faster delivery. I'd rather be shown wrong by a 90-day test than be right by assumption.</p>
         </div>
       </div>
       <div class="statement reveal">
@@ -952,7 +952,7 @@
           <div>
             <span class="mono">You just read the 5-minute version</span>
             <h2>There's a full analysis behind this</h2>
-            <ul><li>What Instacart already does, and where it stops</li><li>The fairness research</li><li>Three options, weighed</li><li>Design decisions</li><li>What I won't build</li><li>The metric tree</li><li>The first 90 days</li><li>A pre-mortem</li></ul>
+            <ul><li>What Instacart already does, and what comes next</li><li>The fairness research</li><li>Three options, weighed</li><li>Design decisions</li><li>What I won't build</li><li>The metric tree</li><li>The first 90 days</li><li>A pre-mortem</li></ul>
           </div>
           <button class="btn btn-accent" type="button" data-depth-set="full" data-depth-goto="already">Read the full analysis · 13 min</button>
         </div>
@@ -965,17 +965,17 @@
         <p class="ch-label"><span class="n">↳</span> Sources</p>
         <h2 class="ch-title" id="h-sources" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Where the evidence comes from</h2>
         <ol>
-          <li id="s1"><span>Groundwork Collaborative, Consumer Reports and More Perfect Union, “Same Cart, Different Price: Instacart's Price Experiments Cost Families at Checkout”, December 2025: 437 participants in tests at five Safeway and Target stores in September 2025 (193 clean submissions analyzed); 74% of items at multiple prices; up to five prices per item; 13% average high-low gap; up to 23%; basket totals varying about 7% on average; about $1,200 a year for a household of four, based on Instacart's own spending estimate; item prices quoted in Fig 00; Target's and Instacart's statements. <a href="https://groundworkcollaborative.org/wp-content/uploads/2025/12/Same-Cart-Different-Price.pdf" rel="noopener" target="_blank">Report (PDF)</a> · <a href="https://www.consumerreports.org/media-room/press-releases/2025/12/new-report-exposes-instacarts-hidden-price-games/" rel="noopener" target="_blank">CR press release</a></span></li>
+          <li id="s1"><span>Groundwork Collaborative, Consumer Reports and More Perfect Union, “Same Cart, Different Price”, a joint research report on item price tests on Instacart, December 2025: 437 participants in tests at five Safeway and Target stores in September 2025 (193 clean submissions analyzed); 74% of items at multiple prices; up to five prices per item; 13% average high-low gap; up to 23%; basket totals varying about 7% on average; about $1,200 a year for a household of four, based on Instacart's own spending estimate; item prices quoted in Fig 00; Target's and Instacart's statements. <a href="https://groundworkcollaborative.org/wp-content/uploads/2025/12/Same-Cart-Different-Price.pdf" rel="noopener" target="_blank">Report (PDF)</a> · <a href="https://www.consumerreports.org/media-room/press-releases/2025/12/new-report-exposes-instacarts-hidden-price-games/" rel="noopener" target="_blank">CR press release</a></span></li>
           <li id="s2"><span>Instacart, “The Truth About Pricing Tests on Instacart”, 18 Dec 2025: tests randomized by product category and store, no personal or behavioral data used, comparison with in-store price tests, and the Target pricing explanation. <a href="https://company.instacart.com/updates/the-truth-about-pricing-tests-on-instacart" rel="noopener" target="_blank">company.instacart.com</a></span></li>
           <li id="s3"><span>Instacart, “Ending Item Price Tests on Instacart”, 22 Dec 2025: all item price tests ended, effective immediately; a commitment to work toward in-store and online price parity. <a href="https://company.instacart.com/updates/ending-item-price-tests-on-instacart" rel="noopener" target="_blank">company.instacart.com</a></span></li>
           <li id="s4"><span>Instacart, “How Pricing Works on Instacart”, pricing principles and commitments, read December 2026: retailers set item prices and some mark up to offset same-day delivery; the same-price principle; no personalized or dynamic item pricing; fees shown before checkout; a no-markup filter; personalized discounts continue; perceived expense called one of the biggest barriers to online grocery. <a href="https://company.instacart.com/pricing" rel="noopener" target="_blank">company.instacart.com/pricing (PDF)</a></span></li>
-          <li id="s5"><span>Federal Trade Commission, “Instacart to Pay $60 Million in Consumer Refunds to Settle FTC Lawsuit Over Allegations it Engaged in Deceptive Tactics”, 18 Dec 2025: “free delivery” claims despite a service fee of up to 15%; a “100% satisfaction guarantee” that usually paid a small credit, with the refund option hidden; Instacart+ trial disclosures; the proposed order. <a href="https://www.ftc.gov/node/327255" rel="noopener" target="_blank">ftc.gov</a></span></li>
-          <li id="s6"><span>TechCrunch, “Instacart to pay $60M to settle FTC claims it deceived consumers”, 18 Dec 2025, including Instacart's denial of wrongdoing. <a href="https://techcrunch.com/2025/12/18/instacart-to-pay-60m-to-settle-ftc-claims-it-deceived-consumers/" rel="noopener" target="_blank">techcrunch.com</a></span></li>
+          <li id="s5"><span>Federal Trade Commission, press release announcing its settlement with Instacart, 18 Dec 2025: $60 million in consumer refunds; the complaint's allegations about “free delivery” claims alongside a service fee of up to 15%, how the “100% satisfaction guarantee” and its refund option were presented, and Instacart+ trial disclosures; the proposed order, which bars misrepresenting delivery costs or the guarantee. <a href="https://www.ftc.gov/node/327255" rel="noopener" target="_blank">ftc.gov</a></span></li>
+          <li id="s6"><span>TechCrunch, news report on the FTC settlement, 18 Dec 2025, including Instacart's denial of wrongdoing. <a href="https://techcrunch.com/2025/12/18/instacart-to-pay-60m-to-settle-ftc-claims-it-deceived-consumers/" rel="noopener" target="_blank">techcrunch.com</a></span></li>
           <li id="s7"><span>Instacart Help Center, “Service fee”, read December 2026: covers operating costs; doesn't go to the shopper; varies with location, weather and the cart; no service fee on pickup orders; Instacart+ removes delivery fees on eligible orders of $10 or more, but service fees still apply; 100% of tips go to the shopper. <a href="https://instacart.com/help/article/service-fee" rel="noopener" target="_blank">instacart.com/help</a></span></li>
           <li id="s8"><span>T. Blake, S. Moshary, K. Sweeney and S. Tadelis, “Price Salience and Product Choice”, <i>Marketing Science</i> 40(4), 2021, as summarized by the Yale Tobin Center: a 2015 StubHub field experiment where back-end fees raised revenue about 21% and the likelihood of buying 14.1%; a smaller revenue effect (15%) for experienced users; back-end users 3.3% less likely to churn in the experiment. <a href="https://tobin.yale.edu/sites/default/files/2022-11/PriceSalience.pdf" rel="noopener" target="_blank">Summary (PDF)</a> · <a href="https://pubsonline.informs.org/doi/10.1287/mksc.2020.1261" rel="noopener" target="_blank">Paper</a></span></li>
           <li id="s9"><span>DoorDash, press release on the agreement to acquire Instacart, 29 Oct 2026 (SEC exhibit 99.1): $65 a share, about $17 billion in equity value, at least 75% cash, expected to close by the end of 2027 or the first half of 2028; DashPass fees per order down 9%. <a href="https://www.sec.gov/Archives/edgar/data/0001792789/000179278926000062/proddashex991-pressrelease.htm" rel="noopener" target="_blank">sec.gov</a></span></li>
           <li id="s10"><span>Bloomberg Law, “Justice Department to review DoorDash-Instacart deal”, 16 Nov 2026, citing officials who weren't named. <a href="https://news.bgov.com/antitrust/justice-department-to-review-doordash-instacart-deal" rel="noopener" target="_blank">news.bgov.com</a></span></li>
-          <li id="s11"><span>Federal Trade Commission, 6(b) orders on personalized pricing and compensation to nine companies including Instacart, DoorDash, Target and Walmart, 28 Oct 2026. <a href="https://ftc.gov/news-events/news/press-releases/2026/10/ftc-launches-personalized-pricing-compensation-inquiry" rel="noopener" target="_blank">ftc.gov</a></span></li>
+          <li id="s11"><span>Federal Trade Commission, 6(b) orders on personalized pricing and compensation to nine companies, Instacart and DoorDash among them, 28 Oct 2026. <a href="https://ftc.gov/news-events/news/press-releases/2026/10/ftc-launches-personalized-pricing-compensation-inquiry" rel="noopener" target="_blank">ftc.gov</a></span></li>
           <li id="s12"><span>Senators Booker, Klobuchar, Welch and Blumenthal, letter urging DOJ to scrutinize DoorDash's plan to acquire Instacart, 4 Dec 2026: concerns about prices, fees and commissions; about three of every four dollars spent on delivery apps. <a href="https://www.booker.senate.gov/news/press/booker-klobuchar-welch-blumenthal-demand-doj-scrutinize-doordashs-plan-to-acquire-instacart" rel="noopener" target="_blank">booker.senate.gov</a></span></li>
           <li id="s13"><span>Instacart (Maplebear Inc.), third-quarter 2026 results, 29 Oct 2026 (SEC exhibit 99.1): GTV of $10,528 million, up 15%; 91.4 million orders, up 10%. <a href="https://www.sec.gov/Archives/edgar/data/0001579091/000119312526437014/d24470dex991.htm" rel="noopener" target="_blank">sec.gov</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001579091/000157909126000055/cart-20260930.htm" rel="noopener" target="_blank">10-Q</a></span></li>
           <li id="s14"><span>D. Kahneman, J. L. Knetsch and R. H. Thaler, “Fairness as a Constraint on Profit Seeking: Entitlements in the Market”, <i>American Economic Review</i> 76(4), 1986: 82% (N = 107) judged the snow-shovel price rise unfair; the principle of dual entitlement; large majorities accepted passing on cost increases. <a href="https://www.jstor.org/stable/1806070" rel="noopener" target="_blank">JSTOR</a></span></li>
@@ -992,12 +992,12 @@
       <div>
         <span class="mono">Next · Case study 04 · ✕ AI products</span>
         <p class="next-title">The Approval Paradox</p>
-        <p class="next-dek">Why asking for permission more often makes AI agents less safe, and the trust system I'd build instead.</p>
+        <p class="next-dek">Why asking for permission more often makes AI agents less safe, and the trust system I'd build on what agent teams already ship.</p>
       </div>
       <span class="next-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
     </a>
     <div class="fineprint">
-      <p>An independent portfolio concept by Tejas Venkatesh, first written November 2026 and updated December 2026. It isn't affiliated with or endorsed by Instacart (Maplebear Inc.) or DoorDash, and it uses no internal data. The item prices in Fig 00 are as reported by Consumer Reports and its partners; the shoppers, the order in Fig 03, the stores in Fig 07 and every figure in the Fig 04 model are illustrative.</p>
+      <p>An independent portfolio concept by Tejas Venkatesh, first written November 2026 and updated December 2026. It isn't affiliated with or endorsed by Instacart (Maplebear Inc.) or DoorDash, and it uses no internal data. The item prices in Fig 00 are as reported by Consumer Reports and its partners; the shoppers, the order in Fig 03, the stores in Fig 07 and every figure in the Fig 04 model are illustrative. It's written from public information with respect for the teams working on this problem, and offers an idea to test, not a verdict.</p>
       <p><a href="../../#case-studies">All case studies</a> · <a href="../../">Portfolio</a></p>
     </div>
   </footer>

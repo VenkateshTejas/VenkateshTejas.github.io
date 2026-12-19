@@ -1,7 +1,7 @@
 /* Case study 08 — The Key Holder
    Interactives: choose-your-disaster (Fig 00), the 60-second fix with a
    live replay of the four disasters (Fig 03), the map of where the safety
-   nets hide (Fig 04), and Account Health before/after (Fig 06).
+   nets live (Fig 04), and Account Health before/after (Fig 06).
    Every rule in the timelines comes from a cited Apple support page or a
    reported case; the time scale is ordinal, not measured. */
 (function () {
@@ -35,30 +35,30 @@
         { t: "Day 0", h: "A new phone, and a blank.", p: "Mom is setting up a new iPhone. The old one went back as a trade-in. She can't remember her Apple Account password, and the trusted number on the account is one she no longer has.", day: 0, set: { Photos: "wait", Messages: "wait" } },
         { t: "Day 0", h: "Nothing can vouch for her.", p: "No signed-in device, no code, no recovery contact. The only route left is account recovery." + fn(2), day: 0, set: { Devices: "wait", Purchases: "wait", Passwords: "wait" } },
         { t: "Within 72 hours", h: "A date arrives by email.", p: "Apple emails the date and time she can expect to get back in." + fn(1), day: 3 },
-        { t: "Day 3+", h: "The wait is fixed.", p: "Recovery might take several days or longer. Apple calls the delay inconvenient but important, and calling Support can't shorten it." + fn(1), day: 3, plus: true },
+        { t: "Day 3+", h: "The wait is fixed, by design.", p: "Recovery might take several days or longer. Apple calls the delay inconvenient but important, and calling Support can't shorten it." + fn(1), day: 3, plus: true },
         { t: "Meanwhile", h: "A half-set-up phone.", p: "Her photos and backup are safe in iCloud. She just can't reach them until the wait ends.", day: 3, plus: true }
       ],
       money: 0, time: 2, timeL: "Several days or longer",
-      verdict: "<b>Several days or longer, and nobody can speed it up.</b> Everything is safe. None of it is hers yet."
+      verdict: "<b>Several days or longer, by design.</b> The wait that keeps Mom out also keeps impostors out. Everything is safe, just not hers yet."
     },
     gift: {
       name: "She redeemed a bad gift card",
       steps: [
         { t: "Day 0", h: "A $500 card from a store.", p: "Mom redeems a gift card to pay for iCloud storage. This door follows a real case from December 2025: a customer of nearly 30 years did exactly that." + fn(11), day: 0 },
-        { t: "Day 0", h: "The whole account is shut.", p: "The card had likely been tampered with. His Apple Account was closed, cutting him off from his digital life with no explanation he could act on." + fn(11), day: 0, set: { Photos: "wait", Messages: "wait", Devices: "wait", Passwords: "wait", Purchases: "wait" } },
-        { t: "Days 1–4", h: "Escalations, then silence.", p: "Support, then Apple's executive relations team, then days with no callback." + fn(11), day: 4 },
-        { t: "Day ~5", h: "Restored, after the press noticed.", p: "Apple fixed it. TidBITS noted he had friends inside Apple and could trigger press coverage, which most customers can't." + fn(11), day: 5, set: { Photos: "ok", Messages: "ok", Devices: "ok", Passwords: "ok", Purchases: "ok" } }
+        { t: "Day 0", h: "The whole account is shut.", p: "The card had likely been compromised. His Apple Account was closed, cutting him off from his digital life, and he wasn't told why." + fn(11), day: 0, set: { Photos: "wait", Messages: "wait", Devices: "wait", Passwords: "wait", Purchases: "wait" } },
+        { t: "Days 1–4", h: "Escalations, then a wait.", p: "Support, then Apple's executive relations team, then days waiting for a callback." + fn(11), day: 4 },
+        { t: "Day ~5", h: "Restored after about five days.", p: "Apple's executive relations team told him it was all fixed, and he regained access." + fn(11), day: 5, set: { Photos: "ok", Messages: "ok", Devices: "ok", Passwords: "ok", Purchases: "ok" } }
       ],
-      money: 500, time: 2.5, timeL: "~5 days, with press help",
-      verdict: "<b>About five days, for someone with a platform.</b> I couldn't find what happens to someone without one."
+      money: 500, time: 2.5, timeL: "~5 days, then restored",
+      verdict: "<b>About five days, then restored.</b> It's one reported case, so I can't say how typical that is. A clearer published appeal path would help anyone who hits a case like this."
     },
     passed: {
       name: "She passed away",
       steps: [
         { t: "Week 1", h: "The family wants her photos.", p: "Nobody knows her passcodes, and she never named a Legacy Contact.", day: 7, set: { Photos: "wait", Messages: "wait", Devices: "wait" } },
-        { t: "Week 1", h: "Apple asks for paperwork.", p: "A death certificate and, in the US, a court order naming one person as the rightful inheritor of her data." + fn(6), day: 7 },
+        { t: "Week 1", h: "Apple asks for proof.", p: "A death certificate and, in the US, a court order naming one person as the rightful inheritor of her data." + fn(6) + " The rule protects people who can no longer consent.", day: 7 },
         { t: "Then", h: "A lawyer drafts the order.", p: "One family had a lawyer ready to do it for $750." + fn(10), lbl: "Weeks", money: 750 },
-        { t: "Eventually", h: "The account opens. The devices don't.", p: "Apple can't remove a passcode lock without erasing the device, and some end-to-end encrypted data it can't decrypt at all." + fn(6) + " That family got the online content after a long negotiation, but never the passcodes." + fn(10), lbl: "Weeks+", set: { Devices: "lost", Photos: "ok" } },
+        { t: "Eventually", h: "The account opens. The devices don't.", p: "By design, Apple can't remove a passcode lock without erasing the device, and some of her data is end-to-end encrypted, beyond even Apple's reach." + fn(6) + " That family got the online content after a long process, but never the passcodes." + fn(10), lbl: "Weeks+", set: { Devices: "lost", Photos: "ok" } },
         { t: "And always", h: "Passwords and purchases stay behind.", p: "Even with access, Keychain passwords and purchased media don't pass on." + fn(5), lbl: "Weeks+", set: { Passwords: "lost", Purchases: "lost" } }
       ],
       money: 750, time: 3, timeL: "Weeks or more",
@@ -82,7 +82,7 @@
       return none;
     }
     if (key === "gift") {
-      none.note = "<b>No setting changes this one.</b> Safety nets restore access you've lost, not an account Apple has closed. That needs an appeal path.";
+      none.note = "<b>No setting changes this one.</b> Safety nets restore access you've lost, not an account that's been closed. That's a job for a clear appeal path.";
       return none;
     }
     if (key === "passed") {
@@ -118,7 +118,7 @@
           return '<li><span class="when mono">' + s.t + "</span><h5>" + s.h + "</h5><p>" + s.p + "</p></li>";
         }).join("") + "</ol>" +
         '<div class="dz-verdict" id="m-verdict">' + d.verdict + "</div>" +
-        '<div class="dz-actions"><a class="btn btn-accent btn-sm" href="#fix"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>Fix Mom\'s account</a></div>';
+        '<div class="dz-actions"><a class="btn btn-accent btn-sm" href="#fix"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>Set up Mom\'s safety nets</a></div>';
 
       var stuff = {}; STUFF.forEach(function (k) { stuff[k] = "ok"; });
       var money = 0;
@@ -247,7 +247,7 @@
       } else if (screen === "lc-done") {
         h = check(who.lc + " is Mom's Legacy Contact", who.lcKey === "print" ? "A printed key is coming out below. Keep it with Mom's will." : "The key is stored in " + who.lc + "'s Apple Account settings once accepted.");
       } else if (screen === "rk") {
-        h = back() + '<p class="ios-ttl">Recovery Key</p><div class="ios-warn"><b>Think twice for Mom</b><p>A 28-character code that turns off Apple\'s account recovery. If Mom loses it and her devices, she\'s locked out permanently. Thieves have set keys on stolen phones to do exactly that.</p></div>' +
+        h = back() + '<p class="ios-ttl">Recovery Key</p><div class="ios-warn"><b>Think twice for Mom</b><p>A 28-character code that turns off Apple\'s standard account recovery. If Mom loses it and her devices, she can be locked out permanently. Thieves have set keys on stolen phones to do exactly that.</p></div>' +
           '<button class="ios-btn" type="button" data-go="home">Leave it off for Mom</button><p class="ios-note" style="margin:12px 2px 0">A good fit for people who guard codes carefully. For most parents, a person is a better key.</p>';
       }
       ios.innerHTML = h;
@@ -340,7 +340,7 @@
   })();
 
   /* ════════════════════════════════════════════════════════════
-     Fig 04 — where the safety net is hiding
+     Fig 04 — where the safety nets live
      ════════════════════════════════════════════════════════════ */
   (function mapFig() {
     var body = $("map-body");
@@ -352,22 +352,22 @@
     ];
     var MOM = [
       { k: "phone", ico: "01", n: "New iPhone",
-        oh: "Not in the documented setup steps", op: "Apple's setup guide covers cellular, Wi-Fi, the Apple Account and iCloud. I found no step for recovery or legacy contacts." + fn(20),
+        oh: "Not in the documented setup steps", op: "Apple's setup guide covers cellular, Wi-Fi, the Apple Account and iCloud. It doesn't describe a step for recovery or legacy contacts, which keeps setup short." + fn(20),
         nh: "One card, after setup, not during it", np: "“Who can help you if you're ever locked out?” Shown once the phone works, so it never blocks setup." },
       { k: "family", ico: "02", n: "Parent joins Family Sharing",
-        oh: "Easier once you go looking", op: "Family members are suggested first as recovery contacts and added without an invitation." + fn(3) + " But joining the family doesn't ask." + fn(20),
+        oh: "Easier once you go looking", op: "Family members are suggested first as recovery contacts and added without an invitation." + fn(3) + " The joining steps in Apple's guide don't bring it up." + fn(20),
         nh: "“Be each other's way back in”", np: "When an adult joins, offer a two-way pact: each becomes the other's recovery contact, with both saying yes on their own phones." },
       { k: "teen", ico: "03", n: "A teen turns 13",
-        oh: "No prompt found", op: "13 is the usual minimum age to be a recovery or legacy contact." + fn(3) + fn(4) + " Nothing I found marks the moment a teen becomes eligible.",
+        oh: "No prompt in the guides", op: "13 is the usual minimum age to be a recovery or legacy contact." + fn(3) + fn(4) + " The guides don't describe a prompt when a teen becomes eligible.",
         nh: "Offer the teen a role", np: "A note to the parent: “Leo can now be your recovery contact.” The parent decides whether to ask." },
       { k: "65", ico: "04", n: "Turning 65",
         oh: "No age prompt, and there shouldn't be", op: "Targeting people by age is patronizing, and younger people get locked out too.",
         nh: "A yearly checkup for every adult", np: "Once a year, alongside other reviews: “Mom's account has 2 of 4 ways back in.” Same for everyone, at every age." },
       { k: "scare", ico: "05", n: "After a scare",
-        oh: "No prompt found", op: "When account recovery ends, the documented flow ends too." + fn(1) + " As far as Apple's pages show, the person who just waited days isn't asked to prevent the next wait.",
-        nh: "The easiest yes in the product", np: "“That took four days. A recovery contact can spare you the next wait.” Nobody needs convincing." },
+        oh: "No prompt in the guides", op: "When account recovery ends, the documented flow ends too." + fn(1) + " As far as Apple's pages show, there's no suggestion at that point to set up a recovery contact for next time.",
+        nh: "The easiest yes in the product", np: "“That took four days. A recovery contact can spare you the next wait.” After a wait like that, the reason is obvious." },
       { k: "death", ico: "06", n: "A death in the family",
-        oh: "A flow for the person who died", op: "Legacy Contact access is well documented." + fn(5) + " Nothing I found turns to the survivor, who now knows exactly why it matters.",
+        oh: "A flow for the person who died", op: "Legacy Contact access is well documented, and works as designed for the person who died." + fn(5) + " The guides don't describe a next step for the survivor, who now knows exactly why it matters.",
         nh: "Turn to the survivor, gently, later", np: "Weeks after a Legacy Contact request closes, a quiet note: “Would you like to name your own Legacy Contact?”" }
     ];
 
@@ -377,7 +377,7 @@
     }).join("") +
     '<div class="readouts" style="margin-top:6px"><div class="readout is-accent"><div class="readout-num" id="dm-avg">4.3</div><div class="readout-label"><b>Average taps to reach a net,</b> counted from the Home Screen.</div></div>' +
     '<div class="readout"><div class="readout-num" id="dm-places">2</div><div class="readout-label"><b>Different places</b> in Settings to find them.</div></div>' +
-    '<div class="readout is-bad" id="dm-ask-box"><div class="readout-num" id="dm-ask">0</div><div class="readout-label"><b>Of six life moments</b> with a documented prompt to set up a net.</div></div></div>';
+    '<div class="readout is-bad" id="dm-ask-box"><div class="readout-num" id="dm-ask">0</div><div class="readout-label"><b>Of six life moments</b> with a setup prompt in Apple\'s public guides. The live product may differ.</div></div></div>';
 
     life.innerHTML = MOM.map(function (m, i) {
       return '<li><button type="button" data-i="' + i + '" aria-pressed="' + (i === sel) + '"><span class="nd" aria-hidden="true">' + m.ico + "</span>" + m.n + "</button></li>";
@@ -401,7 +401,7 @@
       PB.tweenNumber($("dm-ask"), mode === "today" ? 0 : 6, { duration: 500, instant: reduce });
       $("dm-ask-box").className = "readout " + (mode === "today" ? "is-bad" : "is-good");
       $("dm-ask-box").querySelector(".readout-label").innerHTML = mode === "today"
-        ? "<b>Of six life moments</b> with a documented prompt to set up a net."
+        ? "<b>Of six life moments</b> with a setup prompt in Apple's public guides. The live product may differ."
         : "<b>Of six life moments</b> with a well-timed ask, each one capped at a single prompt.";
       if (mode === "proposed") $("dm-places").nextElementSibling.innerHTML = "<b>Place to see them all:</b> Account Health.";
       else $("dm-places").nextElementSibling.innerHTML = "<b>Different places</b> in Settings to find them.";
@@ -451,7 +451,7 @@
         return '<p class="ios-ttl">Apple Account</p><div class="ios-me"><i aria-hidden="true">M</i><div><b>Mom</b><span>Apple Account</span></div></div>' +
           list([["Personal Information"], ["Sign-In &amp; Security"], ["Payment &amp; Shipping"], ["Subscriptions"]]) +
           list([["iCloud", "50 GB"], ["Family", "4"], ["Find My"], ["Media &amp; Purchases"]]) +
-          '<p class="ios-note" style="margin-top:0">The safety nets are one level down, inside Sign-In &amp; Security. Nothing on this screen says whether any are set up.</p>';
+          '<p class="ios-note" style="margin-top:0">The safety nets live one level down, inside Sign-In &amp; Security. This screen doesn\'t summarize whether they\'re set up.</p>';
       },
       family: function () {
         return '<p class="ios-ttl">Family</p><div class="ah-card is-plain"><span class="mono">Family Sharing</span><b>Mom joined your family</b><p>She can now share purchases, iCloud+ and her location with the family.</p></div>' +
@@ -464,14 +464,14 @@
       },
       holder: function () {
         return '<p class="ios-ttl">Family</p>' + list([["Ana", "Organizer"], ["Mom", "Adult"], ["Dad", "Adult"], ["Leo", "Child"]]) +
-          '<p class="ios-note" style="margin-top:0">There\'s no shared view of who has a way back in. Each adult’s safety nets are visible only on their own phone.</p>';
+          '<p class="ios-note" style="margin-top:0">Each adult’s safety nets are visible only on their own phone. That protects privacy, and it means there\'s no shared view of who has a way back in.</p>';
       }
     };
     var NEW = {
       settings: function () {
         var n = count();
         return '<p class="ios-ttl">Apple Account</p>' +
-          '<div class="ah-ring">' + ring(n, 4) + '<b style="font-size:0.9rem">Account Health</b><p>' + n + " of 4 ways back in. " + (n === 4 ? "Mom can get back in on her worst day." : "Fixing the rest takes about a minute.") + "</p></div>" +
+          '<div class="ah-ring">' + ring(n, 4) + '<b style="font-size:0.9rem">Account Health</b><p>' + n + " of 4 ways back in. " + (n === 4 ? "Mom can get back in on her worst day." : "Setting up the rest takes about a minute.") + "</p></div>" +
           '<div class="ios-g">' + H.map(function (h, i) {
             return '<div class="ios-row" style="cursor:default"><span class="lbl">' + h.n + '<br><em>' + h.d + "</em></span>" +
               (h.on ? '<em class="on">On</em>' : '<button class="ah-fix" type="button" data-fix="' + i + '">Set up</button>') + "</div>";

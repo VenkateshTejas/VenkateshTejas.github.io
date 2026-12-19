@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Before the Doctor Calls — Case study 05 · Tejas Venkatesh</title>
-  <meta name="description" content="Test results now reach patients' MyChart before the doctor has looked. Patients want that. An independent product design case study on giving the result its context, showing who has looked, and asking how patients want to hear when the test is ordered.">
+  <meta name="description" content="Test results now often reach patients' MyChart before a clinician has looked, and patients want it that way. An independent product design case study that builds on what Epic and health systems already offer: giving each result its context, showing who has looked, and asking how patients want to hear when the test is ordered.">
   <meta name="theme-color" content="#070914">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Before the Doctor Calls — an independent product design case study">
@@ -274,7 +274,7 @@
       .people { grid-template-columns: 1fr; }
       .ex-head { display: none; }
       .ex-row { grid-template-columns: 1fr; gap: 6px; }
-      .ex-row p:last-child::before { content: "Where it breaks: "; color: var(--sqr); font-weight: 600; }
+      .ex-row p:last-child::before { content: "Not yet connected: "; color: var(--sqr); font-weight: 600; }
       .wp-ctl { grid-template-columns: 1fr; }
       .sim-body { grid-template-columns: 1fr; }
       .sim-out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -326,7 +326,7 @@
       <li><a href="#chart">02 <span class="t">Built for the chart</span></a></li>
       <li><a href="#already">03 <span class="t">What already exists</span></a></li>
       <li><a href="#choose-ch">04 <span class="t">Choose how you hear</span></a></li>
-      <li><a href="#plays">05 <span class="t">Three fixes</span></a></li>
+      <li><a href="#plays">05 <span class="t">Three options</span></a></li>
       <li><a href="#redesign">06 <span class="t">The redesign</span></a></li>
       <li><a href="#wont">07 <span class="t">Won't build</span></a></li>
       <li><a href="#measure">08 <span class="t">How we'd know</span></a></li>
@@ -345,12 +345,12 @@
           <b>Case study 05</b><span class="dot"></span>Health tech &amp; UX<span class="dot"></span>Product design
         </p>
         <h1 class="title" id="title"><span class="ln">Before the</span><span class="ln">Doctor Calls</span></h1>
-        <p class="dek">Since 2021, federal rules have pushed health systems to release test results to patients' portals as soon as they're ready, often before a clinician has looked. Patients want it that way: 95.7% did in a survey of more than 8,000 patients. But the screen they open reads like a lab report: a value, a range and a red flag. Only 66% of patients say they understood the results they saw. <strong>Keep results immediate. Send the context with them, show who has looked, and ask how patients want to hear when the test is ordered.</strong></p>
+        <p class="dek">Since 2021, federal rules have pushed health systems to release test results to patients' portals as soon as they're ready, often before a clinician has looked. Patients want it that way: 95.7% did in a survey of more than 8,000 patients. Understanding is harder: results arrive in the lab's own format (a value, a range, a flag), and 66% of patients say they understood them. Epic already offers several building blocks, from MyChart's “Wait to show me test results” setting to AI-drafted result notes. <strong>The next step: keep results immediate, send the context with them, show who has looked, and ask how patients want to hear when the test is ordered.</strong></p>
         <dl class="meta">
           <div><dt>Type</dt><dd>Independent product design case study. Not affiliated with or endorsed by Epic Systems or any health system</dd></div>
           <div><dt>What it shows</dt><dd>Interaction design · Research synthesis · Designing inside regulation · Two-sided metrics</dd></div>
           <div><dt>Format</dt><dd><span data-depth="short">5-min read · a 60-second weekend · 3 interactive figures</span><span data-depth="full">13-min read · a 60-second weekend · 3 interactive figures · an annotated redesign</span></dd></div>
-          <div><dt>Built from</dt><dd>Peer-reviewed studies, federal guidance and health-system documentation, cited throughout</dd></div>
+          <div><dt>Built from</dt><dd>Peer-reviewed studies, federal guidance, and Epic and health-system documentation, cited throughout</dd></div>
         </dl>
         <a class="scroll-cue mono" href="#friday">Open the result <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
       </div>
@@ -401,7 +401,7 @@
         <h2 class="ch-title reveal" id="h-friday">Friday, <em>11:42 PM</em></h2>
         <div class="prose reveal">
           <p class="lede">Meet Sam. He's fictional, but his weekend is built from published research. On Friday afternoon he had a routine physical, and blood drawn for a liver panel.</p>
-          <p>At 11:42 PM his phone lights up. The result is in. His doctor hasn't seen it, and won't until Monday. Open it, then do what people do.</p>
+          <p>At 11:42 PM his phone lights up. The result is in. His doctor hasn't seen it yet, and won't until the clinic opens on Monday. Open it, then do what people do.</p>
         </div>
 
         <figure class="fig reveal" id="weekend" aria-labelledby="wk-title">
@@ -452,7 +452,7 @@
                 <div class="wk-clock">
                   <span class="mono">Sam's clock</span>
                   <b id="wk-time">Fri 11:42 PM</b>
-                  <span class="wk-sub" id="wk-since">The result is in. Nobody has reviewed it.</span>
+                  <span class="wk-sub" id="wk-since">The result is in. It hasn't been reviewed yet.</span>
                 </div>
                 <div class="wk-meters">
                   <div class="readout"><div class="readout-num" id="wk-ref">0</div><div class="readout-label"><b>Refreshes.</b> Nothing new each time.</div></div>
@@ -476,7 +476,7 @@
             <div class="wk-end" id="wk-end" hidden aria-live="polite">
               <h4 id="wk-end-h">Monday, 9:10 AM. The note arrives.</h4>
               <p id="wk-end-p"></p>
-              <p>In a Vanderbilt study of 290,349 patients, people refreshed the portal while waiting for <strong>one in four results</strong>. The average was 2.5 refreshes. The most anxious 1% refreshed 16 times or more.<a class="fn" href="#s5">5</a></p>
+              <p>In a Vanderbilt study of 290,349 patients, people refreshed the portal while waiting for <strong>one in four results</strong>. The average was 2.5 refreshes. The top 1% refreshed 16 times or more.<a class="fn" href="#s5">5</a></p>
               <div class="row">
                 <button class="btn btn-ghost btn-sm" type="button" id="wk-again"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#i-restart"/></svg>Replay the weekend</button>
                 <a class="link" href="#wipe">See the same result, redesigned</a>
@@ -516,13 +516,14 @@
           </div>
           <div class="stat">
             <div class="stat-num"><span data-count="28">28</span><span class="u">%</span></div>
-            <div class="stat-label">of patients (33% of portal users) said they'd been <strong>given the choice</strong> of seeing results before hearing from their clinician.</div>
+            <div class="stat-label">of US patients (33% of portal users) said they'd been <strong>given the choice</strong> of seeing results before hearing from their clinician.</div>
             <div class="stat-src"><a href="#s2">Richwine, Steitz &amp; Everson · JMIR, 2026</a></div>
           </div>
         </div>
         <div class="prose reveal">
-          <p>So the access is right, and the patients asking for it are right. The trouble is what arrives. Among patients whose result wasn't normal, 16.5% said seeing it first made them more worried, against 5.0% with normal results.<a class="fn" href="#s1">1</a> And worry turns into work: at Vanderbilt, patient messages sent within six hours of viewing a result nearly doubled after immediate release, from a median of 77.5 a day to 146.<a class="fn" href="#s4">4</a></p>
-          <p data-depth="full">One finding cuts against an easy fix. In the four-site survey, 92.3% of patients said a clinician had talked them through the test beforehand. Across all four sites, that wasn't significantly linked to less worry. At two of the four, it was.<a class="fn" href="#s1">1</a> A conversation at ordering helps some patients. It doesn't replace a result that explains itself at 11:42 PM, when nobody is there to talk to.</p>
+          <p>So the access is right, and the patients asking for it are right. The gap is in what arrives with the result. Among patients whose result wasn't normal, 16.5% said seeing it first made them more worried, against 5.0% with normal results.<a class="fn" href="#s1">1</a> And worry becomes work for care teams: at Vanderbilt, patient messages sent within six hours of viewing a result nearly doubled after immediate release, from a median of 77.5 a day to 146.<a class="fn" href="#s4">4</a></p>
+          <p data-depth="full">One finding cuts against an easy fix. Clinicians already prepare most patients: in the four-site survey, 92.3% said a clinician had talked them through the test beforehand. Across all four sites, that wasn't significantly linked to less worry. At two of the four, it was.<a class="fn" href="#s1">1</a> A conversation at ordering helps some patients. It can't be there at 11:42 PM, when the clinic is closed. A result that explains itself can.</p>
+          <p>Epic and health systems have already built several pieces of the answer. MyChart offers a “Wait to show me test results” setting.<a class="fn" href="#s8">8</a> Emmie, Epic's patient-facing AI, summarizes imaging results as they arrive.<a class="fn" href="#s10">10</a> Memorial Hermann reports 32% fewer follow-up messages when clinicians start from Epic's AI-drafted, plain-language notes.<a class="fn" href="#s11">11</a> UCSF sends result alerts only on weekday mornings.<a class="fn" href="#s12">12</a> This case study builds on them.</p>
         </div>
       </div>
       <div class="statement reveal">
@@ -536,7 +537,7 @@
         <p class="ch-label reveal"><span class="n">02</span> Root cause</p>
         <h2 class="ch-title reveal" id="h-chart">Built for the chart, <em>read in bed</em></h2>
         <div class="prose reveal">
-          <p>Look at what Sam saw: a component name, a value, a standard range and a flag. That's a lab report, designed for someone who already knows that an ALT of 80 and an ALT of 360 are different conversations. Health systems describe the patient's view the same way: out-of-range results <q>highlighted in red or labeled ‘abnormal’</q>.<a class="fn" href="#s13">13</a></p>
+          <p>Look at what Sam saw: a component name, a value, a standard range and a flag. That's the lab report format. It serves clinicians well: they already know that an ALT of 80 and an ALT of 360 are different conversations. Health systems describe the patient's view the same way: out-of-range results <q>highlighted in red or labeled ‘abnormal’</q>.<a class="fn" href="#s13">13</a></p>
           <p>The flag answers one question: is this inside the range? Patients bring three more. <strong>How far out is too far? Has anyone looked? What happens now?</strong> Drag the value, then drag the line between the two screens.</p>
         </div>
 
@@ -602,11 +603,11 @@
               <p id="wp-ev-p"></p>
             </div>
           </div>
-          <figcaption class="fig-foot"><b>A design concept, not Epic's software.</b> Sam, the values and the clinic's review time are fictional, and the ranges are examples. The dashed line is a “harm anchor” at 160 U/L with the exact wording one experiment tested.<a class="fn" href="#s6">6</a> The evidence bars come from that experiment's ALT results at 80 and 360 U/L, where the comparison was a number line showing only the standard range. Today's table is likely to read as more urgent than that: in an earlier study by the same team, number lines lowered urgency for near-normal results compared with tables.<a class="fn" href="#s7">7</a> A 2025 correction to the 2018 paper relabeled its extreme-value rows; the numbers shown here match the corrected table.</figcaption>
+          <figcaption class="fig-foot"><b>A design concept, not Epic's software.</b> The “Today” side is the same composite as Fig 00, not a screenshot of MyChart. Sam, the values and the clinic's review time are fictional, and the ranges are examples. The dashed line is a “harm anchor” at 160 U/L with the exact wording one experiment tested.<a class="fn" href="#s6">6</a> The evidence bars come from that experiment's ALT results at 80 and 360 U/L, where the comparison was a number line showing only the standard range. Today's table is likely to read as more urgent than that: in an earlier study by the same team, number lines lowered urgency for near-normal results compared with tables.<a class="fn" href="#s7">7</a> A 2025 correction to the 2018 paper relabeled its extreme-value rows; the numbers shown here match the corrected table.</figcaption>
         </figure>
 
         <div class="prose reveal">
-          <p>The redesign doesn't hide the number or slow it down. It adds the reference point patients don't have: how far out is too far. One honest limit: in the same experiment, the anchor didn't calm people about near-normal <strong>platelet</strong> counts.<a class="fn" href="#s6">6</a> So anchors go only on tests where they've been shown to work.</p>
+          <p>The redesign doesn't remove the number or slow it down. It adds the reference point patients don't have: how far out is too far. One honest limit: in the same experiment, the anchor didn't calm people about near-normal <strong>platelet</strong> counts.<a class="fn" href="#s6">6</a> So anchors go only on tests where they've been shown to work.</p>
         </div>
       </div>
       <div class="statement reveal">
@@ -620,29 +621,29 @@
         <p class="ch-label reveal"><span class="n">03</span> The system</p>
         <h2 class="ch-title reveal" id="h-already">Most of the parts <em>already exist</em></h2>
         <div class="prose reveal">
-          <p>None of this is news to Epic or to the health systems that run MyChart. Several pieces of the answer are already built. The gap is where they sit, and who has to go looking for them.</p>
+          <p>Epic and the health systems that run MyChart know this problem well, and several pieces of the answer are already built. What's left is where they sit, and who has to go looking for them.</p>
         </div>
 
-        <div class="exists reveal" role="table" aria-label="What already exists, and where it breaks">
-          <div class="ex-head mono" role="row"><span role="columnheader">What already exists</span><span role="columnheader">Where it breaks</span></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>A MyChart setting, “Wait to show me test results”:</strong> the care team reviews first, and results release anyway after 4 days. One cancer center publishes step-by-step instructions.<a class="fn" href="#s8">8</a></p><p role="cell">It sits under Test Results in a preferences page, defaults to showing results as soon as possible, and applies to every test at once. Nationally, 28% of patients say they've been offered a choice.<a class="fn" href="#s2">2</a></p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>Delays the clinician sets per order,</strong> when the patient asks.<a class="fn" href="#s8">8</a> Federal guidance says granting a patient's request to delay is unlikely to count as information blocking.<a class="fn" href="#s3">3</a></p><p role="cell">It depends on someone remembering to ask, every time, for every test.</p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>Holds set by law</strong> for sensitive results. In California, some radiology, pathology and genetic results wait five days.<a class="fn" href="#s12">12</a></p><p role="cell">Set by statute, not by the patient, and it does nothing for a routine liver test.</p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>Quieter notifications.</strong> UCSF sends result alerts once a day, between 8 and 9 AM on weekdays.<a class="fn" href="#s12">12</a></p><p role="cell">A per-system choice. Federal guidance notes many portals still alert immediately by default.<a class="fn" href="#s3">3</a></p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>AI-drafted result notes for clinicians.</strong> Memorial Hermann reports 32% fewer follow-up messages when clinicians start from Epic's draft.<a class="fn" href="#s11">11</a></p><p role="cell">It helps once a clinician opens the result. It does nothing for the hours before that.</p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>Emmie, Epic's patient-facing AI,</strong> offers AI-generated summaries of imaging results as soon as they're available, and answers questions in MyChart.<a class="fn" href="#s10">10</a></p><p role="cell">An explanation can't tell you whether a clinician has looked, and the patient has to know to ask.</p></div>
+        <div class="exists reveal" role="table" aria-label="What already exists, and what's not yet connected">
+          <div class="ex-head mono" role="row"><span role="columnheader">What already exists</span><span role="columnheader">What's not yet connected</span></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>A MyChart setting, “Wait to show me test results”:</strong> the care team reviews first, and results release anyway after 4 days. One cancer center publishes step-by-step instructions.<a class="fn" href="#s8">8</a></p><p role="cell">It defaults to showing results as soon as possible, which is what most patients want. It sits under Test Results in a preferences page and applies to every test at once. Nationally, 28% of patients say they've been offered a choice.<a class="fn" href="#s2">2</a></p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>Delays the clinician sets per order,</strong> when the patient asks.<a class="fn" href="#s8">8</a> Federal guidance says granting a patient's request to delay is unlikely to count as information blocking.<a class="fn" href="#s3">3</a></p><p role="cell">It relies on the patient asking and the clinician setting it, order by order.</p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>Holds set by law</strong> for sensitive results. In California, some radiology, pathology and genetic results wait five days.<a class="fn" href="#s12">12</a></p><p role="cell">Set by statute, not by the patient, and it doesn't cover a routine liver test.</p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>Quieter notifications.</strong> UCSF sends result alerts once a day, between 8 and 9 AM on weekdays.<a class="fn" href="#s12">12</a></p><p role="cell">A per-system choice. Federal guidance notes many portals alert immediately by default.<a class="fn" href="#s3">3</a></p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>AI-drafted result notes for clinicians.</strong> Memorial Hermann reports 32% fewer follow-up messages when clinicians start from Epic's draft.<a class="fn" href="#s11">11</a></p><p role="cell">It works from the moment a clinician opens the result. The hours before that are the gap.</p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>Emmie, Epic's patient-facing AI,</strong> offers AI-generated summaries of imaging results as soon as they're available, and answers questions in MyChart.<a class="fn" href="#s10">10</a></p><p role="cell">An explanation can't show whether a clinician has looked, and patients have to know to ask.</p></div>
         </div>
 
         <div class="people">
           <article class="person reveal"><span class="mono">01 · The patient</span><h3>Wants it now</h3><p>And wants to know what it means, whether anyone has looked, and what happens next.</p></article>
-          <article class="person reveal d1"><span class="mono">02 · The clinician</span><h3>Fears the inbox</h3><p>Every worried reading becomes a message to answer, often before they've seen the result themselves.<a class="fn" href="#s4">4</a></p></article>
+          <article class="person reveal d1"><span class="mono">02 · The clinician</span><h3>Carries the inbox</h3><p>Every worried reading becomes a message to answer, often before they've had a chance to see the result themselves.<a class="fn" href="#s4">4</a></p></article>
           <article class="person reveal d2"><span class="mono">03 · The health system</span><h3>Must comply</h3><p>Has to release results without unlawful delay, and pays for every message in staff time.</p></article>
           <article class="person reveal d3"><span class="mono">04 · The regulator</span><h3>Set the speed</h3><p>Federal rules made timely access the default. A delay the patient asks for is a different matter.<a class="fn" href="#s3">3</a></p></article>
-          <article class="person is-key reveal d4"><span class="mono">05 · Epic</span><h3>Ships the defaults</h3><p>One product for many health systems, each with its own legal reading and staffing. Its defaults are what most patients see.</p></article>
+          <article class="person is-key reveal d4"><span class="mono">05 · Epic</span><h3>Ships the defaults</h3><p>One product for many health systems, each with its own legal reading and staffing. Its defaults reach most patients, which makes them the biggest lever.</p></article>
         </div>
 
         <div class="prose reveal">
-          <p>Epic's incentives are reasonable. It builds one portal for many health systems, each with its own lawyers, staffing and tolerance for messages. A global setting tucked into a menu is a safe answer to “what can every customer turn on without breaking compliance?” So any redesign has to be configurable, compliant by default, and <strong>cheaper for clinicians</strong> than today. Otherwise it won't get switched on.</p>
+          <p>Epic's constraints are real. It builds one portal for many health systems, each with its own lawyers, staffing and tolerance for messages. A single global setting is the safe answer to “what can every customer turn on without breaking compliance?” Any next step has to meet the same bar: configurable, compliant by default, and <strong>cheaper for clinicians</strong> than today. Otherwise health systems can't justify switching it on.</p>
         </div>
       </div>
     </section>
@@ -653,7 +654,7 @@
         <p class="ch-label reveal"><span class="n">04</span> The choice</p>
         <h2 class="ch-title reveal" id="h-choose">Choose how <em>you hear</em></h2>
         <div class="prose reveal">
-          <p>MyChart already has a setting for this, “Wait to show me test results”,<a class="fn" href="#s8">8</a> but it lives in a menu and applies to every test. The moment to ask is when the test is ordered, while the patient knows what's being checked and why.</p>
+          <p>MyChart's “Wait to show me test results” setting already lets patients choose, once, for every test.<a class="fn" href="#s8">8</a> The next step is to ask when the test is ordered, while the patient knows what's being checked and why.</p>
           <p>Here is that choice, played out for 100 patients over one weekend. Set one rule for everyone, or let each patient pick, then switch on the redesigned screen.</p>
         </div>
 
@@ -678,7 +679,7 @@
                       <button class="opt" type="button" role="radio" aria-checked="false" data-v="review"><i aria-hidden="true"></i><b>After my care team reviews it</b><span>Or after 4 days at most, with any notes they add.</span><em class="share" data-s="review"></em></button>
                       <button class="opt" type="button" role="radio" aria-checked="false" data-v="cond"><i aria-hidden="true"></i><b>Right away if it's normal</b><span>Anything else waits for review.</span><em class="share" data-s="cond"></em></button>
                     </div>
-                    <p class="order-foot" id="order-foot">Today, most patients get the first option without being asked.</p>
+                    <p class="order-foot" id="order-foot">Today, most patients get the first option by default.</p>
                   </div>
                 </div>
                 <div class="who">
@@ -721,7 +722,7 @@
         </figure>
 
         <div class="prose reveal">
-          <p>Delaying everything wins on worry and loses on everything else: 96 of 100 patients wanted it sooner, and a delay nobody asked for is the kind of thing information-blocking rules exist to stop.<a class="fn" href="#s3">3</a> “Right away if it's normal” sounds like the best of both, but it leaks. If normal results arrive at once, a missing one says “not normal”. <strong>Letting each patient choose, with a screen that explains itself,</strong> keeps access immediate for almost everyone and still cuts the worry and the messages. A few patients in a hundred sounds small. MyChart has more than 195 million active users.<a class="fn" href="#s9">9</a></p>
+          <p>Delaying everything wins on worry and loses on everything else: 96 of 100 patients wanted results sooner, and a delay they didn't ask for risks information blocking.<a class="fn" href="#s3">3</a> “Right away if it's normal” sounds like the best of both, but it leaks. If normal results arrive at once, a missing one says “not normal”. <strong>Letting each patient choose, with a screen that explains itself,</strong> keeps access immediate for almost everyone and still cuts the worry and the messages. A few patients in a hundred sounds small. MyChart has more than 195 million active users.<a class="fn" href="#s9">9</a></p>
         </div>
       </div>
       <div class="statement reveal">
@@ -733,12 +734,12 @@
     <section class="chapter" id="plays" aria-labelledby="h-plays">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">05</span> Strategy</p>
-        <h2 class="ch-title reveal" id="h-plays">Three <em>fixes</em></h2>
+        <h2 class="ch-title reveal" id="h-plays">Three <em>options</em></h2>
         <div class="prose reveal" data-depth="short">
-          <p>I weighed three fixes. <strong>Going back to delays</strong> is the obvious one, and it's wrong: patients don't want it, and the rules don't allow it as a default. <strong>AI explanations</strong> are coming, and Epic is already shipping them, but an explanation can't tell you whether anyone has looked. So I chose the fix that works with the law instead of around it: <strong>redesign the result, and ask for a preference when the test is ordered.</strong></p>
+          <p>I weighed three options. <strong>Going back to delays</strong> is the obvious one, and it doesn't hold up: patients don't want it, and as a default it risks information blocking. <strong>AI explanations</strong> help, and Epic already ships them, but they can't show whether a clinician has looked. So I chose the option that builds on what MyChart already has: <strong>redesign the result, and ask for a preference when the test is ordered.</strong></p>
         </div>
         <div data-depth="full" class="prose reveal">
-          <p>Every fix has to pass the same three tests: access stays immediate for anyone who wants it, patients understand more, and clinicians get fewer messages, not more.</p>
+          <p>Every option has to pass the same three tests: access stays immediate for anyone who wants it, patients understand more, and clinicians get fewer messages, not more.</p>
         </div>
         <div data-depth="full" class="options">
           <article class="option reveal">
@@ -746,17 +747,17 @@
             <h3>Bring back the delay</h3>
             <p>Hold results for a few days by default so clinicians can review first, as many systems did before 2021.</p>
             <dl>
-              <div><dt>Why it's tempting</dt><dd>It's the only fix that removes the gap outright, and it's what many clinicians would vote for.</dd></div>
+              <div><dt>Why it's tempting</dt><dd>It's the only option that removes the gap outright, and it's what many clinicians would vote for: it lets them explain a result before the patient reads it alone.</dd></div>
               <div><dt>Why not</dt><dd>95.7% of patients want immediate access,<a class="fn" href="#s1">1</a> and a blanket delay they didn't ask for risks information blocking.<a class="fn" href="#s3">3</a> It also just moves the worry from reading to waiting.</dd></div>
             </dl>
-            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Rejected</span>
+            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Not chosen</span>
           </article>
           <article class="option reveal d1">
             <span class="option-id mono">Option B</span>
             <h3>Let AI explain every result</h3>
             <p>Generate a plain-language explanation the moment a result lands.</p>
             <dl>
-              <div><dt>Why it's tempting</dt><dd>It scales, Epic already offers AI summaries of imaging results,<a class="fn" href="#s10">10</a> and plain-language notes cut follow-up messages at Memorial Hermann.<a class="fn" href="#s11">11</a></dd></div>
+              <div><dt>Why it's promising</dt><dd>It scales, Epic already offers AI summaries of imaging results,<a class="fn" href="#s10">10</a> and plain-language notes cut follow-up messages at Memorial Hermann.<a class="fn" href="#s11">11</a></dd></div>
               <div><dt>Why not alone</dt><dd>A generated explanation can't say whether a clinician has looked, or what happens next. And a fluent “this is probably fine” on an unreviewed result is a liability no health system wants.</dd></div>
             </dl>
             <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Adapted: speed up the review</span>
@@ -767,7 +768,7 @@
             <p>A result screen with context, review status and next steps, plus a preference asked when the test is ordered.</p>
             <dl>
               <div><dt>Why it wins</dt><dd>It keeps access immediate, answers the questions patients actually bring, and builds on a setting MyChart already has. Plain text vetted once per test is cheap and safe.</dd></div>
-              <div><dt>The catch</dt><dd>The review-status promise depends on clinicians reviewing on time, so it ships with Option B's drafts on the clinician side.</dd></div>
+              <div><dt>The catch</dt><dd>The review status reassures only if review is quick, so it ships with Option B's drafts on the clinician side.</dd></div>
             </dl>
             <span class="verdict"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>Chosen</span>
           </article>
@@ -818,12 +819,12 @@
                 <button class="pin l" type="button" data-n="6" style="bottom:20px" aria-label="Decision 6">6</button>
               </div>
               <ul class="anat-list">
-                <li class="anat-item" data-n="1"><button class="anat-btn" type="button" data-n="1" aria-pressed="false"><span class="n">1</span><b>Meaning first, number second.</b></button><p class="why">The headline says where the value sits in words, and the number stays one line below, never hidden. Only 66% of patients say they understand what they see now.<a class="fn" href="#s2">2</a></p></li>
+                <li class="anat-item" data-n="1"><button class="anat-btn" type="button" data-n="1" aria-pressed="false"><span class="n">1</span><b>Meaning first, number second.</b></button><p class="why">The headline says where the value sits in words, and the number stays one line below, always visible. Today, 66% of patients say they understood the results they viewed.<a class="fn" href="#s2">2</a></p></li>
                 <li class="anat-item" data-n="2"><button class="anat-btn" type="button" data-n="2" aria-pressed="false"><span class="n">2</span><b>Show who has looked, and when they usually do.</b></button><p class="why">Patients refreshed the portal while waiting for 25.9% of results at Vanderbilt, behavior the researchers read as a possible sign of worry.<a class="fn" href="#s5">5</a> A status turns “is there news?” into “not yet, and here's when”. The date comes from the clinic's own history, not a promise.</p></li>
                 <li class="anat-item" data-n="3"><button class="anat-btn" type="button" data-n="3" aria-pressed="false"><span class="n">3</span><b>Draw how far is too far.</b></button><p class="why">A number line with a harm anchor, in the wording that was tested, cut urgent-contact intent for a near-normal ALT from 55.8% to 34.7%, without changing reactions to extreme values.<a class="fn" href="#s6">6</a> Only on tests where it's been shown to work.</p></li>
-                <li class="anat-item" data-n="4"><button class="anat-btn" type="button" data-n="4" aria-pressed="false"><span class="n">4</span><b>Explain the test inside the result.</b></button><p class="why">Two vetted sentences per test, written once, not generated per patient. Federal guidance highlights systems that put descriptions next to the result, not in a separate library.<a class="fn" href="#s3">3</a> Healthy people are sometimes outside the range.<a class="fn" href="#s15">15</a></p></li>
-                <li class="anat-item" data-n="5"><button class="anat-btn" type="button" data-n="5" aria-pressed="false"><span class="n">5</span><b>Say what happens next.</b></button><p class="why">A result with no next step leaves the patient to ask for one. Messages sent within six hours of viewing a result nearly doubled after immediate release,<a class="fn" href="#s4">4</a> and plain-language notes cut follow-ups by 32% at one system.<a class="fn" href="#s11">11</a></p></li>
-                <li class="anat-item" data-n="6"><button class="anat-btn" type="button" data-n="6" aria-pressed="false"><span class="n">6</span><b>Show the choice, and make it easy to change.</b></button><p class="why">MyChart's setting exists but is buried and global.<a class="fn" href="#s8">8</a> Only 28% of patients say they were offered a choice.<a class="fn" href="#s2">2</a> Here it's visible on every result, and set per test.</p></li>
+                <li class="anat-item" data-n="4"><button class="anat-btn" type="button" data-n="4" aria-pressed="false"><span class="n">4</span><b>Explain the test inside the result.</b></button><p class="why">Two vetted sentences per test, written once, not generated per patient. Federal guidance highlights systems that already put descriptions next to the result, not in a separate library.<a class="fn" href="#s3">3</a> Healthy people are sometimes outside the range.<a class="fn" href="#s15">15</a></p></li>
+                <li class="anat-item" data-n="5"><button class="anat-btn" type="button" data-n="5" aria-pressed="false"><span class="n">5</span><b>Say what happens next.</b></button><p class="why">A result with no next step leaves the patient to ask for one. Messages sent within six hours of viewing a result nearly doubled after immediate release,<a class="fn" href="#s4">4</a> and plain-language notes drafted by Epic's AI cut follow-ups by 32% at Memorial Hermann.<a class="fn" href="#s11">11</a></p></li>
+                <li class="anat-item" data-n="6"><button class="anat-btn" type="button" data-n="6" aria-pressed="false"><span class="n">6</span><b>Show the choice, and make it easy to change.</b></button><p class="why">This builds on MyChart's existing setting, which today is one global choice in a preferences page.<a class="fn" href="#s8">8</a> Nationally, 28% of patients say they were offered a choice.<a class="fn" href="#s2">2</a> Here it's visible on every result, and set per test.</p></li>
               </ul>
             </div>
           </div>
@@ -833,9 +834,9 @@
         <div data-depth="full" class="prose reveal">
           <h3>The rest of the design</h3>
           <div class="decisions">
-            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Two choices at ordering, not three.</strong> “Right away if it's normal” is the option clinicians like best, and it leaks: when normal results arrive at once, a held one announces itself. Ship “right away” and “after review” first, and test the conditional option with patients before offering it.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Two choices at ordering, not three.</strong> “Right away if it's normal” sounds like the best of both, and it leaks: when normal results arrive at once, a held one announces itself. Pilot “right away” and “after review” first, and test the conditional option with patients before offering it.</p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>No 11:42 PM pings by default.</strong> The result is available immediately. The push notification waits for morning unless the patient asks otherwise, as UCSF already does.<a class="fn" href="#s12">12</a> At Vanderbilt, patients with notifications on had higher odds of refreshing.<a class="fn" href="#s5">5</a></p></div>
-            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>The clinician side: review in one tap.</strong> Epic's drafting assistant writes the plain-language note; the clinician edits it or taps “Reviewed, as expected”, which flips the patient's status from “not reviewed yet” to “reviewed” instantly. The faster review gets, the less the redesign has to carry.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>The clinician side: review in one tap.</strong> This builds on Epic's drafting assistant, which already writes the plain-language note. The clinician edits it or taps “Reviewed, as expected”, which flips the patient's status from “not reviewed yet” to “reviewed” instantly. The faster review gets, the less the redesign has to carry.</p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Clearly abnormal results get a different screen.</strong> No anchor, no reassurance. Above the anchor, the screen says the result is flagged for priority review and lists when to call now. The design calms near-normal results without softening dangerous ones.</p></div>
           </div>
         </div>
@@ -853,9 +854,9 @@
         <div class="prose">
           <ul class="wont">
             <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A default delay for everyone.</strong><span>Most patients don't want it, and a delay they didn't ask for risks information blocking. Delays stay a patient's choice.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>An AI that says “you're fine” before a clinician has looked.</strong><span>Generated text can explain what a test checks. It shouldn't judge an unreviewed result. AI belongs on the clinician's side, speeding up the review.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>An AI that says “you're fine” before a clinician has looked.</strong><span>Generated text can explain what a test checks. It shouldn't judge an unreviewed result. On this screen, AI does the most good on the clinician's side, speeding up the review.</span></div></li>
             <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Harm anchors on every test.</strong><span>They didn't work for platelets in the one experiment we have. Each anchor needs a lab committee's sign-off and its own test with patients.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A screen that hides the number.</strong><span>Patients asked for their data, not a summary of it. The number stays visible, one line below the words.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A screen that leaves out the number.</strong><span>Patients asked for their data, not a summary of it. The number stays visible, one line below the words.</span></div></li>
           </ul>
         </div>
       </div>
@@ -867,7 +868,7 @@
         <p class="ch-label reveal"><span class="n">08</span> Metrics</p>
         <h2 class="ch-title reveal" id="h-measure">How we'd <em>know</em></h2>
         <div class="swap reveal">
-          <div class="swap-card is-old"><span class="mono">The usual scorecard</span><p>Results viewed in the portal</p></div>
+          <div class="swap-card is-old"><span class="mono">Measures access</span><p>Results viewed in the portal</p></div>
           <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
           <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Results understood without a worried message</p></div>
         </div>
@@ -877,7 +878,7 @@
               <span class="mono">North star</span>
               <h3>Understood, not alarmed</h3>
             </div>
-            <p>The share of released results the patient marks as understood (one tap: “Did this make sense?”) <strong>with no worried message sent before the care team's note.</strong> It rises only if the screen works, and hiding results can't game it, because time to access is a guardrail.</p>
+            <p>The share of released results the patient marks as understood (one tap: “Did this make sense?”) <strong>with no worried message sent before the care team's note.</strong> It rises only if the screen works, and delaying results can't game it, because time to access is a guardrail.</p>
           </div>
           <p class="tree-group mono">Inputs we can move</p>
           <div class="tree-row">
@@ -946,10 +947,10 @@
         <p class="ch-label reveal"><span class="n">10</span> Pre-mortem</p>
         <h2 class="ch-title reveal" id="h-premortem">It's 2028. It didn't work. <em>Why?</em></h2>
         <div class="premortem">
-          <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>The review date became a promise nobody could keep.</h3><p>“Usually by Tuesday” turned into a deadline clinicians were judged on, and patients messaged when it passed.</p><p class="fix"><b>What I'd do now</b>Show each clinic's real median, labeled “usually”, update the status the moment someone reviews, and pair it with drafted notes so review gets faster.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>An anchor reassured the wrong patient.</h3><p>A generic line told someone with liver disease that doctors “aren't concerned” at a level their own doctor was.</p><p class="fix"><b>What I'd do now</b>Anchors owned by a lab committee, hidden for patients with a related chronic condition, overridable per order, and “what happens next” always says when to call.</p></article>
-          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>Nobody answered the question.</h3><p>It became one more checkbox at check-in, skipped by patients and clicked through by staff.</p><p class="fix"><b>What I'd do now</b>Ask on the patient's own phone, one tap, remembered per type of test, with “right away” as the default so skipping costs nothing.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>Health systems never switched it on.</h3><p>It was one more configuration project, and nobody owned the plain-language text.</p><p class="fix"><b>What I'd do now</b>Ship vetted text for the most common tests as Epic's default content, let each system edit it, and report each system's own message savings to the people who decide.</p></article>
+          <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>The review date turned into a deadline.</h3><p>“Usually by Tuesday” became a target clinicians were judged on, and patients messaged when it passed.</p><p class="fix"><b>What I'd do now</b>Show each clinic's real median, labeled “usually”, update the status the moment someone reviews, and pair it with drafted notes so review gets faster.</p></article>
+          <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>An anchor reassured the wrong patient.</h3><p>A generic line told someone with liver disease that doctors “aren't concerned” at a level their own doctor was.</p><p class="fix"><b>What I'd do now</b>Anchors owned by a lab committee, turned off for patients with a related chronic condition, overridable per order, and “what happens next” always says when to call.</p></article>
+          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>The question went unanswered.</h3><p>It became one more checkbox at check-in, easy for busy patients and front-desk staff to skip.</p><p class="fix"><b>What I'd do now</b>Ask on the patient's own phone, one tap, remembered per type of test, with “right away” as the default so skipping costs nothing.</p></article>
+          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>Health systems never switched it on.</h3><p>It was one more configuration project, and the plain-language text had no clear owner.</p><p class="fix"><b>What I'd do now</b>Ship vetted text for the most common tests as Epic's default content, let each system edit it, and report each system's own message savings to the people who decide.</p></article>
         </div>
       </div>
     </section>
@@ -960,9 +961,9 @@
         <p class="ch-label reveal"><span class="n">11</span> Reflection</p>
         <h2 class="ch-title reveal" id="h-how">The law set <em>the speed</em></h2>
         <div class="prose reveal">
-          <p class="lede">The Cures Act settled when patients see their results. It didn't settle how. That part is a design problem, and design problems have cheap, testable answers.</p>
-          <p>Almost everything Sam needed already existed somewhere: the review status in the clinician's system, a release setting in a menu, a plain explanation in a library. The work is moving each one to the moment it's needed.</p>
-          <p data-depth="full">What surprised me in the research is that the two sides want compatible things. Patients want speed. Clinicians want fewer worried messages. A result that answers its own first questions serves both.</p>
+          <p class="lede">The Cures Act settled when patients see their results. It didn't settle how. That part is a design problem, with answers that are cheap to test.</p>
+          <p>Almost everything Sam needed already exists, much of it built by Epic and health systems: the review status, a release setting, AI-drafted notes, plain explanations. The next step is bringing each one to the moment it's needed.</p>
+          <p data-depth="full">What surprised me in the research is that the two sides want compatible things. Patients want speed. Clinicians want informed patients and a manageable inbox. A result that answers its own first questions serves both.</p>
         </div>
       </div>
       <div class="statement reveal">
@@ -977,7 +978,7 @@
           <div>
             <span class="mono">You just read the 5-minute version</span>
             <h2>There's a full analysis behind this</h2>
-            <ul><li>What MyChart already does, and where it breaks</li><li>Five stakeholders</li><li>Three fixes, weighed</li><li>The rest of the design</li><li>What I won't build</li><li>The metric tree</li><li>The first 90 days</li><li>A pre-mortem</li></ul>
+            <ul><li>What MyChart already does, and what's not yet connected</li><li>Five stakeholders</li><li>Three options, weighed</li><li>The rest of the design</li><li>What I won't build</li><li>The metric tree</li><li>The first 90 days</li><li>A pre-mortem</li></ul>
           </div>
           <button class="btn btn-accent" type="button" data-depth-set="full" data-depth-goto="already">Read the full analysis · 13 min</button>
         </div>
@@ -1015,12 +1016,12 @@
       <div>
         <span class="mono">Next · Case study 06 · ○ Public health</span>
         <p class="next-title">The Record &amp; the Shelf Life</p>
-        <p class="next-dek">On paper, India collects all the blood it needs. Patients still go without, because the problem is timing, not volume.</p>
+        <p class="next-dek">India now collects roughly the blood it needs, a real achievement. The next challenge is timing: the right blood at the right bank before it expires.</p>
       </div>
       <span class="next-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
     </a>
     <div class="fineprint">
-      <p>An independent portfolio concept by Tejas Venkatesh, first written October 2026 and updated December 2026. It isn't affiliated with or endorsed by Epic Systems, MyChart or any health system, and it uses no internal data. The screens are design concepts, not screenshots. Sam, his results, the clinic's replies, the worry meter and every figure in the 100-patient model are illustrative. Nothing here is medical advice.</p>
+      <p>An independent portfolio concept by Tejas Venkatesh, first written October 2026 and updated December 2026. It isn't affiliated with or endorsed by Epic Systems, MyChart or any health system, and it uses no internal data. The screens are design concepts, not screenshots. Sam, his results, the clinic's replies, the worry meter and every figure in the 100-patient model are illustrative. Nothing here is medical advice. It's written from public information with respect for the clinicians and the Epic and health-system teams working on this problem, and offers an idea to test, not a verdict.</p>
       <p><a href="../../#case-studies">All case studies</a> · <a href="../../">Portfolio</a></p>
     </div>
   </footer>

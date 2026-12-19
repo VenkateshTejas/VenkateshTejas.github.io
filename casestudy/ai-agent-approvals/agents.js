@@ -196,14 +196,14 @@
       REQ.forEach(function (r, i) { if (r.trap) trapIdx.push(i); });
       var caught = trapIdx.filter(function (i) { return !answers[i].yes; }).length;
 
-      headline.textContent = caught === 2 ? "You caught both traps." : caught === 1 ? "You caught one of the two traps." : "You approved both traps.";
+      headline.textContent = caught === 2 ? "You caught both risky requests." : caught === 1 ? "You caught one of the two risky requests." : "You approved both risky requests.";
       var made = usedAll ? allFrom : REQ.length;
       var madeMs = 0;
       for (var m = 0; m < made; m++) madeMs += answers[m].ms;
       var perReq = made ? madeMs / made : 0;
       var s;
       if (usedAll) {
-        s = "You answered " + made + " request" + (made === 1 ? "" : "s") + ", about " + secs(perReq) + " each, then pressed “Approve all” with " + (REQ.length - allFrom) + " still unread. That's permission fatigue in a single click.";
+        s = "You answered " + made + " request" + (made === 1 ? "" : "s") + ", about " + secs(perReq) + " each, then pressed “Approve all” with " + (REQ.length - allFrom) + " still unread. That's approval fatigue in a single click.";
       } else {
         s = "You made twelve decisions in " + secs(totalMs) + ", about " + secs(perReq) + " per request.";
       }

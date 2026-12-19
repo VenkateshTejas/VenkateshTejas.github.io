@@ -65,8 +65,8 @@
     var SCHED = [9, 31, 65, 114, 436, 518, 663, 810, 1008, 1283, 1456, 1909, 2138, 2462, 2817, 3320];
     var NIGHTS = [[0, 438], [1398, 1878], [2838, 3318]];
     var DAYS = [["Sat", 18, 738], ["Sun", 1458, 2178], ["Mon", 2898, 2898]];   /* midnight, label spot */
-    var REF_LINES = ["Nothing new.", "Still 80. Still H.", "No comment from the doctor.", "Same screen.", "Nothing new. Is that bad?", "Still nobody has looked.",
-      "Nothing new.", "Still H.", "Checked the app badge. Nothing.", "Nothing new.", "Same number, same red.", "Nothing new.", "Still no comment.", "Nothing new.", "Still H. Still nobody.", "Nothing new."];
+    var REF_LINES = ["Nothing new.", "Still 80. Still H.", "No comment yet.", "Same screen.", "Nothing new. Is that bad?", "Still not reviewed. It's the weekend.",
+      "Nothing new.", "Still H.", "Checked the app badge. Nothing.", "Nothing new.", "Same number, same red.", "Nothing new.", "Still no comment.", "Nothing new.", "Still H. Still not reviewed.", "Nothing new."];
     var SEARCH_LINES = [
       "Searched “ALT 80”. The first results list liver damage, hepatitis and fatty liver.",
       "A forum thread: one person's ALT of 80 was nothing. Another's wasn't.",
@@ -108,7 +108,7 @@
       worryL.textContent = S.open ? f[0] : "Half asleep";
       worryL.style.color = S.open ? f[1] : "";
       if (S.done) sinceEl.textContent = "The care team's note arrived. Total wait: " + dur(END) + ".";
-      else if (S.open) sinceEl.textContent = dur(S.t) + " since the result arrived. Nobody has reviewed it.";
+      else if (S.open) sinceEl.textContent = dur(S.t) + " since the result arrived. Not reviewed yet.";
     }
 
     function advance(to) {
@@ -138,7 +138,7 @@
       S.open = true; S.w = 36; S.hist.push([0, 36]);
       lock.hidden = true; res.hidden = false; hint.hidden = true; res.parentNode.classList.add("is-light");
       [bRef, bSearch, bMsg, bSkip].forEach(function (b) { b.disabled = false; });
-      addLog("Opened the result. <b>ALT 80, flagged H in red.</b> No comment, no explanation.");
+      addLog("Opened the result. <b>ALT 80, flagged H in red.</b> No comment yet. What does 80 mean?");
       paint(); draw();
       bRef.focus({ preventScroll: true });
     }
@@ -321,13 +321,13 @@
         $("ev-l1").textContent = "Range only"; $("ev-l2").textContent = "With the anchor line";
         $("ev-n1").textContent = URGENT.line + "%"; $("ev-n2").textContent = URGENT.anchor + "%";
         $("ev-b1").style.width = URGENT.line + "%"; $("ev-b2").style.width = URGENT.anchor + "%";
-        evP.innerHTML = "<strong>Near-normal is where the flag misleads.</strong> In an experiment with 1,618 adults, an ALT of 80 shown against the standard range alone made 55.8% want urgent contact with a doctor or a hospital visit. With the anchor line, 34.7% did." + FN(6);
+        evP.innerHTML = "<strong>Near-normal is where a flag alone is hardest to read.</strong> In an experiment with 1,618 adults, an ALT of 80 shown against the standard range alone made 55.8% want urgent contact with a doctor or a hospital visit. With the anchor line, 34.7% did." + FN(6);
       } else {
         bars.hidden = false;
         $("ev-l1").textContent = "Range only"; $("ev-l2").textContent = "With the anchor line";
         $("ev-n1").textContent = EXTREME.line + " / 6"; $("ev-n2").textContent = EXTREME.anchor + " / 6";
         $("ev-b1").style.width = (EXTREME.line / 6 * 100) + "%"; $("ev-b2").style.width = (EXTREME.anchor / 6 * 100) + "%";
-        evP.innerHTML = "<strong>Above the anchor, nothing gets softer.</strong> At an ALT of 360, people rated urgency about the same with or without the line. It calms near-normal results without hiding serious ones." + FN(6);
+        evP.innerHTML = "<strong>Above the anchor, nothing gets softer.</strong> At an ALT of 360, people rated urgency about the same with or without the line. It calms near-normal results and leaves serious ones just as urgent." + FN(6);
       }
     }
 
@@ -466,14 +466,14 @@
     }
 
     var SAY = {
-      "rule-now-0": "<b>Today's default.</b> Everyone gets results right away, which 96 in 100 want. About three in four see theirs before anyone has explained it, and every worried reading becomes a message on Monday.",
-      "rule-now-1": "<b>Same speed, better screen.</b> Access doesn't change at all. Fewer near-normal results turn into worry, and fewer calm patients write in to ask what the number means.",
-      "rule-review-0": "<b>Fewest worried patients, and still the wrong answer.</b> Nobody reads alone, but 96 of 100 wanted their result sooner, and a delay patients didn't ask for risks information blocking." + FN(3),
-      "rule-review-1": "<b>The redesign barely matters here,</b> because nobody sees the result alone. And 96 of 100 patients waited for something they'd have chosen to see at once." + FN(3),
+      "rule-now-0": "<b>Today's default, and what most patients want.</b> Everyone gets results right away, which 96 in 100 prefer. About three in four see theirs before anyone has explained it, and each worried reading becomes a message for the care team on Monday.",
+      "rule-now-1": "<b>Same speed, more context.</b> Access doesn't change at all. Fewer near-normal results turn into worry, and fewer calm patients write in to ask what the number means.",
+      "rule-review-0": "<b>Fewest worried patients, but not what most asked for.</b> Every result waits for review, yet 96 of 100 wanted theirs sooner, and a delay patients didn't ask for risks information blocking." + FN(3),
+      "rule-review-1": "<b>The redesign barely matters here,</b> because every result is reviewed before the patient sees it. And 96 of 100 patients waited for something they'd have chosen to see at once." + FN(3),
       "rule-cond-0": "<b>The catch: a held result is a signal.</b> When normal results arrive at once, a missing one says “not normal”. Held patients worry anyway, and patients who wanted everything right away waited for exactly the results they cared most about.",
       "rule-cond-1": "<b>Still leaky.</b> The redesign helps the normal results that arrive at once, but a held result still announces itself. I'd test this option with patients before offering it.",
-      "each-0": "<b>Ask, don't assume.</b> 96 pick “right away” and 4 pick “after review”, so everyone gets the timing they chose. The screen is still the old one, so worry barely moves.",
-      "each-1": "<b>The combination I'd ship.</b> Everyone gets the timing they asked for, access stays immediate for 96 of 100, and the screen does the explaining. Fewer worried patients, fewer messages, nothing slower."
+      "each-0": "<b>Ask, don't assume.</b> 96 pick “right away” and 4 pick “after review”, so everyone gets the timing they chose. The screen is still today's, so worry barely moves.",
+      "each-1": "<b>The combination I'd pilot.</b> Everyone gets the timing they asked for, access stays immediate for 96 of 100, and the screen does the explaining. Fewer worried patients, fewer messages, nothing slower."
     };
 
     var first = true;
@@ -506,7 +506,7 @@
       if (state.who === "each") opts[0].tabIndex = 0;
       foot.innerHTML = state.who === "each"
         ? "Each patient answers for themselves. Shares from the four-site survey." + FN(1)
-        : "Applied to all 100 patients. Today, most get the first option without being asked." + FN(2);
+        : "Applied to all 100 patients. Today, most get the first option by default. About 3 in 10 patients say they were offered a choice." + FN(2);
       first = false;
     }
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Second Truck — Case study 07 · Tejas Venkatesh</title>
-  <meta name="description" content="Why Home Depot appliance deliveries fail, from 44 coded public complaints, and an independent product strategy for making the first truck the last one.">
+  <meta name="description" content="Appliance delivery is one of retail's hardest last-mile jobs. From 44 coded public reviews, an independent product idea that builds on Home Depot's delivery checklists to make the first truck the last one.">
   <meta name="theme-color" content="#070914">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The Second Truck — an independent product strategy case study">
@@ -134,7 +134,7 @@
     .mode.is-know { box-shadow: inset 0 0 0 1px var(--c-line); }
     .mode.is-door { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--crs) 40%, transparent); }
 
-    /* ── Hidden fleet ─────────────────────────────────────────── */
+    /* ── Second fleet ─────────────────────────────────────────── */
     .fleet-wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: clamp(18px, 3vw, 32px); align-items: start; }
     .homes { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(4px, 0.8vw, 8px); }
     .home { position: relative; aspect-ratio: 1; border-radius: 6px; background: rgba(255, 255, 255, 0.035); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 0.4s, box-shadow 0.4s; }
@@ -235,7 +235,7 @@
       .mode.is-wide { grid-column: auto; }
       .ex-head { display: none; }
       .ex-row { grid-template-columns: 1fr; gap: 6px; }
-      .ex-row p:last-child::before { content: "Where it breaks: "; color: var(--sqr); font-weight: 600; }
+      .ex-row p:last-child::before { content: "The next step: "; color: var(--sqr); font-weight: 600; }
       .vbar-top { flex-direction: column; gap: 2px; }
       .tl-mark b { font-size: 0.5rem; }
       .rc-phone .phone { height: 600px; }
@@ -279,7 +279,7 @@
       <li><a href="#race">01 <span class="t">A two-horse race</span></a></li>
       <li><a href="#real">02 <span class="t">Is it real?</span></a></li>
       <li><a href="#decided">03 <span class="t">Decided at checkout</span></a></li>
-      <li><a href="#fleet-ch">04 <span class="t">The hidden fleet</span></a></li>
+      <li><a href="#fleet-ch">04 <span class="t">The second fleet</span></a></li>
       <li><a href="#owns">05 <span class="t">Who owns "working"?</span></a></li>
       <li><a href="#plays">06 <span class="t">Three ways to play</span></a></li>
       <li><a href="#ready">07 <span class="t">Ready Check</span></a></li>
@@ -300,12 +300,12 @@
           <b>Case study 07</b><span class="dot"></span>Retail &amp; home delivery<span class="dot"></span>Product strategy
         </p>
         <h1 class="title" id="title"><span class="ln">The Second</span><span class="ln">Truck</span></h1>
-        <p class="dek">A failed appliance delivery doesn't end at the door. It sends a second truck, costs the customer a second afternoon off, and can push the install past Home Depot's 48-hour window for reporting damage. I coded 44 recent public complaints to see why it happens: about half are the truck itself, one in five was knowable before it left, and one in three went wrong at the door. <strong>Ask before the truck leaves, prove it works before the crew does, and make "delivered" mean "working."</strong></p>
+        <p class="dek">Appliance delivery is one of retail's hardest last-mile jobs, and industry-wide, about 90% of big and bulky goods travel with third-party carriers. Home Depot has built many of the pieces: next-day delivery on key appliance models for about 60% of the US, published checklists, evening-before texts and crews that test the appliance. In 44 public reviews I coded, about half the issues were timing, one in five was knowable before the truck left, and one in three surfaced during the visit. <strong>Connect the pieces: ask before the truck leaves, prove it works before the crew does, and make “delivered” mean “working.”</strong></p>
         <dl class="meta">
           <div><dt>Type</dt><dd>Independent product strategy case study. Not affiliated with or endorsed by The Home Depot</dd></div>
           <div><dt>My lens</dt><dd>Enterprise migrations at Dell, where problems get found in readiness checks, not on cutover day</dd></div>
           <div><dt>What it shows</dt><dd>Root-cause thinking · Service design · Policy design · Operations metrics</dd></div>
-          <div><dt>Format</dt><dd><span data-depth="short">5-min read · 4 interactive figures · 1 working prototype</span><span data-depth="full">15-min read · 4 interactive figures · 1 working prototype · 44 coded complaints</span></dd></div>
+          <div><dt>Format</dt><dd><span data-depth="short">5-min read · 4 interactive figures · 1 working prototype</span><span data-depth="full">15-min read · 4 interactive figures · 1 working prototype · 44 coded reviews</span></dd></div>
         </dl>
         <a class="scroll-cue mono" href="#tuesday">Start Tuesday, 6:40 PM <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
       </div>
@@ -354,16 +354,16 @@
         <p class="ch-label reveal"><span class="n">00</span> The customer story</p>
         <h2 class="ch-title reveal" id="h-tuesday">Delivered. <em>Not working.</em></h2>
         <div class="prose reveal">
-          <p class="lede">Meet Priya. She's fictional, but her Tuesday is assembled from the two most common causes in the complaints I coded: a late truck, and a hookup nobody checked.</p>
-          <p>She took the afternoon off for a 2–6 PM delivery window. The new dryer arrives at 6:40 PM. The crew can't hook it up: her outlet takes a 3-prong cord, the dryer needs a matching cord nobody ordered, and the crew isn't a licensed electrician anyway.<a class="fn" href="#s6">6</a> The dryer goes in the garage. The installer can come Friday.</p>
-          <p>Home Depot's policy asks customers to inspect major appliances at delivery and report damage <strong>within 48 hours</strong>.<a class="fn" href="#s4">4</a> Her window closes Thursday evening. Nobody will have turned the dryer on by then.</p>
+          <p class="lede">Meet Priya. She's fictional, but her Tuesday is assembled from the two most common causes in the reviews I coded: a late truck, and an unchecked hookup.</p>
+          <p>She took the afternoon off for a 2–6 PM delivery window. The new dryer arrives at 6:40 PM. The crew can't hook it up: her outlet takes a 3-prong cord, the matching cord wasn't on the order, and delivery crews aren't licensed to change the outlet.<a class="fn" href="#s6">6</a> The dryer goes in the garage. The installer can come Friday.</p>
+          <p>Home Depot asks customers to report delivery damage <strong>within 48 hours</strong>,<a class="fn" href="#s4">4</a> a sensible rule when installation happens on the same visit. Priya's is the edge case: her 48 hours end Thursday evening, and the dryer won't run until Friday.</p>
         </div>
 
         <figure class="fig reveal" id="clock" aria-labelledby="clock-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 00 · Interactive</p>
-              <h3 class="fig-title" id="clock-title">The 48-hour trap</h3>
+              <h3 class="fig-title" id="clock-title">The 48-hour window</h3>
             </div>
             <div class="seg" role="group" aria-label="Which rule" data-role="rule">
               <button type="button" data-value="now" aria-pressed="true">Today: clock starts at delivery</button>
@@ -385,11 +385,11 @@
             </div>
             <div class="clock-verdict is-bad" id="clock-verdict" aria-live="polite"></div>
           </div>
-          <figcaption class="fig-foot"><b>How the rule works today:</b> Home Depot asks customers to inspect major appliances before accepting delivery and to report damage within 48 hours, after which issues go to the store's Special Services desk.<a class="fn" href="#s4">4</a> That's sensible when delivery and installation happen together. When they don't, a problem found at installation can land outside the window.</figcaption>
+          <figcaption class="fig-foot"><b>How the rule works today:</b> Home Depot asks customers to inspect major appliances before accepting delivery and to report damage within 48 hours, after which issues go to the store's Special Services desk.<a class="fn" href="#s4">4</a> It works well when delivery and installation happen together.</figcaption>
         </figure>
       </div>
       <div class="statement reveal">
-        <p>The damage window can close <strong>before the installer even arrives.</strong></p>
+        <p>The 48-hour window works when the install comes with delivery. <strong>Split visits are the edge case.</strong></p>
       </div>
     </section>
 
@@ -399,7 +399,7 @@
         <p class="ch-label reveal"><span class="n">01</span> Why it matters</p>
         <h2 class="ch-title reveal" id="h-race">A two-horse <em>race</em></h2>
         <div class="prose reveal">
-          <p>Major appliances are one of the few categories where Home Depot isn't the leader. It's second, and closing in.</p>
+          <p>Major appliances are one of retail's closest races. Home Depot is a close second, and the gap is narrowing.</p>
         </div>
         <div class="stats reveal">
           <div class="stat is-accent">
@@ -409,17 +409,17 @@
           </div>
           <div class="stat">
             <div class="stat-num">~<span data-count="90">90</span><span class="u">%</span></div>
-            <div class="stat-label">of big and bulky goods in the US are delivered by third-party logistics providers, by one industry estimate.</div>
-            <div class="stat-src"><a href="#s2">Retail Brew · industry source</a></div>
+            <div class="stat-label">of big and bulky goods are delivered by third-party carriers, per the National Home Delivery Association: the norm across the industry.</div>
+            <div class="stat-src"><a href="#s2">Retail Brew · May 2026</a></div>
           </div>
           <div class="stat">
             <div class="stat-num">~<span data-count="60">60</span><span class="u">%</span></div>
-            <div class="stat-label">of the US population can get next-day appliance delivery from Home Depot, by the company's account.</div>
-            <div class="stat-src"><a href="#s3">Home Depot · newsroom</a></div>
+            <div class="stat-label">of the US population can get next-day delivery on key major-appliance models from Home Depot, per the company.</div>
+            <div class="stat-src"><a href="#s3">Home Depot · newsroom, Aug 2026</a></div>
           </div>
         </div>
         <div data-depth="full" class="prose reveal">
-          <p>The same refrigerator is on sale at both stores, often at the same promoted price. What the customer can't compare at checkout is what happens at their door. In a race this close, <strong>the delivery day is the product</strong>, and a failed one is the most expensive way to lose a customer: a second truck, a second afternoon off, and a story they'll tell.</p>
+          <p>The same refrigerator is on sale at both stores, often at the same promoted price. What the customer can't compare at checkout is what happens at their door. Home Depot has made speed a priority, with about 55% of in-stock big and bulky orders delivered within two days.<a class="fn" href="#s3">3</a> In a race this close, <strong>the delivery day is the product</strong>, and a first visit that finishes the job is the next opportunity. A second trip means a second truck, a second afternoon off, and a story the customer will tell.</p>
         </div>
       </div>
       <div class="statement reveal">
@@ -433,28 +433,27 @@
         <p class="ch-label reveal"><span class="n">02</span> The evidence</p>
         <h2 class="ch-title reveal" id="h-real">Is this <em>actually a problem?</em></h2>
         <div data-depth="full" class="prose reveal">
-          <p>Yes. It's one of the most consistent complaint patterns about the company, and it shows up in independent ratings too. Online reviews skew negative, so I read them as a map of failure modes, not as a failure rate.</p>
+          <p>Yes, and it's shared across the category. Online reviews are self-selected and skew negative, so I read them as a map of failure modes, not as a failure rate. Broader surveys paint a steadier picture: Home Depot ranked second in J.D. Power's 2026 home-improvement satisfaction study, above the segment average, and the study found satisfaction with delivery and installation <strong>improved</strong> across retailers, even as trust and value for money fell.<a class="fn" href="#s11">11</a> That makes delivery one of the clearest places to build trust.</p>
         </div>
         <div class="stats reveal">
           <div class="stat is-accent">
+            <div class="stat-num"><span data-count="42">42</span><span class="u">%</span></div>
+            <div class="stat-label">of US shoppers say they're likely to stop buying from a retailer after a failed delivery, and a failed attempt can cost nearly as much as the first delivery. <strong>The stakes are the same for every retailer.</strong></div>
+            <div class="stat-src"><a href="#s10">Bringg · vendor survey, 2026</a></div>
+          </div>
+          <div class="stat">
             <div class="stat-num"><span data-count="1.3" data-decimals="1">1.3</span><span class="u">★</span></div>
-            <div class="stat-label">ConsumerAffairs rating for Home Depot appliances, across <strong>1,651 reviews</strong>. Of the 40 most recent, 24 were about delivery or installation.</div>
+            <div class="stat-label">ConsumerAffairs rating for Home Depot appliances, across 1,651 reviews: a self-selected sample, where unhappy customers are the likeliest to post. Of the 40 most recent, 24 were about delivery or installation.</div>
             <div class="stat-src"><a href="#s7">ConsumerAffairs · Dec 2026</a></div>
           </div>
           <div class="stat">
             <div class="stat-num">Lower<span class="u">half</span></div>
-            <div class="stat-label">of Consumer Reports' appliance-store ratings for both Home Depot and Lowe's. Independent stores scored best on delivery and installation.</div>
+            <div class="stat-label">of Consumer Reports' appliance-store ratings for both Home Depot and Lowe's, with Home Depot rated above average for home delivery. An independent retailer scored best on delivery and installation.</div>
             <div class="stat-src"><a href="#s8">Consumer Reports · member survey</a></div>
-          </div>
-          <div class="stat">
-            <div class="stat-num"><span data-count="42">42</span><span class="u">%</span></div>
-            <div class="stat-label">of US shoppers say they're likely to stop buying from a retailer after a failed delivery. A failed attempt can cost nearly as much as the first delivery.</div>
-            <div class="stat-src"><a href="#s10">Bringg · vendor survey, 2026</a></div>
           </div>
         </div>
         <div class="prose reveal">
-          <p data-depth="full">Across big and bulky deliveries generally, a 2022 survey of 1,500 consumers found 58% of deliveries were rescheduled and 44% arrived outside the scheduled window.<a class="fn" href="#s9">9</a> To be fair to Home Depot, the bar is rising: J.D. Power's 2026 study found satisfaction with delivery and installation <strong>improved</strong> across home-improvement retailers, while trust and value for money fell.<a class="fn" href="#s11">11</a> Getting delivery right is how you earn trust back.</p>
-          <p>Ratings say customers are unhappy. They don't say why. So I read the most recent reviews on two sites, kept the 44 about delivering or installing a major appliance, and coded each one by what broke the first visit.<a class="fn" href="#s13">13</a></p>
+          <p>Across the category, a 2022 survey found 58% of big and bulky deliveries rescheduled and 44% outside the scheduled window.<a class="fn" href="#s9">9</a> To see why, I read the most recent reviews on two sites and coded the 44 about delivering or installing a major appliance by what broke the first visit.<a class="fn" href="#s13">13</a></p>
         </div>
 
         <figure class="fig reveal" id="voc" aria-labelledby="voc-title">
@@ -481,7 +480,7 @@
                 <button class="vbar k-late" type="button" data-k="late" aria-pressed="false">
                   <span class="vbar-top"><b>The truck: late, no-show or wrong order</b><span class="vbar-n mono">21 of 44 · 48%</span></span>
                   <span class="vbar-track"><i></i></span>
-                  <span class="vbar-own mono">Fix: <em>dispatch and honest ETAs</em></span>
+                  <span class="vbar-own mono">Fix: <em>dispatch and live ETAs</em></span>
                 </button>
                 <button class="vbar k-know" type="button" data-k="know" aria-pressed="true">
                   <span class="vbar-top"><b>Knowable before the truck left</b><span class="vbar-n mono">9 of 44 · 20%</span></span>
@@ -506,16 +505,16 @@
               </div>
             </div>
           </div>
-          <figcaption class="fig-foot"><b>Method.</b> I read the 40 most recent ConsumerAffairs reviews of Home Depot appliances and the 60 most recent Trustpilot reviews of Home Depot, posted between February and December 2026. I kept the 44 about delivering or installing a major appliance and coded each by the cause that broke the first visit. One review posted on both sites is counted once. Six reviews named a second cause too, and counting those, knowable causes rise from 9 to 10. Reviews over-represent long, angry stories, and people rarely post about a failure they blame on their own outlet, so this is a map of failure modes, not a failure rate. <a href="complaint-coding.csv">See the coding sheet (CSV)</a>.</figcaption>
+          <figcaption class="fig-foot"><b>Method.</b> I read the 40 most recent ConsumerAffairs reviews of Home Depot appliances and the 60 most recent Trustpilot reviews of Home Depot, posted between February and December 2026. I kept the 44 about delivering or installing a major appliance and coded each by the cause that broke the first visit. One review posted on both sites is counted once. Six reviews named a second cause too, and counting those, knowable causes rise from 9 to 10. Reviews over-represent long, unhappy stories, and people rarely post about an outlet problem they see as their own, so this is a map of failure modes, not a failure rate. <a href="complaint-coding.csv">See the coding sheet (CSV)</a>.</figcaption>
         </figure>
 
         <div class="prose reveal">
-          <p>The split held on both sites. About half of the complaints are about <strong>the truck</strong>: late, missing, or carrying the wrong model. One in five was <strong>knowable before it left</strong>: a doorway, an outlet, a water valve, a gate. One in three happened <strong>at the door</strong>: damage found on unboxing, or an install gone wrong. The installs read worst: two gas leaks, a charred junction box and a flooded kitchen.</p>
-          <p data-depth="full">That changed my plan. I started this case study expecting most failures to be knowable at checkout. They weren't, so the product grew a second half (chapter 07), and timing got an owner of its own (chapter 06).</p>
+          <p>The split held on both sites. About half of the complaints are about <strong>the truck</strong>: late, missing, or carrying the wrong model. One in five was <strong>knowable before it left</strong>: a doorway, an outlet, a water valve, a gate. One in three surfaced <strong>at the door</strong>: damage found on unboxing, or an install gone wrong. The installs carry the highest stakes: two gas leaks, a charred junction box and a flooded kitchen.</p>
+          <p data-depth="full">That sharpened the idea. I started this case study expecting most failures to be knowable at checkout. About one in five was, so the product grew a second half (chapter 07), and timing got a track of its own (chapter 06).</p>
         </div>
       </div>
       <div class="statement reveal">
-        <p>I expected most failures to be knowable. <strong>One in five was.</strong> <em>So I changed the plan.</em></p>
+        <p>I expected most failures to be knowable. <strong>One in five was.</strong> <em>The research sharpened the idea.</em></p>
       </div>
     </section>
 
@@ -525,34 +524,34 @@
         <p class="ch-label reveal"><span class="n">03</span> Root cause</p>
         <h2 class="ch-title reveal" id="h-decided">Decided at checkout. <em>Discovered at the door.</em></h2>
         <div class="prose reveal" data-depth="short">
-          <p>Home Depot already publishes the checklists: measure the doorways, check the outlet, have the shut-off valves ready.<a class="fn" href="#s5">5</a> The gap is that nothing collects the answers, so the crew learns them at the door. Try it with a fridge.</p>
+          <p>Home Depot already publishes the checklists: measure the doorways, check the outlet, have the shut-off valves ready.<a class="fn" href="#s5">5</a> The next step is collecting the answers, so the crew knows before it arrives. Try it with a fridge.</p>
         </div>
         <div data-depth="full" class="prose reveal">
-          <p>Home Depot's own delivery guidance says outlets, water and gas shut-off valves and cabinetry must be ready and up to code <strong>before</strong> the delivery,<a class="fn" href="#s5">5</a> that gas appliances can't be installed without a working shut-off valve close by,<a class="fn" href="#s5">5</a> and that the delivery agent isn't a licensed plumber or electrician.<a class="fn" href="#s6">6</a> Manufacturers add that an appliance that won't fit through the home's path can't be installed at all.<a class="fn" href="#s12">12</a> Every one of those facts exists before the truck leaves. And to be fair, Home Depot already asks customers to check most of them.</p>
+          <p>Home Depot's delivery guidance is specific: outlets, water and gas shut-off valves and cabinetry must be ready and up to code <strong>before</strong> the delivery,<a class="fn" href="#s5">5</a> gas appliances need a working shut-off valve close by,<a class="fn" href="#s5">5</a> and the delivery agent isn't a licensed plumber or electrician.<a class="fn" href="#s6">6</a> Manufacturers add that an appliance that won't fit through the home's path can't be installed at all.<a class="fn" href="#s12">12</a> Every one of those facts exists before the truck leaves, and Home Depot already asks customers to check most of them. That's the foundation this idea builds on.</p>
         </div>
 
-        <div data-depth="full" class="exists reveal" role="table" aria-label="What Home Depot already does, and where it breaks">
-          <div class="ex-head mono" role="row"><span role="columnheader">What Home Depot already does</span><span role="columnheader">Where it breaks</span></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>A Home Delivery Checklist:</strong> check the specs, and measure the doorways, hallways and stairs.<a class="fn" href="#s5">5</a></p><p role="cell">It's a page the customer has to find. Nothing records whether they did it.</p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>Installation checklists and measuring guides</strong> for each type of appliance.<a class="fn" href="#s5">5</a></p><p role="cell">The customer grades their own answers, and the answers never reach the crew.</p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>Associates who explain the parts:</strong> the cord, the hoses, the vent.<a class="fn" href="#s13">13</a></p><p role="cell">Advice varies by store. One reviewer was told to photograph the outlet at one store, and not to bother at another.</p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>A text or call the evening before,</strong> with a 4-hour arrival window.<a class="fn" href="#s5">5</a></p><p role="cell">It confirms the time, not the job. And half the complaints are still about timing.</p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>A crew that tests the appliance</strong> and inspects it for damage before leaving.<a class="fn" href="#s5">5</a></p><p role="cell">Nothing records the test. Gas smells and leaks show up after the crew has gone.</p></div>
-          <div class="ex-row" role="row"><p role="cell"><strong>48 hours to report damage</strong> or defects.<a class="fn" href="#s4">4</a></p><p role="cell">Counted from delivery day, even when the install happens days later (chapter 00).</p></div>
+        <div data-depth="full" class="exists reveal" role="table" aria-label="What Home Depot already does, and the next step">
+          <div class="ex-head mono" role="row"><span role="columnheader">What Home Depot already does</span><span role="columnheader">The next step</span></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>A Home Delivery Checklist:</strong> check the specs, and measure the doorways, hallways and stairs.<a class="fn" href="#s5">5</a></p><p role="cell">Bring it to the customer right after purchase, and record their answers on the order.</p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>Installation checklists and measuring guides</strong> for each type of appliance.<a class="fn" href="#s5">5</a></p><p role="cell">Put those answers on the crew's job sheet, so it arrives with the right parts and plan.</p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>Associates who explain the parts:</strong> the cord, the hoses, the vent.<a class="fn" href="#s13">13</a></p><p role="cell">Back it with one shared check, so every store gives the same advice. One reviewer got different answers from two stores.</p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>A text or call the evening before,</strong> with a 4-hour arrival window.<a class="fn" href="#s5">5</a></p><p role="cell">Confirm the job too (parts, crew size, access), and add a live ETA, since timing is the largest group in the reviews.</p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>A crew that tests the appliance</strong> and inspects it for damage before leaving.<a class="fn" href="#s5">5</a></p><p role="cell">Record the test on the order (a short video, a leak and gas check, a photo of each hookup) while the crew is still there.</p></div>
+          <div class="ex-row" role="row"><p role="cell"><strong>48 hours to report damage</strong> or defects.<a class="fn" href="#s4">4</a></p><p role="cell">When installation is a separate visit, start the 48 hours at installation (chapter 00).</p></div>
         </div>
 
         <div data-depth="full" class="prose reveal">
-          <p>So the gap isn't information. It's that the answers don't go anywhere. From the outside, I couldn't find a step that records what the customer found, or puts it on the crew's job sheet. Here are the seven ways a first visit fails, sorted by when they could be caught.</p>
+          <p>So the information already exists. The opportunity is connecting it. From the outside, I couldn't see a step that records what the customer found and puts it on the crew's job sheet, though pieces of it may well exist internally. Here are seven ways a first visit can slip, sorted by when they could be caught.</p>
         </div>
 
         <div data-depth="full" class="modes">
           <article class="mode is-know reveal"><span class="mono">01 · Fit</span><h3>The path is too narrow</h3><p>A doorway, a hallway turn or a stair landing the box can't clear.</p><span class="knowable k-yes">Knowable before dispatch</span></article>
           <article class="mode is-know reveal d1"><span class="mono">02 · Connections</span><h3>The hookups don't match</h3><p>3-prong vs 4-prong outlets, a missing gas valve, no water shut-off for the ice maker, the wrong vent.</p><span class="knowable k-yes">Knowable before dispatch</span></article>
-          <article class="mode is-know reveal d2"><span class="mono">03 · Access</span><h3>Nobody mentioned the stairs</h3><p>A flight of steps, an elevator to reserve, a guarded gate, a road the truck can't use.</p><span class="knowable k-yes">Knowable before dispatch</span></article>
-          <article class="mode is-know reveal d3"><span class="mono">04 · Crew &amp; parts</span><h3>Wrong crew, wrong kit</h3><p>One driver sent for a two-person job, or no cord or water-line kit on the truck.</p><span class="knowable k-yes">Knowable before dispatch</span></article>
-          <article class="mode is-door reveal"><span class="mono">05 · Install</span><h3>The hookup is wrong</h3><p>A gas connector that leaks, a crushed vent, a water line that floods the floor.</p><span class="knowable k-door">Checkable before the crew leaves</span></article>
+          <article class="mode is-know reveal d2"><span class="mono">03 · Access</span><h3>The stairs come as a surprise</h3><p>A flight of steps, an elevator to reserve, a guarded gate, a road the truck can't use.</p><span class="knowable k-yes">Knowable before dispatch</span></article>
+          <article class="mode is-know reveal d3"><span class="mono">04 · Crew &amp; parts</span><h3>Crew and kit don't match the job</h3><p>One driver sent for a two-person job, or no cord or water-line kit on the truck.</p><span class="knowable k-yes">Knowable before dispatch</span></article>
+          <article class="mode is-door reveal"><span class="mono">05 · Install</span><h3>A hookup goes wrong</h3><p>A gas connector that leaks, a crushed vent, a water line that floods the floor.</p><span class="knowable k-door">Checkable before the crew leaves</span></article>
           <article class="mode is-door reveal d1"><span class="mono">06 · Damage</span><h3>It arrives dented</h3><p>Damage in transit or on the way in, or a unit that's faulty out of the box.</p><span class="knowable k-door">Checkable at the door</span></article>
-          <article class="mode is-wide reveal d2"><span class="mono">07 · Timing</span><h3>The window slips</h3><p>Late, early, a no-show, a reschedule nobody recorded, or the wrong model on the truck. The biggest group in the complaints, and a dispatch problem more than a product one.</p><span class="knowable k-no">Dispatch &amp; ETAs</span></article>
+          <article class="mode is-wide reveal d2"><span class="mono">07 · Timing</span><h3>The window slips</h3><p>Late, early, a no-show, a reschedule that wasn't recorded, or the wrong model on the truck. The biggest group in the reviews, and a dispatch challenge more than a product one.</p><span class="knowable k-no">Dispatch &amp; ETAs</span></article>
         </div>
 
         <figure class="fig reveal" id="fit" aria-labelledby="fit-title">
@@ -603,17 +602,17 @@
         </figure>
       </div>
       <div class="statement reveal">
-        <p>Home Depot already publishes the checklist. <strong>The gap is collecting the answers.</strong></p>
+        <p>Home Depot already publishes the checklist. <strong>The next step is collecting the answers.</strong></p>
       </div>
     </section>
 
-    <!-- ── 04 Hidden fleet ──────────────────────────────────── -->
+    <!-- ── 04 Second fleet ──────────────────────────────────── -->
     <section class="chapter" id="fleet-ch" aria-labelledby="h-fleet">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">04</span> The model</p>
-        <h2 class="ch-title reveal" id="h-fleet">The hidden <em>fleet</em></h2>
+        <h2 class="ch-title reveal" id="h-fleet">The second <em>fleet</em></h2>
         <div class="prose reveal">
-          <p>Every failed first attempt sends a second truck. Here are 100 appliance deliveries in an illustrative week, with 20 failures split the way the complaints split. Switch on the two fixes I'll propose (a check before dispatch, and proof of working before the crew leaves), then decide how many customers actually complete the check.</p>
+          <p>Every missed first attempt sends a second truck. Here are 100 appliance deliveries in an illustrative week, with 20 second trips split the way the reviews split. Switch on the two ideas I'll propose (a check before dispatch, and proof of working before the crew leaves), then decide how many customers actually complete the check.</p>
         </div>
         <figure class="fig reveal" id="fleet-fig" aria-labelledby="fleet-title">
           <div class="fig-head">
@@ -637,41 +636,41 @@
                 <div class="homes" id="homes" role="img" aria-label="A grid of 100 homes colored by delivery outcome."></div>
                 <div class="legend">
                   <span><i style="background:var(--tri)"></i>Working on the first visit</span>
-                  <span><i style="background:var(--cir)"></i>Failed: late, no-show or wrong order</span>
-                  <span><i style="background:var(--sqr)"></i>Failed: knowable in advance</span>
-                  <span><i style="background:var(--crs)"></i>Failed: installed wrong or damaged</span>
-                  <span><i style="background:var(--tri);border-radius:50%"></i>Caught before it failed</span>
+                  <span><i style="background:var(--cir)"></i>Second trip: late, no-show or wrong order</span>
+                  <span><i style="background:var(--sqr)"></i>Second trip: knowable in advance</span>
+                  <span><i style="background:var(--crs)"></i>Second trip: installed wrong or damaged</span>
+                  <span><i style="background:var(--tri);border-radius:50%"></i>Caught before a second trip</span>
                 </div>
               </div>
               <div class="fleet-out" aria-live="polite">
                 <div class="readout is-accent"><div class="readout-num" data-f="success">80%</div><div class="readout-label"><b>Working on the first visit.</b></div></div>
                 <div class="readout"><div class="readout-num" data-f="trucks">20</div><div class="readout-label"><b>Second trucks.</b> At an illustrative $150 each, that's <span data-f="cost">$3,000</span> a week before credits and goodwill.</div><div class="trucks" id="truck-row" aria-hidden="true"></div></div>
-                <div class="readout is-bad"><div class="readout-num" data-f="left">10</div><div class="readout-label"><b>Still on dispatch.</b> Late, no-show and wrong-order failures. Neither fix touches them. That's the job of better dispatch and ETAs (chapter 06).</div></div>
+                <div class="readout is-bad"><div class="readout-num" data-f="left">10</div><div class="readout-label"><b>Still on dispatch.</b> Late, no-show and wrong-order trips. Neither idea touches them. That's the job of dispatch and live ETAs (chapter 06).</div></div>
               </div>
             </div>
           </div>
-          <figcaption class="fig-foot"><b>Illustrative model.</b> 20 of 100 first attempts fail, split like the coded complaints: 10 on timing, 4 knowable in advance, 3 installed wrong and 3 damaged. Ready Check catches 80% of the knowable failures for customers who complete it. Proof of working catches 2 of the 3 bad installs before the crew leaves, so they're fixed on the same visit. Neither fix stops a late truck or a dent. The failure rate and catch rates are placeholders until real reason codes are audited (chapter 10).</figcaption>
+          <figcaption class="fig-foot"><b>Illustrative model.</b> 20 of 100 first attempts need a second trip, split like the coded complaints: 10 on timing, 4 knowable in advance, 3 installed wrong and 3 damaged. Ready Check catches 80% of the knowable ones for customers who complete it. Proof of working catches 2 of the 3 bad installs before the crew leaves, so they're fixed on the same visit. Neither idea stops a late truck or a dent. Every rate here is a placeholder, not a Home Depot figure, until real reason codes are audited (chapter 10).</figcaption>
         </figure>
       </div>
       <div class="statement reveal">
-        <p>Ask first and prove it works, and <strong>one in five second trucks never leaves.</strong> <em>The rest is a dispatch problem.</em></p>
+        <p>Ask first and prove it works, and <strong>one in five second trucks never leaves.</strong> <em>Most of the rest is timing.</em></p>
       </div>
     </section>
 
     <!-- ── 05 Who owns working ──────────────────────────────── -->
     <section data-depth="full" class="chapter" id="owns" aria-labelledby="h-owns">
       <div class="wrap">
-        <p class="ch-label reveal"><span class="n">05</span> The system</p>
+        <p class="ch-label reveal"><span class="n">05</span> Why it's hard</p>
         <h2 class="ch-title reveal" id="h-owns">Who owns <em>“working”?</em></h2>
         <div class="prose reveal">
-          <p>Everyone in the chain sees their slice of the delivery. No single step owns whether the appliance works after the first visit.</p>
+          <p>Each party in the chain is set up to do its slice of the delivery well. What isn't connected yet is a shared record of whether the appliance works at the end of the first visit.</p>
         </div>
         <div class="people">
-          <article class="person reveal"><span class="mono">01 · The customer</span><h3>Takes the day off</h3><p>Learns at the door what the crew can't do, then takes another afternoon off for the second attempt.</p></article>
-          <article class="person reveal d1"><span class="mono">02 · The delivery crew</span><h3>Arrives blind</h3><p>A third-party crew that isn't licensed for plumbing or electrical work,<a class="fn" href="#s6">6</a> and doesn't know about the outlet, the stairs or the doorway until it arrives.</p></article>
-          <article class="person reveal d2"><span class="mono">03 · The store desk</span><h3>Inherits the fallout</h3><p>After 48 hours, issues route to the store's Special Services desk:<a class="fn" href="#s4">4</a> rescheduling, credits, escalations.</p></article>
-          <article class="person reveal d3"><span class="mono">04 · Home Depot</span><h3>Pays twice</h3><p>Pays for the second truck, and risks the customer in a category it's trying to win.</p></article>
-          <article class="person is-key reveal d4"><span class="mono">05 · The checkout</span><h3>Advises, doesn't record</h3><p>An associate may mention the cord, and the site links a checklist. But nothing captures what the customer found, so the crew never sees it.</p></article>
+          <article class="person reveal"><span class="mono">01 · The customer</span><h3>Clears the afternoon</h3><p>Books the window, clears the path and reads the checklist. What they find stays with them, so a surprise at the door means another afternoon off.</p></article>
+          <article class="person reveal d1"><span class="mono">02 · The delivery crew</span><h3>Works from the job sheet</h3><p>Often a partner crew, and not licensed for plumbing or electrical work.<a class="fn" href="#s6">6</a> It can plan only for what's on the sheet, so the outlet, the stairs or the doorway are news at the door.</p></article>
+          <article class="person reveal d2"><span class="mono">03 · The store desk</span><h3>Resolves the follow-ups</h3><p>After 48 hours, issues route to the store's Special Services desk:<a class="fn" href="#s4">4</a> rescheduling, credits and escalations.</p></article>
+          <article class="person reveal d3"><span class="mono">04 · Home Depot</span><h3>Builds the network</h3><p>A multi-year delivery expansion, next-day appliance reach for about 60% of the US<a class="fn" href="#s3">3</a> and published checklists.<a class="fn" href="#s5">5</a> A second trip is a cost it carries, in a category it's working to win.</p></article>
+          <article class="person is-key reveal d4"><span class="mono">05 · The checkout</span><h3>Advises, and could record</h3><p>An associate may mention the cord, and the site links a checklist. Capturing what the customer finds, right here, is the missing link to the crew.</p></article>
         </div>
       </div>
     </section>
@@ -682,19 +681,19 @@
         <p class="ch-label reveal"><span class="n">06</span> Strategy</p>
         <h2 class="ch-title reveal" id="h-plays">Three ways <em>to play</em></h2>
         <div class="prose reveal" data-depth="short">
-          <p>I weighed three plays. <strong>Better tracking and ETAs</strong> is necessary, because it owns the timing half, but it can't stop a dryer that won't connect. <strong>Bringing delivery in-house</strong> is too slow and costly when about 90% of big and bulky goods move through third parties.<a class="fn" href="#s2">2</a> So I chose the cheapest play that covers the failures nobody owns: <strong>close the readiness loop.</strong></p>
+          <p>I weighed three plays. <strong>Live tracking and ETAs</strong> is necessary, because it owns the timing half, but it can't stop a dryer that won't connect. <strong>Bringing delivery in-house</strong> is too slow and costly when about 90% of big and bulky goods move through third parties.<a class="fn" href="#s2">2</a> So I chose the lightest play that connects the pieces already in place: <strong>close the readiness loop.</strong></p>
         </div>
         <div data-depth="full" class="prose reveal">
-          <p>The complaints split the work in two. Timing is the biggest group, but it's also where Home Depot already invests: evening-before texts, 4-hour windows, order tracking,<a class="fn" href="#s5">5</a> and a whole industry of dispatch software to buy from. The knowable failures and the bad installs have no obvious owner. That's where a product can win.</p>
+          <p>The reviews split the work in two. Timing is the biggest group, and it's also where Home Depot already invests: evening-before texts, 4-hour windows, order tracking,<a class="fn" href="#s5">5</a> and a whole industry of dispatch software to build on. The knowable issues and the install checks sit between teams, without a single owner yet. That's where a product can help.</p>
         </div>
         <div data-depth="full" class="options">
           <article class="option reveal">
             <span class="option-id mono">Option A</span>
-            <h3>Better tracking &amp; ETAs</h3>
+            <h3>Live tracking &amp; ETAs</h3>
             <p>Live truck location and tighter windows.</p>
             <dl>
               <div><dt>Why it's tempting</dt><dd>Half the complaints I coded are about the truck itself, and partners already have the location data.</dd></div>
-              <div><dt>Why not alone</dt><dd>It tells the customer sooner that a delivery will fail. It can't stop a dryer that won't connect, or a gas line that leaks.</dd></div>
+              <div><dt>Why not alone</dt><dd>It keeps the customer better informed, but it can't stop a dryer that won't connect, or a gas line that leaks.</dd></div>
             </dl>
             <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Necessary: it owns timing</span>
           </article>
@@ -704,16 +703,16 @@
             <p>Own the crews end to end.</p>
             <dl>
               <div><dt>Why it's tempting</dt><dd>Total control over training, quality and accountability.</dd></div>
-              <div><dt>Why not</dt><dd>Huge capital and years of work, in an industry where about 90% of big and bulky goods move through third parties.<a class="fn" href="#s2">2</a> And in-house crews still arrive blind.</dd></div>
+              <div><dt>Why not first</dt><dd>Huge capital and years of work, in an industry where about 90% of big and bulky goods move through third parties.<a class="fn" href="#s2">2</a> And in-house crews would still arrive without the customer's answers.</dd></div>
             </dl>
-            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Rejected</span>
+            <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Not the first move</span>
           </article>
           <article class="option is-chosen reveal d2">
             <span class="option-id mono">Option C</span>
             <h3>Close the readiness loop</h3>
             <p>A short check after purchase that feeds the crew's job sheet, proof of working before the crew leaves, and a policy that starts the clock when the appliance works.</p>
             <dl>
-              <div><dt>Why it wins</dt><dd>It covers the failures nobody owns: the one in five that was knowable, and the installs that leave a leak or a gas smell. It works with any delivery partner, and it's cheap to test.</dd></div>
+              <div><dt>Why it wins</dt><dd>It covers the gaps between teams: the one in five issues that was knowable, and the installs that leave a leak or a gas smell. It builds on checklists Home Depot already publishes, works with any delivery partner, and is cheap to test.</dd></div>
               <div><dt>The catch</dt><dd>It can't fix a late truck, so it ships alongside Option A. And customers have to complete the check, with answers that are right.</dd></div>
             </dl>
             <span class="verdict"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>Chosen</span>
@@ -732,7 +731,7 @@
         <h2 class="ch-title reveal" id="h-ready">Ready <em>Check</em></h2>
         <div class="prose reveal">
           <p class="lede">Two halves of one record. Before the truck is loaded: a three-minute check, right after purchase and never in the way of checkout. Before the crew leaves: proof that it works.</p>
-          <p>The check is four questions answered with taps and photos, not a tape-measure exam, and every answer changes the crew's job sheet. Try it as Priya, and watch the job sheet on the right.</p>
+          <p>The check is four questions answered with taps and photos, not a tape-measure exam. Try it as Priya, and watch the crew's job sheet change with every answer.</p>
         </div>
 
         <figure class="fig reveal" id="rc" aria-labelledby="rc-title">
@@ -777,19 +776,19 @@
                   <div class="mf"><span class="mono">Time on site</span><b id="mf-time">60 min</b></div>
                 </div>
                 <ul class="mf-list" id="mf-list"></ul>
-                <p class="mf-note">Without the check, this sheet would just say “dryer, fridge, 2 people”. That's how a crew arrives blind.</p>
+                <p class="mf-note">Without the check, this sheet would just say “dryer, fridge, 2 people”, and the crew would learn the rest at the door.</p>
               </aside>
             </div>
           </div>
-          <figcaption class="fig-foot"><b>A synthetic prototype.</b> It isn't connected to any real order, store or delivery partner, and the likelihood figure is illustrative. The real version would accept photos for every question, because a photo of an outlet is easier to give, and harder to get wrong, than a description of one.</figcaption>
+          <figcaption class="fig-foot"><b>A synthetic prototype,</b> not connected to any real order, store or delivery partner; the likelihood figure is illustrative. The real version would accept photos for every question, since a photo of an outlet is easier to give and harder to get wrong than a description.</figcaption>
         </figure>
 
         <div data-depth="full" class="prose reveal">
           <h3>The rest of the delivery day</h3>
           <div class="decisions">
-            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>An honest ETA, not a four-hour window.</strong> Half the complaints were the truck itself. Show where it actually is and how many stops are ahead, so nobody gets marked “missed” while they're standing at the door. This is Option A, and it ships with the check.</p></div>
-            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Proof of working.</strong> Home Depot already says the crew tests the appliance.<a class="fn" href="#s5">5</a> Make the test a record: a short video of it running, a leak and gas check, and a photo of every hookup, attached to the order. One in six complaints was an install gone wrong, including two gas leaks.</p></div>
-            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>The clock starts when it works.</strong> When delivery and installation are split, the 48 hours for damage reports start at installation. It's narrow, cheap, and it removes the trap from chapter 00.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>A live ETA inside the four-hour window.</strong> Timing was the largest group in the reviews. Show where the truck is and how many stops are ahead, so a customer standing at the door never gets marked “missed”. This is Option A, and it ships with the check.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Proof of working.</strong> Home Depot's crews already test the appliance.<a class="fn" href="#s5">5</a> The next step is making the test a record: a short video of it running, a leak and gas check, and a photo of every hookup, attached to the order. One in six complaints was an install gone wrong, including two gas leaks.</p></div>
+            <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>The clock starts when it works.</strong> When delivery and installation are split, the 48 hours for damage reports start at installation. It's narrow and cheap, and it covers the edge case from chapter 00.</p></div>
           </div>
         </div>
       </div>
@@ -807,8 +806,8 @@
           <ul class="wont">
             <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A check that sits in the way of checkout.</strong><span>The fastest way to kill this idea is a conversion drop. The check happens after the purchase is confirmed, with a “just call me” option.</span></div></li>
             <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>An AR-only measuring tool.</strong><span>Not every phone can measure, and not every customer wants to. Photos and a plain-language guide work for everyone, and the crew confirms on arrival.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Fines for crews per failed stop.</strong><span>Knowable failures start with missing information, not careless crews. Bad installs are different, and proof of working makes them visible first. Fix what crews are told, and what they record, before you change how they're paid.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A longer return window for everything.</strong><span>It's expensive and invites abuse. Starting the existing 48 hours at installation fixes the trap for a fraction of the cost.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Penalties for crews per missed stop.</strong><span>Knowable issues start with missing information, not with the crew. Install quality is different, and proof of working makes it visible first. Improve what crews are told, and what they record, before changing how they're paid.</span></div></li>
+            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A longer return window for everything.</strong><span>It's expensive and invites abuse. Starting the existing 48 hours at installation covers the split-visit edge case for a fraction of the cost.</span></div></li>
           </ul>
         </div>
       </div>
@@ -820,7 +819,7 @@
         <p class="ch-label reveal"><span class="n">09</span> Metrics</p>
         <h2 class="ch-title reveal" id="h-measure">How we'd <em>know</em></h2>
         <div class="swap reveal">
-          <div class="swap-card is-old"><span class="mono">The usual scorecard</span><p>Delivered inside the window</p></div>
+          <div class="swap-card is-old"><span class="mono">A common scorecard</span><p>Delivered inside the window</p></div>
           <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
           <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Working on the first visit</p></div>
         </div>
@@ -830,14 +829,14 @@
               <span class="mono">North star</span>
               <h3>First-visit success</h3>
             </div>
-            <p>The share of appliance deliveries that are <strong>delivered undamaged, installed and confirmed working on the first visit</strong>. It counts only when the customer says it works, so it can't be gamed by marking stops complete.</p>
+            <p>The share of appliance deliveries that are <strong>delivered undamaged, installed and confirmed working on the first visit</strong>. It counts only when the customer says it works, so it reflects the customer's day, not just a stop marked complete.</p>
           </div>
           <p class="tree-group mono">Inputs we can move</p>
           <div class="tree-row">
             <div class="metric reveal"><span class="dir">Up</span><h4>Check completion</h4><p>Share of appliance orders with a completed Ready Check before dispatch.</p></div>
             <div class="metric reveal d1"><span class="dir">Up</span><h4>Blockers caught early</h4><p>Knowable problems found before the truck is loaded, so the crew arrives with the right people, parts and plan.</p></div>
             <div class="metric reveal d2"><span class="dir">Up</span><h4>Installs proven working</h4><p>Installs closed with a test run, a leak and gas check, and photos of every hookup.</p></div>
-            <div class="metric reveal d3"><span class="dir">Up</span><h4>ETA honesty</h4><p>Arrivals within the live ETA, not just the four-hour window.</p></div>
+            <div class="metric reveal d3"><span class="dir">Up</span><h4>ETA accuracy</h4><p>Arrivals within the live ETA, not just the four-hour window.</p></div>
           </div>
           <p class="tree-group mono">Guardrails we must not break</p>
           <div class="tree-row">
@@ -913,9 +912,9 @@
         <p class="ch-label reveal"><span class="n">11</span> Pre-mortem</p>
         <h2 class="ch-title reveal" id="h-premortem">It's 2028. Ready Check failed. <em>Why?</em></h2>
         <div class="premortem">
-          <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>Nobody completed it.</h3><p>It felt like homework, so customers skipped it.</p><p class="fix"><b>What I'd do now</b>Keep it to four taps, ask at the moment of excitement (right after purchase), offer “just call me”, and show what it protects: “This keeps your Tuesday to one visit.”</p></article>
+          <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>Too few completed it.</h3><p>It felt like homework, so customers skipped it.</p><p class="fix"><b>What I'd do now</b>Keep it to four taps, ask at the moment of excitement (right after purchase), offer “just call me”, and show what it protects: “This keeps your Tuesday to one visit.”</p></article>
           <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>The answers were wrong.</h3><p>Customers guessed doorway widths and misread outlets.</p><p class="fix"><b>What I'd do now</b>Use photos over descriptions, flag answers that conflict with the model's specs, have the crew confirm on arrival, and learn which questions mislead.</p></article>
-          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>Partners ignored the job sheet.</h3><p>Crews were paid per stop, so the extra prep didn't matter to them.</p><p class="fix"><b>What I'd do now</b>Put the job sheet on the actual ticket, and pay partners partly on first-visit success, not just stops completed.</p></article>
+          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>The job sheet didn't change the work.</h3><p>Crews were paid per stop, so the extra prep wasn't rewarded.</p><p class="fix"><b>What I'd do now</b>Put the job sheet on the actual ticket, and pay partners partly on first-visit success, not just stops completed.</p></article>
           <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>The policy got gamed.</h3><p>“The clock starts when it works” became a way to return anything.</p><p class="fix"><b>What I'd do now</b>Limit it to damage and defect reports, back it with the proof-of-working video, and apply it only when installation happens on a separate visit.</p></article>
         </div>
       </div>
@@ -928,8 +927,8 @@
         <h2 class="ch-title reveal" id="h-cutover">A delivery is <em>a cutover</em></h2>
         <div class="prose reveal">
           <p class="lede">At Dell I worked on enterprise migrations for clients that needed zero downtime. The discipline those projects run on is simple: you don't discover dependencies during the cutover. You find them in the readiness assessment, well before it.</p>
-          <p>An appliance delivery is a cutover in someone's kitchen. <strong>The outlet, the doorway and the water valve are its dependencies.</strong> Today they're discovered live, on the customer's afternoon off. Ready Check moves that discovery to where it belongs: before anything ships.</p>
-          <p data-depth="full">The complaints also showed me where the analogy stops. In a migration, most surprises are dependencies you could have mapped. In a delivery, half of them are the truck itself. So the readiness check is the part I'd own, proof of working is how I'd close it, and honest ETAs are the part I'd insist ships with it.</p>
+          <p>An appliance delivery is a cutover in someone's kitchen. <strong>The outlet, the doorway and the water valve are its dependencies.</strong> Home Depot's checklists already name them. Ready Check settles them before anything ships, not on the customer's afternoon off.</p>
+          <p data-depth="full">The complaints also showed me where the analogy stops. In a migration, most surprises are dependencies you could have mapped. In a delivery, half of them are timing. So the readiness check is the part I'd own, proof of working is how I'd close it, and live ETAs are what I'd want shipping alongside it.</p>
         </div>
       </div>
       <div class="statement reveal">
@@ -944,7 +943,7 @@
           <div>
             <span class="mono">You just read the 5-minute version</span>
             <h2>There's a full analysis behind this</h2>
-            <ul><li>What Home Depot already does, and where it breaks</li><li>Seven failure modes</li><li>Who owns “working”</li><li>Three options, weighed</li><li>What I won't build</li><li>The metric tree</li><li>The first 90 days and five interview questions</li><li>A pre-mortem</li></ul>
+            <ul><li>What Home Depot already does, and the next step</li><li>Seven failure modes</li><li>Who owns “working”</li><li>Three options, weighed</li><li>What I won't build</li><li>The metric tree</li><li>The first 90 days and five interview questions</li><li>A pre-mortem</li></ul>
           </div>
           <button class="btn btn-accent" type="button" data-depth-set="full" data-depth-goto="decided">Read the full analysis · 15 min</button>
         </div>
@@ -958,16 +957,16 @@
         <h2 class="ch-title" id="h-sources" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Where the evidence comes from</h2>
         <ol>
           <li id="s1"><span>OpenBrand, “Home Depot market share breakdown: Q3 2025 earnings call analysis”, Dec 2025: major-appliance dollar share of 37.7% for Lowe's and 35% for Home Depot. <a href="https://openbrand.com/newsroom/blog/home-depot-market-share-earnings" rel="noopener" target="_blank">openbrand.com</a></span></li>
-          <li id="s2"><span>Retail Brew, “Why big and bulky delivery is the final frontier for retail supply chains”: third-party carriers deliver about 90% of big and bulky goods, per an industry source. <a href="https://www.retailbrew.com/stories/why-big-and-bulky-delivery-is-the-final-frontier-for-retail-supply-chains" rel="noopener" target="_blank">retailbrew.com</a></span></li>
-          <li id="s3"><span>The Home Depot, “Home Depot delivers when, where and how you want it”: next-day appliance delivery reaching about 60% of the US population. <a href="https://corporate.homedepot.com/newsroom/home-depot-delivers-when-where-and-how-you-want-it" rel="noopener" target="_blank">corporate.homedepot.com</a></span></li>
+          <li id="s2"><span>Retail Brew, “Why big and bulky delivery is the final frontier for retail supply chains”, May 2026: third-party carriers deliver about 90% of big and bulky goods, and the final-mile bulky network is the most complex part of the supply chain, per the executive director of the National Home Delivery Association. <a href="https://www.retailbrew.com/stories/why-big-and-bulky-delivery-is-the-final-frontier-for-retail-supply-chains" rel="noopener" target="_blank">retailbrew.com</a></span></li>
+          <li id="s3"><span>The Home Depot, newsroom release “The Home Depot Expands Fastest Fulfillment in Home Improvement with Nationwide Express Delivery”, 18 Aug 2026: next-day major appliance delivery reaching 60% of the US population on key SKUs, and about 55% of in-stock big and bulky orders delivered within two days. Earlier, “The Home Depot Delivers When, Where and How You Want It”, 26 Sep 2018, announced a five-year expansion of delivery, including the supply-chain network for large bulk deliveries. <a href="https://corporate.homedepot.com/news/company/home-depot-expands-fastest-fulfillment-home-improvement-nationwide-express-delivery" rel="noopener" target="_blank">2026 release</a> · <a href="https://corporate.homedepot.com/newsroom/home-depot-delivers-when-where-and-how-you-want-it" rel="noopener" target="_blank">2018 release</a></span></li>
           <li id="s4"><span>The Home Depot, Return Policy and policy exceptions: inspect major appliances before accepting delivery, and report damage within 48 hours, after which issues go to the store's Special Services desk. <a href="https://www.homedepot.com/c/Return_Policy" rel="noopener" target="_blank">Return Policy</a> · <a href="https://www.homedepot.com/hdus/en_US/DTCCOM/HomePage/Header/fragments/ENT_HFS_Body_Overlay_Frg_4A.htm" rel="noopener" target="_blank">Policy exceptions</a></span></li>
           <li id="s5"><span>The Home Depot, Appliance Delivery &amp; Installation, and its appliance shut-off valve guide: a Home Delivery Checklist (check the specs, measure doorways, hallways and stairs), installation checklists and measuring guides for each appliance type, a text or call the evening before with a 4-hour arrival window, and a crew that tests the appliance and inspects it for damage. Outlets, water and gas shut-off valves and cabinetry must be ready before delivery, and gas appliances need a working shut-off valve within about 4 feet. <a href="https://www.homedepot.com/c/Appliance_Delivery_Installation" rel="noopener" target="_blank">Delivery &amp; Installation</a> · <a href="https://contentgrid.homedepot-static.com/hdus/en_US/DTCCOMNEW/fetch/Global_Assets/PDFs/ApplianceShutOffValves.pdf" rel="noopener" target="_blank">Shut-off valve guide (PDF)</a></span></li>
           <li id="s6"><span>The Home Depot Canada, Appliance Delivery Checklist: the delivery agent is not a licensed tradesperson (carpenter, plumber, electrician). <a href="https://www.homedepot.ca/content/dam/homedepot/pdf/static/major-appliance-delivery-faq/Home%20Depot%20Appliance%20Delivery%20Checklist_En.pdf" rel="noopener" target="_blank">homedepot.ca (PDF)</a></span></li>
-          <li id="s7"><span>ConsumerAffairs, Home Depot Appliances reviews: a 1.3-star average across 1,651 reviews, as of December 2026. The same rating is cited in “4 frequent customer complaints about Home Depot”, Outdoor Guide, 5 Dec 2026. <a href="https://www.consumeraffairs.com/homeowners/home_depot_appliances.html" rel="noopener" target="_blank">ConsumerAffairs reviews</a> · <a href="https://www.outdoorguide.com/2330496/frequent-customer-complaints-home-depot/" rel="noopener" target="_blank">outdoorguide.com</a></span></li>
-          <li id="s8"><span>Consumer Reports appliance-store ratings (member surveys), as summarized by Yahoo Shopping: Home Depot and Lowe's in the lower half, independents best on delivery and installation. <a href="https://shopping.yahoo.com/home-garden/home-improvement/articles/not-costco-not-lowes-consumer-200000824.html" rel="noopener" target="_blank">summary</a> · <a href="https://www.consumerreports.org/money/appliance-stores/c34678/" rel="noopener" target="_blank">Consumer Reports</a></span></li>
+          <li id="s7"><span>ConsumerAffairs, Home Depot Appliances reviews: a 1.3-star average across 1,651 reviews, as of December 2026. The same rating is cited in an Outdoor Guide article on common customer complaints, 5 Dec 2026. <a href="https://www.consumeraffairs.com/homeowners/home_depot_appliances.html" rel="noopener" target="_blank">ConsumerAffairs reviews</a> · <a href="https://www.outdoorguide.com/2330496/frequent-customer-complaints-home-depot/" rel="noopener" target="_blank">outdoorguide.com</a></span></li>
+          <li id="s8"><span>Consumer Reports appliance-store ratings (member surveys), as summarized by Yahoo Shopping, Apr 2026: Home Depot and Lowe's in the lower half with nearly identical scores, Home Depot above average for customer satisfaction with home delivery, and an independent retailer, Abt Electronics, best on delivery and installation. <a href="https://shopping.yahoo.com/home-garden/home-improvement/articles/not-costco-not-lowes-consumer-200000824.html" rel="noopener" target="_blank">summary</a> · <a href="https://www.consumerreports.org/money/appliance-stores/c34678/" rel="noopener" target="_blank">Consumer Reports</a></span></li>
           <li id="s9"><span>DispatchTrack, big and bulky last-mile delivery research (2022, 1,500+ consumers): 58% of deliveries rescheduled, and 44% outside the scheduled window. A vendor survey. <a href="https://www.dispatchtrack.com/blog/big-bulky/" rel="noopener" target="_blank">dispatchtrack.com</a></span></li>
           <li id="s10"><span>Bringg, big and bulky delivery insights (2026, 1,000+ US consumers): 42% likely to stop buying after a failed delivery, and a failed attempt can approach the cost of the original delivery. A vendor survey. <a href="https://www.bringg.com/resources/insights/big-and-bulky-delivery-insights-2026" rel="noopener" target="_blank">bringg.com</a></span></li>
-          <li id="s11"><span>J.D. Power, 2026 US Home Improvement Retailer Satisfaction Study, 13 May 2026: delivery and installation satisfaction up, while trust and value for price fell. <a href="https://www.jdpower.com/business/press-releases/2026-us-home-improvement-retailer-satisfaction-study" rel="noopener" target="_blank">jdpower.com</a></span></li>
+          <li id="s11"><span>J.D. Power, 2026 US Home Improvement Retailer Satisfaction Study, 13 May 2026: The Home Depot ranked second (679 points, against a 672 segment average); delivery and installation satisfaction up, while trust and value for price fell. The ranking is also reported by SlashGear, 22 Jun 2026. <a href="https://www.jdpower.com/business/press-releases/2026-us-home-improvement-retailer-satisfaction-study" rel="noopener" target="_blank">jdpower.com</a> · <a href="https://www.slashgear.com/2198000/jd-power-says-customers-prefer-this-home-improvement-store/" rel="noopener" target="_blank">slashgear.com</a></span></li>
           <li id="s12"><span>GE Appliances, delivery and installation requirements: products that won't fit through the home's pathways can't be installed. <a href="https://www.geappliances.com/appliance-delivery-installation/installation-requirements-and-possible-issues" rel="noopener" target="_blank">geappliances.com</a></span></li>
           <li id="s13"><span>My own coding of 44 public complaints, read in December 2026: the 40 most recent ConsumerAffairs reviews of Home Depot appliances and the 60 most recent Trustpilot reviews of Home Depot, filtered to the delivery or installation of a major appliance and coded by the cause that broke the first visit. Summaries are in my words, and reviewers aren't named. <a href="complaint-coding.csv">Coding sheet (CSV)</a> · <a href="https://www.consumeraffairs.com/homeowners/home_depot_appliances.html" rel="noopener" target="_blank">ConsumerAffairs</a> · <a href="https://www.trustpilot.com/review/www.homedepot.com" rel="noopener" target="_blank">Trustpilot</a></span></li>
         </ol>
@@ -980,12 +979,12 @@
       <div>
         <span class="mono">Next · Case study 08 · ✕ Consumer tech &amp; families</span>
         <p class="next-title">The Key Holder</p>
-        <p class="next-dek">Apple built the safety nets for a locked family account. The fix is asking at the right life moment, not building another feature.</p>
+        <p class="next-dek">Apple has built strong safety nets for a locked family account. The opportunity is asking at the right life moment, not building another feature.</p>
       </div>
       <span class="next-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
     </a>
     <div class="fineprint">
-      <p>An independent portfolio concept by Tejas Venkatesh, December 2026. It isn't affiliated with or endorsed by The Home Depot, and it uses no internal data. Priya, order #W-2207 and every figure in the interactive models are illustrative. The complaint coding is my own reading of 44 public reviews: a map of failure modes, not a failure rate.</p>
+      <p>An independent portfolio concept by Tejas Venkatesh, December 2026. It isn't affiliated with or endorsed by The Home Depot, and it uses no internal data. Priya, order #W-2207 and every figure in the interactive models are illustrative. The complaint coding is my own reading of 44 public reviews: a map of failure modes, not a failure rate. It's written from public information with respect for the teams working on this problem, and offers an idea to test, not a verdict.</p>
       <p><a href="../../#case-studies">All case studies</a> · <a href="../../">Portfolio</a></p>
     </div>
   </footer>

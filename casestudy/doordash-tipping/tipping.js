@@ -182,13 +182,13 @@
     function headline(a, t, s) {
       var pct = s ? Math.round((t / s) * 100) : 0;
       if (a === "A" && t > 0) return ["You were asked at checkout and tipped " + money(t) + ".",
-        "That's about " + pct + "% of your food. When New York's apps asked at checkout, the average tip was $3.66. The week they stopped asking, it was $0.93."];
+        "That's about " + pct + "% of your food. When New York's apps asked at checkout, the average tip was $3.66. The week the prompt moved to after checkout, it was $0.93."];
       if (a === "A") return ["You were asked at checkout, and chose No tip.",
         "That's a fair choice, and a good design makes it as easy as any other. When New York's apps asked at checkout, the average tip was $3.66."];
-      if (t > 0) return ["You found the tip card and tipped " + money(t) + ".",
-        "You were in the after-checkout arm, the design New Yorkers lived with from December 2023. The average there fell to $0.93 within a week, and to $0.76 by 2025."];
-      return ["You skipped the tip. The design made that easy.",
-        "You were in the after-checkout arm, the design New Yorkers lived with from December 2023. The average tip fell from $3.66 to $0.93 within a week."];
+      if (t > 0) return ["You added a tip after checkout: " + money(t) + ".",
+        "You were in the after-checkout arm, the design New Yorkers used from December 2023. The average there fell to $0.93 within a week, and to $0.76 by 2025."];
+      return ["You didn't add a tip. Once an order is placed, attention moves on.",
+        "You were in the after-checkout arm, the design New Yorkers used from December 2023. The average tip fell from $3.66 to $0.93 within a week."];
     }
 
     function reveal() {
@@ -205,7 +205,7 @@
         { k: "ask", l: "NYC, asked at checkout · Nov 2023", v: NYC.before },
         { k: "hide", l: "NYC, asked after · first week", v: NYC.week1 },
         { k: "hide", l: "NYC, asked after · 2025", v: NYC.y2025 },
-        { k: "ask", l: "Rival apps, asked at checkout", v: NYC.rival },
+        { k: "ask", l: "Other apps, asked at checkout", v: NYC.rival },
         { k: "ask", l: "NYC, asked again · Feb 2026", v: NYC.after2026 }
       );
       var max = Math.max(4, Math.max.apply(null, rows.map(function (r) { return r.v; })));
@@ -270,7 +270,7 @@
       { d: "2023-11-13", v: 3.70, w: "Week of Nov 13, 2023", t: BEFORE },
       { d: "2023-11-20", v: 3.69, w: "Week of Nov 20, 2023", t: BEFORE },
       { d: "2023-11-27", v: 3.66, w: "Week of Nov 27, 2023", t: "The last week with the tip at checkout. This $3.66 is the baseline the city measures everything against." },
-      { d: "2023-12-04", v: 0.93, ev: 1, w: "Week of Dec 4, 2023", t: "The city starts enforcing the minimum pay rate, $17.96 an hour before tips. The same week, the tip leaves checkout. Tips fall 75% in a week." },
+      { d: "2023-12-04", v: 0.93, ev: 1, w: "Week of Dec 4, 2023", t: "The city starts enforcing the minimum pay rate, $17.96 an hour before tips, and pay rises. The same week, the tip prompt moves to after checkout. Tips fall 75% in a week." },
       { d: "2023-12-11", v: 0.91, w: "Week of Dec 11, 2023", t: AFTER },
       { d: "2023-12-18", v: 1.01, w: "Week of Dec 18, 2023", t: AFTER },
       { d: "2023-12-25", v: 0.96, w: "Week of Dec 25, 2023", t: AFTER + " The city published no weekly series after this." },
@@ -278,11 +278,11 @@
       { d: "2025-04-01", ev: 3, w: "Apr 1, 2025", t: "The minimum rises to $21.44 an hour, the last phase-in step." },
       { d: "2025-06-15", v: 0.76, w: "Mid-2025", t: "The latest average in the city's January 2026 report, which uses data through June 2025. Apps that kept a tip at checkout averaged $2.17." },
       { d: "2026-01-12", v: 1.18, w: "Dec 29, 2025 – Jan 25, 2026", t: "Average over the four weeks before the new tipping rules." },
-      { d: "2026-01-13", ev: 4, w: "Jan 13, 2026", t: "The city's report: tips down more than $550 million. DoorDash calls the findings flat out wrong." },
+      { d: "2026-01-13", ev: 4, w: "Jan 13, 2026", t: "The city's tipping report estimates tips fell by more than $550 million. DoorDash disputes the findings." },
       { d: "2026-01-26", ev: 5, w: "Jan 26, 2026", t: "New rules: a tip option at or before checkout, with a selectable 10% and a custom amount. No tip is still allowed." },
       { d: "2026-02-09", v: 2.29, w: "Jan 26 – Feb 22, 2026", t: "Average over the four weeks after the rules. Tips nearly doubled, with no measurable effect on demand." },
       { d: "2026-04-01", ev: 6, w: "Apr 1, 2026", t: "The minimum rises to $22.13 an hour, an inflation adjustment." },
-      { d: "2026-09-22", ev: 7, w: "Sep 22, 2026", t: "A record $131.5 million settlement with DoorDash for 260,000+ workers over unpaid and underpaid time. A pay-calculation case, not a tipping one." }
+      { d: "2026-09-22", ev: 7, w: "Sep 22, 2026", t: "DoorDash settles with the city over unpaid and underpaid time: $131.5 million, most of it going directly to 260,000+ workers, and a public apology. A pay-calculation case, not a tipping one." }
     ];
     M.forEach(function (m) { m.x = D(m.d); });
     range.max = String(M.length - 1);
@@ -520,14 +520,14 @@
     var NOTES = {
       today: [
         "<strong>A tip option at checkout, with 10%.</strong> What the 2026 rules require.<a class=\"fn\" href=\"#s3\">3</a>",
-        "<strong>A low default.</strong> 5% is preselected. The rule requires a 10% option, not a 10% default, and the city says apps have at times defaulted below 10%.<a class=\"fn\" href=\"#s3\">3</a>",
-        "<strong>Pay is invisible.</strong> Nothing says the courier is guaranteed at least $22.13 an hour,<a class=\"fn\" href=\"#s4\">4</a> so a tip reads as either charity or a subsidy.",
+        "<strong>A default below 10%.</strong> 5% is preselected. The rule requires a 10% option, not a 10% default, and the city says apps have at times defaulted below 10%.<a class=\"fn\" href=\"#s3\">3</a>",
+        "<strong>Pay isn't on this screen.</strong> Nothing here says the courier is guaranteed at least $22.13 an hour,<a class=\"fn\" href=\"#s4\">4</a> so the customer can't tell what a tip adds to.",
         "<strong>Fees are amounts, not reasons.</strong> The customer sees what they pay, not what it pays for."
       ],
       prop: [
-        "<strong>The floor first.</strong> What DoorDash guarantees the courier, before tips.<a class=\"fn\" href=\"#s4\">4</a> It's DoorDash's best argument, and today the customer doesn't see it at checkout.",
+        "<strong>The floor first.</strong> What DoorDash guarantees the courier, before tips.<a class=\"fn\" href=\"#s4\">4</a> It's DoorDash's strongest story, and checkout is where it can do the most good.",
         "<strong>Ask once, no preselection.</strong> Pick any option, No tip included, to place your first order. After that, your last choice is remembered.<a class=\"fn\" href=\"#s16\">16</a>",
-        "<strong>Facts, not guilt.</strong> No warning that no-tip orders may be slower.<a class=\"fn\" href=\"#s13\">13</a> Tips go 100% to the courier, on top of pay.<a class=\"fn\" href=\"#s14\">14</a>",
+        "<strong>Facts, not pressure.</strong> No message that no-tip orders may be slower.<a class=\"fn\" href=\"#s13\">13</a> Tips go 100% to the courier, on top of pay.<a class=\"fn\" href=\"#s14\">14</a>",
         "<strong>Fees you can open.</strong> Tap Fees to see what each one pays for."
       ]
     };
