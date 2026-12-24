@@ -540,8 +540,13 @@ body:has(.pause:not([hidden], .is-closing)) .topbar-inner { opacity: 0; }
   border: 0;
   background: transparent;
   color: var(--text);
+  /* Only the pages scroll, never the window around them */
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
-.viewer[open] { display: grid; place-items: center; }
+/* The row is as tall as the screen allows. Left to size itself, it grows to the length of the
+   resume and pushes the end of it off the bottom, out of reach */
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; }
 .viewer::backdrop { background: rgba(3, 5, 20, 0.55); }
 .viewer-panel {
   display: flex;
@@ -610,6 +615,9 @@ body:has(.pause:not([hidden], .is-closing)) .topbar-inner { opacity: 0; }
   padding: 88px 20px 20px;
   overflow: auto;
   overscroll-behavior: contain;
+  /* Where scroll bars always show, the bar lies on the glass instead of in a dark strip */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.36) transparent;
 }
 .viewer-pages:focus-visible { outline-offset: -4px; border-radius: 38px; }
 .viewer-pages canvas {
@@ -627,6 +635,12 @@ body:has(.pause:not([hidden], .is-closing)) .topbar-inner { opacity: 0; }
 }
 .viewer-status a { color: #fff; }
 
+/* From here on the window is 940 wide and the page 860. Starting the page 40 in keeps it
+   centred, however wide the scroll bar beside it is */
+@media (min-width: 972px) {
+  .viewer-pages { padding-left: 40px; }
+  .viewer-pages canvas { justify-self: start; }
+}
 @media (max-width: 599px) {
   .viewer { padding: 8px; }
   .viewer-panel,

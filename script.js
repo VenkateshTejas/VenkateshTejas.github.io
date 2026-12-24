@@ -243,6 +243,7 @@
 
     function open() {
       viewer.showModal();
+      pagesEl.focus({ preventScroll: true }); // so the arrow keys, Page Down and Space scroll the resume
       if (lenis) lenis.stop();
       if (!loading) {
         loading = renderPages().catch(() => {
