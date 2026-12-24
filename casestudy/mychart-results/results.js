@@ -30,17 +30,17 @@
       svg("rect", { x: 6, y: 42, width: w - 12, height: 8, rx: 4, fill: "#e3e5ef" }, s);
       svg("rect", { x: x(ANCHOR), y: 42, width: x(SCALE_MAX) - x(ANCHOR), height: 8, rx: 0, fill: "#f6d6da" }, s);
       svg("rect", { x: x(7), y: 42, width: x(RANGE_HI) - x(7), height: 8, rx: 4, fill: "#9fd8bf" }, s);
-      var t = svg("text", { x: x(7), y: 34, fill: "#1d7a5a", "font-size": 10, "font-weight": 700 }, s); t.textContent = "Standard range";
+      var t = svg("text", { x: x(7), y: 34, fill: "#1d7a5a", "font-size": 11, "font-weight": 700 }, s); t.textContent = "Standard range";
       svg("line", { x1: x(ANCHOR), x2: x(ANCHOR), y1: 8, y2: 62, stroke: "#6d4fd8", "stroke-width": 1.6, "stroke-dasharray": "3 3" }, s);
-      var a1 = svg("text", { x: x(ANCHOR) + 6, y: 15, fill: "#6d4fd8", "font-size": 10, "font-weight": 700 }, s); a1.textContent = "Many doctors are not";
-      var a2 = svg("text", { x: x(ANCHOR) + 6, y: 27, fill: "#6d4fd8", "font-size": 10, "font-weight": 700 }, s); a2.textContent = "concerned until here";
-      var l0 = svg("text", { x: 6, y: 88, fill: "#8a90a8", "font-size": 8.5 }, s); l0.textContent = "0";
-      var l1 = svg("text", { x: x(ANCHOR), y: 88, fill: "#8a90a8", "font-size": 8.5, "text-anchor": "middle" }, s); l1.textContent = "160";
-      var l2 = svg("text", { x: w - 6, y: 88, fill: "#8a90a8", "font-size": 8.5, "text-anchor": "end" }, s); l2.textContent = "400 U/L";
+      var a1 = svg("text", { x: x(ANCHOR) + 6, y: 15, fill: "#6d4fd8", "font-size": 11, "font-weight": 700 }, s); a1.textContent = "Many doctors are not";
+      var a2 = svg("text", { x: x(ANCHOR) + 6, y: 27, fill: "#6d4fd8", "font-size": 11, "font-weight": 700 }, s); a2.textContent = "concerned until here";
+      var l0 = svg("text", { x: 6, y: 88, fill: "#8a90a8", "font-size": 11 }, s); l0.textContent = "0";
+      var l1 = svg("text", { x: x(ANCHOR), y: 88, fill: "#8a90a8", "font-size": 11, "text-anchor": "middle" }, s); l1.textContent = "160";
+      var l2 = svg("text", { x: w - 6, y: 88, fill: "#8a90a8", "font-size": 11, "text-anchor": "end" }, s); l2.textContent = "400 U/L";
       mk = svg("g", { class: "nl-mk" }, s);
       mk.style.transition = reduce ? "none" : "transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)";
       mkDot = svg("circle", { cx: 0, cy: 46, r: 7.5, stroke: "#fff", "stroke-width": 2.5 }, mk);
-      mkTxt = svg("text", { x: 0, y: 74, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "#161a2b" }, mk);
+      mkTxt = svg("text", { x: 0, y: 74, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "#161a2b" }, mk);
     }
     function set(v) {
       if (!s) draw();

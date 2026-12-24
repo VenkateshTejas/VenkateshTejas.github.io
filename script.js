@@ -1,7 +1,8 @@
 /* ════════════════════════════════════════════════════════════════
    Page behaviour: smooth scroll, tab bar, pause menu, collapsibles,
    GSAP choreography and the tic-tac-toe game.
-   The 3D scenes live in gl.js.
+   The 3D scenes live in gl.js; the glass itself (wallpaper, light, refraction
+   and the pill that slides between tabs) lives in glass.js.
    ════════════════════════════════════════════════════════════════ */
 (function () {
   const root = document.documentElement;
@@ -57,24 +58,14 @@
     });
   });
 
-  /* ── Sections, tab bar and its sliding indicator ─────────────── */
+  /* ── Sections and the tab bar ────────────────────────────────── */
   const sections = ['about', 'education', 'experience', 'projects', 'case-studies', 'leadership', 'play']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const tabLinks = [...document.querySelectorAll('.tabs-list a')];
   const pauseLinks = [...document.querySelectorAll('.pause-list a')];
-  const indicator = document.querySelector('.tabs-indicator');
   let activeIndex = -1;
   let menuOpen = false;
-
-  function placeIndicator() {
-    const link = tabLinks[activeIndex];
-    if (!indicator || !link || !link.offsetParent) return;
-    const pad = parseFloat(getComputedStyle(link).paddingLeft) || 12;
-    indicator.style.setProperty('--x', link.offsetLeft + pad + 'px');
-    indicator.style.setProperty('--w', link.offsetWidth - 2 * pad + 'px');
-    indicator.style.setProperty('--o', '1');
-  }
 
   function setActive(i) {
     if (i === activeIndex) return;
@@ -83,7 +74,6 @@
       if (j === i) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     }));
-    placeIndicator();
   }
 
   function updateActive() {
@@ -101,18 +91,32 @@
     });
   });
 
-  /* ── Top bar hides while reading down, returns on the way up ──── */
+  /* ── Top bar gets out of the way while reading down ────────────
+     Wide screens: the tab bar folds to the current section. Small screens: the
+     bar slides off. Either way it is back on the first scroll up.            */
   const topbar = document.getElementById('topbar');
+  const tabs = topbar.querySelector('.tabs');
+  const track = topbar.querySelector('.tabs-track');
+  const canHover = matchMedia('(hover: hover)').matches;
   let lastY = 0;
+  let goingDown = false;
   let ticking = false;
+
+  function settleBar() {
+    if (menuOpen || topbar.contains(document.activeElement)) topbar.classList.remove('is-compact');
+    // Never change shape under the pointer: L1 and R1 stay put while you press them
+    else if (canHover && tabs.matches(':hover')) return;
+    else topbar.classList.toggle('is-compact', goingDown && lastY > 160);
+  }
 
   function onScroll() {
     const y = lenis ? lenis.scroll : window.scrollY;
     const delta = y - lastY;
+    topbar.classList.toggle('is-scrolled', y > 12);
     if (Math.abs(delta) > 4) {
-      const hide = delta > 0 && y > 160 && !menuOpen && !topbar.contains(document.activeElement);
-      topbar.classList.toggle('is-hidden', hide);
+      goingDown = delta > 0;
       lastY = y;
+      settleBar();
     }
     updateActive();
   }
@@ -123,8 +127,17 @@
   }
   if (lenis) lenis.on('scroll', requestScrollUpdate);
   else window.addEventListener('scroll', requestScrollUpdate, { passive: true });
-  topbar.addEventListener('focusin', () => topbar.classList.remove('is-hidden'));
-  window.addEventListener('resize', placeIndicator);
+  topbar.addEventListener('focusin', settleBar);
+
+  const unfold = () => topbar.classList.remove('is-compact');
+  track.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') unfold(); });
+  track.addEventListener('click', (e) => { // touch: the first tap opens it, the next one picks a tab
+    if (!topbar.classList.contains('is-compact')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    unfold();
+  }, true);
+  tabs.addEventListener('pointerleave', () => setTimeout(settleBar, 600));
 
   /* ── Pause menu (mobile navigation) ──────────────────────────── */
   const menuBtn = document.getElementById('menuBtn');
@@ -132,17 +145,17 @@
   const pauseClose = document.getElementById('pauseClose');
   const behindMenu = [topbar, document.getElementById('main'), document.querySelector('.continue'), document.querySelector('.skip-link')];
 
+  let closeTimer = 0;
+
   function openMenu() {
     menuOpen = true;
+    clearTimeout(closeTimer);
+    pause.classList.remove('is-closing');
+    pause.inert = false;
     pause.hidden = false;
     menuBtn.setAttribute('aria-expanded', 'true');
     behindMenu.forEach((el) => el && (el.inert = true));
     if (lenis) lenis.stop(); else document.body.style.overflow = 'hidden';
-    if (animate) {
-      // opacity only (not autoAlpha) so the links stay focusable while they animate in
-      gsap.fromTo('.pause-title', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: 'expo.out' });
-      gsap.fromTo('.pause-list li', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out', stagger: 0.04 });
-    }
     const current = pause.querySelector('[aria-current="true"]') || pause.querySelector('a');
     current.focus();
   }
@@ -150,8 +163,13 @@
   function closeMenu(restoreFocus = true) {
     if (!menuOpen) return;
     menuOpen = false;
-    pause.hidden = true;
     menuBtn.setAttribute('aria-expanded', 'false');
+    if (reduceMotion) pause.hidden = true;
+    else {
+      pause.classList.add('is-closing');
+      pause.inert = true;
+      closeTimer = setTimeout(() => { pause.hidden = true; pause.classList.remove('is-closing'); }, 260);
+    }
     behindMenu.forEach((el) => el && (el.inert = false));
     if (lenis) lenis.start(); else document.body.style.overflow = '';
     if (restoreFocus) menuBtn.focus();
@@ -159,6 +177,7 @@
 
   menuBtn.addEventListener('click', () => (menuOpen ? closeMenu() : openMenu()));
   pauseClose.addEventListener('click', () => closeMenu());
+  pause.addEventListener('click', (e) => { if (e.target === pause) closeMenu(); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && menuOpen) closeMenu();
   });
@@ -351,7 +370,7 @@
     const body = role.querySelector('.role-body');
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'role-toggle';
+    btn.className = 'role-toggle press';
     btn.setAttribute('aria-controls', body.id);
     btn.innerHTML = '<svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span></span>';
     role.appendChild(btn);
@@ -457,8 +476,8 @@
       const py = Math.max(-1.4, Math.min(1.4, (last.y - (r.top + r.height / 2)) / (r.height / 2)));
       tilt.style.setProperty('--ry', (px * 6).toFixed(2) + 'deg');
       tilt.style.setProperty('--rx', (-py * 5).toFixed(2) + 'deg');
-      tilt.style.setProperty('--mx', (((last.x - r.left) / r.width) * 100).toFixed(1) + '%');
-      tilt.style.setProperty('--my', (((last.y - r.top) / r.height) * 100).toFixed(1) + '%');
+      tilt.style.setProperty('--mx-card', (((last.x - r.left) / r.width) * 100).toFixed(1) + '%');
+      tilt.style.setProperty('--my-card', (((last.y - r.top) / r.height) * 100).toFixed(1) + '%');
       tilt.style.setProperty('--glare', '1');
     }
     function reset() {
@@ -534,16 +553,19 @@
       const words = splitWords(sec.querySelector('.mode-title'));
       gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 84%', toggleActions: 'play none none none' } })
         .from(words, { yPercent: 105, duration: 0.95, ease: 'expo.out', stagger: 0.08 })
-        .from(sec.querySelector('.mode-label'), { autoAlpha: 0, y: 10, duration: 0.6, ease: 'power2.out' }, 0.05)
-        .from(sec.querySelector('.mode-item'), { autoAlpha: 0, duration: 0.8, ease: 'power2.out' }, 0.15);
+        .from(sec.querySelector('.mode-label'), { opacity: 0, y: 10, duration: 0.6, ease: 'power2.out' }, 0.05)
+        .from(sec.querySelector('.mode-item'), { opacity: 0, duration: 0.8, ease: 'power2.out' }, 0.15);
     });
 
-    // Content enters in reading order
-    const reveal = '.bio-label, .bio-text, .save, .role, .quest, .cases-intro, .ranks-intro, .rank, .arena-side, .arena-board, .continue .mode-label, .continue-title, .continue-copy, .continue-actions';
-    gsap.set(reveal, { autoAlpha: 0, y: 28 });
+    // Content enters in reading order. Panes fade themselves, never through a parent:
+    // a half-transparent parent cuts glass off from what is behind it. Opacity only (not
+    // autoAlpha), so Tab and screen readers reach a section before it has scrolled in.
+    const reveal = '.bio-label, .bio-text, .save, .role, .quests, .quest, .cases-intro, .ranks-intro, .rank, .arena-intro, .difficulty, .scorebug, .ttt-status-row, .ttt-board, .continue .mode-label, .continue-title, .continue-copy, .continue-actions';
+    gsap.set(reveal, { opacity: 0, y: 28 });
+    gsap.set('.quests', { y: 0 });
     ScrollTrigger.batch(reveal, {
       start: 'top 90%',
-      onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.85, ease: 'expo.out', stagger: 0.08, overwrite: true }),
+      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.85, ease: 'expo.out', stagger: 0.08, overwrite: true }),
     });
 
     // Save-file bars fill once
@@ -563,10 +585,7 @@
     root.classList.add('intro-done');
   }
 
-  // Initial nav state once layout and fonts settle
   updateActive();
-  if (document.fonts) document.fonts.ready.then(placeIndicator);
-  window.addEventListener('load', placeIndicator);
 
   /* ════════════════════════════════════════════════════════════
      TIC-TAC-TOE — You (X) vs Me (O)

@@ -1,19 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-wall="football">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>One Battery, Two Bosses — Case study 03 · Tejas Venkatesh</title>
   <meta name="description" content="Two in three US home batteries aren't yet enrolled to help on the grid's hardest nights. Why the next step is a promise, not a bigger payment. A product strategy case study.">
-  <meta name="theme-color" content="#070914">
+  <meta name="theme-color" content="#070b28">
   <meta property="og:type" content="article">
   <meta property="og:title" content="One Battery, Two Bosses — a product strategy case study">
   <meta property="og:description" content="Enrolled home batteries already act like power plants on the grid's worst nights. Owners who hold back are asking for understanding and control, not more money.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Cpath d='M32 15l15 26H17z' fill='none' stroke='%232fd3a8' stroke-width='5.5' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
-  <link rel="stylesheet" href="../assets/playbook.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Inter:opsz,wght@14..32,400..700&display=swap">
+  <link rel="stylesheet" href="../../glass.css?v=2026-12-24">
+  <link rel="stylesheet" href="../assets/playbook.css?v=2026-12-24">
   <style>
     /* ── Hero: the house that is a battery ───────────────────── */
     .house .roof { fill: none; stroke: var(--tri); stroke-width: 11; stroke-linejoin: round; }
@@ -21,13 +22,13 @@
     .house .you { fill: rgba(237, 240, 248, 0.86); }
     .house .grid { fill: var(--tri); }
     .house .floor { stroke: var(--text); stroke-width: 2; stroke-dasharray: 6 6; }
-    .house .t { font-family: var(--f-mono); font-stretch: 87.5%; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+    .house .t { font-size: 13px; font-weight: 600; }
     .house .t-grid { fill: var(--ink); }
     .house .t-you { fill: var(--ink); }
     .house .t-floor { fill: var(--text); }
-    .house .clock { fill: var(--text); font-family: var(--f-display); font-weight: 820; font-size: 22px; font-variant-numeric: tabular-nums; }
-    .house .clock-l { fill: var(--muted); font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.14em; }
-    .house .ev { fill: var(--tri); font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.14em; opacity: 0; transition: opacity 0.3s; }
+    .house .clock { fill: var(--text); font-weight: 700; font-size: 22px; letter-spacing: -0.018em; font-variant-numeric: tabular-nums; }
+    .house .clock-l { fill: var(--muted); font-size: 12.5px; font-weight: 600; }
+    .house .ev { fill: var(--tri); font-size: 11px; font-weight: 600; opacity: 0; transition: opacity 0.3s; }
     .house .ev.is-on { opacity: 1; }
 
     /* ── 100 batteries ────────────────────────────────────────── */
@@ -38,26 +39,30 @@
     .cell.is-on { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--tri) 70%, transparent), 0 0 18px -4px var(--tri); }
     .cell.is-on::after { opacity: 1; transform: none; }
     .cell.is-on::before { background: var(--tri); }
-    .fleet-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+    .fleet-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font-size: 0.875rem; }
     .fleet-legend i { display: inline-block; width: 10px; height: 14px; margin-right: 8px; border-radius: 2px; vertical-align: -2px; }
 
     /* ── Day chart ────────────────────────────────────────────── */
     .day-chart { min-height: 320px; }
-    .day-chart .lbl { fill: var(--dim); font-size: 9.5px; text-transform: uppercase; }
+    .day-chart .lbl { fill: var(--dim); font-size: 11.5px; font-weight: 600; }
     .day-chart .lbl-strong { fill: var(--muted); }
-    .day-chart .tick { fill: var(--dim); font-size: 10px; }
-    .day-chart .note { fill: var(--text); font-size: 10.5px; }
-    .day-chart .note-bad { fill: var(--cir); font-size: 10.5px; }
-    .day-chart .note-good { fill: var(--tri); font-size: 10.5px; }
+    .day-chart .tick { fill: var(--dim); font-size: 11.5px; }
+    .day-chart .note { fill: var(--text); font-size: 12px; }
+    .day-chart .note-bad { fill: var(--cir); font-size: 12px; }
+    .day-chart .note-good { fill: var(--tri); font-size: 12px; }
     .floor-ctl { min-width: min(100%, 320px); }
 
     /* ── Barriers ─────────────────────────────────────────────── */
     .bars { display: grid; gap: 14px; }
     .bar-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr); gap: 18px; align-items: center; }
-    .bar-row p { margin: 0; color: var(--body); font-size: 0.95rem; line-height: 1.45; }
-    .bar-row p b { display: block; margin-bottom: 2px; color: var(--dim); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
-    .bar-track { position: relative; height: 34px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); overflow: hidden; }
-    .bar-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 2%); border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-family: var(--f-display); font-weight: 830; font-size: 1.1rem; color: var(--ink); transform-origin: left; }
+    .bar-row p { margin: 0; color: var(--body); font-size: 0.9688rem; line-height: 1.45; }
+    .bar-row p b { display: block; margin-bottom: 2px; color: var(--dim); font-size: 0.8125rem; font-weight: 600; }
+    .bar-track { position: relative; height: 34px; border-radius: 12px; background: var(--fill-1); overflow: hidden; }
+    .bar-fill {
+      position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 2%); border-radius: 12px; display: flex; align-items: center;
+      justify-content: flex-end; padding-right: 13px; font-weight: 700; font-size: 1.1rem; letter-spacing: -0.006em; color: var(--ink);
+      transform-origin: left;
+    }
     .bar-fill.k-know { background: var(--tri); }
     .bar-fill.k-ctl { background: var(--gold); }
     .motion-ok .bars .bar-fill { transform: scaleX(0); transition: transform 1s var(--ease-out); }
@@ -65,111 +70,109 @@
     .bars .bar-row:nth-child(2) .bar-fill { transition-delay: 0.1s; }
     .bars .bar-row:nth-child(3) .bar-fill { transition-delay: 0.2s; }
     .bars .bar-row:nth-child(4) .bar-fill { transition-delay: 0.3s; }
-    .bar-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+    .bar-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font-size: 0.875rem; }
     .bar-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; }
 
     /* ── Channel diagram ──────────────────────────────────────── */
     .chain { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; position: relative; }
-    .node { position: relative; padding: 18px; margin: 0 10px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-    .node.is-us { background: linear-gradient(180deg, color-mix(in oklab, var(--tri) 14%, var(--surface)), var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); }
+    .node { position: relative; padding: 18px; margin: 0 10px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .node.is-us { background: color-mix(in oklab, var(--tri) 22%, transparent); }
     .node .mono { color: var(--dim); }
-    .node.is-us .mono { color: var(--tri); }
-    .node h4 { margin: 6px 0 8px; font-family: var(--f-display); font-weight: 820; font-size: 1.15rem; line-height: 1.05; text-transform: uppercase; }
-    .node p { margin: 0; color: var(--body); font-size: 0.85rem; line-height: 1.5; }
+    .node.is-us .mono { color: var(--c-text); }
+    .node h4 { margin: 6px 0 8px; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.006em; line-height: 1.16; }
+    .node p { margin: 0; color: var(--body); font-size: 0.875rem; line-height: 1.5; }
     .node:not(:last-child)::after { content: ""; position: absolute; top: 34px; right: -21px; width: 22px; height: 1px; background: var(--line-strong); }
     .flows { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 18px; padding: 0 10px; }
-    .flow { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; color: var(--muted); font-size: 0.82rem; }
+    .flow { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; color: var(--muted); font-size: 0.875rem; }
     .flow .mono { color: var(--dim); }
-    .flow-line { position: relative; height: 26px; display: flex; align-items: center; padding: 0 12px; border-radius: 999px; font-size: 0.78rem; color: var(--text); }
-    .flow-line.f-kwh { background: color-mix(in oklab, var(--tri) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tri) 40%, transparent); }
-    .flow-line.f-usd { background: color-mix(in oklab, var(--gold) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gold) 40%, transparent); justify-content: flex-end; }
-    .flow-line.f-trust { background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line-strong); }
+    .flow-line { position: relative; display: flex; align-items: center; padding: 4px 12px; border-radius: 14px; font-size: 0.8125rem; color: var(--text); min-height: 28px; line-height: 1.35; }
+    .flow-line.f-kwh { background: color-mix(in oklab, var(--tri) 16%, transparent); }
+    .flow-line.f-usd { background: color-mix(in oklab, var(--gold) 21%, transparent); justify-content: flex-end; }
+    .flow-line.f-trust { background: var(--fill-1); }
 
     /* ── Barrier → feature map ────────────────────────────────── */
-    .map { display: grid; gap: 10px; margin: clamp(28px, 4vw, 44px) 0; }
-    .map-row { display: grid; grid-template-columns: 90px minmax(0, 1fr) 28px minmax(0, 1.2fr); gap: 16px; align-items: center; padding: 16px 18px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-    .map-row .pct { font-family: var(--f-display); font-weight: 850; font-size: 1.8rem; line-height: 1; }
-    .map-row .pct.k-know { color: var(--tri); }
+    .map { margin: clamp(32px, 4vw, 48px) 0; border-radius: var(--radius); }
+    .map-row { display: grid; grid-template-columns: 90px minmax(0, 1fr) 28px minmax(0, 1.2fr); gap: 16px; align-items: center; padding: 20px 24px; --in: 24px; }
+    .map-row .pct { font-weight: 700; font-size: 1.75rem; letter-spacing: -0.018em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .map-row .pct.k-know { color: var(--c-title); }
     .map-row .pct.k-ctl { color: var(--gold); }
-    .map-row .bar-why { color: var(--body); font-size: 0.92rem; line-height: 1.45; }
+    .map-row .bar-why { color: var(--body); font-size: 0.9688rem; line-height: 1.45; }
     .map-row .arrow { color: var(--dim); }
     .map-row .arrow .icon { width: 22px; height: 22px; }
-    .map-row .fix { color: var(--text); font-size: 0.95rem; line-height: 1.45; }
-    .map-row .fix b { display: block; color: var(--tri); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
+    .map-row .fix { color: var(--text); font-size: 0.9688rem; line-height: 1.45; }
+    .map-row .fix b { display: block; color: var(--c-text); font-size: 0.8125rem; font-weight: 600; margin-bottom: 3px; }
 
     /* ── Phones ───────────────────────────────────────────────── */
     .duo { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 3vw, 36px); margin: clamp(36px, 5vw, 60px) 0; }
-    .lock { background: radial-gradient(120% 60% at 50% 0%, rgba(47, 211, 168, 0.16), transparent 60%), radial-gradient(90% 50% at 50% 100%, rgba(75, 141, 255, 0.12), transparent 60%), #0a0d18; }
-    .lock-time { margin: 18px 0 0; text-align: center; font-family: var(--f-display); font-weight: 700; font-stretch: 90%; font-size: 3.6rem; line-height: 1; }
-    .lock-date { margin: 6px 0 18px; text-align: center; color: var(--body); font-size: 0.78rem; font-weight: 600; }
-    .notif { margin: 0 10px 8px; padding: 11px 13px; border-radius: 18px; background: rgba(30, 38, 62, 0.78); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
-    .notif-app { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 0.62rem; font-weight: 600; }
-    .notif-app svg { width: 15px; height: 15px; padding: 2px; border-radius: 4px; background: var(--ink); color: var(--tri); }
+    .lock { background: radial-gradient(120% 60% at 50% 0%, color-mix(in oklab, var(--tri) 16%, transparent), transparent 60%), radial-gradient(90% 50% at 50% 100%, rgba(75, 141, 255, 0.12), transparent 60%), #0a0d18; }
+    .lock-time { margin: 18px 0 0; text-align: center; font-weight: 700; font-size: 3.6rem; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .lock-date { margin: 6px 0 18px; text-align: center; color: var(--body); font-size: 0.8125rem; font-weight: 600; }
+    .notif { margin: 0 10px 8px; padding: 12px 14px; border-radius: 20px; background: rgba(255, 255, 255, 0.13); box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.42), inset 0 0 0 0.5px rgba(255, 255, 255, 0.16); }
+    .notif-app { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 0.6875rem; font-weight: 600; }
+    .notif-app svg { width: 15px; height: 15px; padding: 2px; border-radius: 4px; background: var(--ink); color: var(--c-text); }
     .notif-app span:last-child { margin-left: auto; }
-    .notif-title { margin: 5px 0 2px; font-size: 0.76rem; font-weight: 700; line-height: 1.3; }
-    .notif-body { color: var(--body); font-size: 0.7rem; line-height: 1.42; }
+    .notif-title { margin: 5px 0 2px; font-size: 0.8125rem; font-weight: 700; line-height: 1.3; }
+    .notif-body { color: var(--body); font-size: 0.75rem; line-height: 1.42; }
     .notif-act { display: flex; gap: 6px; margin-top: 8px; }
-    .notif-act span { flex: 1; padding: 5px 0; border-radius: 9px; background: rgba(255, 255, 255, 0.08); text-align: center; font-size: 0.66rem; font-weight: 700; }
-    .notif.is-good { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tri) 50%, transparent); }
+    .notif-act span { flex: 1; padding: 6px 0; border-radius: 999px; background: var(--fill-2); text-align: center; font-size: 0.75rem; font-weight: 700; }
+    .notif.is-good { box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.42), inset 0 0 0 0.5px color-mix(in oklab, var(--tri) 60%, transparent); background: color-mix(in oklab, var(--tri) 24%, rgba(255, 255, 255, 0.1)); }
     .motion-ok .lock .notif { opacity: 0; transform: translateY(-10px) scale(0.98); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
     .motion-ok .lock .notif.is-shown { opacity: 1; transform: none; }
 
     .app { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
     .app-top { display: flex; align-items: center; justify-content: space-between; }
-    .app-top b { font-size: 0.82rem; }
-    .app-top span { color: var(--muted); font-size: 0.62rem; }
-    .promise-card { padding: 14px; border-radius: 18px; background: linear-gradient(160deg, color-mix(in oklab, var(--tri) 26%, #0d1222), #0d1222 70%); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tri) 45%, transparent); }
-    .promise-card .mono { color: var(--tri); font-size: 0.55rem; }
-    .promise-card h5 { margin: 6px 0 2px; font-family: var(--f-display); font-weight: 840; font-size: 1.55rem; line-height: 1; }
-    .promise-card p { margin: 0; color: var(--body); font-size: 0.66rem; line-height: 1.45; }
-    .mini-range { position: relative; height: 6px; margin: 14px 0 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.12); }
+    .app-top b { font-size: 0.875rem; }
+    .app-top span { color: var(--muted); font-size: 0.6875rem; }
+    .promise-card { padding: 14px; border-radius: var(--r-inner); background: color-mix(in oklab, var(--tri) 34%, transparent); }
+    .promise-card .mono { color: var(--c-text); font-size: 0.6875rem; }
+    .promise-card h5 { margin: 6px 0 2px; font-weight: 700; font-size: 1.55rem; letter-spacing: -0.006em; line-height: 1.16; }
+    .promise-card p { margin: 0; color: var(--body); font-size: 0.75rem; line-height: 1.45; }
+    .mini-range { position: relative; height: 6px; margin: 14px 0 6px; border-radius: 4px; background: var(--fill-2); }
     .mini-range i { position: absolute; inset: 0 auto 0 0; width: 44%; border-radius: 4px; background: var(--tri); }
     .mini-range b { position: absolute; top: 50%; left: 44%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 4px color-mix(in oklab, var(--tri) 35%, transparent); }
-    .mini-scale { display: flex; justify-content: space-between; color: var(--dim); font-size: 0.55rem; }
+    .mini-scale { display: flex; justify-content: space-between; color: var(--dim); font-size: 0.6875rem; }
     .app-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .app-stats div { padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); }
-    .app-stats b { display: block; font-family: var(--f-display); font-weight: 830; font-size: 1.15rem; line-height: 1.05; }
-    .app-stats span { color: var(--muted); font-size: 0.6rem; line-height: 1.3; display: block; margin-top: 2px; }
-    .app-stats .ok b { color: var(--tri); }
-    .tonight { padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line-strong); }
-    .tonight .mono { color: var(--dim); font-size: 0.55rem; }
-    .tonight p { margin: 4px 0 8px; font-size: 0.7rem; line-height: 1.42; color: var(--body); }
+    .app-stats div { padding: 10px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .app-stats b { display: block; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.006em; line-height: 1.05; }
+    .app-stats span { color: var(--muted); font-size: 0.6875rem; line-height: 1.3; display: block; margin-top: 2px; }
+    .app-stats .ok b { color: var(--c-text); }
+    .tonight { padding: 12px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .tonight .mono { color: var(--dim); font-size: 0.6875rem; }
+    .tonight p { margin: 4px 0 8px; font-size: 0.75rem; line-height: 1.42; color: var(--body); }
     .tonight p b { color: var(--text); }
     .tonight .row { display: flex; gap: 6px; }
-    .tonight .row span { flex: 1; padding: 6px 0; border-radius: 9px; text-align: center; font-size: 0.64rem; font-weight: 700; background: rgba(255, 255, 255, 0.08); }
+    .tonight .row span { flex: 1; padding: 7px 0; border-radius: 999px; text-align: center; font-size: 0.6875rem; font-weight: 700; background: var(--fill-2); }
     .tonight .row span:first-child { background: var(--tri); color: var(--ink); }
-    .cobrand { color: var(--dim); font-size: 0.58rem; text-align: center; }
+    .cobrand { color: var(--dim); font-size: 0.6875rem; text-align: center; }
 
     /* ── Principles ───────────────────────────────────────────── */
-    .principles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: clamp(28px, 4vw, 44px) 0; counter-reset: pr; }
-    .principle { padding: 18px; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); counter-increment: pr; }
-    .principle::before { content: "0" counter(pr); display: block; margin-bottom: 10px; color: var(--tri); font-family: var(--f-mono); font-size: 0.62rem; letter-spacing: 0.06em; }
-    .principle h3 { margin: 0 0 8px; font-family: var(--f-display); font-weight: 820; font-stretch: 96%; font-size: 1.1rem; line-height: 1.08; text-transform: uppercase; }
-    .principle p { margin: 0; color: var(--body); font-size: 0.86rem; line-height: 1.52; }
+    .principles { counter-reset: pr; }
+    .principle { counter-increment: pr; }
 
     /* ── Calculator ───────────────────────────────────────────── */
     .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: start; }
     .calc-in { display: grid; gap: 18px; }
     .calc-in label { display: grid; gap: 4px; }
     .calc-in .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-    .calc-in .row span:first-child { color: var(--body); font-size: 0.9rem; }
-    .calc-in output { color: var(--text); font-family: var(--f-display); font-weight: 800; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
-    .calc-out { padding: 20px; border-radius: 16px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
+    .calc-in .row span:first-child { color: var(--body); font-size: 0.9375rem; }
+    .calc-in output { color: var(--text); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.006em; font-variant-numeric: tabular-nums; }
+    .calc-out { padding: 20px; border-radius: var(--r-inner); background: var(--fill-1); }
     .calc-total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-    .calc-total b { font-family: var(--f-display); font-weight: 860; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
-    .calc-total span { color: var(--muted); font-size: 0.85rem; }
-    .stack { display: flex; height: 18px; margin: 16px 0 14px; border-radius: 6px; overflow: hidden; background: rgba(255, 255, 255, 0.05); }
+    .calc-total b { font-weight: 700; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.018em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .calc-total span { color: var(--muted); font-size: 0.875rem; }
+    .stack { display: flex; height: 18px; margin: 16px 0 14px; border-radius: 6px; overflow: hidden; background: var(--fill-1); }
     .stack i { display: block; height: 100%; transition: width 0.5s var(--ease-out); }
     .s-own { background: var(--tri); }
     .s-ins { background: var(--crs); }
     .s-plat { background: rgba(237, 240, 248, 0.75); }
     .s-prom { background: var(--gold); }
     .splits { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-    .splits li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 10px; align-items: center; color: var(--body); font-size: 0.88rem; }
+    .splits li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 10px; align-items: center; color: var(--body); font-size: 0.9375rem; }
     .splits li i { width: 12px; height: 12px; border-radius: 3px; }
     .splits li b { color: var(--text); font-variant-numeric: tabular-nums; }
-    .calc-say { margin: 16px 0 0; padding-top: 14px; border-top: 1px dashed var(--line-strong); color: var(--text); font-size: 0.95rem; line-height: 1.55; }
+    .calc-say { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--text); font-size: 0.9688rem; line-height: 1.55; }
     .calc-say.is-bad { color: var(--gold); }
+    .principles h3::before { content: counter(pr); display: block; margin-bottom: 4px; color: var(--c-text); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; }
 
     @media (max-width: 1080px) {
       .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -192,7 +195,7 @@
 </head>
 <body data-accent="tri" data-read-short="5" data-read-full="12">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="wallpaper" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -206,21 +209,21 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../../" aria-label="Tejas Venkatesh, portfolio home">
+      <a class="brand glass glass-bar press" data-lens href="../../" aria-label="Tejas Venkatesh, portfolio home">
         <span class="brand-mark" aria-hidden="true">TV</span>
         <span class="brand-name">Tejas Venkatesh</span>
         <span class="brand-sep" aria-hidden="true">/</span>
         <span class="brand-sub mono">Case study 03</span>
       </a>
-      <nav class="topbar-nav" aria-label="Case studies">
-        <a class="tb-link is-quiet" href="../../#case-studies">All case studies</a>
-        <a class="tb-link" href="../instacart-price-trust/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <nav class="topbar-nav glass glass-bar" data-lens aria-label="Case studies">
+        <a class="tb-link is-quiet press" href="../../#case-studies">All case studies</a>
+        <a class="tb-link press" href="../instacart-price-trust/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </nav>
     </div>
   </header>
 
   <nav class="rail" aria-label="Chapters">
-    <ol>
+    <ol class="glass">
       <li><a href="#worst-hour">00 <span class="t">The worst hour</span></a></li>
       <li><a href="#bosses">01 <span class="t">Two bosses</span></a></li>
       <li><a href="#no">02 <span class="t">Why owners say no</span></a></li>
@@ -245,13 +248,13 @@
         </p>
         <h1 class="title" id="title"><span class="ln">One Battery,</span><span class="ln">Two Bosses</span></h1>
         <p class="dek">America's home batteries can act like power plants on the grid's hardest nights, and enrolled ones already do. About two in three aren't enrolled yet, and their owners aren't holding out for more money. They want to understand the deal and stay in control of their backup. <strong>The next step is a promise, not a bigger payment.</strong></p>
-        <dl class="meta">
+        <dl class="meta glass">
           <div><dt>Type</dt><dd>Independent product strategy case study</dd></div>
           <div><dt>My lens</dt><dd>Technical PM co-op in battery energy storage, 2026</dd></div>
           <div><dt>What it shows</dt><dd>Trust &amp; incentive design · Channel strategy · Business model</dd></div>
           <div><dt>Format</dt><dd><span data-depth="short">5-min read · 3 interactive models</span><span data-depth="full">12-min read · 3 interactive models</span></dd></div>
         </dl>
-        <a class="scroll-cue mono" href="#worst-hour">Start at 6 PM <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+        <a class="scroll-cue glass glass-bar press" data-lens href="#worst-hour">Start at 6 PM <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
       </div>
 
       <figure class="hero-art">
@@ -262,7 +265,7 @@
             <clipPath id="cell"><rect x="78" y="196" width="244" height="244" rx="18"/></clipPath>
           </defs>
           <path class="roof" d="M200 26 L366 170 H34 Z"/>
-          <text class="clock-l" x="200" y="118" text-anchor="middle">LOCAL TIME</text>
+          <text class="clock-l" x="200" y="118" text-anchor="middle">Local time</text>
           <text class="clock" x="200" y="146" text-anchor="middle">6:00 AM</text>
           <rect class="body" x="66" y="184" width="268" height="268" rx="26"/>
           <g clip-path="url(#cell)">
@@ -289,7 +292,7 @@
           <p>The opportunity is in the batteries that aren't enrolled yet.</p>
         </div>
 
-        <figure class="fig reveal" aria-labelledby="fleet-title">
+        <figure class="fig glass reveal" aria-labelledby="fleet-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 00</p>
@@ -304,7 +307,7 @@
           <figcaption class="fig-foot">Ohm Analytics estimates that <b>30–35% of US residential batteries</b> are currently enrolled in a VPP program, per a November 2026 industry panel.<a class="fn" href="#s3">3</a></figcaption>
         </figure>
 
-        <div class="stats reveal">
+        <div class="stats glass reveal">
           <div class="stat is-accent">
             <div class="stat-num"><span data-count="30">30</span><span class="u">GW</span></div>
             <div class="stat-label">of virtual power plant capacity in the US in 2024. The Department of Energy wants <strong>80–160 GW by 2030</strong>.</div>
@@ -333,7 +336,7 @@
           <p>A home battery answers to two bosses. The owner bought it to cut their bills and keep the lights on in an outage. The grid wants it for a few hours on the hottest evenings of the year. Most days the two never collide. For the days they might, the industry has built safeguards: grid events stop at a backup reserve, and storm modes like Tesla's Storm Watch and Enphase's Storm Guard charge up ahead of severe weather.<a class="fn" href="#s5">5</a> The owner's nightmare is the night those aren't enough: a heatwave evening, the grid calls on the battery, and then the power goes out.</p>
         </div>
 
-        <figure class="fig reveal" id="day" aria-labelledby="day-title">
+        <figure class="fig glass reveal" id="day" aria-labelledby="day-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 01 · Interactive</p>
@@ -398,7 +401,7 @@
           <p>Australia is a few years ahead of the US on home batteries, which makes it a useful preview. In June 2026, Energy Consumers Australia asked households with a battery what holds them back from joining a virtual power plant.<a class="fn" href="#s4">4</a></p>
         </div>
 
-        <figure class="fig reveal" aria-labelledby="bars-title">
+        <figure class="fig glass reveal" aria-labelledby="bars-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 02</p>
@@ -438,7 +441,7 @@
           <p>That's where I'd play: the long tail of contractor-installed, mixed-brand batteries. And the channel is already sitting at the kitchen table. <strong>The installer sold the battery, explained it, and gets the phone call when it does something strange.</strong> Ohm Analytics makes the same call: the contractors who win will sell batteries, enroll them and explain them to homeowners.<a class="fn" href="#s3">3</a></p>
         </div>
 
-        <figure class="fig reveal" aria-labelledby="chain-title">
+        <figure class="fig glass reveal" aria-labelledby="chain-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 03</p>
@@ -465,7 +468,7 @@
           <p>Paying more per kWh helps but doesn't touch the top barriers, and budgets change. Enrolling every battery by default risks making the first surprise discharge the story everyone tells. So I'd build on today's programs and <strong>sell certainty, through installers:</strong> a guaranteed floor, plain-language events and skip anytime, from the person the owner already trusts.</p>
         </div>
         <div data-depth="full" class="options">
-          <article class="option reveal">
+          <article class="option glass reveal">
             <span class="option-id mono">Option A</span>
             <h3>Pay more per kWh</h3>
             <p>Raise incentives until enrollment moves.</p>
@@ -475,7 +478,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Necessary, not sufficient</span>
           </article>
-          <article class="option reveal d1">
+          <article class="option glass reveal d1">
             <span class="option-id mono">Option B</span>
             <h3>Enroll every battery by default</h3>
             <p>Opt-out enrollment at install.</p>
@@ -485,7 +488,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Not yet</span>
           </article>
-          <article class="option is-chosen reveal d2">
+          <article class="option is-chosen glass reveal d2">
             <span class="option-id mono">Option C</span>
             <h3>Sell certainty, through installers</h3>
             <p>A guaranteed floor, plain-language events, skip anytime, sold by the installer the owner already trusts.</p>
@@ -511,12 +514,12 @@
           <p class="lede">Porchlight (a working name) is a brand-agnostic VPP platform sold through installers, or a layer inside an existing one. Its core product isn't dispatch software. It's a <strong>promise, written in plain language and kept automatically.</strong></p>
         </div>
 
-        <div class="principles">
-          <article class="principle reveal"><h3>Speak in hours, not kWh</h3><p>Owners set their floor as “keep at least 12 hours of essentials”, not “44% state of charge”.</p></article>
-          <article class="principle reveal d1"><h3>A floor is a promise</h3><p>We never go below it for the grid. If we ever do, the owner is paid automatically. No claim form.</p></article>
-          <article class="principle reveal d2"><h3>Weather beats revenue</h3><p>Storm, heat or shutoff warnings cancel events and top the battery up, automatically.</p></article>
-          <article class="principle reveal d3"><h3>Preview and receipt</h3><p>Before every event: what we'll use, what you keep, what you earn. After it: what happened. Skip with one tap, no penalty.</p></article>
-          <article class="principle reveal d4"><h3>The installer's name on it</h3><p>Co-branded with the installer, who earns a share and stays the face of the relationship.</p></article>
+        <div class="people cols-5 principles">
+          <article class="person principle glass reveal"><h3>Speak in hours, not kWh</h3><p>Owners set their floor as “keep at least 12 hours of essentials”, not “44% state of charge”.</p></article>
+          <article class="person principle glass reveal d1"><h3>A floor is a promise</h3><p>We never go below it for the grid. If we ever do, the owner is paid automatically. No claim form.</p></article>
+          <article class="person principle glass reveal d2"><h3>Weather beats revenue</h3><p>Storm, heat or shutoff warnings cancel events and top the battery up, automatically.</p></article>
+          <article class="person principle glass reveal d3"><h3>Preview and receipt</h3><p>Before every event: what we'll use, what you keep, what you earn. After it: what happened. Skip with one tap, no penalty.</p></article>
+          <article class="person principle glass reveal d4"><h3>The installer's name on it</h3><p>Co-branded with the installer, who earns a share and stays the face of the relationship.</p></article>
         </div>
 
         <div class="duo">
@@ -578,11 +581,11 @@
           <p>Every feature maps back to a barrier owners actually named. That's the test I'd hold the roadmap to: if a feature doesn't move one of these, it waits.</p>
         </div>
 
-        <div class="map">
-          <div class="map-row reveal"><span class="pct k-know">36%</span><span class="bar-why">don't understand how it works</span><span class="arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span><span class="fix"><b>Hours, not kWh</b>Every number is in hours of your life, and every event comes with a preview and a receipt.</span></div>
-          <div class="map-row reveal d1"><span class="pct k-ctl">29%</span><span class="bar-why">fear losing control of their battery</span><span class="arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span><span class="fix"><b>A floor you set, skip anytime</b>The owner decides what's untouchable, and can say no to any event with no penalty.</span></div>
-          <div class="map-row reveal d2"><span class="pct k-know">28%</span><span class="bar-why">don't know what's in it for them</span><span class="arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span><span class="fix"><b>A season receipt</b>Earnings, events and kept promises in one place, explained by their own installer.</span></div>
-          <div class="map-row reveal d3"><span class="pct k-ctl">26%</span><span class="bar-why">don't trust a company to manage it</span><span class="arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span><span class="fix"><b>Skin in the game</b>If we ever break the floor, we pay automatically. A promise that costs us money is a promise we keep.</span></div>
+        <div class="map cells glass reveal">
+          <div class="map-row cell-row"><span class="pct k-know">36%</span><span class="bar-why">don't understand how it works</span><span class="arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span><span class="fix"><b>Hours, not kWh</b>Every number is in hours of your life, and every event comes with a preview and a receipt.</span></div>
+          <div class="map-row cell-row"><span class="pct k-ctl">29%</span><span class="bar-why">fear losing control of their battery</span><span class="arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span><span class="fix"><b>A floor you set, skip anytime</b>The owner decides what's untouchable, and can say no to any event with no penalty.</span></div>
+          <div class="map-row cell-row"><span class="pct k-know">28%</span><span class="bar-why">don't know what's in it for them</span><span class="arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span><span class="fix"><b>A season receipt</b>Earnings, events and kept promises in one place, explained by their own installer.</span></div>
+          <div class="map-row cell-row"><span class="pct k-ctl">26%</span><span class="bar-why">don't trust a company to manage it</span><span class="arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span><span class="fix"><b>Skin in the game</b>If we ever break the floor, we pay automatically. A promise that costs us money is a promise we keep.</span></div>
         </div>
       </div>
     </section>
@@ -596,7 +599,7 @@
           <p>A guarantee sounds expensive. It's only expensive if you break it. Here's the napkin math for one home over one season. Every input is adjustable and illustrative, because real values vary a lot by program. Massachusetts' ConnectedSolutions, for example, pays up to $400 per kW-year for batteries on congested circuits.<a class="fn" href="#s3">3</a></p>
         </div>
 
-        <figure class="fig reveal" id="calc" aria-labelledby="calc-title">
+        <figure class="fig glass reveal" id="calc" aria-labelledby="calc-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 05 · Interactive</p>
@@ -641,10 +644,10 @@
         <p class="ch-label reveal"><span class="n">06</span> Focus</p>
         <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
         <div class="prose">
-          <ul class="wont">
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A leaderboard of top earners.</strong><span>It frames the battery as a money machine and invites owners to sell their own backup short. The product's job is to keep their night safe.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Our own battery hardware.</strong><span>The untapped long tail is mixed-brand by definition. Hardware would make us one more brand to integrate with, not the layer above all of them.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Opt-out enrollment, yet.</strong><span>Not until the promise has a public track record. Defaults are powerful, which is exactly why they should come after trust, not before it.</span></div></li>
+          <ul class="wont glass reveal">
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A leaderboard of top earners.</strong><span>It frames the battery as a money machine and invites owners to sell their own backup short. The product's job is to keep their night safe.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Our own battery hardware.</strong><span>The untapped long tail is mixed-brand by definition. Hardware would make us one more brand to integrate with, not the layer above all of them.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Opt-out enrollment, yet.</strong><span>Not until the promise has a public track record. Defaults are powerful, which is exactly why they should come after trust, not before it.</span></div></li>
           </ul>
         </div>
       </div>
@@ -657,13 +660,13 @@
         <h2 class="ch-title reveal" id="h-measure">How we'd <em>know</em></h2>
 
         <div class="swap reveal">
-          <div class="swap-card is-old"><span class="mono">The usual headline</span><p>Megawatts enrolled</p></div>
+          <div class="swap-card is-old glass"><span class="mono">The usual headline</span><p>Megawatts enrolled</p></div>
           <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
-          <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Energy delivered with every promise kept</p></div>
+          <div class="swap-card is-new glass"><span class="mono">What I'd steer by</span><p>Energy delivered with every promise kept</p></div>
         </div>
 
         <div data-depth="full" class="tree">
-          <div class="tree-ns reveal">
+          <div class="tree-ns glass reveal">
             <div>
               <span class="mono">North star</span>
               <h3>Promised kilowatt-hours</h3>
@@ -671,18 +674,18 @@
             <p>Energy delivered to the grid during events <strong>while every owner's floor held.</strong> It only grows when both bosses are happy. Megawatts enrolled shows reach. This number also shows whether trust is holding.</p>
           </div>
           <p class="tree-group mono">Inputs we can move</p>
-          <div class="tree-row">
-            <div class="metric reveal"><span class="dir">Up</span><h4>Enrollment at install</h4><p>Share of partner installers' new batteries enrolled at the kitchen table.</p></div>
-            <div class="metric reveal d1"><span class="dir">Up</span><h4>First-event retention</h4><p>Owners still enrolled 30 days after their first event, which is when surprises show up.</p></div>
-            <div class="metric reveal d2"><span class="dir">Up</span><h4>Explain-back rate</h4><p>New owners who can explain the deal in one sentence at onboarding.</p></div>
-            <div class="metric reveal d3"><span class="dir">Watch</span><h4>Skip rate</h4><p>Events owners skip. Some is healthy. A rising trend is an alarm.</p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric"><span class="dir">Up</span><h4>Enrollment at install</h4><p>Share of partner installers' new batteries enrolled at the kitchen table.</p></div>
+            <div class="metric"><span class="dir">Up</span><h4>First-event retention</h4><p>Owners still enrolled 30 days after their first event, which is when surprises show up.</p></div>
+            <div class="metric"><span class="dir">Up</span><h4>Explain-back rate</h4><p>New owners who can explain the deal in one sentence at onboarding.</p></div>
+            <div class="metric"><span class="dir">Watch</span><h4>Skip rate</h4><p>Events owners skip. Some is healthy. A rising trend is an alarm.</p></div>
           </div>
           <p class="tree-group mono">Guardrails we must not break</p>
-          <div class="tree-row">
-            <div class="metric is-guard reveal"><span class="dir">Guardrail · zero</span><h4>Promises broken</h4><p>Each one auto-paid and post-mortemed.</p></div>
-            <div class="metric is-guard reveal d1"><span class="dir">Guardrail</span><h4>Battery wear</h4><p>Cycling stays inside warranty limits.</p></div>
-            <div class="metric is-guard reveal d2"><span class="dir">Guardrail · down</span><h4>Installer support load</h4><p>Tickets per 100 homes must fall, not rise.</p></div>
-            <div class="metric is-guard reveal d3"><span class="dir">Guardrail</span><h4>Fair share</h4><p>The owner's share of value stays above a published floor.</p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric is-guard"><span class="dir">Guardrail · zero</span><h4>Promises broken</h4><p>Each one auto-paid and post-mortemed.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail</span><h4>Battery wear</h4><p>Cycling stays inside warranty limits.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · down</span><h4>Installer support load</h4><p>Tickets per 100 homes must fall, not rise.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail</span><h4>Fair share</h4><p>The owner's share of value stays above a published floor.</p></div>
           </div>
         </div>
       </div>
@@ -697,7 +700,7 @@
           <p>The riskiest assumption in this whole playbook is my diagnosis itself: that understanding and control, not money, are what hold owners back. So that's the first thing to test, before any software exists.</p>
         </div>
         <div class="phases">
-          <article class="phase reveal">
+          <article class="phase glass reveal">
             <div class="phase-when mono"><span>Weeks 0–4</span><span>Message test</span></div>
             <h3>Earn, or covered?</h3>
             <p>Two versions of the installer's pitch, tested with three partner installers.</p>
@@ -707,7 +710,7 @@
               <div><dt>Go if</dt><dd><strong>Pitch B converts at least 1.5× better.</strong> If it doesn't, my diagnosis is wrong, and I'd rather know now.</dd></div>
             </dl>
           </article>
-          <article class="phase reveal d1">
+          <article class="phase glass reveal d1">
             <div class="phase-when mono"><span>One season</span><span>Concierge</span></div>
             <h3>200 homes, one utility</h3>
             <p>Human-reviewed event previews, weather-aware skips, and manual payouts if a promise breaks.</p>
@@ -717,7 +720,7 @@
               <div><dt>Go if</dt><dd><strong>Zero uncompensated breaks</strong> and first-event retention above 90%.</dd></div>
             </dl>
           </article>
-          <article class="phase reveal d2">
+          <article class="phase glass reveal d2">
             <div class="phase-when mono"><span>Next season</span><span>Platform</span></div>
             <h3>Co-branded, multi-brand</h3>
             <p>Installer dashboard and revenue share, more battery brands, more programs to sell into.</p>
@@ -737,25 +740,25 @@
         <p class="ch-label reveal"><span class="n">09</span> Pre-mortem</p>
         <h2 class="ch-title reveal" id="h-premortem">It's 2029. Porchlight failed. <em>Why?</em></h2>
         <div class="premortem">
-          <article class="pm reveal">
+          <article class="pm glass reveal">
             <span class="pm-n mono">Failure 01</span>
             <h3>One heatwave broke thousands of promises at once.</h3>
             <p>The risk is correlated. The worst nights for the grid are also the worst nights for outages.</p>
             <p class="fix"><b>What I'd do now</b>Floors rise automatically with grid stress and fire-weather alerts. Cap event depth on high-risk days. Size the payout reserve for the worst night, not the average one.</p>
           </article>
-          <article class="pm reveal d1">
+          <article class="pm glass reveal d1">
             <span class="pm-n mono">Failure 02</span>
             <h3>The funding cliff.</h3>
             <p>A program like DSGS loses its funding, and that revenue stops overnight.</p>
             <p class="fix"><b>What I'd do now</b>Stack value from several sources (utility capacity programs, state programs, wholesale markets where allowed) so the promise never depends on one of them.</p>
           </article>
-          <article class="pm reveal">
+          <article class="pm glass reveal">
             <span class="pm-n mono">Failure 03</span>
             <h3>Some batteries didn't show up.</h3>
             <p>Dispatch performance varies by fleet. Connecticut Green Bank data has shown over 90% participation for some fleets and under 70% for others.<a class="fn" href="#s3">3</a></p>
             <p class="fix"><b>What I'd do now</b>Grade every integration on real dispatch performance, and only sell the grid capacity each fleet has shown it can deliver.</p>
           </article>
-          <article class="pm reveal d1">
+          <article class="pm glass reveal d1">
             <span class="pm-n mono">Failure 04</span>
             <h3>Installers didn't want another app.</h3>
             <p>They're busy, and every new tool is another thing to support.</p>
@@ -783,7 +786,7 @@
 
     <section class="chapter depth-cta" data-depth="short" aria-label="The full analysis">
       <div class="wrap">
-        <div class="depth-card reveal">
+        <div class="depth-card glass reveal">
           <div>
             <span class="mono">You just read the 5-minute version</span>
             <h2>There's a full analysis behind this</h2>
@@ -811,9 +814,9 @@
   </main>
 
   <footer class="end">
-    <a class="next" href="../instacart-price-trust/" style="--n: #43b02a">
+    <a class="next glass" href="../instacart-price-trust/" style="--n: #43b02a">
       <div>
-        <span class="mono">Next · Case study 04 · △ Grocery delivery</span>
+        <span class="mono">Next · Case study 04 · △&nbsp;Grocery delivery</span>
         <p class="next-title">One Price, Shown Once</p>
         <p class="next-dek">Instacart moved quickly to end price tests and publish a same-price principle. The next step: one delivered total, and its gap to the shelf, from the first item in the cart.</p>
       </div>
@@ -825,7 +828,8 @@
     </div>
   </footer>
 
-  <script src="../assets/playbook.js"></script>
-  <script src="battery.js"></script>
+  <script src="../assets/playbook.js?v=2026-12-24"></script>
+  <script src="battery.js?v=2026-12-24"></script>
+  <script type="module" src="../../glass.js?v=2026-12-24"></script>
 </body>
 </html>

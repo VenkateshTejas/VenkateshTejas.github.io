@@ -7,10 +7,13 @@
    page stays plain HTML and the canvas only ever paints behind it.
    Patterns on the balls are computed per-pixel in the shader from the
    object-space position, so they stay crisp at any size.
+   The face-button shapes are solid glass: they bend the same wallpaper that
+   glass.js paints behind the page.
    ════════════════════════════════════════════════════════════════ */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeVertices, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { wall, WALL_GLSL } from 'glass';
 
 const root = document.documentElement;
 const canvas = document.getElementById('gl');
@@ -60,12 +63,14 @@ function start() {
   };
 
   /* ── Shared helpers ─────────────────────────────────────────── */
-  function addLights(scene, envIntensity = 0.85) {
+  // The rim light takes the mode's highlight, so each object belongs to its room
+  function addLights(scene, envIntensity = 0.85, mode = 'title') {
     scene.environment = env;
     scene.environmentIntensity = envIntensity;
     const key = new THREE.DirectionalLight(0xffffff, 2.2);
     key.position.set(3, 4, 6);
-    const rim = new THREE.DirectionalLight(0x4b8dff, 3.2);
+    const [r, g, b] = wall.palettes[mode][3];
+    const rim = new THREE.DirectionalLight(new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace), 3);
     rim.position.set(-5, 2, -4);
     const fill = new THREE.HemisphereLight(0xbcd2ff, 0x090b16, 0.45);
     scene.add(key, rim, fill);
@@ -79,67 +84,119 @@ function start() {
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
   const damp = (a, b, lambda, dt) => a + (b - a) * (1 - Math.exp(-lambda * dt));
 
-  /* ── Face-button geometry ───────────────────────────────────── */
-  const EXTRUDE = { depth: 0.22, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.065, bevelSegments: 5, curveSegments: 48 };
+  /* ── Face-button geometry: one continuous rounded rod each ──── */
+  const ROD = 0.17;
 
-  function ringPolygon(sides, radius, rotation, holeRatio) {
-    const shape = new THREE.Shape();
-    const hole = new THREE.Path();
-    for (let i = 0; i < sides; i++) {
+  // A polygon with soft corners, swept into a rod
+  function rodLoop(sides, radius, rotation, corner) {
+    const pts = [...Array(sides)].map((_, i) => {
       const a = rotation + (i / sides) * Math.PI * 2;
-      const x = Math.cos(a) * radius, y = Math.sin(a) * radius;
-      i ? shape.lineTo(x, y) : shape.moveTo(x, y);
-    }
-    shape.closePath();
-    for (let i = sides - 1; i >= 0; i--) {
-      const a = rotation + (i / sides) * Math.PI * 2;
-      const x = Math.cos(a) * radius * holeRatio, y = Math.sin(a) * radius * holeRatio;
-      i === sides - 1 ? hole.moveTo(x, y) : hole.lineTo(x, y);
-    }
-    hole.closePath();
-    shape.holes.push(hole);
-    return shape;
-  }
-
-  function crossShape(arm = 0.8, half = 0.17) {
-    const pts = [
-      [half, arm], [-half, arm], [-half, half], [-arm, half], [-arm, -half], [-half, -half],
-      [-half, -arm], [half, -arm], [half, -half], [arm, -half], [arm, half], [half, half],
-    ];
-    const r = Math.PI / 4;
-    const shape = new THREE.Shape();
-    pts.forEach(([x, y], i) => {
-      const rx = x * Math.cos(r) - y * Math.sin(r);
-      const ry = x * Math.sin(r) + y * Math.cos(r);
-      i ? shape.lineTo(rx, ry) : shape.moveTo(rx, ry);
+      return new THREE.Vector3(Math.cos(a) * radius, Math.sin(a) * radius, 0);
     });
-    shape.closePath();
-    return shape;
+    const toward = (from, to) => to.clone().sub(from).setLength(corner).add(from);
+    const path = new THREE.CurvePath();
+    pts.forEach((p, i) => {
+      const prev = pts[(i + sides - 1) % sides], next = pts[(i + 1) % sides];
+      path.add(new THREE.QuadraticBezierCurve3(toward(p, prev), p, toward(p, next)));
+      path.add(new THREE.LineCurve3(toward(p, next), toward(next, p)));
+    });
+    return track(new THREE.TubeGeometry(path, 220, ROD, 32, true));
   }
 
-  function extruded(shape) {
-    const g = new THREE.ExtrudeGeometry(shape, EXTRUDE);
+  // Two rods that melt into each other where they cross
+  function rodCross(arm = 0.78, fillet = 0.1) {
+    const h = ROD, e = arm - h, k = h + fillet, H = Math.PI / 2;
+    const o = new THREE.Shape();
+    o.moveTo(k, h); o.lineTo(e, h); o.absarc(e, 0, h, H, -H, true);
+    o.lineTo(k, -h); o.quadraticCurveTo(h, -h, h, -k);
+    o.lineTo(h, -e); o.absarc(0, -e, h, 0, -Math.PI, true);
+    o.lineTo(-h, -k); o.quadraticCurveTo(-h, -h, -k, -h);
+    o.lineTo(-e, -h); o.absarc(-e, 0, h, -H, -3 * H, true);
+    o.lineTo(-k, h); o.quadraticCurveTo(-h, h, -h, k);
+    o.lineTo(-h, e); o.absarc(0, e, h, Math.PI, 0, true);
+    o.lineTo(h, k); o.quadraticCurveTo(h, h, k, h);
+    const round = h * 0.985;
+    let g = new THREE.ExtrudeGeometry(o, {
+      depth: 0.002, bevelEnabled: true, bevelThickness: round, bevelSize: round, bevelOffset: -round,
+      bevelSegments: 14, curveSegments: 20,
+    });
+    g.deleteAttribute('uv');
+    g.deleteAttribute('normal');
+    g = mergeVertices(g, 1e-4);
+    g.computeVertexNormals();
+    g.rotateZ(Math.PI / 4);
     g.center();
     return track(g);
   }
 
   const GEO = {
-    tri: extruded(ringPolygon(3, 0.86, Math.PI / 2, 0.5)),
-    sqr: extruded(ringPolygon(4, 0.8, Math.PI / 4, 0.6)),
-    crs: extruded(crossShape()),
-    cir: track(new THREE.TorusGeometry(0.62, 0.17, 40, 128)),
+    tri: rodLoop(3, 0.86, Math.PI / 2, 0.3),
+    sqr: rodLoop(4, 0.82, Math.PI / 4, 0.26),
+    crs: rodCross(),
+    cir: track(new THREE.TorusGeometry(0.62, ROD, 40, 128)),
   };
 
-  const glossy = (hex) => track(new THREE.MeshPhysicalMaterial({
-    color: hex,
-    roughness: 0.24,
-    metalness: 0,
-    clearcoat: 1,
-    clearcoatRoughness: 0.1,
-    emissive: hex,
-    emissiveIntensity: 0.05,
+  /* ── Liquid glass ─────────────────────────────────────────────
+     The wallpaper behind the page, seen through the shape: bent by Snell's law
+     with a touch of dispersion, tinted where the glass is thick, and lit by
+     two softboxes that slide across the surface as it turns. Works in display
+     colour throughout, like the wallpaper itself.                          */
+  const buffer = { value: new THREE.Vector2(1, 1) };
+
+  const glass = (hex) => track(new THREE.ShaderMaterial({
+    uniforms: { ...wall.uniforms, uBuffer: buffer, uTint: { value: new THREE.Color().setHex(hex, THREE.LinearSRGBColorSpace) } },
+    vertexShader: `
+      varying vec3 vN;
+      varying vec3 vP;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vN = normalMatrix * normal;
+        vP = mv.xyz;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform vec2 uBuffer;
+      uniform vec3 uTint;
+      varying vec3 vN;
+      varying vec3 vP;
+      ${WALL_GLSL}
+
+      // A rectangular studio light: facing d, long side along u
+      float softbox(vec3 r, vec3 d, vec3 u, vec2 size, float soft) {
+        float z = dot(r, d);
+        if (z <= 0.0) return 0.0;
+        vec2 p = vec2(dot(r, u), dot(r, cross(d, u))) / z;
+        vec2 q = smoothstep(size + soft, size - soft, abs(p));
+        return q.x * q.y;
+      }
+
+      void main() {
+        vec3 n = normalize(vN), v = normalize(-vP);
+        float facing = clamp(dot(n, v), 0.0, 1.0), edge = 1.0 - facing;
+
+        vec2 uv = gl_FragCoord.xy / uBuffer;
+        vec2 bend = refract(-v, n, 1.0 / 1.5).xy * vec2(1.0 / uWAspect, 1.0) * 0.62;
+        vec3 c = vec3(wallpaper(uv + bend * 0.94).r, wallpaper(uv + bend).g, wallpaper(uv + bend * 1.07).b);
+
+        // Coloured glass: deeper toward the rim, where you look through more of it
+        float depth = smoothstep(0.0, 0.95, edge);
+        c = mix(c * 1.1 + uTint * 0.1, uTint * (0.3 + 1.1 * dot(c, vec3(0.3, 0.5, 0.2))) + c * 0.34, 0.4 + 0.5 * depth);
+
+        // Light that went in at the top and gathers at the far side
+        float gather = pow(clamp(dot(n, normalize(vec3(0.42, -0.72, 0.42))), 0.0, 1.0), 5.0);
+        c += uTint * gather * 0.62 + vec3(gather * gather * 0.16);
+
+        vec3 r = reflect(-v, n);
+        float fresnel = 0.05 + 0.95 * pow(edge, 4.0);
+        float key = softbox(r, normalize(vec3(-0.45, 0.72, 0.52)), normalize(vec3(0.8, 0.5, 0.0)), vec2(0.62, 0.2), 0.05);
+        float fill = softbox(r, normalize(vec3(0.86, 0.12, 0.42)), vec3(0.0, 1.0, 0.0), vec2(0.8, 0.14), 0.12);
+        c += vec3(0.9, 0.95, 1.0) * (key * (0.5 + 0.5 * fresnel) + fill * 0.26);
+        c += mix(uTint, vec3(1.0), 0.55) * fresnel * (0.42 + 0.3 * n.y);
+
+        gl_FragColor = vec4(min(c, 1.0), 1.0);
+      }`,
   }));
-  const MAT = { tri: glossy(COLOR.tri), cir: glossy(COLOR.cir), crs: glossy(COLOR.crs), sqr: glossy(COLOR.sqr) };
+  const MAT = { tri: glass(COLOR.tri), cir: glass(COLOR.cir), crs: glass(COLOR.crs), sqr: glass(COLOR.sqr) };
 
   /* ── Ball patterns (shader injection) ───────────────────────── */
   const GLSL_HELPERS = `
@@ -440,6 +497,7 @@ function start() {
     );
     g.children.forEach((m) => { m.position.y = 0.12; }); // centre the cork-to-tips length in the frame
     g.rotation.set(0.38, 0, -0.55);
+    g.scale.setScalar(0.84); // keeps the feather tips clear of the glass case's rim, where things bend
     return g;
   }
 
@@ -466,10 +524,10 @@ function start() {
     const g = new THREE.Group();
     const o = new THREE.Mesh(GEO.cir, MAT.cir);
     const x = new THREE.Mesh(GEO.crs, MAT.crs);
-    o.position.set(-0.5, 0.2, 0);
-    x.position.set(0.5, -0.2, 0);
-    o.scale.setScalar(0.68);
-    x.scale.setScalar(0.74);
+    o.position.set(-0.46, 0.22, 0);
+    x.position.set(0.46, -0.24, 0);
+    o.scale.setScalar(0.8);
+    x.scale.setScalar(0.86);
     o.userData.spin = new THREE.Vector3(0.5, 0.8, 0);
     x.userData.spin = new THREE.Vector3(-0.4, 0.6, 0.2);
     o.userData.baseY = o.position.y;
@@ -495,8 +553,6 @@ function start() {
 
   function heroView(el) {
     const scene = new THREE.Scene();
-    addLights(scene, 0.9);
-    scene.fog = new THREE.Fog(0x0a1024, 14, 30);
     const camZ = 16;
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
     camera.position.set(0, 0, camZ);
@@ -775,18 +831,17 @@ function start() {
      A jointed figure in metres (ground y = 0, facing +z, left side +x).
      Torso and head are posed with keyframes; arms and legs either use
      keyframed joint angles or two-bone IK onto a target (hands on the bat,
-     feet planted). The shader fades the figure into the page colour near the
-     edges of its stage so nothing ever looks cropped.                      */
+     feet planted). The shader fades the figure out near the edges of its
+     stage so nothing ever looks cropped.                                   */
   const hexRGB = (hex) => [((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255];
-  const PAGE_BG = hexRGB(0x070914);
 
   // Solid dark body + a soft glow shell (back faces, inflated) that only shows
   // outside the body's outline — the figure reads as backlit, not segmented.
-  function silhouetteMaterials(rimHex) {
+  function silhouetteMaterials(rimHex, mode) {
+    const deep = wall.palettes[mode][0].map((v) => (v / 255) * 0.8);
     const u = {
-      uBase: { value: new THREE.Vector3(0.05, 0.066, 0.125) },
+      uBase: { value: new THREE.Vector3(...deep) },
       uRim: { value: new THREE.Vector3(...hexRGB(rimHex)) },
-      uBg: { value: new THREE.Vector3(...PAGE_BG) },
       uRect: { value: new THREE.Vector4(0, 0, 1, 1) },
       uIntensity: { value: 1 },
       uThick: { value: 0.06 },
@@ -809,7 +864,7 @@ function start() {
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: `
-        uniform vec3 uBase, uRim, uBg;
+        uniform vec3 uBase, uRim;
         uniform vec4 uRect;
         uniform float uIntensity;
         varying vec3 vN;
@@ -819,7 +874,8 @@ function start() {
           vec3 n = normalize(vN);
           float fres = pow(1.0 - clamp(dot(n, normalize(vV)), 0.0, 1.0), 3.0);
           vec3 col = uBase * (0.9 + 0.12 * max(n.y, 0.0)) + uRim * fres * 0.035;
-          gl_FragColor = vec4(mix(uBg, col, stageFade() * uIntensity), 1.0);
+          float a = stageFade() * uIntensity;
+          gl_FragColor = vec4(col * a, a); // premultiplied, so the wallpaper shows through
         }`,
     }));
     const glow = track(new THREE.ShaderMaterial({
@@ -1293,7 +1349,7 @@ function start() {
 
   // The athlete acts, the object leaves their world at the contact point and comes at you
   function athleteMoment(scene, cfg) {
-    const mats = silhouetteMaterials(cfg.rim);
+    const mats = silhouetteMaterials(cfg.rim, cfg.mode);
     const A = cfg.make(mats.solid);
     addGlow(A.F.fig, mats.glow);
     const sparks = buildSparks(cfg.spark, 10);
@@ -1354,7 +1410,7 @@ function start() {
       const tipRest = new THREE.Vector3(), dir = new THREE.Vector3(), qFly = new THREE.Quaternion(), qRest = new THREE.Quaternion(), qRoll = new THREE.Quaternion();
       let roll = 0;
       return athleteMoment(scene, {
-        make: makeSniper, rim: 0xf2b544, spark: 0xffe2a0, sparkK: 1.0,
+        mode: 'tactical', make: makeSniper, rim: 0xf2b544, spark: 0xffe2a0, sparkK: 1.0,
         place: { anchorX: -0.2, z: -20, yaw: 0.55, extent: 1.95, fill: 1.4, groundK: 0.55 },
         tContact: 0.74, tArrive: 1.75, holdT: 1.2, duration: 2.6, ballR: 0.045,
         flight(c, A, from, out, u) {
@@ -1405,7 +1461,7 @@ function start() {
     // From the bowler's end: a short ball, pulled off the chest, comes at you
     cricket(scene) {
       return athleteMoment(scene, {
-        make: makeBatsman, rim: 0xff5468, spark: 0xfff1d6,
+        mode: 'cricket', make: makeBatsman, rim: 0xff5468, spark: 0xfff1d6,
         place: { anchorX: 0.12, z: -20, yaw: -1.27, extent: 2.35, fill: 1.5, groundK: 0.5 },
         tContact: 0.55, tArrive: 1.5, holdT: 1.3, duration: 2.6, ballR: 0.036,
         approach(c, A, contact, out, u) {
@@ -1425,7 +1481,7 @@ function start() {
     // Goal-camera view: back to us, the striker meets the cross with a bicycle kick over his head
     football(scene) {
       return athleteMoment(scene, {
-        make: makeStriker, rim: 0x2fd3a8, spark: 0xd9fff3,
+        mode: 'football', make: makeStriker, rim: 0x2fd3a8, spark: 0xd9fff3,
         place: { anchorX: -0.1, z: -20, yaw: -2.39, extent: 2.55, fill: 1.25, groundK: 0.33 },
         tContact: 0.46, tArrive: 1.45, holdT: 0.46, crossfade: true, duration: 2.6, ballR: 0.11,
         approach(c, A, contact, out, u) {
@@ -1448,7 +1504,7 @@ function start() {
       const qFly = new THREE.Quaternion(), qRest = new THREE.Quaternion(), qRoll = new THREE.Quaternion();
       let tracking = false, roll = 0;
       return athleteMoment(scene, {
-        make: makeShuttler, rim: 0xf38bd0, spark: 0xffe3f4, sparkK: 0.9,
+        mode: 'badminton', make: makeShuttler, rim: 0xf38bd0, spark: 0xffe3f4, sparkK: 0.9,
         place: { anchorX: -0.06, z: -20, yaw: 0.55, extent: 3.1, fill: 1.24, groundK: 0.24 },
         tContact: 0.6, tArrive: 1.45, holdT: 1.5, duration: 2.6, ballR: 0.045,
         approach(c, A, contact, out, u) {
@@ -1503,7 +1559,7 @@ function start() {
       let dropFrom = null;
       const bounce = new THREE.Vector3(), peak = new THREE.Vector3();
       return athleteMoment(scene, {
-        make: makeServer, rim: 0xd7f24a, spark: 0xf4ffc2,
+        mode: 'pickleball', make: makeServer, rim: 0xd7f24a, spark: 0xf4ffc2,
         place: { anchorX: 0.0, z: -20, yaw: 0.75, extent: 2.45 },
         tContact: T_HIT, tArrive: 1.6, holdT: 1.2, duration: 2.6, ballR: 0.037,
         approach(c, A, contact, out, u) {
@@ -1560,7 +1616,7 @@ function start() {
     if (!slot || !stage || !head || !build) return null;
 
     const scene = new THREE.Scene();
-    addLights(scene, kind === 'round' ? 1.3 : 0.85);
+    addLights(scene, kind === 'round' ? 1.3 : 0.85, section.dataset.mode);
     const fov = 22, camZ = 14;
     const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 140);
     camera.position.set(0, 0, camZ);
@@ -1729,6 +1785,7 @@ function start() {
     if (w === width && h === height) return;
     width = w; height = h;
     renderer.setSize(w, h, false);
+    renderer.getDrawingBufferSize(buffer.value);
   }
 
   function frame() {

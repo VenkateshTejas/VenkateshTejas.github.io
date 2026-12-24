@@ -1,6 +1,8 @@
 /* Playbooks — shared behaviour: scroll progress, reveals, counters,
    chapter rail, segmented controls, range fills and small helpers that
-   each case study's own script uses (window.PB). No dependencies. */
+   each case study's own script uses (window.PB). No dependencies.
+   The glass itself (wallpaper, light, sliding thumbs) is in /glass.js, which
+   runs after this file and picks up the controls built here. */
 (function () {
   "use strict";
 
@@ -99,12 +101,13 @@
   }
 
   /* ── Scroll progress ─────────────────────────────────────────── */
-  var bar = document.querySelector(".progress span");
+  var bar = document.querySelector(".progress span"), topbar = document.querySelector(".topbar");
   if (bar) {
     var ticking = false;
     var update = function () {
       var max = doc.scrollHeight - window.innerHeight;
       bar.style.transform = "scaleX(" + (max > 0 ? clamp(window.scrollY / max, 0, 1) : 0) + ")";
+      if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 12);
       ticking = false;
     };
     window.addEventListener("scroll", function () {
@@ -190,12 +193,12 @@
     var root = document.documentElement, KEY = "pb-depth";
     var shortMin = document.body.getAttribute("data-read-short") || "5";
     var fullMin = document.body.getAttribute("data-read-full") || "";
-    var topbarH = function () { return (document.querySelector(".topbar") || {}).offsetHeight || 58; };
+    var topbarH = function () { return topbar ? topbar.offsetHeight : 84; };
     var isFull = function () { return root.classList.contains("is-full"); };
 
     var dek = document.querySelector(".hero .dek");
     if (dek && !document.querySelector(".depth")) {
-      var box = el("div", { class: "depth", role: "group", "aria-label": "How much to read" });
+      var box = el("div", { class: "depth glass", role: "group", "aria-label": "How much to read", "data-lens": "" });
       box.innerHTML =
         '<button type="button" data-depth-set="short"><b>' + shortMin + "-min read</b><span>The story, the evidence and every interactive</span></button>" +
         '<button type="button" data-depth-set="full"><b>Full analysis' + (fullMin ? " · " + fullMin + " min" : "") + "</b><span>Plus the options, metrics, roadmap and pre-mortem</span></button>";
@@ -203,7 +206,7 @@
     }
     var nav = document.querySelector(".topbar-nav"), tb = null;
     if (nav) {
-      tb = el("button", { type: "button", class: "tb-link depth-tb" });
+      tb = el("button", { type: "button", class: "tb-link depth-tb press" });
       nav.insertBefore(tb, nav.firstChild);
       tb.addEventListener("click", function () { set(isFull() ? "short" : "full"); });
     }
@@ -231,7 +234,7 @@
       });
       if (tb) {
         tb.innerHTML = mode === "full"
-          ? '<span class="dot" aria-hidden="true"></span><span class="hide-sm">Back to the </span>' + shortMin + "-min read"
+          ? '<span class="dot" aria-hidden="true"></span><span><span class="hide-sm">Back to the </span>' + shortMin + "-min read</span>"
           : '<span class="dot" aria-hidden="true"></span>Full analysis';
         tb.setAttribute("aria-label", mode === "full" ? "Switch to the " + shortMin + "-minute read" : "Switch to the full analysis");
       }

@@ -5,7 +5,7 @@
   "use strict";
   var PB = window.PB;
   var svg = PB.svg, fmt = PB.fmt, reduce = PB.reduce;
-  var TEAL = "#2fd3a8", GOLD = "#f2b544", RED = "#ff5468";
+  var TEAL = "var(--tri)", RED = "var(--cir)";
 
   /* ════════════════════════════════════════════════════════════
      Battery model: 15-minute steps from 6 AM to 6 AM.
@@ -108,7 +108,7 @@
       clk.textContent = timeLabel(i);
       var h = clock(i);
       var sharing = h >= 18 && h < 21 && soc > FLOOR + 0.005;
-      clkL.textContent = sharing ? "GRID EVENT · SHARING" : "LOCAL TIME";
+      clkL.textContent = sharing ? "Grid event · sharing" : "Local time";
       clkL.style.fill = sharing ? TEAL : "";
     }
 
@@ -179,7 +179,7 @@
       var H = small ? 300 : 330;
       box.innerHTML = "";
       var s = svg("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, "aria-hidden": "true" }, box);
-      var L = small ? 30 : 38, R = W - (small ? 34 : 46), T = 26, B = H - 34;
+      var L = small ? 30 : 38, R = W - (small ? 34 : 46), T = 30, B = H - 34;
       var x = function (i) { return L + (i / STEPS) * (R - L); };
       var y = function (v) { return B - v * (B - T); };
       var defs = svg("defs", null, s);
@@ -198,13 +198,13 @@
       /* event window 6–9 PM */
       var evFill = res.skipped ? "rgba(255,255,255,0.03)" : "rgba(47,211,168,0.10)";
       svg("rect", { x: x(48), y: T, width: x(60) - x(48), height: B - T, fill: evFill }, s);
-      text(s, (x(48) + x(60)) / 2, T - 10, res.skipped ? "Event skipped" : "Grid event", res.skipped ? "lbl" : "lbl lbl-strong", "middle");
-      if (res.skipped) svg("line", { x1: x(48) + 6, x2: x(60) - 6, y1: T - 13, y2: T - 13, stroke: "rgba(237,240,248,0.35)" }, s);
+      text(s, (x(48) + x(60)) / 2, T - 14, res.skipped ? "Event skipped" : "Grid event", res.skipped ? "lbl" : "lbl lbl-strong", "middle");
+      if (res.skipped) svg("line", { x1: x(48) + 6, x2: x(60) - 6, y1: T - 17, y2: T - 17, stroke: "rgba(237,240,248,0.35)" }, s);
 
       /* outage */
       if (storm.checked) {
         svg("rect", { x: x(60), y: T, width: x(STEPS) - x(60), height: B - T, fill: "url(#outh)" }, s);
-        text(s, (x(60) + x(STEPS)) / 2, T - 10, "Power cut", "lbl lbl-strong", "middle");
+        text(s, small ? R : (x(60) + R) / 2, T - 14, "Power cut", "lbl lbl-strong", small ? "end" : "middle");
       }
 
       /* grid lines + left/right axes */
@@ -213,12 +213,12 @@
         text(s, L - 6, y(v) + 3, Math.round(v * 100) + "%", "tick", "end");
         text(s, R + 6, y(v) + 3, Math.round(hoursOf(v)) + "h", "tick", "start");
       });
-      text(s, L - 6, T - 10, "Charge", "lbl", "end");
-      text(s, R + 6, T - 10, small ? "Hrs" : "Hours", "lbl", "start");
+      text(s, 0, T - 14, "Charge", "lbl", "start");
+      text(s, R + 6, T - 14, small ? "Hrs" : "Hours", "lbl", "start");
 
       /* time ticks */
       [0, 12, 24, 36, 48, 60, 72, 84, 96].forEach(function (i) {
-        if (small && i % 24 !== 0 && i !== 60) return;
+        if (small && i % 24 !== 0) return;
         text(s, x(i), H - 12, timeLabel(i).replace(":00", ""), "tick", i === 0 ? "start" : i === STEPS ? "end" : "middle");
       });
 
@@ -226,7 +226,7 @@
       var fy = y(f);
       svg("line", { x1: L, x2: R, y1: fy, y2: fy, stroke: "rgba(237,240,248,0.55)", "stroke-dasharray": "5 5" }, s);
       var flabel = state.mode === "promise" ? "Your floor · " + hoursOf(f).toFixed(1) + " hrs" : "Backup reserve · " + Math.round(f * 100) + "%";
-      text(s, L + 6, fy - 6, flabel, "note");
+      text(s, L + 6, B - fy > 26 ? fy + 15 : fy - 6, flabel, "note");
 
       /* state of charge */
       var g = svg("g", { "clip-path": "url(#dayclip)" }, s);
@@ -241,16 +241,17 @@
 
       /* 9 PM marker */
       var y9 = y(res.soc9);
-      svg("circle", { cx: x(60), cy: y9, r: 4.5, fill: "#070914", stroke: TEAL, "stroke-width": 2 }, g);
-      var lab9 = "9 PM · " + hoursOf(res.soc9).toFixed(1) + " hrs left";
+      svg("circle", { cx: x(60), cy: y9, r: 4.5, fill: "var(--surface)", stroke: TEAL, "stroke-width": 2 }, g);
+      var lab9 = "9 PM · " + hoursOf(res.soc9).toFixed(1) + (small ? " hrs" : " hrs left");
       text(g, x(60) + 8, y9 < T + 18 ? y9 + 16 : y9 - 8, lab9, "note");
 
       if (res.outAt !== null) {
         var xo = x(res.outAt);
         svg("circle", { cx: xo, cy: B, r: 5, fill: RED }, g);
-        text(g, xo, B - 12, "Lights out · " + timeLabel(res.outAt), "note-bad", xo > R - 90 ? "end" : "middle");
+        var edge = xo > R - 132, yo = edge && !small ? y9 + (B - y9) * Math.max(0, xo - 124 - x(60)) / (xo - x(60)) - 10 : B - 9;
+        text(g, small ? xo - 24 : edge ? xo : xo + 9, yo, "Lights out · " + timeLabel(res.outAt), "note-bad", small || edge ? "end" : "start");
       } else if (storm.checked) {
-        text(g, x(STEPS) - 4, y(res.series[STEPS]) - 10, "Lights on till morning", "note-good", "end");
+        text(g, x(STEPS) - 4, y(res.series[STEPS]) + 19, "Lights on till morning", "note-good", "end");
       }
 
       if (animate && !reduce) {

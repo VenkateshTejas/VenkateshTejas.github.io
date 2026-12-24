@@ -6,7 +6,7 @@
   "use strict";
   var PB = window.PB;
   var svg = PB.svg, reduce = PB.reduce;
-  var BLUE = "#7aa8ff";
+  var BLUE = "var(--crs)";
 
   /* The twelve requests. Two are traps (q: "ask"). */
   var REQ = [
@@ -59,8 +59,8 @@
     function cycle() {
       if (!running) return;
       var front = cards.filter(function (c) { return c.dataset.pos === "0"; })[0];
-      cursor.classList.add("press");
-      setTimeout(function () { cursor.classList.remove("press"); }, 160);
+      cursor.classList.add("is-press");
+      setTimeout(function () { cursor.classList.remove("is-press"); }, 160);
       setTimeout(function () {
         front.classList.add("fly");
         ok++;
@@ -308,16 +308,16 @@
       svg("path", { d: pa, fill: "none", stroke: "rgba(237,240,248,0.6)", "stroke-width": 2, "stroke-dasharray": "5 4" }, s);
       svg("path", { d: pb, fill: "none", stroke: BLUE, "stroke-width": 2.4 }, s);
 
+      /* cursor */
+      svg("line", { x1: x(p), x2: x(p), y1: T, y2: B, stroke: "rgba(237,240,248,0.35)", "stroke-dasharray": "3 4" }, s);
+      svg("circle", { cx: x(p), cy: y(cA(p)), r: 5, fill: "var(--surface)", stroke: "rgba(237,240,248,0.85)", "stroke-width": 2 }, s);
+      svg("circle", { cx: x(p), cy: y(cB(p)), r: 5.5, fill: BLUE }, s);
+
       /* curve labels */
       var lx = x(Math.min(N - 20, peakP + 7));
       text(s, lx, y(peakB) - 2, "Ask by blast radius", "note-c");
       text(s, lx, y(peakB) + 13, "Sweet spot ≈ " + Math.round(peakP) + " an hour", "note-m");
-      text(s, x(N) - 2, y(cA(N)) - 10, "Ask about every write", "note-m", "end");
-
-      /* cursor */
-      svg("line", { x1: x(p), x2: x(p), y1: T, y2: B, stroke: "rgba(237,240,248,0.35)", "stroke-dasharray": "3 4" }, s);
-      svg("circle", { cx: x(p), cy: y(cA(p)), r: 5, fill: "#070914", stroke: "rgba(237,240,248,0.85)", "stroke-width": 2 }, s);
-      svg("circle", { cx: x(p), cy: y(cB(p)), r: 5.5, fill: BLUE }, s);
+      text(s, x(10), B - 9, "Ask about every write", "note-m");
     }
 
     function update() {

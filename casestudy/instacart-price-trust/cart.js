@@ -453,7 +453,7 @@
       /* what a two-week test sees: half of month one */
       var tw = x(1.5) - x(1);
       svg("rect", { x: Lx + 2, y: T + 14, width: x(1) + tw - Lx, height: B - T - 14, fill: "rgba(237,240,248,0.07)", rx: 4 }, s);
-      text(s, Lx + 6, T + 26, "2-week test", "lbl", "start");
+      if (!small) text(s, Lx + 6, T + 26, "2-week test", "lbl", "start"); // on a phone the legend says it
 
       for (var v = 0; v <= ymax; v += 10) {
         svg("line", { x1: Lx, x2: R, y1: y(v), y2: y(v), stroke: "rgba(255,255,255," + (v === 0 ? 0.16 : 0.05) + ")" }, s);
