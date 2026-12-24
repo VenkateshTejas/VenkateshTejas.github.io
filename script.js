@@ -266,9 +266,11 @@
       statusEl.remove();
     }
 
-    function open() {
+    function open(pointerType) {
       viewer.showModal();
-      pagesEl.focus({ preventScroll: true }); // so the arrow keys, Page Down and Space scroll the resume
+      // Focused so the arrow keys, Page Down and Space scroll the resume. Safari would draw the keyboard's
+      // focus ring after a click or tap as well, so those turn it off; for a key press the browser decides
+      pagesEl.focus({ preventScroll: true, focusVisible: pointerType ? false : undefined });
       if (lenis) lenis.stop();
       if (!loading) {
         loading = renderPages().catch(() => {
@@ -283,7 +285,7 @@
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // keep "open in new tab"
         e.preventDefault();
         closeMenu(false);
-        open();
+        open(e.pointerType); // 'mouse', 'touch' or 'pen'; empty for a key press
       });
     });
     viewer.querySelector('[data-viewer-close]').addEventListener('click', () => viewer.close());
