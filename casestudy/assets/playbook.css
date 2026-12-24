@@ -605,15 +605,54 @@ a { color: inherit; }
 .window-body { padding: 20px; }
 
 /* ── Sources & end matter ─────────────────────────────────────── */
-.sources ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 36px; margin: 0; padding: 0; list-style: none; counter-reset: src; }
-.sources li { display: grid; grid-template-columns: 30px 1fr; color: var(--muted); font-size: 0.875rem; line-height: 1.5; counter-increment: src; scroll-margin-top: calc(var(--topbar-h) + 16px); }
+/* One closed card: a reader who doesn't want the list never scrolls past it.
+   Following a source number opens it at that source (playbook.js). */
+.sources { padding: clamp(56px, 8vw, 96px) var(--gutter) 0; }
+html:not(.is-full) .depth-cta + .sources { padding-top: 14px; } /* the short read ends in a stack of cards */
+.src-card { --pad: clamp(24px, 3.4vw, 38px); max-width: var(--wide); margin: 0 auto; transition: transform 0.64s var(--spring-pop); }
+.src-card:has(summary:active) { transform: scale(1.01); transition-duration: 0.12s; }
+.src-card details, .src-card summary { border-radius: inherit; }
+.src-card summary { display: block; padding: 19px calc(var(--pad) + 52px) 20px var(--pad); list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.src-card summary::-webkit-details-marker { display: none; }
+.src-card summary:active { transform: none; } /* the whole card gives, not just its first row */
+.src-card h2 { margin: 0; font-size: 1.3125rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.006em; }
+.src-n { margin-left: 0.2em; color: var(--dim); font-weight: 600; font-variant-numeric: tabular-nums; }
+.src-sub { display: block; color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
+.src-card summary .icon {
+  position: absolute; top: 50%; right: var(--pad); width: 36px; height: 36px; margin-top: -18px; padding: 8px; border-radius: 50%;
+  background: var(--fill-2); transition: rotate 0.52s var(--spring), background-color 0.25s;
+}
+@media (hover: hover) { .src-card summary:hover .icon { background: var(--fill-3); } } /* a tap would leave it lit */
+.src-card details[open] .icon { rotate: 180deg; }
+
+/* Unrolls where the browser can animate it, and simply opens where it can't */
+.src-card details::details-content {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-out), content-visibility 0.5s allow-discrete;
+}
+.src-card details[open]::details-content { grid-template-rows: 1fr; }
+.src-card details.is-jump::details-content { transition: none; }
+@media (prefers-reduced-motion: reduce) { .src-card details::details-content { transition: none; } } /* * does not reach it */
+
+.sources ol {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; align-items: start; min-height: 0; margin: 0; padding: 0 calc(var(--pad) - 10px);
+  overflow-y: clip; list-style: none; counter-reset: src;
+}
+.sources ol::after { content: ""; grid-column: 1 / -1; height: calc(var(--pad) - 10px); } /* not padding, which could not fold to nothing */
+.sources li {
+  display: grid; grid-template-columns: 30px 1fr; padding: 8px 10px; border-radius: 12px; color: var(--muted); font-size: 0.875rem; line-height: 1.5;
+  counter-increment: src; scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
 .sources li::before { content: counter(src); color: var(--dim); font-weight: 600; font-variant-numeric: tabular-nums; }
-.sources li:target { color: var(--text); }
+.sources li:target { background: var(--fill-2); color: var(--text); }
 .sources li:target::before { color: var(--c-text); }
 .sources a { color: var(--body); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .sources a:hover { color: var(--text); text-decoration-color: var(--c-text); }
+@media print {
+  .src-card details::details-content { content-visibility: visible; grid-template-rows: 1fr; }
+}
 
-.end { margin-top: clamp(40px, 6vw, 80px); padding: clamp(56px, 8vw, 100px) var(--gutter) 40px; }
+.end { padding: clamp(40px, 6vw, 80px) var(--gutter) 40px; }
 .next {
   --n: var(--c);
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; max-width: var(--wide); margin: 0 auto;
