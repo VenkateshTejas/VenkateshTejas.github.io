@@ -220,6 +220,25 @@
       });
     }
 
+    // The canvas is only a picture of the page, so each link in the PDF gets a real one on top.
+    // Placed in percentages, it stays over its words however wide the page is
+    function addLink({ url, rect }, viewport, pageEl) {
+      const [left, top, right, bottom] = window.pdfjsLib.Util.normalizeRect(viewport.convertToViewportRectangle(rect));
+      const link = document.createElement('a');
+      link.className = 'viewer-link';
+      link.href = url;
+      link.setAttribute('aria-label', url.replace(/^(mailto:|https?:\/\/(www\.)?)/, '').replace(/\/$/, '')); // as the resume prints it
+      if (/^https?:/.test(url)) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
+      link.style.left = `${(left / viewport.width) * 100}%`;
+      link.style.top = `${(top / viewport.height) * 100}%`;
+      link.style.width = `${((right - left) / viewport.width) * 100}%`;
+      link.style.height = `${((bottom - top) / viewport.height) * 100}%`;
+      pageEl.appendChild(link);
+    }
+
     async function renderPages() {
       const lib = await loadPdfJs();
       const doc = await lib.getDocument(PDF_URL).promise;
@@ -230,13 +249,19 @@
         const page = await doc.getPage(n);
         const scale = (cssWidth / page.getViewport({ scale: 1 }).width) * dpr;
         const viewport = page.getViewport({ scale });
+        const pageEl = document.createElement('div');
+        pageEl.className = 'viewer-page';
         const canvas = document.createElement('canvas');
         canvas.width = Math.floor(viewport.width);
         canvas.height = Math.floor(viewport.height);
         canvas.setAttribute('role', 'img');
         canvas.setAttribute('aria-label', `Resume page ${n} of ${doc.numPages}`);
-        pagesEl.appendChild(canvas);
+        pageEl.appendChild(canvas);
+        pagesEl.appendChild(pageEl);
         await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        for (const annotation of await page.getAnnotations()) {
+          if (annotation.url) addLink(annotation, viewport, pageEl);
+        }
       }
       statusEl.remove();
     }

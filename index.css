@@ -613,6 +613,7 @@ body:has(.pause:not([hidden], .is-closing)) .topbar-inner { opacity: 0; }
   justify-items: center;
   gap: 18px;
   padding: 88px 20px 20px;
+  isolation: isolate; /* keeps the pages' z-index: -1 in here */
   overflow: auto;
   overscroll-behavior: contain;
   /* Where scroll bars always show, the bar lies on the glass instead of in a dark strip */
@@ -620,14 +621,39 @@ body:has(.pause:not([hidden], .is-closing)) .topbar-inner { opacity: 0; }
   scrollbar-color: rgba(255, 255, 255, 0.36) transparent;
 }
 .viewer-pages:focus-visible { outline-offset: -4px; border-radius: 38px; }
-.viewer-pages canvas {
-  display: block;
+/* A page is a picture of the PDF (the canvas) with the PDF's links laid over it.
+   -1 leaves the window's own focus ring on top of the page and its shadow */
+.viewer-page {
+  position: relative;
+  z-index: -1;
   width: 100%;
   max-width: 860px;
-  height: auto;
   border-radius: 14px;
   background: #fff;
   box-shadow: 0 16px 44px -12px rgba(0, 1, 12, 0.6);
+}
+.viewer-page canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+.viewer-link {
+  position: absolute;
+  border-radius: 2px;
+  scroll-margin: 100px 0 24px; /* tabbing to a link brings it out from under the toolbar */
+}
+.viewer-link:focus-visible { outline-color: #1e56f6; outline-offset: 2px; } /* the usual white ring would vanish on the page */
+/* A phone draws these words 7px tall, so a fingertip gets some room above and below them.
+   Any more than 26px and the two project links would overlap on the smallest phones */
+@media (pointer: coarse) {
+  .viewer-link::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: max(100%, 26px);
+    transform: translateY(-50%);
+  }
 }
 .viewer-status {
   margin: 40px 0;
@@ -639,7 +665,7 @@ body:has(.pause:not([hidden], .is-closing)) .topbar-inner { opacity: 0; }
    centred, however wide the scroll bar beside it is */
 @media (min-width: 972px) {
   .viewer-pages { padding-left: 40px; }
-  .viewer-pages canvas { justify-self: start; }
+  .viewer-page { justify-self: start; }
 }
 @media (max-width: 599px) {
   .viewer { padding: 8px; }
