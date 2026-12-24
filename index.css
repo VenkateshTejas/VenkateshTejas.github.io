@@ -675,6 +675,15 @@ body:has(.pause:not([hidden], .is-closing)) .topbar-inner { opacity: 0; }
   .viewer-meta { display: none; }
   .viewer-pages { padding: 76px 10px 10px; gap: 12px; }
 }
+/* The narrowest phones (an iPhone set to larger display zoom is 320 wide) get the same toolbar
+   drawn a little smaller, or Close would run off the edge of the window */
+@media (max-width: 359px) {
+  .viewer-bar { gap: 8px; padding-left: 16px; }
+  .viewer-title { font-size: 1.125rem; }
+  .viewer-actions { gap: 6px; }
+  .btn-sm { padding: 0 12px 0 8px; gap: 6px; font-size: 0.875rem; }
+  .btn-sm .prompt { width: 20px; height: 20px; }
+}
 
 /* ════════════════════════════════════════════════════════════════
    Title screen
