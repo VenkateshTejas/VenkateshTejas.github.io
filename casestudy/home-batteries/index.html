@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Inter:opsz,wght@14..32,400..700&display=swap">
   <link rel="stylesheet" href="../../glass.css?v=2026-12-24">
-  <link rel="stylesheet" href="../assets/playbook.css?v=2026-12-24">
+  <link rel="stylesheet" href="../assets/playbook.css?v=2026-12-24b">
   <style>
     /* ── Hero: the house that is a battery ───────────────────── */
     .house .roof { fill: none; stroke: var(--tri); stroke-width: 11; stroke-linejoin: round; }
@@ -798,17 +798,22 @@
     </section>
 
     <!-- ── Sources ──────────────────────────────────────────── -->
-    <section class="chapter sources" id="sources" aria-labelledby="h-sources">
-      <div class="wrap">
-        <p class="ch-label"><span class="n">↳</span> Sources</p>
-        <h2 class="ch-title" id="h-sources" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Where the numbers come from</h2>
-        <ol>
-          <li id="s1"><span>US Department of Energy, <i>Pathways to Commercial Liftoff: Virtual Power Plants</i> (2023, updated January 2025): about 30 GW of US VPP capacity in 2024, a target of 80–160 GW by 2030, about $10 billion a year in savings, and capacity costing 40–60% less than alternatives. <a href="https://liftoff.energy.gov/vpp/" rel="noopener" target="_blank">liftoff.energy.gov/vpp</a></span></li>
-          <li id="s2"><span>Jeff St. John, “What kind of virtual power plant would you choose?”, Canary Media, 22 Oct 2026. Covers California's 2.5 GW of residential batteries, an installer's view that contractor-installed systems aren't yet represented in VPPs, the record 745 MW Sunrun and Tesla peak on 6 Oct 2026, DSGS funding cuts and PG&amp;E's October public safety power shutoffs. <a href="https://www.canarymedia.com/articles/virtual-power-plants/what-virtual-power-plant-would-you-choose" rel="noopener" target="_blank">canarymedia.com</a></span></li>
-          <li id="s3"><span>Ryan Kennedy, “Storage-first models and VPP integration define post-ITC solar market”, pv magazine USA, 3 Nov 2026. Covers Ohm Analytics' estimate of 30–35% enrolled, its view on contractors, Massachusetts ConnectedSolutions at up to $400/kW-year, and Connecticut Green Bank participation data. <a href="https://pv-magazine-usa.com/2026/11/03/storage-first-models-and-vpp-integration-define-post-itc-solar-market/" rel="noopener" target="_blank">pv-magazine-usa.com</a></span></li>
-          <li id="s4"><span>Energy Consumers Australia, “Consumer Energy Report Card: Why households adopt batteries and why many aren't joining a Virtual Power Plant”, Aug 2026 (June 2026 survey). <a href="https://energyconsumersaustralia.com.au/our-work/surveys/consumer-energy-report-card-why-households-adopt-batteries-why-many-arent-joining" rel="noopener" target="_blank">energyconsumersaustralia.com.au</a></span></li>
-          <li id="s5"><span>Battery makers' support pages on backup protection. Tesla's “Storm Watch” page: Powerwall charges to full when a severe-weather watch or warning is issued for the area. Tesla's virtual power plant program pages (for example, Southern California Edison): during an event, Powerwall discharges until the event ends or it reaches the Backup Reserve. Enphase, “Automatically charge ahead of severe weather”: Storm Guard monitors severe-weather alerts and prioritizes charging the battery. <a href="https://www.tesla.com/support/energy/powerwall/mobile-app/storm-watch" rel="noopener" target="_blank">tesla.com (Storm Watch)</a> · <a href="https://www.tesla.com/support/energy/virtual-power-plant/sce" rel="noopener" target="_blank">tesla.com (SCE program)</a> · <a href="https://enphase.com/charging-101/automatically-charge-ahead-severe-weather" rel="noopener" target="_blank">enphase.com</a></span></li>
-        </ol>
+    <section class="sources" id="sources" aria-labelledby="h-sources">
+      <div class="src-card glass">
+        <details>
+          <summary class="press">
+            <h2 id="h-sources">Sources</h2>
+            <span class="src-sub">Where the numbers come from</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </summary>
+          <ol>
+            <li id="s1"><span>US Department of Energy, <i>Pathways to Commercial Liftoff: Virtual Power Plants</i> (2023, updated January 2025): about 30 GW of US VPP capacity in 2024, a target of 80–160 GW by 2030, about $10 billion a year in savings, and capacity costing 40–60% less than alternatives. <a href="https://liftoff.energy.gov/vpp/" rel="noopener" target="_blank">liftoff.energy.gov/vpp</a></span></li>
+            <li id="s2"><span>Jeff St. John, “What kind of virtual power plant would you choose?”, Canary Media, 22 Oct 2026. Covers California's 2.5 GW of residential batteries, an installer's view that contractor-installed systems aren't yet represented in VPPs, the record 745 MW Sunrun and Tesla peak on 6 Oct 2026, DSGS funding cuts and PG&amp;E's October public safety power shutoffs. <a href="https://www.canarymedia.com/articles/virtual-power-plants/what-virtual-power-plant-would-you-choose" rel="noopener" target="_blank">canarymedia.com</a></span></li>
+            <li id="s3"><span>Ryan Kennedy, “Storage-first models and VPP integration define post-ITC solar market”, pv magazine USA, 3 Nov 2026. Covers Ohm Analytics' estimate of 30–35% enrolled, its view on contractors, Massachusetts ConnectedSolutions at up to $400/kW-year, and Connecticut Green Bank participation data. <a href="https://pv-magazine-usa.com/2026/11/03/storage-first-models-and-vpp-integration-define-post-itc-solar-market/" rel="noopener" target="_blank">pv-magazine-usa.com</a></span></li>
+            <li id="s4"><span>Energy Consumers Australia, “Consumer Energy Report Card: Why households adopt batteries and why many aren't joining a Virtual Power Plant”, Aug 2026 (June 2026 survey). <a href="https://energyconsumersaustralia.com.au/our-work/surveys/consumer-energy-report-card-why-households-adopt-batteries-why-many-arent-joining" rel="noopener" target="_blank">energyconsumersaustralia.com.au</a></span></li>
+            <li id="s5"><span>Battery makers' support pages on backup protection. Tesla's “Storm Watch” page: Powerwall charges to full when a severe-weather watch or warning is issued for the area. Tesla's virtual power plant program pages (for example, Southern California Edison): during an event, Powerwall discharges until the event ends or it reaches the Backup Reserve. Enphase, “Automatically charge ahead of severe weather”: Storm Guard monitors severe-weather alerts and prioritizes charging the battery. <a href="https://www.tesla.com/support/energy/powerwall/mobile-app/storm-watch" rel="noopener" target="_blank">tesla.com (Storm Watch)</a> · <a href="https://www.tesla.com/support/energy/virtual-power-plant/sce" rel="noopener" target="_blank">tesla.com (SCE program)</a> · <a href="https://enphase.com/charging-101/automatically-charge-ahead-severe-weather" rel="noopener" target="_blank">enphase.com</a></span></li>
+          </ol>
+        </details>
       </div>
     </section>
   </main>
@@ -828,7 +833,7 @@
     </div>
   </footer>
 
-  <script src="../assets/playbook.js?v=2026-12-24"></script>
+  <script src="../assets/playbook.js?v=2026-12-24b"></script>
   <script src="battery.js?v=2026-12-24"></script>
   <script type="module" src="../../glass.js?v=2026-12-24"></script>
 </body>

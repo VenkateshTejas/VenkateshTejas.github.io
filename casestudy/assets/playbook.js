@@ -184,6 +184,40 @@
     r.addEventListener("input", function () { paintRange(r); });
   });
 
+  /* ── Sources card ────────────────────────────────────────────────
+     Closed until someone wants it. Following a source number opens it first,
+     so the browser has somewhere to land; going back closes it again. */
+  (function sources() {
+    var card = document.querySelector(".src-card details");
+    if (!card) return;
+    var title = card.querySelector("h2");
+    title.appendChild(document.createTextNode(" "));
+    el("span", { class: "src-n", text: card.querySelectorAll("li").length }, title);
+
+    var byLink = false; // opened by a source number, not by the reader
+
+    /* Opens the card if the link leads inside it. True when it had been closed. */
+    function openFor(hash) {
+      var t = hash && document.getElementById(hash.slice(1));
+      if (!t || card.open || !card.contains(t)) return false;
+      card.classList.add("is-jump"); // no unrolling: the source has to be in place now
+      card.open = byLink = true;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { card.classList.remove("is-jump"); }); });
+      return true;
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (a) openFor(a.getAttribute("href"));
+    });
+    card.querySelector("summary").addEventListener("click", function () { byLink = false; });
+    window.addEventListener("hashchange", function () {
+      var t = document.getElementById(location.hash.slice(1));
+      if (openFor(location.hash)) t.scrollIntoView();
+      else if (byLink && !card.contains(t)) card.open = byLink = false;
+    });
+    openFor(location.hash); // the reading-depth code below scrolls to it
+  })();
+
   /* ── Reading depth ───────────────────────────────────────────────
      Every page opens as a 5-minute read. Blocks marked data-depth="full"
      appear only in the full analysis; data-depth="short" only in the short
