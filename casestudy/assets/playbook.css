@@ -268,6 +268,9 @@ a { color: inherit; }
 .motion-ok .scroll-cue .icon { animation: cue 1.6s var(--ease-out) 1s 3; }
 @keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 
+/* Endless motion sits in a box marked data-loop, and holds still while that is off screen (playbook.js) */
+.is-away, .is-away * { animation-play-state: paused !important; }
+
 /* ── Chapters & prose ─────────────────────────────────────────── */
 .chapter { position: relative; padding: clamp(80px, 10vw, 140px) var(--gutter) 0; }
 .wrap { max-width: var(--wide); margin: 0 auto; }

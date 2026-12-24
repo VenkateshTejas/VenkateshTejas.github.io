@@ -129,6 +129,14 @@
     reveals.forEach(function (n) { n.classList.add("is-in"); });
   }
 
+  /* ── Endless motion rests while it is out of sight ───────────── */
+  if ("IntersectionObserver" in window) {
+    var lio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle("is-away", !e.isIntersecting); });
+    });
+    document.querySelectorAll("[data-loop]").forEach(function (n) { lio.observe(n); });
+  }
+
   /* ── Counters: <span data-count="14601147" data-decimals="0"> ── */
   document.querySelectorAll("[data-count]").forEach(function (n) {
     var target = parseFloat(n.getAttribute("data-count"));

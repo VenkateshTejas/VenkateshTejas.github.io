@@ -1,10 +1,21 @@
 /* ════════════════════════════════════════════════════════════════
-   3D layer — one fixed WebGL canvas, several scissored "views":
+   3D layer — one WebGL canvas, several scissored "views":
      · hero  — the four face-button shapes floating behind the player
      · items — one inspectable object in each mode header
                (cricket ball, football, brass round, shuttlecock, pickleball, X & O)
    Each view draws into the on-screen rect of its DOM placeholder, so the
    page stays plain HTML and the canvas only ever paints behind it.
+
+   What keeps it light:
+     · The canvas is only as big as what is moving. Every pane of glass over it
+       has to be blurred again whenever it changes, so a ball turning in its case
+       must not repaint the whole screen.
+     · It is attached to the page, not the window, so on a phone the objects
+       travel with the content instead of trailing behind it.
+     · An athlete standing still is a picture, drawn once.
+     · Only the title is built at the start. The rest is built, compiled and
+       rehearsed in the gaps between frames, ahead of the reader.
+
    Patterns on the balls are computed per-pixel in the shader from the
    object-space position, so they stay crisp at any size.
    The face-button shapes are solid glass: they bend the same wallpaper that
@@ -12,23 +23,17 @@
    ════════════════════════════════════════════════════════════════ */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { mergeVertices, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { wall, WALL_GLSL } from 'glass';
 
 const root = document.documentElement;
 const canvas = document.getElementById('gl');
+const coarse = matchMedia('(pointer: coarse)').matches;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function webglSupported() {
-  try {
-    const c = document.createElement('canvas');
-    return !!(window.WebGL2RenderingContext && c.getContext('webgl2'));
-  } catch {
-    return false;
-  }
-}
+const context = canvas?.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' });
 
-if (canvas && webglSupported()) {
+if (context) {
   try {
     start();
   } catch (err) {
@@ -40,18 +45,40 @@ if (canvas && webglSupported()) {
 }
 
 function start() {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  const renderer = new THREE.WebGLRenderer({ canvas, context });
+  const PR = Math.min(window.devicePixelRatio || 1, 1.75);
+  renderer.setPixelRatio(PR);
+  renderer.debug.checkShaderErrors = false; // asking makes the page wait for the graphics driver
   renderer.setClearColor(0x000000, 0);
   renderer.autoClear = false;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.05;
 
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envScene = new RoomEnvironment();
-  const env = pmrem.fromScene(envScene, 0.04).texture;
-  pmrem.dispose();
+  // Studio light for the sport objects. The title's glass is lit in its own shader, so this can wait.
+  let env = null;
+  async function studio() {
+    const room = new RoomEnvironment();
+    const maker = new THREE.PMREMGenerator(renderer);
+    // Left to itself the maker compiles its shaders on the spot, with the page waiting. Asked for
+    // beforehand, they compile in the background: the room, the box around it, and the blur.
+    const around = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false }));
+    const parts = [room, around];
+    if (maker._allocateTargets) { // three keeps the blur to itself
+      maker._setSize(256);
+      maker._allocateTargets();
+      parts.push(new THREE.Mesh(maker._lodPlanes[0], maker._blurMaterial));
+    }
+    const target = new THREE.WebGLRenderTarget(1, 1), eye = new THREE.PerspectiveCamera();
+    renderer.setRenderTarget(target); // a shader that draws into a texture is not the one that draws on screen
+    const compiled = parts.map((part) => renderer.compileAsync(part, eye));
+    renderer.setRenderTarget(null);
+    await Promise.all(compiled);
+    await gap();
+    if (!gone && !lost) env = maker.fromScene(room, 0.04).texture;
+    [target, around.geometry, around.material, maker, room].forEach((d) => d.dispose());
+  }
 
+  const REHEARSAL = 1; // a layer of its own, for showing one thing to the driver at a time
   const disposables = new Set();
   const track = (obj) => { disposables.add(obj); return obj; };
 
@@ -73,6 +100,7 @@ function start() {
     const rim = new THREE.DirectionalLight(new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace), 3);
     rim.position.set(-5, 2, -4);
     const fill = new THREE.HemisphereLight(0xbcd2ff, 0x090b16, 0.45);
+    [key, rim, fill].forEach((l) => l.layers.enable(REHEARSAL));
     scene.add(key, rim, fill);
   }
 
@@ -100,7 +128,28 @@ function start() {
       path.add(new THREE.QuadraticBezierCurve3(toward(p, prev), p, toward(p, next)));
       path.add(new THREE.LineCurve3(toward(p, next), toward(next, p)));
     });
-    return track(new THREE.TubeGeometry(path, 220, ROD, 32, true));
+    return track(new THREE.TubeGeometry(path, 160, ROD, 28, true));
+  }
+
+  // Joins corners that share a spot, so light runs smoothly across them (the stock
+  // mergeVertices writes a string for every corner and takes many times as long)
+  function weld(g) {
+    const from = g.getAttribute('position').array, seen = new Map(), at = [], index = [];
+    const cell = (v) => Math.trunc(v * 1e4 + 0.5) + 32768;
+    for (let i = 0; i < from.length; i += 3) {
+      const key = (cell(from[i]) * 65536 + cell(from[i + 1])) * 65536 + cell(from[i + 2]);
+      let n = seen.get(key);
+      if (n === undefined) {
+        seen.set(key, n = at.length / 3);
+        at.push(from[i], from[i + 1], from[i + 2]);
+      }
+      index.push(n);
+    }
+    const out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
+    out.setIndex(index);
+    g.dispose();
+    return out;
   }
 
   // Two rods that melt into each other where they cross
@@ -118,11 +167,9 @@ function start() {
     const round = h * 0.985;
     let g = new THREE.ExtrudeGeometry(o, {
       depth: 0.002, bevelEnabled: true, bevelThickness: round, bevelSize: round, bevelOffset: -round,
-      bevelSegments: 14, curveSegments: 20,
+      bevelSegments: 10, curveSegments: 14,
     });
-    g.deleteAttribute('uv');
-    g.deleteAttribute('normal');
-    g = mergeVertices(g, 1e-4);
+    g = weld(g);
     g.computeVertexNormals();
     g.rotateZ(Math.PI / 4);
     g.center();
@@ -133,7 +180,7 @@ function start() {
     tri: rodLoop(3, 0.86, Math.PI / 2, 0.3),
     sqr: rodLoop(4, 0.82, Math.PI / 4, 0.26),
     crs: rodCross(),
-    cir: track(new THREE.TorusGeometry(0.62, ROD, 40, 128)),
+    cir: track(new THREE.TorusGeometry(0.62, ROD, 32, 112)),
   };
 
   /* ── Liquid glass ─────────────────────────────────────────────
@@ -141,10 +188,11 @@ function start() {
      with a touch of dispersion, tinted where the glass is thick, and lit by
      two softboxes that slide across the surface as it turns. Works in display
      colour throughout, like the wallpaper itself.                          */
-  const buffer = { value: new THREE.Vector2(1, 1) };
+  const buffer = { value: new THREE.Vector2(1, 1) }; // the wallpaper, in canvas pixels
+  const origin = { value: new THREE.Vector2(0, 0) }; // the canvas's lower left corner on it
 
   const glass = (hex) => track(new THREE.ShaderMaterial({
-    uniforms: { ...wall.uniforms, uBuffer: buffer, uTint: { value: new THREE.Color().setHex(hex, THREE.LinearSRGBColorSpace) } },
+    uniforms: { ...wall.uniforms, uBuffer: buffer, uOrigin: origin, uTint: { value: new THREE.Color().setHex(hex, THREE.LinearSRGBColorSpace) } },
     vertexShader: `
       varying vec3 vN;
       varying vec3 vP;
@@ -155,7 +203,7 @@ function start() {
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: `
-      uniform vec2 uBuffer;
+      uniform vec2 uBuffer, uOrigin;
       uniform vec3 uTint;
       varying vec3 vN;
       varying vec3 vP;
@@ -174,7 +222,7 @@ function start() {
         vec3 n = normalize(vN), v = normalize(-vP);
         float facing = clamp(dot(n, v), 0.0, 1.0), edge = 1.0 - facing;
 
-        vec2 uv = gl_FragCoord.xy / uBuffer;
+        vec2 uv = (gl_FragCoord.xy + uOrigin) / uBuffer;
         vec2 bend = refract(-v, n, 1.0 / 1.5).xy * vec2(1.0 / uWAspect, 1.0) * 0.62;
         vec3 c = vec3(wallpaper(uv + bend * 0.94).r, wallpaper(uv + bend).g, wallpaper(uv + bend * 1.07).b);
 
@@ -245,25 +293,38 @@ function start() {
     return material;
   }
 
-  const SPHERE = track(new THREE.SphereGeometry(1, 128, 96));
+  const SPHERE = track(new THREE.SphereGeometry(1, 96, 64));
 
-  // Sphere with a physically raised primary seam (silhouette reads when edge-on)
+  // Sphere with a physically raised primary seam (silhouette reads when edge-on). The rings
+  // crowd around the edge of the seam, the only place where the surface does anything a
+  // plain sphere doesn't; every stitch and scuff is drawn by the shader.
   function seamedSphere() {
-    let g = new THREE.SphereGeometry(1, 256, 320);
-    g.deleteAttribute('uv');
-    g.deleteAttribute('normal');
-    g = mergeVertices(g, 1e-5);
-    const pos = g.getAttribute('position');
-    const v = new THREE.Vector3();
-    const ss = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-    for (let i = 0; i < pos.count; i++) {
-      v.fromBufferAttribute(pos, i);
-      const lat = Math.abs(Math.asin(Math.max(-1, Math.min(1, v.y))));
-      const ridge = 0.022 * (1 - ss(0.11, 0.15, lat));
-      v.multiplyScalar(1 + ridge);
-      pos.setXYZ(i, v.x, v.y, v.z);
-    }
-    g.computeVertexNormals();
+    const COLS = 128, H = 0.022, IN = 0.11, OUT = 0.15; // the seam's height, and the latitudes it falls away between
+    const lats = [0, 0.055];
+    for (let i = 0; i <= 10; i++) lats.push(IN + (OUT - IN) * (i / 10));
+    for (let i = 1; i <= 24; i++) lats.push(OUT + (Math.PI / 2 - OUT) * (i / 24));
+    const rows = [...lats.slice(1).reverse().map((l) => -l), ...lats];
+    const pos = [], nor = [], index = [];
+    rows.forEach((lat, i) => {
+      const t = clamp01((Math.abs(lat) - IN) / (OUT - IN));
+      const r = 1 + H * (1 - t * t * (3 - 2 * t));
+      const dr = -Math.sign(lat) * H * 6 * t * (1 - t) / (OUT - IN);
+      const cos = Math.cos(lat), sin = Math.sin(lat), k = 1 / Math.hypot(r, dr);
+      const nOut = (r * cos + dr * sin) * k, nUp = (r * sin - dr * cos) * k;
+      for (let j = 0; j <= COLS; j++) {
+        const lon = (j / COLS) * Math.PI * 2, x = Math.cos(lon), z = Math.sin(lon);
+        pos.push(r * cos * x, r * sin, r * cos * z);
+        nor.push(nOut * x, nUp, nOut * z);
+        if (i && j) {
+          const d = i * (COLS + 1) + j, c = d - 1, b = d - COLS - 1, a = b - 1;
+          index.push(a, c, b, c, d, b);
+        }
+      }
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    g.setIndex(index);
     return track(g);
   }
 
@@ -604,6 +665,8 @@ function start() {
       scene,
       camera,
       inView: true,
+      ready: false,
+      busy: true,
       update(dt, t, rect) {
         const a = rect.width / rect.height;
         if (Math.abs(a - aspect) > 1e-3) {
@@ -642,6 +705,7 @@ function start() {
             s.mesh.rotation.z += s.spin.z * dt * boost;
           }
         });
+        return rect;
       },
       dispose() {
         window.removeEventListener('pointermove', onMove);
@@ -1067,11 +1131,6 @@ function start() {
     return scale;
   }
 
-  function setStageUniforms(mats, c, intensity) {
-    mats.u.uRect.value.set(...c.rectPx);
-    mats.u.uIntensity.value = intensity;
-  }
-
   // Batsman: guard → back and across, high backlift → horizontal pull at chest
   // height → rolls through to finish with the bat over the left shoulder.
   // Figure space: bowler at +x, off side +z (the way he faces), leg side -z.
@@ -1309,7 +1368,7 @@ function start() {
   /* ── Section moments ────────────────────────────────────────────
      Each one delivers the section's item into its inspect frame.
      ctx: rest (slot centre, world), size (item radius), hw/hh (stage
-     half extents), groundY (the line under the section title).      */
+     half extents).                                                  */
   const seg = (t, a, b) => clamp01((t - a) / (b - a));
   const lerp = (a, b, t) => a + (b - a) * t;
   const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -1356,27 +1415,28 @@ function start() {
     scene.add(A.F.fig, sparks);
     const extras = cfg.extras ? cfg.extras(scene) : null;
     const contact = new THREE.Vector3();
-    let contactL = null, fadeIn = 0;
+    let contactL = null;
     const DIM = 0.55;
     return {
       duration: cfg.duration,
       arrive: cfg.tArrive,
-      reset() { contactL = null; fadeIn = 0; sparks.visible = false; extras?.reset(); },
+      figure: A.F.fig,
+      stageRect: mats.u.uRect,
+      crossfade: cfg.crossfade,
+      reset() { contactL = null; sparks.visible = false; extras?.reset(); },
       // Not playing: the opening pose before the moment, the held pose (dimmed) afterwards
-      idle(c, after) {
+      stand(c, after) {
         placeFigure(A.F.fig, c, cfg.place);
         A.pose(after ? cfg.holdT : 0);
-        if (after && cfg.crossfade) fadeIn = Math.min(1, fadeIn + (c.dt || 0) / 0.8);
-        setStageUniforms(mats, c, after ? DIM * (cfg.crossfade ? fadeIn : 1) : 1);
+        mats.u.uIntensity.value = after ? DIM : 1;
       },
       apply(t, c, holder, pivot, dt, obj) {
         const scale = placeFigure(A.F.fig, c, cfg.place);
         if (!contactL) contactL = A.contactLocal(cfg.tContact);
         A.pose(t);
-        const intensity = cfg.crossfade
+        mats.u.uIntensity.value = cfg.crossfade
           ? 1 - seg(t, cfg.duration - 0.5, cfg.duration)
           : lerp(1, DIM, seg(t, cfg.tArrive + 0.2, cfg.duration));
-        setStageUniforms(mats, c, intensity);
         contact.copy(contactL);
         A.F.fig.localToWorld(contact);
         const rBall = cfg.ballR * scale;
@@ -1606,17 +1666,16 @@ function start() {
     },
   };
 
-  /* ── Section view: a full-width stage behind each mode header ── */
+  /* ── Section view: a full-width stage behind each mode header ──
+     Three states. Waiting: the athlete's opening pose, a picture. Playing: the moment, drawn
+     on the whole stage. At rest: the picture again, and only the object in its case moves. */
   function sectionView(section) {
     const slot = section.querySelector('[data-gl-item]');
     const stage = section.querySelector('.mode-stage');
-    const head = section.querySelector('.mode-head');
     const kind = slot && slot.dataset.glItem;
-    const build = BUILD[kind];
-    if (!slot || !stage || !head || !build) return null;
+    if (!slot || !stage || !BUILD[kind]) return null;
 
     const scene = new THREE.Scene();
-    addLights(scene, kind === 'round' ? 1.3 : 0.85, section.dataset.mode);
     const fov = 22, camZ = 14;
     const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 140);
     camera.position.set(0, 0, camZ);
@@ -1624,18 +1683,34 @@ function start() {
 
     const holder = new THREE.Group();
     const pivot = new THREE.Group();
-    const obj = build();
-    pivot.add(obj);
     holder.add(pivot);
     scene.add(holder);
-    const moment = MOMENTS[kind] ? MOMENTS[kind](scene) : null;
+    let obj = null, moment = null;
 
-    const ctx = { rest: new THREE.Vector3(), size: 1, hw: 1, hh: 1, groundY: 0, camZ, rectPx: [0, 0, 1, 1] };
+    const ctx = { rest: new THREE.Vector3(), size: 1, hw: 1, hh: 1, camZ };
     const autoSpin = reduceMotion ? 0 : 0.45;
     const vel = { yaw: autoSpin, pitch: 0 };
+    const around = { left: 0, top: 0, right: 0, bottom: 0 }; // the case, in the window
     let dragging = false, moved = 0, lastX = 0, lastY = 0, lastT = 0;
     let hover = 0, hoverTarget = 0;
-    let started = !moment || reduceMotion, eventT = -1, arrived = false;
+    let started = false, eventT = -1, arrived = false;
+
+    // Where things are on the stage right now
+    function measure(rect) {
+      const a = rect.width / rect.height;
+      if (Math.abs(a - camera.aspect) > 1e-3) {
+        camera.aspect = a;
+        camera.updateProjectionMatrix();
+      }
+      const hh = tanHalf * camZ, wpp = (2 * hh) / rect.height;
+      const s = slot.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+      ctx.rest.set((s.left + s.width / 2 - cx) * wpp, -(s.top + s.height / 2 - cy) * wpp, 0);
+      ctx.size = (s.height / 2 / 1.346) * wpp;
+      ctx.hh = hh;
+      ctx.hw = hh * camera.aspect;
+      return s;
+    }
 
     function play() {
       if (!moment || reduceMotion) return;
@@ -1643,6 +1718,8 @@ function start() {
       eventT = 0;
       arrived = false;
       started = true;
+      view.busy = true;
+      if (moment.figure) scene.add(moment.figure);
     }
     function flash() {
       slot.classList.remove('is-hit');
@@ -1651,6 +1728,7 @@ function start() {
     }
 
     const down = (e) => {
+      stir();
       dragging = true;
       moved = 0;
       lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
@@ -1659,6 +1737,7 @@ function start() {
     };
     const move = (e) => {
       if (!dragging) return;
+      stir();
       const now = performance.now();
       const dx = e.clientX - lastX, dy = e.clientY - lastY;
       moved += Math.abs(dx) + Math.abs(dy);
@@ -1678,8 +1757,8 @@ function start() {
     };
     const up = () => end(true);
     const cancel = () => end(false);
-    const enter = () => { hoverTarget = 1; };
-    const leave = () => { hoverTarget = 0; end(false); };
+    const enter = () => { hoverTarget = 1; stir(); };
+    const leave = () => { hoverTarget = 0; end(false); stir(); };
     slot.addEventListener('pointerdown', down);
     slot.addEventListener('pointermove', move);
     slot.addEventListener('pointerup', up);
@@ -1687,28 +1766,34 @@ function start() {
     slot.addEventListener('pointerenter', enter);
     slot.addEventListener('pointerleave', leave);
 
-    return {
+    const view = {
       el: stage,
       scene,
       camera,
       inView: false,
+      ready: false,
+      busy: false,   // the whole stage is moving
+      still: null,   // the athlete's picture
+
+      build() {
+        addLights(scene, kind === 'round' ? 1.3 : 0.85, section.dataset.mode);
+        obj = BUILD[kind]();
+        pivot.add(obj);
+        moment = MOMENTS[kind](scene);
+        started = reduceMotion;
+        if (moment.figure) view.still = stillFor(stage);
+      },
+      get figure() { return moment && moment.figure; },
+      get stageRect() { return moment && moment.stageRect; },
+      get crossfade() { return moment && moment.crossfade; },
+      get after() { return started; },
+      // Everything but the athlete steps aside while their picture is taken
+      strike(rect) { measure(rect); moment.stand(ctx, started); scene.add(moment.figure); holder.visible = false; },
+      relax() { moment.figure.removeFromParent(); holder.visible = true; },
+
+      // Moves on by one frame. Returns the part of the window that has to be drawn, if any.
       update(dt, t, rect) {
-        const a = rect.width / rect.height;
-        if (Math.abs(a - camera.aspect) > 1e-3) {
-          camera.aspect = a;
-          camera.updateProjectionMatrix();
-        }
-        const hh = tanHalf * camZ, wpp = (2 * hh) / rect.height;
-        const s = slot.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-        ctx.rest.set((s.left + s.width / 2 - cx) * wpp, -(s.top + s.height / 2 - cy) * wpp, 0);
-        ctx.size = (s.height / 2 / 1.346) * wpp;
-        ctx.hh = hh;
-        ctx.hw = hh * camera.aspect;
-        ctx.groundY = -(head.getBoundingClientRect().bottom - cy) * wpp;
-        ctx.dt = dt;
-        const dpr = renderer.getPixelRatio();
-        ctx.rectPx = [rect.left * dpr, (height - rect.bottom) * dpr, rect.width * dpr, rect.height * dpr];
+        const s = measure(rect);
         if (obj.userData.bump) obj.userData.bump.value = 0.011 * ctx.size;
 
         if (!started && s.top < window.innerHeight * 0.78 && s.bottom > 0) play();
@@ -1721,11 +1806,11 @@ function start() {
             eventT = -1;
             moment.reset();
             vel.yaw = autoSpin;
+            view.ending = true;
           }
-          return;
+          return rect;
         }
-        if (moment && moment.idle) moment.idle(ctx, started);
-        if (!started) { holder.scale.setScalar(1e-4); return; }
+        if (!started) return null;
 
         holder.position.copy(ctx.rest);
         hover = damp(hover, hoverTarget, 8, dt);
@@ -1743,6 +1828,11 @@ function start() {
             m.rotation.z += m.userData.spin.z * dt;
           });
         }
+        // Its size on the page, not the one it has mid-bounce, so the canvas doesn't change size with it
+        const reach = slot.offsetWidth * 0.62, x = s.left + s.width / 2, y = s.top + s.height / 2;
+        around.left = x - reach; around.right = x + reach;
+        around.top = y - reach; around.bottom = y + reach;
+        return around;
       },
       dispose() {
         slot.removeEventListener('pointerdown', down);
@@ -1753,6 +1843,7 @@ function start() {
         slot.removeEventListener('pointerleave', leave);
       },
     };
+    return view;
   }
 
   /* ── Views ──────────────────────────────────────────────────── */
@@ -1773,19 +1864,124 @@ function start() {
   }, { rootMargin: '120px 0px' });
   views.forEach((v) => io.observe(v.el));
 
+  /* ── The canvas ─────────────────────────────────────────────────
+     It covers one part of the window and lives in <main>, so from there the page
+     carries it. All its edges sit on whole canvas pixels, counted from the corner
+     of <main>: an object keeps its place on the page whatever size the canvas is. */
+  const home = document.getElementById('main');
+  const wallEl = document.querySelector('.wallpaper');
+  let wallW = 0, wallH = 0;
+  let boxY = 0, left = 0, bottom = 0; // its top edge on the page (canvas px); its corner in the window (CSS px)
+  let shown = false, transform = '';
+
+  const sizeUp = () => {
+    wallW = wallEl.clientWidth;
+    wallH = wallEl.clientHeight;
+    buffer.value.set(wallW * PR, wallH * PR);
+  };
+  const wallSize = new ResizeObserver(sizeUp);
+  wallSize.observe(wallEl);
+  sizeUp();
+
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const setSize = (w, h) => renderer.setSize((w + 0.01) / PR, (h + 0.01) / PR, false); // three rounds down
+
+  // keep: something is in full swing, so the canvas may grow for it but not shrink
+  function cover(area, keep) {
+    const page = home.getBoundingClientRect();
+    const l = Math.max(area.left, 0), r = Math.min(area.right, wallW);
+    // Under a finger the page moves before the next frame is drawn: have some spare above and below
+    const most = wallH * (coarse ? 1.42 : 1);
+    let w = Math.ceil((r - l) * PR) + 2, h = Math.ceil(Math.min(area.bottom - area.top, most) * PR) + 2;
+    if (keep) { w = Math.max(w, canvas.width); h = Math.max(h, canvas.height); }
+    if (w !== canvas.width || h !== canvas.height) setSize(w, h);
+
+    const px = (y) => (y - page.top) * PR;
+    const x = Math.floor((l - page.left) * PR);
+    const top = Math.floor(px(area.top)), end = Math.ceil(px(area.bottom));
+    if (end - top <= h) boxY = top;
+    else { // more than it can hold: stay with the part in the window, and move no more often than needed
+      const from = Math.floor(px(Math.max(area.top, 0))), to = Math.ceil(px(Math.min(area.bottom, wallH)));
+      if (boxY > from || boxY + h < to) boxY = clamp(Math.round((from + to - h) / 2), top, end - h);
+    }
+    boxY = Math.min(boxY, Math.floor(page.height * PR) - h); // never makes the page longer
+
+    left = page.left + x / PR;
+    bottom = page.top + (boxY + h) / PR;
+    origin.value.set(left * PR, (wallH - bottom) * PR);
+    const next = `width:${w / PR}px;height:${h / PR}px;transform:translate3d(${x / PR}px,${boxY / PR}px,0);visibility:visible`;
+    if (next !== transform) canvas.style.cssText = transform = next;
+    shown = true;
+  }
+  function uncover() {
+    if (shown) canvas.style.visibility = 'hidden';
+    shown = false;
+    transform = '';
+  }
+
+  /* ── Pictures of athletes standing still ────────────────────────
+     Drawn once by the same scene, at the same resolution, and left to the page, which
+     scrolls them for nothing. Cut to the part of the stage the athlete takes up.     */
+  function stillFor(stage) {
+    const el = document.createElement('canvas');
+    el.className = 'mode-still';
+    stage.append(el);
+    return { el, after: null, w: 0, h: 0, shown: false };
+  }
+
+  const bounds = new THREE.Box3(), corner = new THREE.Vector3();
+  function drawStill(v, r) {
+    const page = home.getBoundingClientRect();
+    const W = Math.round(r.width * PR), H = Math.round(r.height * PR);
+    v.strike(r);
+    v.camera.updateMatrixWorld();
+    bounds.setFromObject(v.figure).expandByScalar(0.09 * v.figure.scale.x); // room for the glow
+    let x0 = W, x1 = 0, y0 = H, y1 = 0;
+    for (let i = 0; i < 8; i++) {
+      corner.set(i & 1 ? bounds.max.x : bounds.min.x, i & 2 ? bounds.max.y : bounds.min.y, i & 4 ? bounds.max.z : bounds.min.z).project(v.camera);
+      const x = (corner.x * 0.5 + 0.5) * W, y = (corner.y * 0.5 + 0.5) * H;
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    x0 = clamp(Math.floor(x0), 0, W); x1 = clamp(Math.ceil(x1), 0, W);
+    y0 = clamp(Math.floor(y0), 0, H); y1 = clamp(Math.ceil(y1), 0, H);
+    const w = Math.max(1, x1 - x0), h = Math.max(1, y1 - y0);
+
+    if (canvas.width < w || canvas.height < h) setSize(Math.max(w, canvas.width), Math.max(h, canvas.height));
+    renderer.setScissorTest(true);
+    renderer.setViewport(-x0 / PR, -y0 / PR, r.width, r.height);
+    renderer.setScissor(0, 0, w / PR, h / PR);
+    renderer.clear();
+    v.stageRect.value.set(-x0, -y0, r.width * PR, r.height * PR);
+    renderer.render(v.scene, v.camera);
+    v.relax();
+
+    const { el } = v.still;
+    el.width = w;
+    el.height = h;
+    el.getContext('2d').drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, w, h);
+    // On the same pixels the live canvas would use
+    const x = page.left + (Math.round((r.left - page.left) * PR) + x0) / PR - r.left;
+    const y = page.top - (Math.round((page.top - r.bottom) * PR) + y1) / PR - r.top;
+    el.style.cssText = `width:${w / PR}px;height:${h / PR}px;left:${x}px;top:${y}px`;
+    Object.assign(v.still, { after: v.after, w: r.width, h: r.height, shown: true });
+  }
+
   /* ── Render loop ────────────────────────────────────────────── */
-  let width = 0, height = 0;
   let last = performance.now();
   let elapsed = 0;
-  let painted = true;
-  let lost = false;
+  let lost = false, gone = false;
+  let awake = 0, drawn = ''; // reduced motion only
+  const live = [], soon = [];
+  const area = { left: 0, top: 0, right: 0, bottom: 0 };
+  function stir() { awake = performance.now() + 1000; }
 
-  function resize() {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (w === width && h === height) return;
-    width = w; height = h;
-    renderer.setSize(w, h, false);
-    renderer.getDrawingBufferSize(buffer.value);
+  // Reduced motion: nothing moves by itself, so there is nothing to draw until something changes
+  function unchanged(now) {
+    const u = wall.uniforms;
+    const mark = [window.scrollY, wallW, wallH, home.offsetHeight, views.filter((v) => v.ready && v.inView).length, u.uWDim.value, ...u.uWDeep.value, ...u.uWA.value].join();
+    const same = mark === drawn && now > awake;
+    drawn = mark;
+    return same;
   }
 
   function frame() {
@@ -1794,32 +1990,55 @@ function start() {
     last = now;
     if (lost || document.hidden) return;
     elapsed += dt;
-    resize();
+    if (reduceMotion && !soon.length && unchanged(now)) return;
 
-    const active = views.filter((v) => v.inView);
-    if (!active.length) {
-      if (painted) {
-        renderer.setScissorTest(false);
-        renderer.clear();
-        painted = false;
+    // Whoever is up next has their picture taken before they are on screen
+    const next = soon.shift();
+    if (next && !next.busy && next.still.after === null) drawStill(next, next.el.getBoundingClientRect());
+
+    live.length = 0;
+    let keep = false;
+    area.left = area.top = Infinity;
+    area.right = area.bottom = -Infinity;
+    for (const v of views) {
+      if (!v.inView || !v.ready) continue;
+      const r = v.el.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= wallH || r.width < 2 || r.height < 2) continue;
+      const need = v.update(dt, elapsed, r);
+
+      const { still } = v;
+      if (still && v.busy) {
+        if (still.shown) { still.el.style.visibility = 'hidden'; still.shown = false; }
+      } else if (still) {
+        if (still.after !== v.after || still.w !== r.width || still.h !== r.height) drawStill(v, r);
+        else if (!still.shown) { still.el.style.visibility = ''; still.shown = true; }
       }
-      return;
+      if (!need || need.bottom <= 0 || need.top >= wallH) continue;
+      live.push({ v, r, need });
+      keep = keep || v.busy;
+      area.left = Math.min(area.left, need.left); area.right = Math.max(area.right, need.right);
+      area.top = Math.min(area.top, need.top); area.bottom = Math.max(area.bottom, need.bottom);
     }
+    if (!live.length) { uncover(); return; }
 
+    cover(area, keep);
     renderer.setScissorTest(false);
     renderer.clear();
     renderer.setScissorTest(true);
-    painted = true;
-
-    for (const v of active) {
-      const r = v.el.getBoundingClientRect();
-      if (r.bottom <= 0 || r.top >= height || r.width < 2 || r.height < 2) continue;
-      const y = height - r.bottom;
-      renderer.setViewport(r.left, y, r.width, r.height);
-      renderer.setScissor(r.left, y, r.width, r.height);
-      v.update(dt, elapsed, r);
+    for (const { v, r, need } of live) {
+      renderer.setViewport(r.left - left, bottom - r.bottom, r.width, r.height);
+      renderer.setScissor(need.left - left, bottom - need.bottom, need.right - need.left, need.bottom - need.top);
+      if (v.stageRect) v.stageRect.value.set((r.left - left) * PR, (bottom - r.bottom) * PR, r.width * PR, r.height * PR);
       renderer.render(v.scene, v.camera);
+      if (v.ending) rest(v);
     }
+  }
+
+  // The moment is over: from the next frame on, the picture stands in for the athlete
+  function rest(v) {
+    v.ending = v.busy = false;
+    v.figure?.removeFromParent();
+    if (v.crossfade) v.still.el.animate([{ opacity: 0 }, { opacity: 1 }], 800);
   }
 
   // Run after Lenis on the same GSAP tick so the canvas never lags the page
@@ -1834,6 +2053,73 @@ function start() {
 
   document.addEventListener('visibilitychange', () => { last = performance.now(); });
 
+  /* ── Ahead of the reader ────────────────────────────────────────
+     First the title. Then, once its entrance is over or the reader sets off, each section in
+     turn, nearest first: built, its shaders compiled in the background, and everything in it
+     shown to the driver once. All in the gaps between frames, one small piece at a time.  */
+  let scrolled = -1e4;
+  const onScroll = () => { scrolled = performance.now(); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+  const gap = () => new Promise((done) => {
+    if (window.requestIdleCallback) requestIdleCallback(done, { timeout: 160 });
+    else setTimeout(done, 24);
+  });
+  const screensAway = (v) => {
+    const r = v.el.getBoundingClientRect();
+    return Math.max(0, r.top - wallH, -r.bottom) / wallH;
+  };
+
+  // Draws one mesh into a single pixel nobody sees. A driver finishes a shader the first time it
+  // is used; this is where that wait belongs, not halfway through a scroll.
+  function rehearse(v, mesh) {
+    const hidden = [];
+    for (let o = mesh; o; o = o.parent) if (!o.visible) { o.visible = true; hidden.push(o); }
+    mesh.frustumCulled = false;
+    mesh.layers.set(REHEARSAL);
+    v.camera.layers.set(REHEARSAL);
+    renderer.setScissorTest(true);
+    renderer.setViewport(0, 0, 1, 1);
+    renderer.setScissor(0, 0, 1, 1);
+    renderer.render(v.scene, v.camera);
+    v.camera.layers.set(0);
+    mesh.layers.set(0);
+    mesh.frustumCulled = true;
+    hidden.forEach((o) => { o.visible = false; });
+  }
+
+  async function prepare() {
+    const todo = views.slice();
+    if (heroEl) {
+      const hero = todo.shift();
+      await renderer.compileAsync(hero.scene, hero.camera);
+      hero.ready = true;
+      for (let t = 0; t < 2600 && scrolled < 0 && !root.classList.contains('intro-done') && !todo.some((v) => screensAway(v) === 0); t += 100) await pause(100);
+    }
+    await gap();
+    if (!gone) await studio();
+    while (todo.length && !gone && !lost) {
+      todo.sort((a, b) => screensAway(a) - screensAway(b));
+      // Mid-scroll, only what is about to be seen is worth a slice of the frame
+      if (screensAway(todo[0]) > 1.5 && performance.now() - scrolled < 200) { await pause(150); continue; }
+      const v = todo.shift();
+      await gap();
+      if (gone) return;
+      v.build();
+      await renderer.compileAsync(v.scene, v.camera);
+      const looks = new Map();
+      v.scene.traverse((o) => { if (o.isMesh && !looks.has(o.material)) looks.set(o.material, o); });
+      for (const mesh of looks.values()) {
+        await gap();
+        if (gone || lost) return;
+        rehearse(v, mesh);
+      }
+      v.ready = true;
+      if (v.still) soon.push(v);
+    }
+  }
+  prepare().catch((err) => console.warn('3D objects not ready:', err));
+
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
     lost = true;
@@ -1841,6 +2127,9 @@ function start() {
   });
 
   function dispose() {
+    gone = true;
+    window.removeEventListener('scroll', onScroll);
+    wallSize.disconnect();
     if (useTicker) gsap.ticker.remove(frame); else cancelAnimationFrame(rafId);
     io.disconnect();
     views.forEach((v) => {
@@ -1848,7 +2137,7 @@ function start() {
       v.scene.traverse((o) => { if (o.isLight) o.dispose?.(); });
     });
     disposables.forEach((d) => d.dispose());
-    env.dispose();
+    env?.dispose();
     renderer.dispose();
   }
   window.addEventListener('pagehide', (e) => { if (!e.persisted) dispose(); });

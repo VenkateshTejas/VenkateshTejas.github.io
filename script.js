@@ -519,19 +519,42 @@
     return visual.querySelectorAll('.word');
   }
 
+  // Entrances are played by the browser itself. Opacity and transform then run apart from the page's own
+  // work and stay smooth while it is busy; GSAP only says when. The curves are its expo.out and power2.out.
+  const EXPO = 'cubic-bezier(0.15, 1, 0.32, 1)', POWER2 = 'cubic-bezier(0.333, 1, 0.667, 1)';
+  const waiting = new Map(); // what has not come in yet, and where it comes in from
+  function hold(el, from) {
+    waiting.set(el, from);
+    Object.assign(el.style, from);
+  }
+  function enter(el, duration, delay = 0, easing = EXPO) {
+    const from = waiting.get(el);
+    if (!waiting.delete(el)) return null;
+    const frames = {};
+    Object.keys(from).forEach((prop) => {
+      frames[prop] = [from[prop], prop === 'opacity' ? 1 : 'none'];
+      el.style[prop] = prop === 'opacity' ? 1 : 'translate(0px, 0px)';
+    });
+    return el.animate(frames, { duration, delay, easing, fill: 'backwards' });
+  }
+
   function heroIntro() {
     const name = document.querySelector('.hero-name');
     const words = name.querySelectorAll('.word');
     const card = document.querySelector('.player-card');
     const finalWidth = parseFloat(getComputedStyle(name).getPropertyValue('--w')) || 112;
 
-    gsap.timeline({ onComplete: () => root.classList.add('intro-done') })
-      .fromTo(words,
-        { yPercent: 108, '--w': 50 },
-        { yPercent: 0, '--w': finalWidth, duration: 1.15, ease: 'expo.out', stagger: 0.09, clearProps: 'transform,--w' }, 0)
-      .fromTo(card,
-        { autoAlpha: 0, y: 56, rotation: -3 },
-        { autoAlpha: 1, y: 0, rotation: 0, duration: 1.4, ease: 'expo.out', clearProps: 'transform' }, 0.08);
+    // The letters widen as they rise, which only the page itself can lay out. y: 0, because the
+    // stylesheet holds the words down until intro-done, and GSAP would add its own rise to that.
+    const rise = gsap.fromTo(words,
+      { y: 0, yPercent: 108, '--w': 50 },
+      { y: 0, yPercent: 0, '--w': finalWidth, duration: 1.15, ease: 'expo.out', stagger: 0.09 });
+    hold(card, { opacity: 0, transform: 'translateY(56px) rotate(-3deg)' });
+    enter(card, 1400, 80).onfinish = () => {
+      rise.progress(1);
+      root.classList.add('intro-done');
+      gsap.set([card, ...words], { clearProps: 'transform,--w' });
+    };
   }
 
   if (animate) {
@@ -549,29 +572,39 @@
 
     // Mode banners: title words rise in, then label and inspect frame
     document.querySelectorAll('.mode').forEach((sec) => {
-      const head = sec.querySelector('.mode-head');
       const words = splitWords(sec.querySelector('.mode-title'));
-      gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 84%', toggleActions: 'play none none none' } })
-        .from(words, { yPercent: 105, duration: 0.95, ease: 'expo.out', stagger: 0.08 })
-        .from(sec.querySelector('.mode-label'), { opacity: 0, y: 10, duration: 0.6, ease: 'power2.out' }, 0.05)
-        .from(sec.querySelector('.mode-item'), { opacity: 0, duration: 0.8, ease: 'power2.out' }, 0.15);
+      const label = sec.querySelector('.mode-label'), item = sec.querySelector('.mode-item');
+      words.forEach((word) => hold(word, { transform: 'translateY(105%)' }));
+      hold(label, { opacity: 0, transform: 'translateY(10px)' });
+      hold(item, { opacity: 0 });
+      ScrollTrigger.create({
+        trigger: sec.querySelector('.mode-head'),
+        start: 'top 84%',
+        onEnter: () => {
+          words.forEach((word, i) => enter(word, 950, i * 80));
+          enter(label, 600, 50, POWER2);
+          enter(item, 800, 150, POWER2);
+        },
+      });
     });
 
     // Content enters in reading order. Panes fade themselves, never through a parent:
     // a half-transparent parent cuts glass off from what is behind it. Opacity only (not
     // autoAlpha), so Tab and screen readers reach a section before it has scrolled in.
     const reveal = '.bio-label, .bio-text, .save, .role, .quests, .quest, .cases-intro, .ranks-intro, .rank, .arena-intro, .difficulty, .scorebug, .ttt-status-row, .ttt-board, .continue .mode-label, .continue-title, .continue-copy, .continue-actions';
-    gsap.set(reveal, { opacity: 0, y: 28 });
-    gsap.set('.quests', { y: 0 });
+    document.querySelectorAll(reveal).forEach((el) => hold(el, el.matches('.quests') ? { opacity: 0 } : { opacity: 0, transform: 'translateY(28px)' }));
     ScrollTrigger.batch(reveal, {
       start: 'top 90%',
-      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.85, ease: 'expo.out', stagger: 0.08, overwrite: true }),
+      onEnter: (els) => els.forEach((el, i) => enter(el, 850, i * 80)),
     });
 
     // Save-file bars fill once
-    gsap.from('.bar-fill', {
-      scaleX: 0, duration: 1.4, ease: 'expo.out', stagger: 0.15,
-      scrollTrigger: { trigger: '.saves', start: 'top 80%', toggleActions: 'play none none none' },
+    const bars = document.querySelectorAll('.bar-fill');
+    bars.forEach((bar) => hold(bar, { transform: 'scaleX(0)' }));
+    ScrollTrigger.create({
+      trigger: '.saves',
+      start: 'top 80%',
+      onEnter: () => bars.forEach((bar, i) => enter(bar, 1400, i * 150)),
     });
 
     // Career rail fills as you read down the timeline
