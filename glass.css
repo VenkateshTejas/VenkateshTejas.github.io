@@ -84,18 +84,19 @@
   transition: opacity 0.7s ease-out;
 }
 .wallpaper.is-live canvas { opacity: 1; }
-.wall-css { transition: --wall-deep 0.9s, --wall-a 0.9s, --wall-b 0.9s; }
+/* Only the few things that show the colour fade: on the root, all of the page would restyle every frame */
+.wall-css [data-wall]:not(.topbar) { transition: --wall-deep 0.9s, --wall-a 0.9s, --wall-b 0.9s; }
 
-html[data-wall="cricket"]    { --wall-deep: rgb(34, 6, 22);  --wall-a: #dc1c36; --wall-b: #8e1670; }
-html[data-wall="football"]   { --wall-deep: rgb(2, 22, 34);  --wall-a: #02966e; --wall-b: #0a68a2; }
-html[data-wall="tactical"]   { --wall-deep: rgb(28, 14, 22); --wall-a: #de8604; --wall-b: #b23422; }
-html[data-wall="badminton"]  { --wall-deep: rgb(30, 8, 36);  --wall-a: #de2a82; --wall-b: #762cb2; }
-html[data-wall="pickleball"] { --wall-deep: rgb(6, 24, 22);  --wall-a: #7e9e02; --wall-b: #007c62; }
-html[data-wall="versus"]     { --wall-deep: rgb(8, 11, 44);  --wall-a: #265cfa; --wall-b: #d6224a; }
-html[data-wall="ember"]      { --wall-deep: rgb(36, 8, 8);   --wall-a: #e22c0a; --wall-b: #961446; }
-html[data-wall="copper"]     { --wall-deep: rgb(32, 14, 14); --wall-a: #e85e06; --wall-b: #802860; }
-html[data-wall="grove"]      { --wall-deep: rgb(5, 24, 16);  --wall-a: #2c9424; --wall-b: #007062; }
-html[data-wall="violet"]     { --wall-deep: rgb(16, 10, 44); --wall-a: #6e4cf0; --wall-b: #225cce; }
+[data-wall="cricket"]    { --wall-deep: rgb(34, 6, 22);  --wall-a: #dc1c36; --wall-b: #8e1670; }
+[data-wall="football"]   { --wall-deep: rgb(2, 22, 34);  --wall-a: #02966e; --wall-b: #0a68a2; }
+[data-wall="tactical"]   { --wall-deep: rgb(28, 14, 22); --wall-a: #de8604; --wall-b: #b23422; }
+[data-wall="badminton"]  { --wall-deep: rgb(30, 8, 36);  --wall-a: #de2a82; --wall-b: #762cb2; }
+[data-wall="pickleball"] { --wall-deep: rgb(6, 24, 22);  --wall-a: #7e9e02; --wall-b: #007c62; }
+[data-wall="versus"]     { --wall-deep: rgb(8, 11, 44);  --wall-a: #265cfa; --wall-b: #d6224a; }
+[data-wall="ember"]      { --wall-deep: rgb(36, 8, 8);   --wall-a: #e22c0a; --wall-b: #961446; }
+[data-wall="copper"]     { --wall-deep: rgb(32, 14, 14); --wall-a: #e85e06; --wall-b: #802860; }
+[data-wall="grove"]      { --wall-deep: rgb(5, 24, 16);  --wall-a: #2c9424; --wall-b: #007062; }
+[data-wall="violet"]     { --wall-deep: rgb(16, 10, 44); --wall-a: #6e4cf0; --wall-b: #225cce; }
 
 /* ── The material ──────────────────────────────────────────────── */
 :where(.glass) { position: relative; border-radius: var(--r-pane); }

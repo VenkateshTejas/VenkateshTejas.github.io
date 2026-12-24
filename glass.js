@@ -131,10 +131,12 @@ function startWallpaper() {
     return name;
   }
 
-  // glass.css and the browser's own toolbar take the palette's dark from here
+  // glass.css and the browser's own toolbar take the palette's dark from here. Only what shows the
+  // colour carries data-wall: on <html>, every change of section would restyle the whole page.
+  const tinted = document.querySelectorAll('[data-wall]');
   const toolbar = document.querySelector('meta[name="theme-color"]');
   function announce(now) {
-    root.dataset.wall = now;
+    if (!fixedPalette) tinted.forEach((el) => { el.dataset.wall = now; });
     if (toolbar) toolbar.content = `rgb(${(PALETTES[now] || PALETTES.title)[0].join(', ')})`;
   }
 
@@ -147,42 +149,53 @@ function startWallpaper() {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
   if (!gl) return plain();
 
-  const compile = (type, src) => {
+  const program = gl.createProgram();
+  [[gl.VERTEX_SHADER, `#version 300 es
+    void main() {
+      vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+      gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+    }`],
+  [gl.FRAGMENT_SHADER, `#version 300 es
+    precision highp float;
+    uniform vec2 uRes;
+    out vec4 outColor;
+    ${WALL_GLSL}
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    void main() {
+      vec3 c = wallpaper(gl_FragCoord.xy / uRes);
+      // Dither: dark gradients band badly in 8 bits, and blur makes bands worse
+      c += (hash(gl_FragCoord.xy) + hash(gl_FragCoord.xy + 17.3) - 1.0) / 255.0;
+      outColor = vec4(c, 1.0);
+    }`]].forEach(([type, src]) => {
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-    return s;
-  };
-  const program = gl.createProgram();
-  try {
-    gl.attachShader(program, compile(gl.VERTEX_SHADER, `#version 300 es
-      void main() {
-        vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
-        gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
-      }`));
-    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, `#version 300 es
-      precision highp float;
-      uniform vec2 uRes;
-      out vec4 outColor;
-      ${WALL_GLSL}
-      float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-      void main() {
-        vec3 c = wallpaper(gl_FragCoord.xy / uRes);
-        // Dither: dark gradients band badly in 8 bits, and blur makes bands worse
-        c += (hash(gl_FragCoord.xy) + hash(gl_FragCoord.xy + 17.3) - 1.0) / 255.0;
-        outColor = vec4(c, 1.0);
-      }`));
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
-  } catch (err) {
-    console.warn('Wallpaper disabled:', err);
-    return plain();
-  }
-  gl.useProgram(program);
+    gl.attachShader(program, s);
+  });
+  gl.linkProgram(program);
   const loc = {};
-  ['uRes', ...Object.keys(wall.uniforms)].forEach((n) => { loc[n] = gl.getUniformLocation(program, n); });
-  host.appendChild(canvas);
+  let ready = false;
+
+  // The driver works on the shader in the background. Asking for the result any sooner would hold
+  // up the page; the gradient in glass.css is there until then.
+  const background = gl.getExtension('KHR_parallel_shader_compile');
+  function whenCompiled() {
+    if (background && !gl.isContextLost() && !gl.getProgramParameter(program, background.COMPLETION_STATUS_KHR)) {
+      requestAnimationFrame(whenCompiled);
+      return;
+    }
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      console.warn('Wallpaper disabled:', gl.getProgramInfoLog(program));
+      plain();
+      return;
+    }
+    gl.useProgram(program);
+    ['uRes', ...Object.keys(wall.uniforms)].forEach((n) => { loc[n] = gl.getUniformLocation(program, n); });
+    ready = true;
+    host.appendChild(canvas);
+    draw();
+    requestAnimationFrame(() => host.classList.add('is-live'));
+  }
 
   let boxH = window.innerHeight; // the wallpaper's own height: steady on phones, where innerHeight is not
   function resize() {
@@ -197,6 +210,7 @@ function startWallpaper() {
   }
 
   function draw() {
+    if (!ready) return;
     const u = wall.uniforms;
     gl.uniform2f(loc.uRes, canvas.width, canvas.height);
     gl.uniform1f(loc.uWAspect, u.uWAspect.value);
@@ -271,8 +285,7 @@ function startWallpaper() {
   resize();
   setPalette(target);
   place(window.scrollY);
-  draw();
-  requestAnimationFrame(() => host.classList.add('is-live'));
+  whenCompiled();
   wake();
 
   window.addEventListener('scroll', wake, { passive: true });
@@ -283,7 +296,7 @@ function startWallpaper() {
   // No shader: the gradient in glass.css stands in, and still takes each section's colour
   function plain() {
     root.classList.add('wall-css');
-    const sync = () => { const now = paletteName(); if (now !== root.dataset.wall) announce(now); };
+    const sync = () => { const now = paletteName(); if (now !== name) announce(name = now); };
     window.addEventListener('scroll', sync, { passive: true });
     sync();
   }
@@ -366,7 +379,7 @@ function lensMap(w, h, r, bezel, depth) {
   const { out, max, N } = profile(bezel, depth);
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d', { willReadFrequently: true }); // kept off the graphics card, which would be slow to give it back
   const img = ctx.createImageData(w, h), d = img.data;
   const hw = w / 2, hh = h / 2;
   for (let y = 0, i = 0; y < h; y++) {
