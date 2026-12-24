@@ -1,19 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-wall="ember">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Tip Line — Case study 02 · Tejas Venkatesh</title>
   <meta name="description" content="New York's delivery-pay rules produced rare public data on how checkout design shapes courier pay: tips fell when the prompt moved after checkout and recovered when it returned. An independent product strategy case study on a checkout that shows couriers' guaranteed pay, asks for the tip once, and keeps customers' trust in the price.">
-  <meta name="theme-color" content="#070914">
+  <meta name="theme-color" content="#070b28">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The Tip Line — an independent product strategy case study">
   <meta property="og:description" content="Where the tip is asked is a pay decision. A checkout idea that shows couriers' guaranteed pay and asks for the tip once.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23ff3008' stroke-width='6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
-  <link rel="stylesheet" href="../assets/playbook.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Inter:opsz,wght@14..32,400..700&display=swap">
+  <link rel="stylesheet" href="../../glass.css?v=2026-12-24">
+  <link rel="stylesheet" href="../assets/playbook.css?v=2026-12-24">
   <style>
     /* This playbook's accent: DoorDash red, in place of the ○ red */
     body { --cir: #ff3008; }
@@ -22,242 +23,250 @@
     .receipt-art { width: min(360px, 100%); margin: 0 auto; }
     .receipt-art svg { width: 100%; height: auto; overflow: visible; }
     .receipt-art .paper { fill: #eef0f6; }
-    .receipt-art .ink { fill: #1a1f30; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.04em; }
-    .receipt-art .ink-dim { fill: #6b7390; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.08em; }
+    .receipt-art .ink { fill: #1a1f30; font-family: var(--f-paper); font-size: 12px; letter-spacing: 0.02em; }
+    .receipt-art .ink-dim { fill: #6b7390; font-family: var(--f-paper); font-size: 11.5px; letter-spacing: 0.04em; }
     .receipt-art .rule { stroke: #a3aac0; stroke-width: 1; stroke-dasharray: 3 3; }
     .receipt-art .tipbox { fill: none; stroke: var(--cir); stroke-width: 2; }
     .receipt-art .bar-bg { fill: #d9dceb; }
     .receipt-art .bar { fill: #1a1f30; transform-box: fill-box; transform-origin: 0 50%; }
     .receipt-art .row.is-hot .bar { fill: var(--cir); }
     .receipt-art .row.is-hot .ink { fill: var(--cir); font-weight: 600; }
-    .receipt-art .big { fill: var(--cir); font-family: var(--f-display); font-weight: 900; font-size: 46px; }
-    .receipt-art .big-l { fill: #1a1f30; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.08em; }
+    .receipt-art .big { fill: var(--cir); font-weight: 700; font-size: 46px; }
+    .receipt-art .big-l { fill: #1a1f30; font-family: var(--f-paper); font-size: 11.5px; letter-spacing: 0.04em; }
     .motion-ok .receipt-art .paper-g { animation: print 1.4s var(--ease-out) both; }
     @keyframes print { from { transform: translateY(-26px); opacity: 0; } to { transform: none; opacity: 1; } }
-    .receipt-cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--dim); }
+    .receipt-cap { display: flex; justify-content: space-between; gap: 12px; color: var(--dim); width: min(360px, 100%); margin: 10px auto 0; padding: 0 11px; }
 
     /* ── Game: you're the experiment ──────────────────────────── */
     .game { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
     .gphone { width: min(320px, 100%); justify-self: center; }
     .gphone .phone { width: 100%; aspect-ratio: auto; height: 600px; }
-    .scr { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto; padding: 2px 14px 16px; scrollbar-width: thin; }
+    .scr { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto; padding: 2px 14px 16px; scrollbar-width: none; }
     .scr[hidden] { display: none !important; }
     .scr-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .scr-h b { font-size: 0.95rem; }
-    .scr-h span { color: var(--muted); font-size: 0.62rem; }
-    .resto { padding: 12px; border-radius: 14px; background: linear-gradient(135deg, color-mix(in oklab, var(--cir) 26%, #141a2e), #141a2e); }
-    .resto b { display: block; font-family: var(--f-display); font-weight: 850; font-size: 1.15rem; text-transform: uppercase; }
-    .resto span { color: var(--body); font-size: 0.66rem; }
-    .dish { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); text-align: left; cursor: pointer; transition: box-shadow 0.2s, background-color 0.2s; }
-    .dish:hover { background: rgba(255, 255, 255, 0.07); }
-    .dish b { font-size: 0.8rem; }
-    .dish span { grid-column: 1; color: var(--muted); font-size: 0.64rem; line-height: 1.35; }
-    .dish em { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .dish[aria-pressed="true"] { background: color-mix(in oklab, var(--cir) 12%, transparent); box-shadow: inset 0 0 0 1.5px var(--cir); }
-    .sw-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.74rem; color: var(--body); }
-    .sw-row .switch { font-size: 0.74rem; }
-    .cta { margin-top: auto; padding: 12px; border: 0; border-radius: 12px; background: var(--cir); color: #fff; font-size: 0.82rem; font-weight: 800; cursor: pointer; transition: background-color 0.2s, opacity 0.2s; }
+    .scr-h b { font-size: 0.9688rem; }
+    .scr-h span { color: var(--muted); font-size: 0.6875rem; }
+    .resto { padding: 12px; border-radius: var(--r-inner); background: linear-gradient(135deg, color-mix(in oklab, var(--cir) 34%, transparent), var(--surface-2)); }
+    .resto b { display: block; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.006em; }
+    .resto span { color: var(--body); font-size: 0.75rem; }
+    .dish { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; width: 100%; padding: 10px 12px; border: 0; border-radius: var(--r-inner); background: var(--fill-1); color: var(--text); text-align: left; cursor: pointer; transition: box-shadow 0.2s, background-color 0.2s; }
+    .dish:hover { background: var(--fill-3); }
+    .dish b { font-size: 0.875rem; }
+    .dish span { grid-column: 1; color: var(--muted); font-size: 0.6875rem; line-height: 1.35; }
+    .dish em { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .dish[aria-pressed="true"] { background: color-mix(in oklab, var(--cir) 19%, transparent); box-shadow: inset 0 0 0 1.5px var(--cir); }
+    .sw-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.8125rem; color: var(--body); }
+    .sw-row .switch { font-size: 0.8125rem; }
+    .cta { margin-top: auto; padding: 12px; border: 0; border-radius: 999px; background: var(--cir); color: #fff; font-size: 0.875rem; font-weight: 800; cursor: pointer; transition: background-color 0.2s, opacity 0.2s; }
     .cta:hover { background: color-mix(in oklab, var(--cir) 85%, #fff); }
-    .cta[disabled] { background: rgba(255, 255, 255, 0.08); color: var(--muted); cursor: not-allowed; }
-    .cta.is-quiet { background: rgba(255, 255, 255, 0.08); color: var(--text); }
-    .lines { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); font-size: 0.72rem; }
+    .cta[disabled] { background: var(--fill-2); color: var(--muted); cursor: not-allowed; }
+    .cta.is-quiet { background: var(--fill-2); color: var(--text); }
+    .lines { display: grid; gap: 6px; padding: 10px 12px; border-radius: var(--r-inner); background: var(--fill-1); font-size: 0.8125rem; }
     .lines div { display: flex; justify-content: space-between; gap: 10px; color: var(--body); }
     .lines div b { color: var(--text); font-variant-numeric: tabular-nums; }
-    .lines .tot { padding-top: 6px; border-top: 1px dashed var(--line-strong); color: var(--text); font-weight: 700; }
-    .tipbox-ui { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line-strong); }
-    .tipbox-ui h5 { margin: 0; font-size: 0.76rem; }
-    .tipbox-ui p { margin: 2px 0 8px; color: var(--muted); font-size: 0.62rem; line-height: 1.4; }
+    .lines .tot { padding-top: 6px; border-top: 1px solid var(--line); color: var(--text); font-weight: 700; }
+    .tipbox-ui { padding: 10px 12px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .tipbox-ui h5 { margin: 0; font-size: 0.8125rem; }
+    .tipbox-ui p { margin: 2px 0 8px; color: var(--muted); font-size: 0.6875rem; line-height: 1.4; }
     .chipset { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chipset button { flex: 1 1 auto; min-width: 52px; padding: 7px 6px; border: 0; border-radius: 9px; background: rgba(255, 255, 255, 0.07); color: var(--text); font-size: 0.66rem; font-weight: 700; line-height: 1.2; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
-    .chipset button small { display: block; color: var(--muted); font-size: 0.56rem; font-weight: 500; }
-    .chipset button:hover { background: rgba(255, 255, 255, 0.12); }
+    .chipset button { flex: 1 1 auto; min-width: 52px; padding: 7px 6px; border: 0; border-radius: 14px; background: var(--fill-2); color: var(--text); font-size: 0.75rem; font-weight: 700; line-height: 1.2; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+    .chipset button small { display: block; color: var(--muted); font-size: 0.6875rem; font-weight: 500; }
+    .chipset button:hover { background: var(--fill-3); }
     .chipset button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
     .chipset button[aria-pressed="true"] small { color: rgba(7, 9, 20, 0.6); }
     .stepper { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
     .stepper[hidden] { display: none; }
-    .stepper button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: var(--text); font-weight: 800; cursor: pointer; }
+    .stepper button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--fill-2); color: var(--text); font-weight: 800; cursor: pointer; }
     .stepper b { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
     .placed { display: grid; justify-items: center; gap: 6px; padding: 18px 10px 12px; text-align: center; }
     .placed .ok { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--tri); color: var(--ink); font-weight: 900; }
-    .placed b { font-size: 0.95rem; }
-    .placed span { color: var(--muted); font-size: 0.68rem; }
-    .eta { height: 6px; width: 100%; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .placed b { font-size: 0.9688rem; }
+    .placed span { color: var(--muted); font-size: 0.75rem; }
+    .eta { height: 6px; width: 100%; border-radius: 4px; background: var(--fill-2); overflow: hidden; }
     .eta i { display: block; height: 100%; width: 12%; border-radius: 4px; background: var(--tri); transition: width 6s linear; }
     .eta.go i { width: 62%; }
-    .eta-steps { display: flex; justify-content: space-between; color: var(--dim); font-size: 0.56rem; font-family: var(--f-mono); letter-spacing: 0.04em; text-transform: uppercase; }
-    .late-tip { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
-    .late-tip p { margin: 0; color: var(--muted); font-size: 0.64rem; line-height: 1.4; }
-    .late-tip p b { color: var(--body); font-size: 0.7rem; }
-    .linkbtn { padding: 0; border: 0; background: none; color: var(--text); font-size: 0.66rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .eta-steps { display: flex; justify-content: space-between; color: var(--dim); font-size: 0.75rem; font-weight: 600; }
+    .late-tip { padding: 10px 12px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .late-tip p { margin: 0; color: var(--muted); font-size: 0.6875rem; line-height: 1.4; }
+    .late-tip p b { color: var(--body); font-size: 0.75rem; }
+    .linkbtn { padding: 0; border: 0; background: none; color: var(--text); font-size: 0.75rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     .late-tip .chipset { margin-top: 8px; }
 
     .gside { display: grid; gap: 16px; align-content: start; }
-    .gside .mono { color: var(--cir); }
-    .gside h3 { margin: 0; font-family: var(--f-display); font-weight: 860; font-size: clamp(1.45rem, 2.8vw, 2.2rem); line-height: 1; text-transform: uppercase; text-wrap: balance; }
+    .gside .mono { color: var(--c-text); }
+    .gside h3 { margin: 0; font-weight: 700; font-size: clamp(1.45rem, 2.8vw, 2.2rem); letter-spacing: -0.006em; line-height: 1.16; text-wrap: balance; }
     .gside > p { margin: 0; color: var(--body); font-size: 1rem; line-height: 1.6; }
     .arm-box { display: flex; gap: 10px; flex-wrap: wrap; }
-    .arm { flex: 1 1 140px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); }
+    .arm { flex: 1 1 140px; padding: 12px 14px; border-radius: var(--r-inner); background: var(--fill-1); }
     .arm .mono { color: var(--dim); }
-    .arm b { display: block; margin-top: 4px; font-size: 0.95rem; }
-    .arm.is-you { box-shadow: inset 0 0 0 1.5px var(--cir); background: color-mix(in oklab, var(--cir) 9%, transparent); }
-    .arm.is-you .mono { color: var(--cir); }
+    .arm b { display: block; margin-top: 4px; font-size: 0.9688rem; }
+    .arm.is-you { box-shadow: inset 0 0 0 1.5px var(--cir); background: color-mix(in oklab, var(--cir) 16%, transparent); }
+    .arm.is-you .mono { color: var(--c-text); }
     .arm.is-hidden b { filter: blur(5px); user-select: none; }
     .cmp-bars { display: grid; gap: 8px; }
-    .cb { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 52px; gap: 10px; align-items: center; font-size: 0.82rem; color: var(--body); }
+    .cb { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 52px; gap: 10px; align-items: center; font-size: 0.875rem; color: var(--body); }
     .cb span { line-height: 1.3; }
-    .cb .tr { height: 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+    .cb .tr { height: 10px; border-radius: 6px; background: var(--fill-2); overflow: hidden; }
     .cb .tr i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--muted); transition: width 0.8s var(--ease-out); }
     .cb b { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
     .cb.k-you { color: var(--text); font-weight: 700; }
     .cb.k-you .tr i { background: var(--cir); }
     .cb.k-ask .tr i { background: var(--tri); }
     .cb.k-hide .tr i { background: color-mix(in oklab, var(--cir) 45%, var(--muted)); }
-    .g-moral { margin: 0; padding: 14px 16px; border-radius: 14px; background: color-mix(in oklab, var(--cir) 9%, var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); color: var(--text); font-size: 0.98rem; line-height: 1.55; }
+    .g-moral { margin: 0; padding: 14px 16px; border-radius: var(--r-inner); background: color-mix(in oklab, var(--cir) 17%, transparent); color: var(--text); font-size: 1rem; line-height: 1.55; }
     .g-foot { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
 
     /* ── Tip line chart ───────────────────────────────────────── */
     .tl-chart { min-height: 300px; touch-action: pan-y; cursor: crosshair; }
     .tl-chart:focus-visible { outline: 2px solid var(--c); outline-offset: 4px; }
     .tl-chart .grid { stroke: rgba(237, 240, 248, 0.08); }
-    .tl-chart .tick { fill: var(--dim); font-size: 10px; }
-    .tl-chart .lbl { fill: var(--muted); font-size: 9.5px; text-transform: uppercase; }
+    .tl-chart .tick { fill: var(--dim); font-size: 11.5px; }
+    .tl-chart .lbl { fill: var(--muted); font-size: 11.5px; font-weight: 600; }
     .tl-chart .ln-main { fill: none; stroke: var(--cir); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
     .tl-chart .ln-gap { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 5; }
     .tl-chart .pt { fill: var(--bg); stroke: var(--cir); stroke-width: 2.5; }
     .tl-chart .ref { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 4; }
-    .tl-chart .ref-t { fill: var(--muted); font-size: 9.5px; }
+    .tl-chart .ref-t { fill: var(--muted); font-size: 11.5px; }
     .tl-chart .rival { stroke: var(--tri); stroke-width: 2; stroke-dasharray: 6 5; }
-    .tl-chart .rival-t { fill: var(--tri); font-size: 9.5px; }
+    .tl-chart .rival-t { fill: var(--tri); font-size: 11.5px; }
     .tl-chart .band-btn { fill: color-mix(in oklab, var(--cir) 26%, transparent); }
     .tl-chart .band-pay { fill: rgba(237, 240, 248, 0.07); }
-    .tl-chart .band-t { font-size: 9.5px; text-transform: uppercase; }
+    .tl-chart .band-t { font-size: 11.5px; }
     .tl-chart .ev { stroke: rgba(237, 240, 248, 0.18); stroke-width: 1; }
     .tl-chart .ev-n { fill: var(--surface-3); stroke: rgba(237, 240, 248, 0.35); stroke-width: 1; }
-    .tl-chart .ev-t { fill: var(--body); font-size: 9px; font-weight: 600; }
+    .tl-chart .ev-t { fill: var(--body); font-size: 11px; font-weight: 600; }
     .tl-chart .ev.is-on { stroke: var(--text); }
     .tl-chart .cur { stroke: var(--text); stroke-width: 1; }
     .tl-chart .cur-dot { fill: var(--text); }
     .tl-chart .cmp-layer { transition: opacity 0.4s var(--ease-out); }
-    .tl-read { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; align-items: baseline; margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
+    .tl-read { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; align-items: baseline; margin-top: 14px; padding: 14px 16px; border-radius: var(--r-inner); background: var(--fill-1); }
     .tl-read .mono { grid-column: 1 / -1; color: var(--dim); }
-    .tl-read b { font-family: var(--f-display); font-weight: 850; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1; color: var(--cir); font-variant-numeric: tabular-nums; }
+    .tl-read b { font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.018em; line-height: 1; color: var(--c-title); font-variant-numeric: tabular-nums; }
     .tl-read b.is-none { color: var(--dim); font-size: 1.1rem; }
-    .tl-read p { margin: 0; color: var(--body); font-size: 0.95rem; line-height: 1.5; }
+    .tl-read p { margin: 0; color: var(--body); font-size: 0.9688rem; line-height: 1.5; }
 
     /* ── Split the drop ───────────────────────────────────────── */
     .split { display: grid; gap: 10px; }
-    .split-bar { display: flex; height: 54px; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, 0.05); }
-    .split-bar > div { position: relative; display: flex; align-items: center; justify-content: center; width: 0; min-width: 0; overflow: hidden; color: var(--ink); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.72rem; font-weight: 600; white-space: nowrap; transition: width 1s var(--ease-out); }
+    .split-bar { display: flex; height: 54px; border-radius: 14px; overflow: hidden; background: var(--fill-1); }
+    .split-bar > div {
+      position: relative; display: flex; align-items: center; justify-content: center; width: 0; min-width: 0; overflow: hidden; color: var(--ink);
+      font-size: 0.8125rem; font-weight: 600; white-space: nowrap; transition: width 1s var(--ease-out);
+    }
     .split-bar .s-left { background: rgba(237, 240, 248, 0.82); }
     .split-bar .s-btn { background: var(--cir); color: #fff; }
     .split-bar .s-pay { background: rgba(237, 240, 248, 0.2); color: var(--text); }
     .split-key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .split-key div { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
-    .split-key b { display: block; font-family: var(--f-display); font-weight: 850; font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
-    .split-key span { display: block; margin-top: 6px; color: var(--muted); font-size: 0.84rem; line-height: 1.45; }
-    .split-key .k-btn b { color: var(--cir); }
+    .split-key div { padding: 12px 14px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .split-key b { display: block; font-weight: 700; font-size: 1.5rem; letter-spacing: -0.018em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .split-key span { display: block; margin-top: 6px; color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
+    .split-key .k-btn b { color: var(--c-text); }
     .split-key .k-pay b { color: var(--muted); }
 
     /* ── Shift simulator ──────────────────────────────────────── */
     .shift { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: start; }
-    .stub { position: relative; padding: 18px 18px 26px; border-radius: 6px 6px 0 0; background: #eef0f6; color: #1a1f30; font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.7rem; letter-spacing: 0.02em; }
-    .stub::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; background: linear-gradient(-45deg, transparent 6px, #eef0f6 0) 0 0 / 12px 10px repeat-x, linear-gradient(45deg, transparent 6px, #eef0f6 0) 0 0 / 12px 10px repeat-x; }
+    .stub {
+      position: relative; padding: 18px 18px 26px; border-radius: 6px 6px 0 0; background: #eef0f6; color: #1a1f30; font-family: var(--f-paper);
+      font-size: 0.77rem; letter-spacing: 0.02em; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+      mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+    }
     .stub-h { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px dashed #a3aac0; text-transform: uppercase; }
     .stub-h b { font-weight: 600; }
     .stub-cols, .stub-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 56px 64px; gap: 6px; }
-    .stub-cols { padding: 8px 0 4px; color: #6b7390; font-size: 0.6rem; text-transform: uppercase; }
+    .stub-cols { padding: 8px 0 4px; color: #6b7390; font-size: 0.6875rem; text-transform: uppercase; }
     .stub-cols span:not(:first-child), .stub-row span:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
     .stub-rows { min-height: 196px; }
-    .stub-row { padding: 3px 0; }
+    .stub-row { padding: 2px 0; }
     .stub-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .stub-row .t0 { color: #a3aac0; }
     .motion-ok .stub-row.new { animation: line-in 0.28s var(--ease-out) both; }
     @keyframes line-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
     .stub-tot { display: grid; gap: 3px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #a3aac0; }
     .stub-tot div { display: flex; justify-content: space-between; gap: 10px; }
-    .stub-tot .grand { font-size: 0.85rem; font-weight: 700; }
+    .stub-tot .grand { font-size: 0.935rem; font-weight: 700; }
     .stub-tot span:last-child { font-variant-numeric: tabular-nums; }
     .shift-out { display: grid; gap: 10px; }
     .shift-out .readouts { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .who { padding: 14px 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
+    .who { padding: 14px 16px; border-radius: var(--r-inner); background: var(--fill-1); }
     .who .mono { color: var(--dim); }
-    .who-bar { display: flex; height: 14px; margin: 10px 0 8px; border-radius: 7px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
+    .who-bar { display: flex; height: 14px; margin: 10px 0 8px; border-radius: 7px; overflow: hidden; background: var(--fill-1); }
     .who-bar i { display: block; height: 100%; transition: width 0.7s var(--ease-out); }
     .who-bar .w-pay { background: var(--crs); }
     .who-bar .w-tip { background: var(--cir); }
-    .who-key { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 0.82rem; }
+    .who-key { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 0.875rem; }
     .who-key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
-    .floor { padding: 12px 16px; border-radius: 12px; font-size: 0.92rem; line-height: 1.5; color: var(--body); background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
+    .floor { padding: 12px 16px; border-radius: var(--r-inner); font-size: 0.9688rem; line-height: 1.5; color: var(--body); background: var(--fill-1); }
     .floor b { color: var(--text); }
     .prop-ctl[hidden] { display: none; }
 
     /* ── Pay & Tip prototype ──────────────────────────────────── */
     .proto { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
     .proto .gphone .phone { height: 640px; }
-    .pay-card { padding: 10px 12px; border-radius: 12px; background: color-mix(in oklab, var(--crs) 10%, #10162a); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--crs) 40%, transparent); }
-    .pay-card .mono { color: var(--crs); font-size: 0.55rem; }
-    .pay-card b { display: block; margin-top: 3px; font-size: 0.78rem; line-height: 1.35; }
-    .pay-card span { display: block; margin-top: 3px; color: var(--muted); font-size: 0.62rem; line-height: 1.4; }
+    .pay-card { padding: 10px 12px; border-radius: var(--r-inner); background: color-mix(in oklab, var(--crs) 18%, transparent); }
+    .pay-card .mono { color: var(--crs); font-size: 0.6875rem; }
+    .pay-card b { display: block; margin-top: 3px; font-size: 0.8125rem; line-height: 1.35; }
+    .pay-card span { display: block; margin-top: 3px; color: var(--muted); font-size: 0.6875rem; line-height: 1.4; }
     .fee-x { padding: 0; border: 0; background: none; color: var(--body); font: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
-    .fee-detail { padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); color: var(--muted); font-size: 0.62rem; line-height: 1.45; }
+    .fee-detail { padding: 8px 10px; border-radius: 14px; background: var(--fill-1); color: var(--muted); font-size: 0.6875rem; line-height: 1.45; }
     .fee-detail[hidden] { display: none; }
     .fee-detail b { color: var(--body); }
-    .tiny-tip { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--body); font-size: 0.7rem; }
+    .tiny-tip { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--body); font-size: 0.75rem; }
     .tiny-tip .chipset { flex-wrap: nowrap; }
-    .tiny-tip .chipset button { min-width: 0; padding: 5px 8px; font-size: 0.62rem; }
-    .remember { color: var(--dim); font-size: 0.58rem; text-align: center; }
-    .offer { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #0d1222; box-shadow: inset 0 0 0 1px var(--line-strong); }
+    .tiny-tip .chipset button { min-width: 0; padding: 5px 8px; font-size: 0.6875rem; }
+    .remember { color: var(--dim); font-size: 0.6875rem; text-align: center; }
+    .offer { margin-top: 12px; padding: 12px 14px; border-radius: var(--r-inner); background: var(--fill-1); }
     .offer .mono { color: var(--dim); }
-    .offer-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 0.86rem; color: var(--body); }
+    .offer-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 0.9375rem; color: var(--body); }
     .offer-row b { color: var(--text); font-variant-numeric: tabular-nums; }
-    .offer-row.tot { padding-top: 6px; border-top: 1px dashed var(--line-strong); }
+    .offer-row.tot { padding-top: 6px; border-top: 1px solid var(--line); }
     .offer-row.tot b { color: var(--tri); }
     .notes { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: nt; }
-    .notes li { counter-increment: nt; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 14px 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); color: var(--body); font-size: 0.9rem; line-height: 1.55; transition: box-shadow 0.3s, opacity 0.3s; }
-    .notes li::before { content: counter(nt); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-3); color: var(--text); font-family: var(--f-mono); font-size: 0.7rem; }
+    .notes li { counter-increment: nt; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 14px 16px; border-radius: var(--r-inner); background: var(--fill-1); color: var(--body); font-size: 0.9375rem; line-height: 1.55; transition: box-shadow 0.3s, opacity 0.3s; }
+    .notes li::before { content: counter(nt); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-3); color: var(--text); font-size: 0.8125rem; font-weight: 600; }
     .notes li strong { color: var(--text); }
     .notes li.is-on { box-shadow: inset 0 0 0 1.5px var(--c-line); }
     .notes li.is-on::before { background: var(--cir); color: #fff; }
     .notes li.is-off { opacity: 0.5; }
 
     /* ── Stakeholders ─────────────────────────────────────────── */
-    .people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: clamp(28px, 4vw, 44px) 0; }
-    .person { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-    .person .mono { color: var(--dim); }
-    .person h3 { margin: 0; font-family: var(--f-display); font-weight: 800; font-stretch: 96%; font-size: 1.08rem; line-height: 1.1; text-transform: uppercase; }
-    .person p { margin: 0; color: var(--body); font-size: 0.86rem; line-height: 1.5; }
-    .person.is-key { background: linear-gradient(180deg, color-mix(in oklab, var(--cir) 12%, var(--surface)), var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); }
-    .person.is-key .mono { color: var(--cir); }
-    .history { margin: clamp(28px, 4vw, 44px) 0 0; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
-    .h-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; padding: 14px clamp(16px, 2.4vw, 24px); border-top: 1px solid var(--line); }
-    .h-row:first-child { border-top: 0; }
-    .h-row .mono { color: var(--cir); padding-top: 3px; }
-    .h-row p { margin: 0; color: var(--body); font-size: 0.92rem; line-height: 1.55; }
+
+    .history { margin: clamp(32px, 4vw, 48px) 0 0; border-radius: var(--radius); }
+    .h-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 18px; padding: 18px 24px; --in: 24px; }
+    .h-row .mono { color: var(--c-text); padding-top: 2px; }
+    .h-row p { margin: 0; color: var(--body); font-size: 0.9688rem; line-height: 1.55; }
     .h-row p strong { color: var(--text); }
+    .stub-row i { font-style: normal; }
+    .who-key > span { padding-left: 16px; text-indent: -16px; }
+    .fee-x { position: relative; }
+    .fee-x::after { content: ""; position: absolute; inset: -8px -10px; } /* a finger-sized target around small text */
 
     @media (max-width: 1080px) {
       .game, .proto, .shift { grid-template-columns: 1fr; }
-      .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
-      .people, .split-key { grid-template-columns: 1fr; }
-      .cb { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) 46px; font-size: 0.78rem; }
+      .cb { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) 46px; font-size: 0.8125rem; }
       .shift-out .readouts { grid-template-columns: 1fr 1fr; }
-      .stub { padding: 14px 12px 22px; font-size: 0.64rem; }
-      .stub-cols, .stub-row { grid-template-columns: minmax(0, 1fr) 50px 44px 52px; gap: 4px; }
+      .stub { padding: 14px 12px 22px; font-size: 0.704rem; }
+      .stub-cols, .stub-row { grid-template-columns: minmax(0, 1fr) 46px 42px 48px; gap: 4px; }
       .h-row { grid-template-columns: 1fr; gap: 4px; }
-      .split-bar > div { font-size: 0.6rem; }
+      .split-bar > div { font-size: 0.6875rem; }
       .gphone .phone, .proto .gphone .phone { height: 590px; }
     }
     @media (max-width: 400px) {
       .shift-out .readouts { grid-template-columns: 1fr; }
       .tiny-tip { flex-direction: column; align-items: stretch; }
     }
+    @media (max-width: 480px) {
+      .stub-h { flex-wrap: wrap; gap: 2px 10px; }
+      .stub-row i { display: none; }
+      .split-key { grid-template-columns: 1fr; gap: 8px; }
+      .split-key div { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: baseline; }
+      .split-key span { margin-top: 0; }
+    }
   </style>
 </head>
 <body data-accent="cir" data-read-short="5" data-read-full="13">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="wallpaper" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -272,21 +281,21 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../../" aria-label="Tejas Venkatesh, portfolio home">
+      <a class="brand glass glass-bar press" data-lens href="../../" aria-label="Tejas Venkatesh, portfolio home">
         <span class="brand-mark" aria-hidden="true">TV</span>
         <span class="brand-name">Tejas Venkatesh</span>
         <span class="brand-sep" aria-hidden="true">/</span>
         <span class="brand-sub mono">Case study 02</span>
       </a>
-      <nav class="topbar-nav" aria-label="Case studies">
-        <a class="tb-link is-quiet" href="../../#case-studies">All case studies</a>
-        <a class="tb-link" href="../home-batteries/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <nav class="topbar-nav glass glass-bar" data-lens aria-label="Case studies">
+        <a class="tb-link is-quiet press" href="../../#case-studies">All case studies</a>
+        <a class="tb-link press" href="../home-batteries/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </nav>
     </div>
   </header>
 
   <nav class="rail" aria-label="Chapters">
-    <ol>
+    <ol class="glass">
       <li><a href="#experiment">00 <span class="t">You're the experiment</span></a></li>
       <li><a href="#tipline">01 <span class="t">The tip line</span></a></li>
       <li><a href="#half">02 <span class="t">Two things are true</span></a></li>
@@ -312,21 +321,21 @@
         </p>
         <h1 class="title" id="title"><span class="ln">The Tip</span><span class="ln">Line</span></h1>
         <p class="dek">New York's delivery-pay rules produced some of the clearest public data anywhere on how checkout design shapes courier pay. Since the city's pay floor began, couriers' hourly earnings, tips included, have risen from $10.48 to $27.32, by the city's count. Tips fell when the prompt moved after checkout, and recovered when it returned. <strong>Where the tip is asked is a pay decision, and DoorDash's strongest story, the guaranteed pay it funds, belongs right where customers decide.</strong> Pay &amp; Tip shows it: one card that explains the pay and asks for the tip once, built to hold conversion and support courier retention.</p>
-        <dl class="meta">
+        <dl class="meta glass">
           <div><dt>Type</dt><dd>Independent product strategy case study. Not affiliated with or endorsed by DoorDash or Uber Eats</dd></div>
           <div><dt>What it shows</dt><dd>Reading a natural experiment · Working within real constraints · Checkout design · Two-sided marketplace metrics</dd></div>
           <div><dt>Format</dt><dd><span data-depth="short">5-min read · a 1-minute experiment · 3 interactive figures</span><span data-depth="full">13-min read · a 1-minute experiment · 3 interactive figures · 20 sources</span></dd></div>
           <div><dt>Data</dt><dd>New York City's published delivery-app data, 2023–2026</dd></div>
         </dl>
-        <a class="scroll-cue mono" href="#experiment">Start with your dinner order <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+        <a class="scroll-cue glass glass-bar press" data-lens href="#experiment">Start with your dinner order <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
       </div>
 
       <figure class="hero-art">
         <div class="receipt-art" id="receipt">
-          <svg viewBox="0 0 360 400" role="img" aria-labelledby="rc-t">
+          <svg viewBox="10 0 340 400" role="img" aria-labelledby="rc-t">
             <title id="rc-t">A receipt. Average tip per delivery on Uber Eats and DoorDash in New York: $3.66 when the tip was asked at checkout in November 2023, $0.93 the week it moved after checkout, and $2.29 after the 2026 tipping rules.</title>
             <g class="paper-g">
-              <path class="paper" d="M20 0 H340 V372 l-10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 Z"/>
+              <path class="paper" d="M20 0 H340 V372 l-10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 -10 10 -10 -10 Z"/>
               <text class="ink-dim" x="40" y="34">AVG TIP PER DELIVERY · NYC</text>
               <text class="ink-dim" x="40" y="50">UBER EATS + DOORDASH</text>
               <line class="rule" x1="40" y1="64" x2="320" y2="64"/>
@@ -369,7 +378,7 @@
           <p class="lede">Before any numbers, order dinner. This page has quietly put you in one of two checkout designs. Tip whatever you'd really tip.</p>
         </div>
 
-        <figure class="fig reveal" id="game-fig" aria-labelledby="game-title">
+        <figure class="fig glass reveal" id="game-fig" aria-labelledby="game-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 00 · Playable</p>
@@ -467,7 +476,7 @@
           <p>On December 4, 2023, New York City began enforcing a minimum pay rate for app delivery workers: $17.96 an hour before tips.<a class="fn" href="#s4">4</a> DoorDash raised pay to the new rate that month,<a class="fn" href="#s5">5</a> and when the city later found unpaid and underpaid time, DoorDash settled, agreed to repay workers and owned its mistakes publicly.<a class="fn" href="#s5">5</a><a class="fn" href="#s6">6</a> The week the floor began, Uber Eats and DoorDash moved the tip prompt to after the order, where DoorDash kept it open for 30 days.<a class="fn" href="#s7">7</a></p>
         </div>
 
-        <div class="stats reveal">
+        <div class="stats glass reveal">
           <div class="stat is-accent">
             <div class="stat-num">−<span data-count="75">75</span><span class="u">%</span></div>
             <div class="stat-label">Average tip per delivery on Uber Eats and DoorDash, <strong>$3.66 to $0.93</strong> in the first week with the tip after checkout.</div>
@@ -485,7 +494,7 @@
           </div>
         </div>
 
-        <figure class="fig reveal" id="tl-fig" aria-labelledby="tl-title">
+        <figure class="fig glass reveal" id="tl-fig" aria-labelledby="tl-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 01 · Interactive</p>
@@ -530,7 +539,7 @@
           <p>The city's numbers contain a fair test. Apps that kept the tip at checkout, under the same pay rule, averaged $2.17, not $3.66.<a class="fn" href="#s1">1</a> So part of the fall looks like the crowd-out DoorDash describes. Seattle saw it too: when base pay per delivery more than doubled, falling tips offset more than a third of the raise.<a class="fn" href="#s10">10</a> The rest of the fall tracks the button. Pay and placement both move tips, which is what makes this hard.</p>
         </div>
 
-        <figure class="fig reveal" id="split-fig" aria-labelledby="split-title">
+        <figure class="fig glass reveal" id="split-fig" aria-labelledby="split-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 02 · Data</p>
@@ -567,7 +576,7 @@
           <p>For a courier, the tip is the unpredictable part of pay. Here's an illustrative four-hour shift of eight deliveries under each regime, anchored to the city's averages. Watch two numbers: take-home per hour, and how much of it was guaranteed before the first order.</p>
         </div>
 
-        <figure class="fig reveal" id="shift-fig" aria-labelledby="shift-title">
+        <figure class="fig glass reveal" id="shift-fig" aria-labelledby="shift-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 03 · Interactive</p>
@@ -580,9 +589,9 @@
               <div class="ctl">
                 <span class="ctl-label mono" id="lab-reg">Pay regime</span>
                 <div class="seg" role="group" aria-labelledby="lab-reg" data-role="regime">
-                  <button type="button" data-value="old" aria-pressed="false">2023 · per order</button>
-                  <button type="button" data-value="after" aria-pressed="true">2025 · tip after checkout</button>
-                  <button type="button" data-value="now" aria-pressed="false">2026 · tip at checkout</button>
+                  <button type="button" data-value="old" aria-pressed="false">2023&nbsp;· per order</button>
+                  <button type="button" data-value="after" aria-pressed="true">2025&nbsp;· tip after checkout</button>
+                  <button type="button" data-value="now" aria-pressed="false">2026&nbsp;· tip at checkout</button>
                   <button type="button" data-value="prop" aria-pressed="false">Pay &amp; Tip</button>
                 </div>
               </div>
@@ -638,22 +647,22 @@
         <div class="prose reveal">
           <p>All four parties' interests meet at the checkout, and each of them has a fair point.</p>
         </div>
-        <div class="people">
-          <article class="person reveal"><span class="mono">01 · The courier</span><h3>Wants a predictable night</h3><p>Sees the guaranteed pay for an offer before accepting it, and gets 100% of tips on top. DoorDash says base pay doesn't change with the tip.<a class="fn" href="#s14">14</a> The tip is the part they can't plan on.</p></article>
-          <article class="person reveal d1"><span class="mono">02 · The customer</span><h3>Wants to trust the total</h3><p>76% of Americans who get food delivered say they always or often tip.<a class="fn" href="#s19">19</a> In a DoorDash-commissioned poll, 94% of New Yorkers said customers should choose how much to tip.<a class="fn" href="#s20">20</a> Both can be true.</p></article>
-          <article class="person is-key reveal d2"><span class="mono">03 · DoorDash</span><h3>Has to keep people ordering</h3><p>Its annual report says minimum earnings rules have made it raise consumer fees, and higher fees could reduce demand.<a class="fn" href="#s15">15</a> It funds the floor and designs the screen where the tip is decided, so it carries both the cost and the best chance to explain it.</p></article>
-          <article class="person reveal d3"><span class="mono">04 · The city</span><h3>Enforces the floor</h3><p>DCWP sets the minimum and audits app data. In September 2026 it reached a $131.5 million settlement with DoorDash over unpaid and underpaid time for 260,000+ workers, most of it going directly to them.<a class="fn" href="#s5">5</a> DoorDash apologized and said Dashers "should be paid in full, on time, every time."<a class="fn" href="#s6">6</a></p></article>
+        <div class="people cols-4">
+          <article class="person glass reveal"><span class="mono">01 · The courier</span><h3>Wants a predictable night</h3><p>Sees the guaranteed pay for an offer before accepting it, and gets 100% of tips on top. DoorDash says base pay doesn't change with the tip.<a class="fn" href="#s14">14</a> The tip is the part they can't plan on.</p></article>
+          <article class="person glass reveal d1"><span class="mono">02 · The customer</span><h3>Wants to trust the total</h3><p>76% of Americans who get food delivered say they always or often tip.<a class="fn" href="#s19">19</a> In a DoorDash-commissioned poll, 94% of New Yorkers said customers should choose how much to tip.<a class="fn" href="#s20">20</a> Both can be true.</p></article>
+          <article class="person is-key glass reveal d2"><span class="mono">03 · DoorDash</span><h3>Has to keep people ordering</h3><p>Its annual report says minimum earnings rules have made it raise consumer fees, and higher fees could reduce demand.<a class="fn" href="#s15">15</a> It funds the floor and designs the screen where the tip is decided, so it carries both the cost and the best chance to explain it.</p></article>
+          <article class="person glass reveal d3"><span class="mono">04 · The city</span><h3>Enforces the floor</h3><p>DCWP sets the minimum and audits app data. In September 2026 it reached a $131.5 million settlement with DoorDash over unpaid and underpaid time for 260,000+ workers, most of it going directly to them.<a class="fn" href="#s5">5</a> DoorDash apologized and said Dashers "should be paid in full, on time, every time."<a class="fn" href="#s6">6</a></p></article>
         </div>
 
         <div class="prose reveal">
           <h3>How DoorDash's tipping design has evolved</h3>
           <p>DoorDash has worked on tipping design for years, and that history is useful: it shows how much the company already understands about where a tip sits.</p>
         </div>
-        <div class="history reveal">
-          <div class="h-row"><span class="mono">2017–2019</span><p><strong>Tips counted toward guaranteed pay.</strong> DoorDash paid a small base and topped up to a guaranteed minimum, so a customer's tip could count toward that minimum. After public criticism in July 2019, DoorDash changed the model: couriers get every tip on top of base pay,<a class="fn" href="#s12">12</a> and base pay doesn't change with the tip.<a class="fn" href="#s14">14</a></p></div>
-          <div class="h-row"><span class="mono">Nov 2023</span><p><strong>A checkout message test.</strong> DoorDash tested a message telling some customers that orders with no tip might take longer to deliver, because couriers choose which offers to accept.<a class="fn" href="#s13">13</a> It reflects a real insight: a tip chosen before the order is information for the courier, not just thanks.</p></div>
-          <div class="h-row"><span class="mono">Dec 2023</span><p><strong>New York: tip after checkout.</strong> A month later, as the pay floor took effect, the tip moved to after checkout in New York, with 30 days to add one.<a class="fn" href="#s7">7</a> DoorDash says the city's own 2022 study suggested this approach.<a class="fn" href="#s8">8</a></p></div>
-          <div class="h-row"><span class="mono">Jan 2024</span><p><strong>Seattle: a $4.99 fee.</strong> When Seattle's pay law took effect, DoorDash added a $4.99 fee to every Seattle order, citing the law's costs, and delivery apps moved the tip prompt to the end of the order.<a class="fn" href="#s11">11</a></p></div>
+        <div class="history cells glass reveal">
+          <div class="h-row cell-row"><span class="mono">2017–2019</span><p><strong>Tips counted toward guaranteed pay.</strong> DoorDash paid a small base and topped up to a guaranteed minimum, so a customer's tip could count toward that minimum. After public criticism in July 2019, DoorDash changed the model: couriers get every tip on top of base pay,<a class="fn" href="#s12">12</a> and base pay doesn't change with the tip.<a class="fn" href="#s14">14</a></p></div>
+          <div class="h-row cell-row"><span class="mono">Nov 2023</span><p><strong>A checkout message test.</strong> DoorDash tested a message telling some customers that orders with no tip might take longer to deliver, because couriers choose which offers to accept.<a class="fn" href="#s13">13</a> It reflects a real insight: a tip chosen before the order is information for the courier, not just thanks.</p></div>
+          <div class="h-row cell-row"><span class="mono">Dec 2023</span><p><strong>New York: tip after checkout.</strong> A month later, as the pay floor took effect, the tip moved to after checkout in New York, with 30 days to add one.<a class="fn" href="#s7">7</a> DoorDash says the city's own 2022 study suggested this approach.<a class="fn" href="#s8">8</a></p></div>
+          <div class="h-row cell-row"><span class="mono">Jan 2024</span><p><strong>Seattle: a $4.99 fee.</strong> When Seattle's pay law took effect, DoorDash added a $4.99 fee to every Seattle order, citing the law's costs, and delivery apps moved the tip prompt to the end of the order.<a class="fn" href="#s11">11</a></p></div>
         </div>
         <div class="prose reveal" style="margin-top:28px">
           <p>Read together, the history shows a trade-off every delivery app faces under a pay floor: the floor raises fees, and every extra prompt at checkout competes with conversion. In both cities, the first answer was the same: higher fees and a tip prompt later in the order.<a class="fn" href="#s7">7</a><a class="fn" href="#s11">11</a> That trade-off, more than any single decision, is why the tip prompt became a policy question.</p>
@@ -673,7 +682,7 @@
           <p>For any delivery app under a pay floor, the question is who funds each dollar of courier take-home, and whether the customer can see it. Each option answers that differently.</p>
         </div>
         <div data-depth="full" class="options">
-          <article class="option reveal">
+          <article class="option glass reveal">
             <span class="option-id mono">Option A</span>
             <h3>Contest the rules</h3>
             <p>Challenge tipping mandates and pay floors in court and in policy debates, city by city.</p>
@@ -683,7 +692,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Set aside</span>
           </article>
-          <article class="option reveal d1">
+          <article class="option glass reveal d1">
             <span class="option-id mono">Option B</span>
             <h3>Comply at the floor, raise fees</h3>
             <p>Offer the required tip option and nothing more, and recover the pay floor through consumer fees.</p>
@@ -693,7 +702,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Necessary: fees, explained</span>
           </article>
-          <article class="option is-chosen reveal d2">
+          <article class="option is-chosen glass reveal d2">
             <span class="option-id mono">Option C</span>
             <h3>Pay &amp; Tip</h3>
             <p>One card at checkout: what the courier is guaranteed, a single clear ask for a tip with No tip as an equal choice, and fees you can open.</p>
@@ -720,7 +729,7 @@
           <p>Asking for a tip before the service can feel manipulative: at a smoothie chain, tips were 75% higher when customers were asked after they got their order.<a class="fn" href="#s17">17</a> But a courier chooses whether to take the job, so in delivery a tip at checkout is information.<a class="fn" href="#s18">18</a> Ask before the order, and remove the pressure. Toggle the two screens.</p>
         </div>
 
-        <figure class="fig reveal" id="proto-fig" aria-labelledby="proto-title">
+        <figure class="fig glass reveal" id="proto-fig" aria-labelledby="proto-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 04 · Working prototype</p>
@@ -753,7 +762,7 @@
 
         <div data-depth="full" class="prose reveal">
           <h3>The design decisions, and what they're based on</h3>
-          <div class="decisions">
+          <div class="decisions glass">
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Show the floor before the ask.</strong> “At least $22.13 an hour, before tips” tells the customer the courier is already paid, which is DoorDash's strongest story, told at the moment of the ask. It may crowd some tips out, as Seattle suggests,<a class="fn" href="#s10">10</a> so it ships behind a test with and without the line.</p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Ask once, with no preselection the first time.</strong> Defaults move tips a lot, and very high suggestions push more people to tip nothing.<a class="fn" href="#s16">16</a> A first-time choice with No tip as an equal button avoids both the high-default backlash and the below-10% defaults the city flagged.<a class="fn" href="#s3">3</a> After that, it remembers your last choice, so regulars pay with one tap.</p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>No pressure copy.</strong> Pre-service asks backfire when they feel like pressure.<a class="fn" href="#s17">17</a> So no “orders without tips may take longer”,<a class="fn" href="#s13">13</a> even though it describes a real dispatch dynamic. The copy states facts: what's guaranteed, and that tips go 100% to the courier.<a class="fn" href="#s14">14</a></p></div>
@@ -774,11 +783,11 @@
         <p class="ch-label reveal"><span class="n">07</span> Focus</p>
         <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
         <div class="prose">
-          <ul class="wont">
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A slower-delivery message for no-tip orders.</strong><span>DoorDash tested one in 2023,<a class="fn" href="#s13">13</a> and it points at something real: couriers choose which offers to take. But it can read as pressure, the kind that makes pre-order asks backfire,<a class="fn" href="#s17">17</a> so Pay &amp; Tip handles the same risk with a no-tip wait-time guardrail instead.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A high preselected default.</strong><span>It would raise the average for a while. It also pushes more people to tip nothing,<a class="fn" href="#s16">16</a> and it's the first thing a regulator or a journalist screenshots.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Tips that count toward guaranteed pay.</strong><span>The model DoorDash itself retired in 2019.<a class="fn" href="#s12">12</a> New York's floor excludes tips, so it wouldn't count anyway.<a class="fn" href="#s5">5</a></span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A fee explained only by the rule.</strong><span>DoorDash's in-app note for its $4.99 Seattle fee pointed to the new regulations.<a class="fn" href="#s11">11</a> That tells customers why a cost exists. Pay &amp; Tip explains the same cost by showing who it pays.</span></div></li>
+          <ul class="wont glass reveal">
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A slower-delivery message for no-tip orders.</strong><span>DoorDash tested one in 2023,<a class="fn" href="#s13">13</a> and it points at something real: couriers choose which offers to take. But it can read as pressure, the kind that makes pre-order asks backfire,<a class="fn" href="#s17">17</a> so Pay &amp; Tip handles the same risk with a no-tip wait-time guardrail instead.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A high preselected default.</strong><span>It would raise the average for a while. It also pushes more people to tip nothing,<a class="fn" href="#s16">16</a> and it's the first thing a regulator or a journalist screenshots.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Tips that count toward guaranteed pay.</strong><span>The model DoorDash itself retired in 2019.<a class="fn" href="#s12">12</a> New York's floor excludes tips, so it wouldn't count anyway.<a class="fn" href="#s5">5</a></span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A fee explained only by the rule.</strong><span>DoorDash's in-app note for its $4.99 Seattle fee pointed to the new regulations.<a class="fn" href="#s11">11</a> That tells customers why a cost exists. Pay &amp; Tip explains the same cost by showing who it pays.</span></div></li>
           </ul>
         </div>
       </div>
@@ -790,15 +799,15 @@
         <p class="ch-label reveal"><span class="n">08</span> Metrics</p>
         <h2 class="ch-title reveal" id="h-measure">How we'd <em>know</em></h2>
         <div class="swap reveal">
-          <div class="swap-card is-old"><span class="mono">The usual scorecard</span><p>Checkout conversion</p></div>
+          <div class="swap-card is-old glass"><span class="mono">The usual scorecard</span><p>Checkout conversion</p></div>
           <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
-          <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Courier take-home per active hour, at flat conversion</p></div>
+          <div class="swap-card is-new glass"><span class="mono">What I'd steer by</span><p>Courier take-home per active hour, at flat conversion</p></div>
         </div>
         <div class="prose reveal" data-depth="short">
           <p>Conversion alone favors a quieter tip prompt; take-home alone favors a pushier one. Steering by take-home per hour, with conversion as a hard guardrail and courier retention as the long-run check, rewards only a design that serves both.</p>
         </div>
         <div data-depth="full" class="tree">
-          <div class="tree-ns reveal">
+          <div class="tree-ns glass reveal">
             <div>
               <span class="mono">North star</span>
               <h3>Take-home per active hour</h3>
@@ -806,18 +815,18 @@
             <p>Pay plus tips per hour a courier is on a delivery, <strong>counted only in weeks when checkout conversion stays within its guardrail.</strong> It rises when tips come back without pressure and falls if the design scares customers off, so neither a quieter nor a pushier prompt can win it. Over a quarter, courier retention shows whether the predictability pays off.</p>
           </div>
           <p class="tree-group mono">Inputs we can move</p>
-          <div class="tree-row">
-            <div class="metric reveal"><span class="dir">Up</span><h4>Tip chosen at checkout</h4><p>Share of orders where the customer made a tip choice, including No tip, before ordering.</p></div>
-            <div class="metric reveal d1"><span class="dir">Up</span><h4>Pay understood</h4><p>Share of surveyed customers who can say roughly what the courier is guaranteed.</p></div>
-            <div class="metric reveal d2"><span class="dir">Up</span><h4>Known at accept</h4><p>Share of a courier's weekly take-home visible on the offer screen when they accepted.</p></div>
-            <div class="metric reveal d3"><span class="dir">Up</span><h4>Fee trust</h4><p>Share of customers who rate the total as fair, measured after delivery.</p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric"><span class="dir">Up</span><h4>Tip chosen at checkout</h4><p>Share of orders where the customer made a tip choice, including No tip, before ordering.</p></div>
+            <div class="metric"><span class="dir">Up</span><h4>Pay understood</h4><p>Share of surveyed customers who can say roughly what the courier is guaranteed.</p></div>
+            <div class="metric"><span class="dir">Up</span><h4>Known at accept</h4><p>Share of a courier's weekly take-home visible on the offer screen when they accepted.</p></div>
+            <div class="metric"><span class="dir">Up</span><h4>Fee trust</h4><p>Share of customers who rate the total as fair, measured after delivery.</p></div>
           </div>
           <p class="tree-group mono">Guardrails we must not break</p>
-          <div class="tree-row">
-            <div class="metric is-guard reveal"><span class="dir">Guardrail · flat</span><h4>Checkout conversion</h4><p>Within half a point of control, or the test stops.</p></div>
-            <div class="metric is-guard reveal d1"><span class="dir">Guardrail · equal</span><h4>No-tip wait time</h4><p>Orders with no tip arrive as fast as tipped ones.</p></div>
-            <div class="metric is-guard reveal d2"><span class="dir">Guardrail · watch</span><h4>No-tip rate</h4><p>Not a number to push down. If it drops to near zero, the ask has become pressure.</p></div>
-            <div class="metric is-guard reveal d3"><span class="dir">Guardrail · ≥ 10%</span><h4>Default compliance</h4><p>No remembered default ever drops below the city's 10% option by design.</p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric is-guard"><span class="dir">Guardrail · flat</span><h4>Checkout conversion</h4><p>Within half a point of control, or the test stops.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · equal</span><h4>No-tip wait time</h4><p>Orders with no tip arrive as fast as tipped ones.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · watch</span><h4>No-tip rate</h4><p>Not a number to push down. If it drops to near zero, the ask has become pressure.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · ≥ 10%</span><h4>Default compliance</h4><p>No remembered default ever drops below the city's 10% option by design.</p></div>
           </div>
         </div>
       </div>
@@ -832,7 +841,7 @@
           <p>The riskiest assumption is my own split in chapter 02. It rests on comparing different apps with different customers. DoorDash's data can settle it, so that comes first.</p>
         </div>
         <div class="phases">
-          <article class="phase reveal">
+          <article class="phase glass reveal">
             <div class="phase-when mono"><span>Weeks 0–3</span><span>Diagnose</span></div>
             <h3>Split the drop with real data</h3>
             <p>Compare tips by app version and placement for the same customers across New York, Seattle and cities without a pay floor, before and after each change.</p>
@@ -842,7 +851,7 @@
               <div><dt>Go if</dt><dd>Placement explains <strong>at least $1 per delivery</strong>. Below that, the money goes to fee clarity alone.</dd></div>
             </dl>
           </article>
-          <article class="phase reveal d1">
+          <article class="phase glass reveal d1">
             <div class="phase-when mono"><span>Weeks 3–8</span><span>Test</span></div>
             <h3>Three compliant checkouts in New York</h3>
             <p>Control (today's screen), Pay &amp; Tip with the guaranteed-pay line, and Pay &amp; Tip without it. All three meet the 2026 rules.</p>
@@ -852,7 +861,7 @@
               <div><dt>Go if</dt><dd><strong>Take-home per hour beats control</strong>, conversion is within half a point, and the pay line doesn't cut tips. If it does, ship without it.</dd></div>
             </dl>
           </article>
-          <article class="phase reveal d2">
+          <article class="phase glass reveal d2">
             <div class="phase-when mono"><span>Weeks 8–13</span><span>Extend</span></div>
             <h3>Take it beyond New York</h3>
             <p>Run Pay &amp; Tip in Seattle, which has a pay floor and, since 2024, a tip prompt at the end of the order.<a class="fn" href="#s11">11</a> Share the results with New York's regulator.</p>
@@ -872,10 +881,10 @@
         <p class="ch-label reveal"><span class="n">10</span> Pre-mortem</p>
         <h2 class="ch-title reveal" id="h-premortem">It's 2028. Pay &amp; Tip failed. <em>Why?</em></h2>
         <div class="premortem">
-          <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>The pay line killed tips.</h3><p>Customers read “at least $22.13 an hour” and decided the courier was fine without them.</p><p class="fix"><b>What I'd do now</b>Test with and without the line before shipping (weeks 3–8). Say “at least” and “before tips”, and drop the line if it costs couriers money.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>Conversion fell.</h3><p>A required choice at the last tap felt like a toll, and some customers abandoned.</p><p class="fix"><b>What I'd do now</b>Require the choice only on the first order, remember it after, and keep conversion as a hard stop on the test.</p></article>
-          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>No-tip customers waited longer.</h3><p>Couriers skipped no-tip offers, so a penalty-free No tip became a slower tier.</p><p class="fix"><b>What I'd do now</b>Track no-tip wait time as a guardrail from day one, and adjust dispatch before customers notice.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>The city read it as discouraging tips.</h3><p>The regulator saw the guaranteed-pay line as a way to lower tipping.</p><p class="fix"><b>What I'd do now</b>Show DCWP the design and the test results first. The pitch is the same as the metric: more take-home, with no one pressured.</p></article>
+          <article class="pm glass reveal"><span class="pm-n mono">Failure 01</span><h3>The pay line killed tips.</h3><p>Customers read “at least $22.13 an hour” and decided the courier was fine without them.</p><p class="fix"><b>What I'd do now</b>Test with and without the line before shipping (weeks 3–8). Say “at least” and “before tips”, and drop the line if it costs couriers money.</p></article>
+          <article class="pm glass reveal d1"><span class="pm-n mono">Failure 02</span><h3>Conversion fell.</h3><p>A required choice at the last tap felt like a toll, and some customers abandoned.</p><p class="fix"><b>What I'd do now</b>Require the choice only on the first order, remember it after, and keep conversion as a hard stop on the test.</p></article>
+          <article class="pm glass reveal"><span class="pm-n mono">Failure 03</span><h3>No-tip customers waited longer.</h3><p>Couriers skipped no-tip offers, so a penalty-free No tip became a slower tier.</p><p class="fix"><b>What I'd do now</b>Track no-tip wait time as a guardrail from day one, and adjust dispatch before customers notice.</p></article>
+          <article class="pm glass reveal d1"><span class="pm-n mono">Failure 04</span><h3>The city read it as discouraging tips.</h3><p>The regulator saw the guaranteed-pay line as a way to lower tipping.</p><p class="fix"><b>What I'd do now</b>Show DCWP the design and the test results first. The pitch is the same as the metric: more take-home, with no one pressured.</p></article>
         </div>
       </div>
     </section>
@@ -899,7 +908,7 @@
 
     <section class="chapter depth-cta" data-depth="short" aria-label="The full analysis">
       <div class="wrap">
-        <div class="depth-card reveal">
+        <div class="depth-card glass reveal">
           <div>
             <span class="mono">You just read the 5-minute version</span>
             <h2>There's a full analysis behind this</h2>
@@ -942,9 +951,9 @@
   </main>
 
   <footer class="end">
-    <a class="next" href="../home-batteries/" style="--n: var(--tri)">
+    <a class="next glass" href="../home-batteries/" style="--n: var(--tri)">
       <div>
-        <span class="mono">Next · Case study 03 · △ Climate &amp; energy</span>
+        <span class="mono">Next · Case study 03 · △&nbsp;Climate &amp; energy</span>
         <p class="next-title">One Battery, Two Bosses</p>
         <p class="next-dek">Two in three US home batteries aren't yet enrolled to help on the grid's hardest nights. Building on today's programs, why the next step is a promise, not a bigger payment.</p>
       </div>
@@ -956,7 +965,8 @@
     </div>
   </footer>
 
-  <script src="../assets/playbook.js"></script>
-  <script src="tipping.js"></script>
+  <script src="../assets/playbook.js?v=2026-12-24"></script>
+  <script src="tipping.js?v=2026-12-24"></script>
+  <script type="module" src="../../glass.js?v=2026-12-24"></script>
 </body>
 </html>

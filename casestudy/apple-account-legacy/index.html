@@ -1,19 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-wall="title">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Key Holder — Case study 09 · Tejas Venkatesh</title>
   <meta name="description" content="One Apple Account often holds a family's photos, devices, payments and sign-in codes. Apple has already built the safety nets. An independent product strategy for helping families set them up before the worst day.">
-  <meta name="theme-color" content="#070914">
+  <meta name="theme-color" content="#070b28">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The Key Holder — an independent product strategy case study">
   <meta property="og:description" content="Apple has built the safety nets. The next step is asking families at the right moment.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Cpath d='M20 20L44 44M44 20L20 44' fill='none' stroke='%230a84ff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
-  <link rel="stylesheet" href="../assets/playbook.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Inter:opsz,wght@14..32,400..700&display=swap">
+  <link rel="stylesheet" href="../../glass.css?v=2026-12-24">
+  <link rel="stylesheet" href="../assets/playbook.css?v=2026-12-24">
   <style>
     /* This playbook's accent: Apple system blue, in place of the ✕ blue */
     body { --crs: #0a84ff; }
@@ -26,10 +27,10 @@
     .ring .string { stroke: rgba(237, 240, 248, 0.28); stroke-width: 1.5; }
     .ring .key path, .ring .key rect, .ring .key circle.head { fill: var(--crs); }
     .ring .key circle.hole { fill: var(--bg); }
-    .ring .tg rect { fill: #0d1222; stroke: rgba(237, 240, 248, 0.32); stroke-width: 1.5; }
+    .ring .tg rect { fill: var(--surface); stroke: rgba(237, 240, 248, 0.32); stroke-width: 1.5; }
     .ring .tg circle { fill: var(--bg); stroke: rgba(237, 240, 248, 0.32); stroke-width: 1.5; }
-    .ring .tg text { fill: var(--text); font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.08em; }
-    .ring .tg text.s { fill: var(--muted); font-size: 9px; }
+    .ring .tg text { fill: var(--text); font-size: 15.5px; font-weight: 600; }
+    .ring .tg text.s { fill: var(--muted); font-size: 12.5px; }
     .ring .swing { transform-box: view-box; transform-origin: 200px 66px; }
     .motion-ok .ring .swing { animation: swing 7s ease-in-out infinite; }
     .motion-ok .ring .tg { animation: tag 7s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0%; }
@@ -43,62 +44,66 @@
     .dz { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(18px, 3vw, 34px); align-items: start; }
     .lock {
       position: relative; padding: 26px 20px 20px; border-radius: 30px; text-align: center; overflow: hidden;
-      background: radial-gradient(120% 90% at 50% 0%, #17305c, #0b1226 62%, #090d1b);
+      background: radial-gradient(90% 58% at 10% 2%, #2a5cd0, transparent 72%), radial-gradient(90% 64% at 98% 34%, #563dc0, transparent 72%), linear-gradient(180deg, #13225a, #090f2c 78%);
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 30px 70px -40px rgba(0, 0, 0, 0.8);
     }
-    .lock-date { margin: 0; color: rgba(237, 240, 248, 0.78); font-size: 0.86rem; font-weight: 600; }
-    .lock-time { margin: 0; font-family: var(--f-display); font-weight: 700; font-stretch: 90%; font-size: clamp(3.2rem, 7vw, 4.4rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-    .lock-note { margin: 18px auto 14px; max-width: 320px; padding: 12px 14px; border-radius: 18px; text-align: left; background: rgba(255, 255, 255, 0.1); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-    .lock-note .mono { color: rgba(237, 240, 248, 0.6); font-size: 0.56rem; }
-    .lock-note p { margin: 3px 0 0; color: var(--text); font-size: 0.98rem; font-weight: 650; line-height: 1.35; }
+    .lock-date { margin: 0; color: rgba(237, 240, 248, 0.78); font-size: 0.9375rem; font-weight: 600; }
+    .lock-time { margin: 0; font-weight: 700; font-size: clamp(3.2rem, 7vw, 4.4rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .lock-note {
+      margin: 18px auto 14px; max-width: 320px; padding: 12px 14px; border-radius: 20px; text-align: left; background: rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.42), inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+    }
+    .lock-note .mono { color: rgba(237, 240, 248, 0.72); font-size: 0.6875rem; }
+    .lock-note p { margin: 3px 0 0; color: var(--text); font-size: 1rem; font-weight: 650; line-height: 1.35; }
     .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .door {
-      display: grid; gap: 4px; align-content: start; min-height: 92px; padding: 12px; border: 0; border-radius: 16px; text-align: left; cursor: pointer;
-      background: rgba(255, 255, 255, 0.07); color: var(--text); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+      display: grid; gap: 4px; align-content: start; min-height: 92px; padding: 12px; border: 0; border-radius: 20px; text-align: left; cursor: pointer;
+      background: rgba(255, 255, 255, 0.12); color: var(--text);
+      box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.36), inset 0 0 0 0.5px rgba(255, 255, 255, 0.13);
       transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease-out);
     }
-    .door:hover { background: rgba(255, 255, 255, 0.12); }
+    .door:hover { background: rgba(255, 255, 255, 0.18); }
     .door:active { transform: scale(0.98); }
-    .door[aria-pressed="true"] { background: var(--crs); color: #fff; box-shadow: none; }
-    .door b { font-size: 0.9rem; line-height: 1.25; }
-    .door span { color: rgba(237, 240, 248, 0.62); font-size: 0.72rem; line-height: 1.35; }
+    .door[aria-pressed="true"] { background: var(--crs); color: #fff; box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.6); }
+    .door b { font-size: 0.9375rem; line-height: 1.25; }
+    .door span { color: rgba(237, 240, 248, 0.74); font-size: 0.8125rem; line-height: 1.35; }
     .door[aria-pressed="true"] span { color: rgba(255, 255, 255, 0.82); }
-    .door .seen { justify-self: start; margin-top: 2px; padding: 1px 6px; border-radius: 5px; background: rgba(0, 0, 0, 0.25); font-family: var(--f-mono); font-size: 0.5rem; letter-spacing: 0.06em; text-transform: uppercase; }
-    .lock-foot { margin: 14px 0 0; color: rgba(237, 240, 248, 0.5); }
+    .door .seen { justify-self: start; margin-top: 2px; padding: 1px 6px; border-radius: 999px; background: rgba(0, 0, 0, 0.25); font-size: 0.6875rem; font-weight: 600; }
+    .lock-foot { margin: 14px 0 0; color: rgba(237, 240, 248, 0.66); }
 
     .tlv { min-height: 420px; }
     @media (min-width: 1081px) { .lock { position: sticky; top: calc(var(--topbar-h) + 18px); } }
-    .tlv-empty { display: grid; place-items: center; min-height: 420px; padding: 24px; border-radius: 18px; text-align: center; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); background: rgba(255, 255, 255, 0.02); }
-    .tlv-empty p { max-width: 30ch; margin: 0; font-size: 0.98rem; line-height: 1.55; }
+    .tlv-empty { display: grid; place-items: center; min-height: 420px; padding: 24px; border-radius: var(--r-inner); text-align: center; color: var(--muted); background: var(--fill-1); }
+    .tlv-empty p { max-width: 30ch; margin: 0; font-size: 1rem; line-height: 1.55; }
     .tlv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; }
-    .tlv-head h4 { margin: 0; font-family: var(--f-display); font-weight: 830; font-size: 1.3rem; text-transform: uppercase; line-height: 1.05; }
+    .tlv-head h4 { margin: 0; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.006em; line-height: 1.16; }
     .tlv-head .mono { color: var(--dim); }
     .meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
-    .meter { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
-    .meter .mono { color: var(--dim); font-size: 0.55rem; }
-    .meter b { display: block; margin-top: 4px; font-family: var(--f-display); font-weight: 830; font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .meter { padding: 10px 12px; border-radius: var(--r-inner); background: var(--fill-1); min-width: 0; }
+    .meter .mono { color: var(--dim); font-size: 0.6875rem; }
+    .meter b { display: block; margin-top: 4px; font-weight: 700; font-size: 1.5rem; letter-spacing: -0.018em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .meter.is-bad b { color: var(--bad); }
     .meter.is-warn b { color: var(--warn); }
     .stuff { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
-    .stuff li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); color: var(--body); transition: background-color 0.35s, box-shadow 0.35s, color 0.35s; }
+    .stuff li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; background: var(--fill-1); color: var(--body); transition: background-color 0.35s, box-shadow 0.35s, color 0.35s; }
     .stuff li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); transition: background-color 0.35s; }
-    .stuff li[data-s="wait"] { background: color-mix(in oklab, var(--warn) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--warn) 40%, transparent); }
+    .stuff li[data-s="wait"] { background: color-mix(in oklab, var(--warn) 17%, transparent); }
     .stuff li[data-s="wait"]::before { background: var(--warn); }
-    .stuff li[data-s="lost"] { background: color-mix(in oklab, var(--bad) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bad) 50%, transparent); color: #ffc9c4; text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--bad) 70%, transparent); }
+    .stuff li[data-s="lost"] { background: color-mix(in oklab, var(--bad) 19%, transparent); color: #ffc9c4; text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--bad) 70%, transparent); }
     .stuff li[data-s="lost"]::before { background: var(--bad); }
-    .stuff-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -6px 0 14px; color: var(--dim); font-size: 0.72rem; }
+    .stuff-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -6px 0 14px; color: var(--dim); font-size: 0.8125rem; }
     .stuff-key i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; }
     .steps { position: relative; margin: 0; padding: 0 0 0 22px; list-style: none; display: grid; gap: 12px; }
     .steps::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line-strong); }
     .steps li { position: relative; opacity: 0.18; transform: translateY(6px); transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out); }
     .steps li.is-on { opacity: 1; transform: none; }
-    .steps li::before { content: ""; position: absolute; left: -21px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px var(--dim); }
-    .steps li.is-on::before { box-shadow: inset 0 0 0 2px var(--bad); background: color-mix(in oklab, var(--bad) 30%, var(--surface)); }
-    .steps li.is-good::before { box-shadow: inset 0 0 0 2px var(--ok); background: color-mix(in oklab, var(--ok) 30%, var(--surface)); }
+    .steps li::before { content: ""; position: absolute; left: -21px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--wall-deep) 82%, #b9c6ff); box-shadow: inset 0 0 0 2px var(--dim); }
+    .steps li.is-on::before { box-shadow: inset 0 0 0 2px var(--bad); background: color-mix(in srgb, var(--bad) 44%, var(--wall-deep)); }
+    .steps li.is-good::before { box-shadow: inset 0 0 0 2px var(--ok); background: color-mix(in srgb, var(--ok) 44%, var(--wall-deep)); }
     .steps .when { color: var(--dim); }
-    .steps h5 { margin: 1px 0 2px; color: var(--text); font-size: 0.98rem; font-weight: 700; line-height: 1.3; }
-    .steps p { margin: 0; color: var(--body); font-size: 0.88rem; line-height: 1.55; }
-    .dz-verdict { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-size: 0.95rem; line-height: 1.5; background: color-mix(in oklab, var(--bad) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bad) 42%, transparent); color: #ffdcd8; opacity: 0; transition: opacity 0.4s; }
+    .steps h5 { margin: 1px 0 2px; color: var(--text); font-size: 1rem; font-weight: 700; line-height: 1.3; }
+    .steps p { margin: 0; color: var(--body); font-size: 0.9375rem; line-height: 1.55; }
+    .dz-verdict { margin-top: 16px; padding: 14px 16px; border-radius: var(--r-inner); font-size: 0.9688rem; line-height: 1.5; background: color-mix(in oklab, var(--bad) 16%, transparent); color: #ffdcd8; opacity: 0; transition: opacity 0.4s; }
     .dz-verdict.is-on { opacity: 1; }
     .dz-verdict b { color: var(--text); }
     .dz-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -107,33 +112,33 @@
     .fix-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
     .fix-phone { display: grid; justify-items: center; }
     .fix-phone .phone { width: min(320px, 100%); aspect-ratio: auto; height: 600px; }
-    .ios { flex: 1; overflow-y: auto; padding: 2px 12px 14px; background: #000; scrollbar-width: thin; }
+    .ios { flex: 1; overflow-y: auto; padding: 2px 12px 14px; background: #000; scrollbar-width: none; }
     .phone-screen.is-ios { background: #000; }
     .ios-bar { display: flex; align-items: center; justify-content: space-between; min-height: 34px; margin-bottom: 4px; }
-    .ios-back { padding: 4px 0; border: 0; background: none; color: var(--crs); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .ios-back { padding: 4px 0; border: 0; background: none; color: var(--c-text); font-size: 0.875rem; font-weight: 600; cursor: pointer; }
     .ios-ttl { margin: 2px 2px 12px; font-size: 1.35rem; font-weight: 750; letter-spacing: -0.01em; }
-    .ios-me { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #1c1c1e; margin-bottom: 16px; }
-    .ios-me i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-style: normal; font-weight: 700; background: linear-gradient(160deg, #8e8e93, #48484a); }
-    .ios-me b { display: block; font-size: 0.9rem; }
-    .ios-me span { display: block; color: #8e8e93; font-size: 0.66rem; line-height: 1.35; }
-    .ios-h { margin: 0 0 6px 12px; color: #8e8e93; font-size: 0.62rem; letter-spacing: 0.02em; text-transform: uppercase; }
-    .ios-g { margin-bottom: 16px; border-radius: 12px; background: #1c1c1e; overflow: hidden; }
-    .ios-row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; background: transparent; color: var(--text); font-size: 0.8rem; text-align: left; cursor: pointer; }
+    .ios-me { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 20px; background: #1c1c1e; margin-bottom: 16px; }
+    .ios-me i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-style: normal; font-weight: 700; background: linear-gradient(160deg, #8e8e93, #48484a); flex: none; }
+    .ios-me b { display: block; font-size: 0.9375rem; }
+    .ios-me span { display: block; color: #8e8e93; font-size: 0.75rem; line-height: 1.35; }
+    .ios-h { margin: 0 0 6px 14px; color: #8e8e93; font-size: 0.8125rem; font-weight: 600; }
+    .ios-g { margin-bottom: 16px; border-radius: 20px; background: #1c1c1e; overflow: hidden; }
+    .ios-row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 14px; border: 0; background: transparent; color: var(--text); font-size: 0.875rem; text-align: left; cursor: pointer; }
     .ios-row + .ios-row { box-shadow: inset 0 1px 0 rgba(84, 84, 88, 0.45); }
-    .ios-row:hover { background: rgba(255, 255, 255, 0.04); }
+    .ios-row:hover { background: var(--fill-2); }
     .ios-row .lbl { flex: 1; min-width: 0; }
-    .ios-row em { font-style: normal; color: #8e8e93; font-size: 0.74rem; }
+    .ios-row em { font-style: normal; color: #8e8e93; font-size: 0.8125rem; }
     .ios-row em.on { color: var(--ok); }
     .ios-row .chev { color: #5a5a5f; font-size: 1rem; line-height: 1; }
-    .ios-row .ico { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 7px; color: #fff; font-size: 0.7rem; font-weight: 800; }
-    .ios-sw { position: relative; flex: none; width: 46px; height: 28px; border-radius: 999px; background: #39393d; transition: background-color 0.25s; }
-    .ios-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); transition: transform 0.25s var(--ease-out); }
+    .ios-row .ico { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 7px; color: #fff; font-size: 0.75rem; font-weight: 800; }
+    .ios-sw { position: relative; flex: none; width: 54px; height: 26px; border-radius: 999px; background: #39393d; transition: background-color 0.25s; }
+    .ios-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 33px; height: 22px; border-radius: 999px; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); transition: transform 0.25s var(--ease-out); }
     .ios-row[aria-checked="true"] .ios-sw { background: var(--ok); }
-    .ios-row[aria-checked="true"] .ios-sw::after { transform: translateX(18px); }
-    .ios-note { margin: -8px 12px 16px; color: #8e8e93; font-size: 0.64rem; line-height: 1.45; }
-    .ios-p { margin: 0 2px 14px; color: #c7c7cc; font-size: 0.78rem; line-height: 1.5; }
-    .ios-btn { display: block; width: 100%; margin-top: 8px; padding: 12px; border: 0; border-radius: 12px; background: var(--crs); color: #fff; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .ios-btn.is-2 { background: #2c2c2e; color: var(--crs); }
+    .ios-row[aria-checked="true"] .ios-sw::after { transform: translateX(17px); }
+    .ios-note { margin: -8px 12px 16px; color: #8e8e93; font-size: 0.6875rem; line-height: 1.45; }
+    .ios-p { margin: 0 2px 14px; color: #c7c7cc; font-size: 0.8125rem; line-height: 1.5; }
+    .ios-btn { display: block; width: 100%; margin-top: 8px; padding: 12px; border: 0; border-radius: 999px; background: var(--crs); color: #fff; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+    .ios-btn.is-2 { background: #2c2c2e; color: var(--c-text); }
     .ios-done { display: grid; justify-items: center; gap: 8px; padding: 40px 6px 10px; text-align: center; }
     .ios-done svg { width: 76px; height: 76px; }
     .ios-done circle { fill: none; stroke: var(--crs); stroke-width: 4; stroke-dasharray: 220; stroke-dashoffset: 220; }
@@ -143,113 +148,117 @@
     html:not(.motion-ok) .ios-done circle, html:not(.motion-ok) .ios-done path { stroke-dashoffset: 0; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     .ios-done b { font-size: 1.05rem; }
-    .ios-done p { margin: 0; color: #c7c7cc; font-size: 0.76rem; line-height: 1.5; }
-    .ios-warn { padding: 14px; border-radius: 14px; background: #1c1c1e; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--warn) 45%, transparent); }
-    .ios-warn b { display: block; margin-bottom: 4px; color: var(--warn); font-size: 0.82rem; }
-    .ios-warn p { margin: 0; color: #c7c7cc; font-size: 0.76rem; line-height: 1.5; }
+    .ios-done p { margin: 0; color: #c7c7cc; font-size: 0.8125rem; line-height: 1.5; }
+    .ios-warn { padding: 14px; border-radius: 20px; background: #1c1c1e; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--warn) 45%, transparent); }
+    .ios-warn b { display: block; margin-bottom: 4px; color: var(--warn); font-size: 0.875rem; }
+    .ios-warn p { margin: 0; color: #c7c7cc; font-size: 0.8125rem; line-height: 1.5; }
     .faceid { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
     .faceid.is-on { opacity: 1; }
     .faceid svg { width: 84px; height: 84px; color: var(--ok); }
     .slip { width: min(300px, 100%); max-height: 0; margin-top: 0; overflow: hidden; transition: max-height 0.9s var(--ease-out), margin-top 0.3s; }
     .slip.is-on { max-height: 200px; margin-top: 14px; }
-    .slip-in { padding: 14px 16px 16px; border-radius: 4px 4px 12px 12px; background: #f4f1ea; color: #1b1b1f; font-family: var(--f-mono); font-size: 0.64rem; letter-spacing: 0.04em; line-height: 1.6; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7); background-image: radial-gradient(circle at 6px -2px, transparent 6px, #f4f1ea 6.5px); }
-    .slip-in b { display: block; font-size: 0.72rem; }
-    .slip-in .k { display: block; margin: 6px 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; word-break: break-all; }
+    .slip-in { padding: 14px 16px 16px; border-radius: 4px 4px 12px 12px; background: #f4f1ea; color: #1b1b1f; font-family: var(--f-paper); font-size: 0.704rem; letter-spacing: 0.04em; line-height: 1.6; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7); background-image: radial-gradient(circle at 6px -2px, transparent 6px, #f4f1ea 6.5px); }
+    .slip-in b { display: block; font-size: 0.792rem; }
+    .slip-in .k { display: block; margin: 6px 0; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.08em; word-break: break-all; }
 
-    .wb { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 16px; background: color-mix(in oklab, var(--crs) 9%, var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); }
+    .wb { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: var(--r-inner); background: color-mix(in oklab, var(--crs) 17%, transparent); }
     .wb-ring { position: relative; flex: none; width: 74px; height: 74px; }
     .wb-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
     .wb-ring circle { fill: none; stroke-width: 7; }
     .wb-ring .bg { stroke: rgba(255, 255, 255, 0.1); }
     .wb-ring .fg { stroke: var(--crs); stroke-linecap: round; transition: stroke-dashoffset 0.7s var(--ease-out); }
-    .wb-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-display); font-weight: 860; font-size: 1.6rem; }
-    .wb-txt .mono { color: var(--crs); }
-    .wb-txt p { margin: 3px 0 0; color: var(--body); font-size: 0.9rem; line-height: 1.45; }
+    .wb-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.018em; }
+    .wb-txt .mono { color: var(--c-text); }
+    .wb-txt p { margin: 3px 0 0; color: var(--body); font-size: 0.9375rem; line-height: 1.45; }
     .wb-txt .watch { color: var(--muted); font-variant-numeric: tabular-nums; }
     .todo { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
-    .todo li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 9px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-size: 0.8rem; font-weight: 600; transition: color 0.3s, box-shadow 0.3s; }
+    .todo li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px; background: var(--fill-1); color: var(--muted); font-size: 0.875rem; font-weight: 600; transition: color 0.3s, box-shadow 0.3s; }
     .todo li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--dim); transition: background-color 0.3s, box-shadow 0.3s; }
     .todo li.is-done { color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ok) 45%, transparent); }
     .todo li.is-done::before { background: var(--ok); box-shadow: none; }
     .replay { display: grid; gap: 10px; margin-top: 16px; }
-    .rp { padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
+    .rp { padding: 12px 14px; border-radius: var(--r-inner); background: var(--fill-1); }
     .rp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-    .rp-top b { font-size: 0.92rem; }
+    .rp-top b { font-size: 0.9688rem; }
     .rp-top .mono { color: var(--dim); text-align: right; }
     .rp-bars { display: grid; gap: 5px; margin: 9px 0 7px; }
     .rp-bar { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 8px; }
-    .rp-bar .mono { color: var(--dim); font-size: 0.52rem; }
-    .rp-track { position: relative; height: 16px; border-radius: 5px; background: rgba(255, 255, 255, 0.05); overflow: hidden; }
+    .rp-bar .mono { color: var(--dim); font-size: 0.6875rem; }
+    .rp-track { position: relative; height: 16px; border-radius: 5px; background: var(--fill-1); overflow: hidden; }
     .rp-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; transition: width 0.8s var(--ease-out), background-color 0.4s; }
-    .rp-track span { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--text); font-size: 0.66rem; font-weight: 700; white-space: nowrap; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+    .rp-track span { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--text); font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
     .rp-bar.b0 i { background: color-mix(in oklab, var(--bad) 55%, #2a2f45); }
-    .rp-bar.b1 i { background: var(--crs); }
+    .rp-bar.b1 i { background: color-mix(in oklab, var(--crs) 80%, #03143c); }
     .rp-bar.b1.is-same i { background: var(--warn); }
-    .rp-note { margin: 0; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+    .rp-note { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
     .rp-note b { color: var(--body); }
-    .scale { display: flex; justify-content: space-between; margin: 4px 0 0 60px; color: var(--dim); font-family: var(--f-mono); font-size: 0.5rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .scale { display: flex; justify-content: space-between; margin: 4px 0 0 60px; color: var(--dim); font-size: 0.6875rem; font-weight: 600; }
 
     /* ── Fig 04 · where the net lives ──────────────────────────── */
     .depthmap { display: grid; gap: 10px; }
-    .dm-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 70px; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
-    .dm-row b { font-size: 0.9rem; line-height: 1.3; }
+    .dm-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 70px; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .dm-row b { font-size: 0.9375rem; line-height: 1.3; }
     .dm-path { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
-    .dm-path span { padding: 3px 7px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line); color: var(--body); font-size: 0.72rem; white-space: nowrap; transition: background-color 0.3s, color 0.3s; }
-    .dm-path span.is-moment { background: var(--crs); color: #fff; box-shadow: none; }
-    .dm-path i { color: var(--dim); font-style: normal; font-size: 0.72rem; }
+    .dm-path span { padding: 3px 7px; border-radius: 999px; background: var(--fill-1); color: var(--body); font-size: 0.8125rem; white-space: nowrap; transition: background-color 0.3s, color 0.3s; }
+    .dm-path span.is-moment { background: var(--crs); color: #fff; }
+    .dm-path i { color: var(--dim); font-style: normal; font-size: 0.8125rem; }
     .dm-taps { display: flex; justify-content: flex-end; align-items: baseline; gap: 4px; }
-    .dm-taps b { font-family: var(--f-display); font-weight: 860; font-size: 1.6rem; color: var(--text); font-variant-numeric: tabular-nums; }
-    .dm-taps span { color: var(--dim); font-size: 0.7rem; }
+    .dm-taps b { font-weight: 700; font-size: 1.6rem; letter-spacing: -0.018em; color: var(--text); font-variant-numeric: tabular-nums; }
+    .dm-taps span { color: var(--dim); font-size: 0.75rem; }
     .life { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 26px 0 0; padding: 0; list-style: none; }
     .life::before { content: ""; position: absolute; left: 8%; right: 8%; top: 21px; height: 2px; background: var(--line-strong); }
-    .life button { position: relative; display: grid; justify-items: center; gap: 8px; width: 100%; padding: 0 2px 6px; border: 0; background: none; color: var(--muted); font-size: 0.78rem; font-weight: 600; line-height: 1.3; text-align: center; cursor: pointer; }
-    .life .nd { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px var(--dim); color: var(--dim); font-family: var(--f-mono); font-size: 0.7rem; transition: background-color 0.35s, box-shadow 0.35s, color 0.35s, transform 0.3s var(--ease-out); }
+    .life button { position: relative; display: grid; justify-items: center; gap: 8px; width: 100%; padding: 0 2px 6px; border: 0; background: none; color: var(--muted); font-size: 0.8125rem; font-weight: 600; line-height: 1.3; text-align: center; cursor: pointer; }
+    .life .nd {
+      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in srgb, var(--wall-deep) 80%, #b9c6ff);
+      box-shadow: inset 0 0 0 2px var(--dim); color: var(--muted); font-size: 0.8125rem; font-weight: 600;
+      transition: background-color 0.35s, box-shadow 0.35s, color 0.35s, transform 0.3s var(--ease-out);
+    }
     .life button:hover .nd { transform: scale(1.06); }
     .life button[aria-pressed="true"] { color: var(--text); }
     .life button[aria-pressed="true"] .nd { box-shadow: inset 0 0 0 2px var(--text), 0 0 0 4px rgba(255, 255, 255, 0.08); color: var(--text); }
     .is-proposed .life .nd { background: var(--crs); box-shadow: inset 0 0 0 2px var(--crs); color: #fff; }
     .is-proposed .life button[aria-pressed="true"] .nd { box-shadow: inset 0 0 0 2px #fff, 0 0 0 5px color-mix(in oklab, var(--crs) 40%, transparent); }
     .moment { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 16px; }
-    .mo { padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.3s, background-color 0.3s, opacity 0.3s; }
+    .mo { padding: 14px 16px; border-radius: var(--r-inner); background: var(--fill-1); transition: box-shadow 0.3s, background-color 0.3s, opacity 0.3s; }
     .mo .mono { color: var(--dim); }
-    .mo h5 { margin: 6px 0 4px; font-size: 0.98rem; line-height: 1.3; }
-    .mo p { margin: 0; color: var(--body); font-size: 0.88rem; line-height: 1.55; }
+    .mo h5 { margin: 6px 0 4px; font-size: 1rem; line-height: 1.3; }
+    .mo p { margin: 0; color: var(--body); font-size: 0.9375rem; line-height: 1.55; }
     .mo.mo-new { box-shadow: inset 0 0 0 1px var(--c-line); }
-    .mo.mo-new .mono { color: var(--crs); }
-    .is-today .mo.mo-new { opacity: 0.45; }
-    .is-proposed .mo.mo-old { opacity: 0.45; }
-    .is-proposed .mo.mo-new { background: color-mix(in oklab, var(--crs) 8%, transparent); }
+    .mo.mo-new .mono { color: var(--c-text); }
+    .is-today .mo.mo-new { opacity: 0.62; }
+    .is-proposed .mo.mo-old { opacity: 0.62; }
+    .is-proposed .mo.mo-new { background: color-mix(in oklab, var(--crs) 15%, transparent); }
 
     /* ── Fig 06 · Account Health ───────────────────────────────── */
     .ah-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 36px); justify-items: center; margin-top: 8px; }
     .ah-col { display: grid; justify-items: center; gap: 10px; width: 100%; min-width: 0; }
     .ah-col > .mono { color: var(--dim); }
-    .ah-col.is-new > .mono { color: var(--crs); }
+    .ah-col.is-new > .mono { color: var(--c-text); }
     .ah-col .phone { width: min(300px, 100%); aspect-ratio: auto; height: 560px; }
-    .ah-col.is-old .phone { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.6), 0 50px 100px -40px rgba(0, 0, 0, 0.85); }
-    .ah-ring { display: grid; justify-items: center; gap: 6px; padding: 16px 12px 14px; border-radius: 14px; background: #1c1c1e; margin-bottom: 14px; text-align: center; }
+    .ah-ring { display: grid; justify-items: center; gap: 6px; padding: 16px 12px 14px; border-radius: 20px; background: #1c1c1e; margin-bottom: 14px; text-align: center; }
     .ah-ring .wb-ring { width: 86px; height: 86px; }
-    .ah-ring p { margin: 0; color: #c7c7cc; font-size: 0.72rem; line-height: 1.45; }
-    .ah-fix { margin-left: auto; padding: 5px 10px; border: 0; border-radius: 999px; background: var(--crs); color: #fff; font-size: 0.68rem; font-weight: 700; cursor: pointer; }
-    .ah-card { padding: 14px; border-radius: 14px; background: #1c1c1e; margin-bottom: 12px; }
-    .ah-card .mono { color: var(--crs); font-size: 0.52rem; }
-    .ah-card b { display: block; margin: 4px 0; font-size: 0.92rem; line-height: 1.3; }
-    .ah-card p { margin: 0; color: #c7c7cc; font-size: 0.74rem; line-height: 1.5; }
+    .ah-ring p { margin: 0; color: #c7c7cc; font-size: 0.8125rem; line-height: 1.45; }
+    .ah-fix { margin-left: auto; padding: 5px 10px; border: 0; border-radius: 999px; background: var(--crs); color: #fff; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    .ah-card { padding: 14px; border-radius: 20px; background: #1c1c1e; margin-bottom: 12px; }
+    .ah-card .mono { color: var(--c-text); font-size: 0.6875rem; }
+    .ah-card b { display: block; margin: 4px 0; font-size: 0.9688rem; line-height: 1.3; }
+    .ah-card p { margin: 0; color: #c7c7cc; font-size: 0.8125rem; line-height: 1.5; }
     .ah-card.is-plain .mono { color: #8e8e93; }
     .ah-person { display: flex; align-items: center; gap: 10px; }
-    .ah-person i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; flex: none; font-style: normal; font-size: 0.72rem; font-weight: 700; background: #3a3a3c; }
+    .ah-person i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; flex: none; font-style: normal; font-size: 0.8125rem; font-weight: 700; background: #3a3a3c; }
     .ah-dots { display: inline-flex; gap: 3px; margin-left: auto; }
     .ah-dots i { width: 8px; height: 8px; border-radius: 50%; background: #3a3a3c; }
     .ah-dots i.on { background: var(--ok); }
-    .sketch { margin: 4px 0 0; color: var(--dim); font-size: 0.72rem; text-align: center; }
+    .sketch { margin: 4px 0 0; color: var(--dim); font-size: 0.8125rem; text-align: center; }
 
     /* ── Comparison & misc ─────────────────────────────────────── */
-    .cmp { margin: clamp(26px, 4vw, 40px) 0; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
-    .cmp-row { display: grid; grid-template-columns: 0.7fr 1.1fr 1.2fr; gap: clamp(12px, 2.4vw, 28px); padding: 14px clamp(16px, 2.4vw, 24px); }
-    .cmp-row + .cmp-row { border-top: 1px solid var(--line); }
-    .cmp-row.is-head { color: var(--dim); background: rgba(255, 255, 255, 0.025); }
-    .cmp-row p { margin: 0; color: var(--body); font-size: 0.9rem; line-height: 1.55; }
+    .cmp { margin: clamp(32px, 4vw, 48px) 0; border-radius: var(--radius); }
+    .cmp-row { display: grid; grid-template-columns: 0.7fr 1.1fr 1.2fr; gap: clamp(12px, 2.4vw, 28px); padding: 17px 24px; --in: 24px; }
+    .cmp-row.is-head { color: var(--muted); }
+    .cmp-row p { margin: 0; color: var(--body); font-size: 0.9375rem; line-height: 1.55; }
     .cmp-row p:first-child { color: var(--text); font-weight: 700; }
+    .rp-bar.b1.is-same .rp-track span { color: var(--ink); }
+    .ios-row:focus-visible { outline-offset: -3px; border-radius: 18px; } /* inside, or the rounded group cuts it off */
 
     @media (max-width: 1080px) {
       .dz, .fix-grid { grid-template-columns: 1fr; }
@@ -273,14 +282,14 @@
     }
     @media (max-width: 400px) {
       .meter { padding: 8px 9px; }
-      .meter .mono { font-size: 0.5rem; letter-spacing: 0.03em; }
+      .meter .mono { font-size: 0.6875rem; }
       .meter b { font-size: 1.02rem; }
     }
   </style>
 </head>
 <body data-accent="crs" data-read-short="5" data-read-full="12">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="wallpaper" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -296,21 +305,21 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../../" aria-label="Tejas Venkatesh, portfolio home">
+      <a class="brand glass glass-bar press" data-lens href="../../" aria-label="Tejas Venkatesh, portfolio home">
         <span class="brand-mark" aria-hidden="true">TV</span>
         <span class="brand-name">Tejas Venkatesh</span>
         <span class="brand-sep" aria-hidden="true">/</span>
         <span class="brand-sub mono">Case study 09</span>
       </a>
-      <nav class="topbar-nav" aria-label="Case studies">
-        <a class="tb-link is-quiet" href="../../#case-studies">All case studies</a>
-        <a class="tb-link" href="../robotaxi-peaks/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <nav class="topbar-nav glass glass-bar" data-lens aria-label="Case studies">
+        <a class="tb-link is-quiet press" href="../../#case-studies">All case studies</a>
+        <a class="tb-link press" href="../robotaxi-peaks/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </nav>
     </div>
   </header>
 
   <nav class="rail" aria-label="Chapters">
-    <ol>
+    <ol class="glass">
       <li><a href="#mom">00 <span class="t">What happened?</span></a></li>
       <li><a href="#onekey">01 <span class="t">One key</span></a></li>
       <li><a href="#steelman">02 <span class="t">The case for the wait</span></a></li>
@@ -336,13 +345,13 @@
         </p>
         <h1 class="title" id="title"><span class="ln">The Key</span><span class="ln">Holder</span></h1>
         <p class="dek">In many families, one Apple Account holds the photos, the phones, the payments and the sign-in codes. Apple has already built the safety nets for the day it locks: Recovery Contacts, Legacy Contacts, Stolen Device Protection and recovery keys, with waiting periods and court-order rules that keep the wrong people out. The families in the stories below met those nets too late. Adoption isn't public, so step one is measuring it. <strong>The nets don't need rebuilding. The opportunity is asking at the right moment.</strong></p>
-        <dl class="meta">
+        <dl class="meta glass">
           <div><dt>Type</dt><dd>Independent product strategy case study. Not affiliated with or endorsed by Apple</dd></div>
           <div><dt>What it shows</dt><dd>Activation design · Security trade-offs · Lifecycle prompts · Honest metrics</dd></div>
           <div><dt>Format</dt><dd><span data-depth="short">5-min read · a choose-your-disaster · a working setup · 2 interactive maps</span><span data-depth="full">12-min read · a choose-your-disaster · a working setup · 2 interactive maps</span></dd></div>
           <div><dt>Built from</dt><dd>Apple's own support pages, public lockout stories and survey data, all cited</dd></div>
         </dl>
-        <a class="scroll-cue mono" href="#mom">Pick a disaster <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+        <a class="scroll-cue glass glass-bar press" data-lens href="#mom">Pick a disaster <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
       </div>
 
       <figure class="hero-art">
@@ -362,10 +371,10 @@
                 <path d="M193 178h14v160h-14z"/>
                 <path d="M207 290h20v11h-20zM207 309h27v11h-27zM207 327h16v11h-16z"/>
               </g>
-              <g class="tg"><rect x="8" y="150" width="138" height="52" rx="10"/><circle cx="132" cy="176" r="5"/><text x="22" y="173">PHOTOS</text><text class="s" x="22" y="189">AND BACKUPS</text></g>
-              <g class="tg"><rect x="8" y="262" width="138" height="52" rx="10"/><circle cx="132" cy="288" r="5"/><text x="22" y="285">DEVICES</text><text class="s" x="22" y="301">ACTIVATION LOCK</text></g>
-              <g class="tg"><rect x="254" y="150" width="138" height="52" rx="10"/><circle cx="268" cy="176" r="5"/><text x="282" y="173">PAYMENTS</text><text class="s" x="282" y="189">SUBSCRIPTIONS</text></g>
-              <g class="tg"><rect x="254" y="262" width="138" height="52" rx="10"/><circle cx="268" cy="288" r="5"/><text x="282" y="285">CODES</text><text class="s" x="282" y="301">SIGN-IN, 2FA</text></g>
+              <g class="tg"><rect x="8" y="150" width="138" height="52" rx="10"/><circle cx="132" cy="176" r="5"/><text x="22" y="173">Photos</text><text class="s" x="22" y="189">and backups</text></g>
+              <g class="tg"><rect x="8" y="262" width="138" height="52" rx="10"/><circle cx="132" cy="288" r="5"/><text x="22" y="285">Devices</text><text class="s" x="22" y="301">Activation Lock</text></g>
+              <g class="tg"><rect x="254" y="150" width="138" height="52" rx="10"/><circle cx="268" cy="176" r="5"/><text x="282" y="173">Payments</text><text class="s" x="282" y="189">Subscriptions</text></g>
+              <g class="tg"><rect x="254" y="262" width="138" height="52" rx="10"/><circle cx="268" cy="288" r="5"/><text x="282" y="285">Codes</text><text class="s" x="282" y="301">Sign-in, 2FA</text></g>
             </g>
           </svg>
         </div>
@@ -382,7 +391,7 @@
           <p class="lede">Pick a disaster. Mom is fictional, but every rule she runs into comes from Apple's own support pages, and every twist from a reported case. Apple has a safety net for most of these disasters; Mom has just never opened the screen where they live.</p>
         </div>
 
-        <figure class="fig reveal" id="doors-fig" aria-labelledby="doors-title">
+        <figure class="fig glass reveal" id="doors-fig" aria-labelledby="doors-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 00 · Interactive</p>
@@ -433,7 +442,7 @@
         <div class="prose reveal">
           <p>An Apple Account isn't just a login. It's the photo library, the backup of every device, the lock on the hardware itself, the subscriptions and, for many people, where sign-in codes arrive. And families are tangled together: Mom's photo library is also her grandchildren's childhood.</p>
         </div>
-        <div class="stats reveal">
+        <div class="stats glass reveal">
           <div class="stat is-accent">
             <div class="stat-num"><span data-count="2.5" data-decimals="1">2.5</span><span class="u">B+</span></div>
             <div class="stat-label">active Apple devices worldwide, by Apple's count in January 2026.</div>
@@ -478,11 +487,11 @@
           <p>So the waits stay. The question is how to get more families onto the paths that don't need them.</p>
         </div>
 
-        <div class="cmp reveal" role="table" aria-label="How other platforms handle the same problem">
-          <div class="cmp-row is-head mono" role="row"><span role="columnheader">Platform</span><span role="columnheader">What it offers</span><span role="columnheader">What it suggests about the gap</span></div>
-          <div class="cmp-row" role="row"><p role="cell">Apple</p><p role="cell">Legacy Contact (since iOS 15.2), Recovery Contacts (up to five), recovery key, Stolen Device Protection.<a class="fn" href="#s3">3</a><a class="fn" href="#s4">4</a></p><p role="cell">The most complete set of the three. All of it is opt-in, and set up in Settings.</p></div>
-          <div class="cmp-row" role="row"><p role="cell">Google</p><p role="cell">Inactive Account Manager: up to 10 trusted people get chosen data after a period of inactivity you pick.<a class="fn" href="#s17">17</a></p><p role="cell">Without a plan, Google may delete an account that's been inactive for two years. The default can be deletion.</p></div>
-          <div class="cmp-row" role="row"><p role="cell">Facebook</p><p role="cell">Legacy contact since 2015: can manage a memorialized profile, but can't log in or read messages.<a class="fn" href="#s18">18</a></p><p role="cell">The pattern is the same: a good tool, chosen in advance, by people who think of it.</p></div>
+        <div class="cmp cells glass reveal" role="table" aria-label="How other platforms handle the same problem">
+          <div class="cmp-row cell-row is-head mono" role="row"><span role="columnheader">Platform</span><span role="columnheader">What it offers</span><span role="columnheader">What it suggests about the gap</span></div>
+          <div class="cmp-row cell-row" role="row"><p role="cell">Apple</p><p role="cell">Legacy Contact (since iOS 15.2), Recovery Contacts (up to five), recovery key, Stolen Device Protection.<a class="fn" href="#s3">3</a><a class="fn" href="#s4">4</a></p><p role="cell">The most complete set of the three. All of it is opt-in, and set up in Settings.</p></div>
+          <div class="cmp-row cell-row" role="row"><p role="cell">Google</p><p role="cell">Inactive Account Manager: up to 10 trusted people get chosen data after a period of inactivity you pick.<a class="fn" href="#s17">17</a></p><p role="cell">Without a plan, Google may delete an account that's been inactive for two years. The default can be deletion.</p></div>
+          <div class="cmp-row cell-row" role="row"><p role="cell">Facebook</p><p role="cell">Legacy contact since 2015: can manage a memorialized profile, but can't log in or read messages.<a class="fn" href="#s18">18</a></p><p role="cell">The pattern is the same: a good tool, chosen in advance, by people who think of it.</p></div>
         </div>
 
         <div class="prose reveal">
@@ -495,12 +504,12 @@
     <section class="chapter" id="fix" aria-labelledby="h-fix">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">03</span> The setup</p>
-        <h2 class="ch-title reveal" id="h-fix">The 60-second <em>fix</em></h2>
+        <h2 class="ch-title reveal" id="h-fix">The <span class="nb">60-second</span> <em>fix</em></h2>
         <div class="prose reveal">
           <p class="lede">Now go back in time. It's an ordinary Sunday, you're at Mom's, and her phone is unlocked on the table. Set up her safety nets, then watch the four disasters replay.</p>
         </div>
 
-        <figure class="fig reveal" id="setup" aria-labelledby="setup-title">
+        <figure class="fig glass reveal" id="setup" aria-labelledby="setup-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 03 · Working prototype</p>
@@ -573,7 +582,7 @@
           <p>Each safety net lives where you'd look for a security setting: three to five taps into Settings, mostly under Sign-In &amp; Security.<a class="fn" href="#s3">3</a><a class="fn" href="#s4">4</a><a class="fn" href="#s8">8</a> That's a sensible home; settings have to live somewhere. The opportunity is timing. Life offers natural moments to ask, when a family is already together and already thinking about each other's phones. Compare what Apple's published guides describe at those moments with what I'd test.</p>
         </div>
 
-        <figure class="fig reveal" id="map" aria-labelledby="map-title">
+        <figure class="fig glass reveal" id="map" aria-labelledby="map-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 04 · Interactive</p>
@@ -617,7 +626,7 @@
           <p>All three aim at the same number: the share of accounts with a working way back in. They differ in what they risk to get there.</p>
         </div>
         <div data-depth="full" class="options">
-          <article class="option reveal">
+          <article class="option glass reveal">
             <span class="option-id mono">Option A</span>
             <h3>Enroll family by default</h3>
             <p>When an adult joins Family Sharing, make the organizer their recovery and legacy contact unless they opt out.</p>
@@ -627,7 +636,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Rejected</span>
           </article>
-          <article class="option reveal d1">
+          <article class="option glass reveal d1">
             <span class="option-id mono">Option B</span>
             <h3>An education campaign</h3>
             <p>Support articles, a keynote mention, a “set up your digital legacy” push in the fall.</p>
@@ -637,7 +646,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Necessary: it writes the prompts</span>
           </article>
-          <article class="option is-chosen reveal d2">
+          <article class="option is-chosen glass reveal d2">
             <span class="option-id mono">Option C</span>
             <h3>Ask at the moment, show the health</h3>
             <p>Prompts at four life moments, an Account Health screen in Settings, and a family key holder role that both people agree to.</p>
@@ -664,7 +673,7 @@
           <p>It has three parts. <strong>A screen in Settings</strong> that counts ways back in, not a grade. <strong>Prompts at life moments:</strong> a parent joins Family Sharing, a scare ends, a new phone is set up, a death in the family, and a once-a-year checkup for every adult. And a <strong>family key holder</strong>: an adult who agrees to be a parent's recovery and legacy contact, and can see whether each adult's nets are in place, never their data. Pick a moment and compare.</p>
         </div>
 
-        <figure class="fig reveal" id="ah" aria-labelledby="ah-title">
+        <figure class="fig glass reveal" id="ah" aria-labelledby="ah-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 06 · Concept</p>
@@ -694,7 +703,7 @@
 
         <div data-depth="full" class="prose reveal">
           <h3>Design decisions</h3>
-          <div class="decisions">
+          <div class="decisions glass">
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Count ways back in, not a percentage.</strong> “2 of 4” is honest about what's measured. A score out of 100 would imply a precision the account doesn't have, and invite people to game it.</p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Ask both people.</strong> Every prompt ends with the other person saying yes on their own device, as Apple's recovery contact flow already requires outside Family Sharing.<a class="fn" href="#s3">3</a> The key holder role is two consents, not one.</p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Prompt after the scare, not during it.</strong> The best moment to suggest a recovery contact is the day someone finishes a multi-day recovery. They don't need to be convinced.</p></div>
@@ -714,12 +723,12 @@
         <p class="ch-label reveal"><span class="n">07</span> Focus</p>
         <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
         <div class="prose">
-          <ul class="wont">
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A shorter wait for everyone.</strong><span>The wait is what makes social engineering expensive. The goal is to get more people onto paths that don't need it, not to weaken it.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>An age-targeted “you're 65” prompt.</strong><span>Targeting people by age is patronizing, and parents aren't the only ones at risk. The yearly checkup goes to every adult, on the same schedule.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Anything that lets a key holder see data.</strong><span>The key holder sees “2 of 4”, never contacts, photos or locations. Access only ever comes through Apple's existing recovery and legacy flows.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A red badge on the Settings icon.</strong><span>Badges are for things that broke. Missing safety nets get a calm row in Settings and a well-timed prompt, not an alarm.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A fix for closed accounts, disguised as a setting.</strong><span>The gift-card case calls for a clear, human appeal path. Claiming Account Health solves it would erode trust in the parts that work.</span></div></li>
+          <ul class="wont glass reveal">
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A shorter wait for everyone.</strong><span>The wait is what makes social engineering expensive. The goal is to get more people onto paths that don't need it, not to weaken it.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>An age-targeted “you're 65” prompt.</strong><span>Targeting people by age is patronizing, and parents aren't the only ones at risk. The yearly checkup goes to every adult, on the same schedule.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Anything that lets a key holder see data.</strong><span>The key holder sees “2 of 4”, never contacts, photos or locations. Access only ever comes through Apple's existing recovery and legacy flows.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A red badge on the Settings icon.</strong><span>Badges are for things that broke. Missing safety nets get a calm row in Settings and a well-timed prompt, not an alarm.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A fix for closed accounts, disguised as a setting.</strong><span>The gift-card case calls for a clear, human appeal path. Claiming Account Health solves it would erode trust in the parts that work.</span></div></li>
           </ul>
         </div>
       </div>
@@ -731,15 +740,15 @@
         <p class="ch-label reveal"><span class="n">08</span> Metrics</p>
         <h2 class="ch-title reveal" id="h-measure">How we'd <em>know</em></h2>
         <div class="swap reveal">
-          <div class="swap-card is-old"><span class="mono">The usual scorecard</span><p>Accounts with two-factor turned on</p></div>
+          <div class="swap-card is-old glass"><span class="mono">The usual scorecard</span><p>Accounts with two-factor turned on</p></div>
           <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
-          <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Accounts with a working way back in</p></div>
+          <div class="swap-card is-new glass"><span class="mono">What I'd steer by</span><p>Accounts with a working way back in</p></div>
         </div>
         <div class="prose reveal" data-depth="short">
           <p>Two-factor keeps strangers out. It doesn't show whether the owner can get back in. The guardrail that matters most: account takeovers must not rise.</p>
         </div>
         <div data-depth="full" class="tree">
-          <div class="tree-ns reveal">
+          <div class="tree-ns glass reveal">
             <div>
               <span class="mono">North star</span>
               <h3>A working way back in</h3>
@@ -747,18 +756,18 @@
             <p>The share of active adult accounts with <strong>at least one recovery path that doesn't need the waiting period</strong>: a second trusted device active in the last 90 days, or a recovery contact whose own account is active. Counted without knowing who the contact is.</p>
           </div>
           <p class="tree-group mono">Inputs we can move</p>
-          <div class="tree-row">
-            <div class="metric reveal"><span class="dir">Up</span><h4>Prompt-to-setup rate</h4><p>Share of moment prompts that end with both people saying yes.</p></div>
-            <div class="metric reveal d1"><span class="dir">Up</span><h4>Legacy coverage</h4><p>Adult accounts with a Legacy Contact whose access key was shared or printed.</p></div>
-            <div class="metric reveal d2"><span class="dir">Up</span><h4>Recoveries by contact</h4><p>Share of lockouts resolved with a recovery contact's code, not the waiting period.</p></div>
-            <div class="metric reveal d3"><span class="dir">Down</span><h4>Time to regain access</h4><p>Median time from lockout to sign-in, by path.</p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric"><span class="dir">Up</span><h4>Prompt-to-setup rate</h4><p>Share of moment prompts that end with both people saying yes.</p></div>
+            <div class="metric"><span class="dir">Up</span><h4>Legacy coverage</h4><p>Adult accounts with a Legacy Contact whose access key was shared or printed.</p></div>
+            <div class="metric"><span class="dir">Up</span><h4>Recoveries by contact</h4><p>Share of lockouts resolved with a recovery contact's code, not the waiting period.</p></div>
+            <div class="metric"><span class="dir">Down</span><h4>Time to regain access</h4><p>Median time from lockout to sign-in, by path.</p></div>
           </div>
           <p class="tree-group mono">Guardrails we must not break</p>
-          <div class="tree-row">
-            <div class="metric is-guard reveal"><span class="dir">Guardrail · must not rise</span><h4>Account takeovers</h4><p>Including takeovers that run through a recovery contact being tricked.</p></div>
-            <div class="metric is-guard reveal d1"><span class="dir">Guardrail · cap</span><h4>Prompt fatigue</h4><p>At most one prompt per moment, dismiss rates watched, and “not now” respected for a year.</p></div>
-            <div class="metric is-guard reveal d2"><span class="dir">Guardrail · watch</span><h4>Regret removals</h4><p>Contacts removed within 30 days, a sign a prompt pushed someone.</p></div>
-            <div class="metric is-guard reveal d3"><span class="dir">Guardrail · flat</span><h4>Support contacts</h4><p>Recovery calls to AppleCare shouldn't rise as people learn the features exist.</p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric is-guard"><span class="dir">Guardrail · must not rise</span><h4>Account takeovers</h4><p>Including takeovers that run through a recovery contact being tricked.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · cap</span><h4>Prompt fatigue</h4><p>At most one prompt per moment, dismiss rates watched, and “not now” respected for a year.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · watch</span><h4>Regret removals</h4><p>Contacts removed within 30 days, a sign a prompt pushed someone.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · flat</span><h4>Support contacts</h4><p>Recovery calls to AppleCare shouldn't rise as people learn the features exist.</p></div>
           </div>
         </div>
       </div>
@@ -773,7 +782,7 @@
           <p>The riskiest assumption is mine. This whole case study rests on the idea that few families set up these nets. I believe it, but I couldn't find a number. If adoption turns out to be high, the problem is somewhere else, so the first job is to measure it.</p>
         </div>
         <div class="phases">
-          <article class="phase reveal">
+          <article class="phase glass reveal">
             <div class="phase-when mono"><span>Weeks 0–3</span><span>Measure</span></div>
             <h3>Find the adoption number</h3>
             <p>Count, privately and in aggregate, active adult accounts with a recovery contact, a Legacy Contact and Stolen Device Protection, and how many account recoveries had a contact available. Walk the setup and Family Sharing flows on real devices to confirm what's asked today.</p>
@@ -783,7 +792,7 @@
               <div><dt>Go if</dt><dd><strong>Fewer than half</strong> of adults in Family Sharing have a recovery contact, and contacts measurably cut time to regain access.</dd></div>
             </dl>
           </article>
-          <article class="phase reveal d1">
+          <article class="phase glass reveal d1">
             <div class="phase-when mono"><span>Weeks 3–8</span><span>Two moments</span></div>
             <h3>Prompt after scares and family joins</h3>
             <p>Test the two moments with the clearest reason: right after an account recovery finishes, and when an adult joins Family Sharing. Hold out a control group.</p>
@@ -793,7 +802,7 @@
               <div><dt>Go if</dt><dd><strong>Setup rate is clearly above the control</strong>, and takeovers and regret removals stay flat.</dd></div>
             </dl>
           </article>
-          <article class="phase reveal d2">
+          <article class="phase glass reveal d2">
             <div class="phase-when mono"><span>Weeks 8–13</span><span>Account Health</span></div>
             <h3>The screen and the key holder</h3>
             <p>Ship Account Health to a beta, with the yearly checkup and the key holder role, after a privacy and Personal Safety review.</p>
@@ -813,10 +822,10 @@
         <p class="ch-label reveal"><span class="n">10</span> Pre-mortem</p>
         <h2 class="ch-title reveal" id="h-premortem">It's 2028. Account Health failed. <em>Why?</em></h2>
         <div class="premortem">
-          <article class="pm reveal"><span class="pm-n mono">Failure 01 · the big one</span><h3>Recovery contacts became the attack.</h3><p>Scammers called daughters pretending to be Mom, “locked out and panicking”, and asked for the six-digit code. More contacts meant more people to fool.</p><p class="fix"><b>What I'd do now</b>Build on Apple's existing advice to give codes only directly to the person.<a class="fn" href="#s3">3</a> Warn the contact, at the moment a code is requested, that scammers pose as family. Rate-limit requests, and treat a rise in takeovers as a hard stop.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>Prompt fatigue.</h3><p>Every team wanted a moment, and Account Health became one more thing to dismiss.</p><p class="fix"><b>What I'd do now</b>Own a strict budget: one prompt per moment, never during the critical path of phone setup, and “not now” means a year.</p></article>
-          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>The nets went stale.</h3><p>Contacts changed phones, divorced, or died themselves. Accounts looked covered and weren't.</p><p class="fix"><b>What I'd do now</b>Count a contact only if their own account is active, and use the yearly checkup to confirm each one is still the right person.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>The key holder role was used for control.</h3><p>In a minority of families, a key holder pressured a relative to add them, then used the relationship as leverage.</p><p class="fix"><b>What I'd do now</b>Two consents, no data visibility, one-tap removal from Safety Check, and review by the team behind Apple's Personal Safety guidance before launch.</p></article>
+          <article class="pm glass reveal"><span class="pm-n mono">Failure 01 · the big one</span><h3>Recovery contacts became the attack.</h3><p>Scammers called daughters pretending to be Mom, “locked out and panicking”, and asked for the six-digit code. More contacts meant more people to fool.</p><p class="fix"><b>What I'd do now</b>Build on Apple's existing advice to give codes only directly to the person.<a class="fn" href="#s3">3</a> Warn the contact, at the moment a code is requested, that scammers pose as family. Rate-limit requests, and treat a rise in takeovers as a hard stop.</p></article>
+          <article class="pm glass reveal d1"><span class="pm-n mono">Failure 02</span><h3>Prompt fatigue.</h3><p>Every team wanted a moment, and Account Health became one more thing to dismiss.</p><p class="fix"><b>What I'd do now</b>Own a strict budget: one prompt per moment, never during the critical path of phone setup, and “not now” means a year.</p></article>
+          <article class="pm glass reveal"><span class="pm-n mono">Failure 03</span><h3>The nets went stale.</h3><p>Contacts changed phones, divorced, or died themselves. Accounts looked covered and weren't.</p><p class="fix"><b>What I'd do now</b>Count a contact only if their own account is active, and use the yearly checkup to confirm each one is still the right person.</p></article>
+          <article class="pm glass reveal d1"><span class="pm-n mono">Failure 04</span><h3>The key holder role was used for control.</h3><p>In a minority of families, a key holder pressured a relative to add them, then used the relationship as leverage.</p><p class="fix"><b>What I'd do now</b>Two consents, no data visibility, one-tap removal from Safety Check, and review by the team behind Apple's Personal Safety guidance before launch.</p></article>
         </div>
       </div>
     </section>
@@ -840,7 +849,7 @@
 
     <section class="chapter depth-cta" data-depth="short" aria-label="The full analysis">
       <div class="wrap">
-        <div class="depth-card reveal">
+        <div class="depth-card glass reveal">
           <div>
             <span class="mono">You just read the 5-minute version</span>
             <h2>There's a full analysis behind this</h2>
@@ -884,9 +893,9 @@
   </main>
 
   <footer class="end">
-    <a class="next" href="../robotaxi-peaks/" style="--n: #ffc629">
+    <a class="next glass" href="../robotaxi-peaks/" style="--n: #ffc629">
       <div>
-        <span class="mono">Back to the start · Case study 01 · △ Autonomous mobility</span>
+        <span class="mono">Back to the start · Case study 01 · △&nbsp;Autonomous mobility</span>
         <p class="next-title">Who Drives the Peak?</p>
         <p class="next-dek">Robotaxis are proving safer, but every fleet lives the same week: parked at 3 AM, short at rush hour, paused in a storm. Robots for the base, people for the peak.</p>
       </div>
@@ -898,7 +907,8 @@
     </div>
   </footer>
 
-  <script src="../assets/playbook.js"></script>
-  <script src="account.js"></script>
+  <script src="../assets/playbook.js?v=2026-12-24"></script>
+  <script src="account.js?v=2026-12-24"></script>
+  <script type="module" src="../../glass.js?v=2026-12-24"></script>
 </body>
 </html>

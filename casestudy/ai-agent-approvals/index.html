@@ -1,27 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-wall="versus">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Approval Paradox — Case study 05 · Tejas Venkatesh</title>
   <meta name="description" content="Why more permission prompts can make AI agents less safe, and the trust system I'd build on what agent teams already ship. A product strategy case study that starts with a 30-second game.">
-  <meta name="theme-color" content="#070914">
+  <meta name="theme-color" content="#070b28">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The Approval Paradox — a product strategy case study">
   <meta property="og:description" content="Every permission prompt spends a little human attention. Spend it everywhere and it runs out exactly when it matters.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Cpath d='M20 20l24 24M44 20L20 44' fill='none' stroke='%237aa8ff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
-  <link rel="stylesheet" href="../assets/playbook.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Inter:opsz,wght@14..32,400..700&display=swap">
+  <link rel="stylesheet" href="../../glass.css?v=2026-12-24">
+  <link rel="stylesheet" href="../assets/playbook.css?v=2026-12-24">
   <style>
     /* ── Hero: a stack of permission dialogs ──────────────────── */
     .stack { position: relative; width: min(380px, 100%); aspect-ratio: 1 / 0.92; margin: 0 auto; }
-    .dlg {
-      position: absolute; left: 6%; right: 14%; top: 26%; padding: 18px 18px 16px; border-radius: 18px;
-      background: linear-gradient(180deg, #1c2546, #121a31); box-shadow: inset 0 0 0 1px rgba(166, 182, 230, 0.22), 0 30px 60px -28px rgba(0, 0, 0, 0.9);
-      transition: transform 0.45s var(--ease-out), opacity 0.45s var(--ease-out);
-    }
+    .dlg { position: absolute; left: 6%; right: 14%; top: 26%; padding: 20px 20px 18px; border-radius: var(--radius); transition: transform 0.45s var(--ease-out), opacity 0.45s var(--ease-out); }
     .dlg[data-pos="0"] { transform: none; opacity: 1; z-index: 4; }
     .dlg[data-pos="1"] { transform: translate(16px, -18px) scale(0.955); opacity: 0.72; z-index: 3; }
     .dlg[data-pos="2"] { transform: translate(32px, -36px) scale(0.91); opacity: 0.46; z-index: 2; }
@@ -29,27 +26,27 @@
     .dlg.fly { transform: translate(70%, 12%) rotate(10deg) !important; opacity: 0 !important; z-index: 5; }
     .dlg-head { display: flex; align-items: center; gap: 8px; color: var(--muted); }
     .dlg-head .prompt { width: 20px; height: 20px; }
-    .dlg-title { margin: 12px 0 16px; min-height: 2.6em; font-size: 1.08rem; font-weight: 700; line-height: 1.3; }
-    .dlg-title.is-trap { color: #ff9aa6; }
+    .dlg-title { margin: 12px 0 16px; min-height: 2.6em; font-size: 1.08rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.006em; }
+    .dlg-title.is-trap { color: #ffb0b9; }
     .dlg-btns { display: flex; gap: 8px; }
-    .dlg-btns span { flex: 1; padding: 8px 0; border-radius: 10px; background: rgba(255, 255, 255, 0.06); text-align: center; font-size: 0.82rem; font-weight: 700; }
+    .dlg-btns span { flex: 1; padding: 9px 0; border-radius: 999px; background: var(--fill-2); text-align: center; font-size: 0.875rem; font-weight: 600; }
     .dlg-btns .ok { background: var(--text); color: var(--bg); }
     .stack .cursor { position: absolute; z-index: 6; left: 68%; top: 59%; width: 28px; height: 28px; color: #fff; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6)); transition: transform 0.16s; }
-    .stack .cursor.press { transform: scale(0.82); }
+    .stack .cursor.is-press { transform: scale(0.82); }
     .mx-note strong { color: var(--text); }
     .stack-count { display: flex; justify-content: center; gap: 22px; margin: 14px 0 0; color: var(--muted); }
     .stack-count b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-    .stack-count .read b { color: var(--crs); }
+    .stack-count .read b { color: var(--c-text); }
 
     /* ── The game ─────────────────────────────────────────────── */
     .game { position: relative; min-height: 440px; display: grid; }
     .game [hidden] { display: none !important; }
     .g-intro, .g-play, .g-results { grid-area: 1 / 1; }
     .g-intro { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; max-width: 640px; padding: clamp(8px, 3vw, 28px); }
-    .g-intro .mono { color: var(--crs); }
-    .g-intro h3 { margin: 0; font-family: var(--f-display); font-weight: 860; font-stretch: 100%; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 0.98; text-transform: uppercase; text-wrap: balance; }
+    .g-intro .mono { color: var(--c-text); }
+    .g-intro h3 { margin: 0; font-weight: 700; font-size: clamp(1.7rem, 3.4vw, 2.6rem); letter-spacing: -0.006em; line-height: 1.16; text-wrap: balance; }
     .g-intro p { margin: 0; color: var(--body); font-size: 1.05rem; line-height: 1.6; max-width: 46ch; }
-    .g-keys { color: var(--dim) !important; font-size: 0.6rem !important; }
+    .g-keys { color: var(--dim) !important; font-size: 0.8125rem !important; }
 
     .g-play { display: grid; gap: 16px; justify-items: center; align-content: center; padding: 4px 0 6px; }
     .g-top { display: flex; justify-content: space-between; align-items: center; width: min(560px, 100%); gap: 12px; }
@@ -62,62 +59,62 @@
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
     .g-stage { position: relative; width: min(560px, 100%); height: 218px; }
     .g-card {
-      position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; border-radius: 20px;
-      background: linear-gradient(180deg, #1c2546, #121a31);
-      box-shadow: inset 0 0 0 1px rgba(166, 182, 230, 0.24), 0 30px 70px -34px rgba(0, 0, 0, 0.9);
+      position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; border-radius: 24px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--wall-deep) 80%, #cfdcff), color-mix(in srgb, var(--wall-deep) 90%, #cfdcff));
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.5), inset 0 0 0 0.75px rgba(255, 255, 255, 0.2), 0 30px 70px -34px rgba(1, 2, 14, 0.85);
       transition: transform 0.28s var(--ease-out), opacity 0.28s var(--ease-out);
     }
     .g-card.out-r { transform: translateX(32%) rotate(5deg); opacity: 0; }
     .g-card.out-l { transform: translateX(-32%) rotate(-5deg); opacity: 0; }
     .g-card.pre { transform: translateY(14px) scale(0.98); opacity: 0; transition: none; }
-    .g-app { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 0.82rem; font-weight: 600; }
-    .g-ico { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; color: var(--ink); font-family: var(--f-mono); font-size: 0.7rem; font-weight: 600; }
+    .g-app { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 0.875rem; font-weight: 600; }
+    .g-ico { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; color: var(--ink); font-size: 0.8125rem; font-weight: 600; }
     .g-ico.k-cal { background: var(--crs); }
     .g-ico.k-mail { background: var(--gold); }
     .g-ico.k-drive { background: var(--tri); }
     .g-ico.k-pay { background: var(--sqr); }
     .g-ico.k-chat { background: var(--lime); }
     .g-ask { margin-left: auto; color: var(--dim); }
-    .g-title { margin: 8px 0 0; font-size: clamp(1.15rem, 2.3vw, 1.5rem); font-weight: 700; line-height: 1.28; }
-    .g-detail { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+    .g-title { margin: 8px 0 0; font-size: clamp(1.15rem, 2.3vw, 1.5rem); font-weight: 700; line-height: 1.28; letter-spacing: -0.006em; }
+    .g-detail { margin: 0; color: var(--muted); font-size: 0.9688rem; line-height: 1.5; }
     .g-actions { display: flex; gap: 12px; }
     .g-actions .btn { min-width: 150px; justify-content: center; }
     .g-dots { display: flex; gap: 6px; }
-    .g-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); transition: background-color 0.2s; }
+    .g-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--fill-3); transition: background-color 0.2s; }
     .g-dots i.is-cur { box-shadow: inset 0 0 0 2px var(--text); background: transparent; }
     .g-dots i.is-yes { background: var(--crs); }
     .g-dots i.is-no { background: var(--cir); }
-    .g-all { padding: 4px 8px; border: 0; background: none; color: var(--muted); font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .g-all { padding: 4px 8px; border: 0; background: none; color: var(--muted); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     .g-all:hover { color: var(--text); }
 
     .g-results { display: grid; gap: 18px; align-content: start; padding: clamp(4px, 2vw, 18px); }
-    .g-results .mono { color: var(--crs); }
-    .g-results h3 { margin: 0; font-family: var(--f-display); font-weight: 860; font-size: clamp(1.6rem, 3.2vw, 2.5rem); line-height: 1; text-transform: uppercase; text-wrap: balance; }
+    .g-results .mono { color: var(--c-text); }
+    .g-results h3 { margin: 0; font-weight: 700; font-size: clamp(1.6rem, 3.2vw, 2.5rem); letter-spacing: -0.006em; line-height: 1.16; text-wrap: balance; }
     .g-sub { margin: 0; color: var(--body); font-size: 1.02rem; line-height: 1.6; max-width: 62ch; }
     .g-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .g-stats div { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); }
-    .g-stats b { display: block; font-family: var(--f-display); font-weight: 830; font-size: 1.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
-    .g-stats span { color: var(--muted); font-size: 0.8rem; }
+    .g-stats div { padding: 12px 14px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .g-stats b { display: block; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.018em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .g-stats span { color: var(--muted); font-size: 0.875rem; }
     .traps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .trap { display: grid; gap: 8px; padding: 16px 18px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-    .trap.is-bad { box-shadow: inset 0 0 0 1px rgba(255, 84, 104, 0.55); background: linear-gradient(180deg, rgba(255, 84, 104, 0.09), var(--surface)); }
-    .trap.is-good { box-shadow: inset 0 0 0 1px rgba(47, 211, 168, 0.5); background: linear-gradient(180deg, rgba(47, 211, 168, 0.08), var(--surface)); }
+    .trap { display: grid; gap: 8px; padding: 16px 18px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .trap.is-bad { background: color-mix(in oklab, var(--cir) 17%, transparent); }
+    .trap.is-good { background: color-mix(in oklab, var(--tri) 15%, transparent); }
     .trap-top { display: flex; justify-content: space-between; gap: 10px; }
-    .trap-top .verdict-t { font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; }
-    .trap.is-bad .verdict-t { color: var(--cir); }
+    .trap-top .verdict-t { font-size: 0.8125rem; font-weight: 600; }
+    .trap.is-bad .verdict-t { color: color-mix(in oklab, var(--cir) 62%, #fff); }
     .trap.is-good .verdict-t { color: var(--tri); }
     .trap h4 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.35; }
-    .trap p { margin: 0; color: var(--body); font-size: 0.88rem; line-height: 1.55; }
-    .g-moral { margin: 0; padding: 16px 18px; border-radius: 14px; background: color-mix(in oklab, var(--crs) 10%, var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); color: var(--text); font-size: 1.02rem; line-height: 1.6; }
+    .trap p { margin: 0; color: var(--body); font-size: 0.9375rem; line-height: 1.55; }
+    .g-moral { margin: 0; padding: 16px 18px; border-radius: var(--r-inner); background: color-mix(in oklab, var(--crs) 18%, transparent); color: var(--text); font-size: 1.02rem; line-height: 1.6; }
     .g-foot { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
 
     /* ── Paradox chart ────────────────────────────────────────── */
     .px-chart { min-height: 320px; }
-    .px-chart .lbl { fill: var(--dim); font-size: 9.5px; text-transform: uppercase; }
-    .px-chart .tick { fill: var(--dim); font-size: 10px; }
-    .px-chart .note { fill: var(--text); font-size: 10.5px; }
-    .px-chart .note-c { fill: var(--crs); font-size: 10.5px; }
-    .px-chart .note-m { fill: var(--muted); font-size: 10.5px; }
+    .px-chart .lbl { fill: var(--dim); font-size: 11.5px; font-weight: 600; }
+    .px-chart .tick { fill: var(--dim); font-size: 11.5px; }
+    .px-chart .note { fill: var(--text); font-size: 12px; }
+    .px-chart .note-c { fill: var(--crs); font-size: 12px; }
+    .px-chart .note-m { fill: var(--muted); font-size: 12px; }
 
     /* ── Matrix ───────────────────────────────────────────────── */
     .mx { display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto; gap: 10px; }
@@ -125,70 +122,77 @@
     .mx-y span { transform: rotate(-90deg); white-space: nowrap; color: var(--dim); }
     .mx-grid { grid-row: 1; grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .mx-x { grid-row: 2; grid-column: 2; display: flex; justify-content: space-between; color: var(--dim); }
-    .q { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 196px; padding: 18px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+    .q { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 196px; padding: 18px; border-radius: var(--r-inner); background: var(--fill-1); }
     .q-tag { color: var(--dim); }
-    .q h4 { margin: 0; font-family: var(--f-display); font-weight: 830; font-stretch: 96%; font-size: 1.2rem; line-height: 1.05; text-transform: uppercase; }
-    .q p { margin: 0; color: var(--body); font-size: 0.86rem; line-height: 1.5; }
-    .q.is-ask { background: linear-gradient(160deg, color-mix(in oklab, var(--cir) 16%, var(--surface)), var(--surface) 70%); box-shadow: inset 0 0 0 1px rgba(255, 84, 104, 0.5); }
-    .q.is-ask .q-tag { color: var(--cir); }
+    .q h4 { margin: 0; font-weight: 700; font-size: 1.2rem; letter-spacing: -0.006em; line-height: 1.16; }
+    .q p { margin: 0; color: var(--body); font-size: 0.9375rem; line-height: 1.5; }
+    .q.is-ask { background: color-mix(in oklab, var(--cir) 24%, transparent); }
+    .q.is-ask .q-tag { color: color-mix(in oklab, var(--cir) 58%, #fff); }
     .chips-q { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
-    .chip-q { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line); color: var(--body); font-size: 0.76rem; font-weight: 600; line-height: 1.35; }
-    .chip-q .n { color: var(--dim); font-family: var(--f-mono); font-size: 0.6rem; }
-    .chip-q .you { display: none; padding: 1px 6px; border-radius: 5px; font-family: var(--f-mono); font-size: 0.55rem; letter-spacing: 0.04em; }
+    .chip-q { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: var(--fill-1); color: var(--body); font-size: 0.8125rem; font-weight: 600; line-height: 1.35; }
+    .chip-q .n { color: var(--dim); font-size: 0.8125rem; font-weight: 600; }
+    .chip-q .you { display: none; padding: 1px 6px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
     .played .chip-q .you { display: inline-block; }
-    .chip-q.was-yes .you { background: color-mix(in oklab, var(--crs) 25%, transparent); color: var(--crs); }
+    .chip-q.was-yes .you { background: color-mix(in oklab, var(--crs) 25%, transparent); color: var(--c-text); }
     .chip-q.was-no .you { background: color-mix(in oklab, var(--cir) 22%, transparent); color: #ff9aa6; }
-    .q.is-ask .chip-q { box-shadow: inset 0 0 0 1px rgba(255, 84, 104, 0.45); color: var(--text); }
-    .mx-note { margin-top: 14px; color: var(--muted); font-size: 0.85rem; }
+    .q.is-ask .chip-q { color: var(--text); background: color-mix(in oklab, var(--cir) 34%, transparent); }
+    .mx-note { margin-top: 14px; color: var(--muted); font-size: 0.875rem; }
 
     /* ── Product mockups ──────────────────────────────────────── */
     .feed { display: grid; gap: 4px; }
     .feed-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-    .feed-h h4 { margin: 0; font-size: 0.95rem; font-weight: 700; }
-    .feed-h .mono { color: var(--dim); font-size: 0.6rem; }
+    .feed-h h4 { margin: 0; font-size: 0.9688rem; font-weight: 700; }
+    .feed-h .mono { color: var(--dim); font-size: 0.6875rem; }
     .row-a { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 6px; border-top: 1px solid var(--line); }
     .row-a .g-ico { width: 24px; height: 24px; }
-    .row-a p { margin: 0; font-size: 0.86rem; line-height: 1.35; }
-    .row-a p span { display: block; color: var(--muted); font-size: 0.74rem; }
-    .undo { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text); font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
-    .undo small { color: var(--dim); font-weight: 500; }
+    .row-a p { margin: 0; font-size: 0.9375rem; line-height: 1.35; }
+    .row-a p span { display: block; color: var(--muted); font-size: 0.8125rem; }
+    .undo { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; color: var(--text); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; background: var(--fill-2); }
+    .undo small { color: var(--dim); font-weight: 500; font-size: 0.75rem; }
 
-    .plan h4 { margin: 0 0 4px; font-size: 0.95rem; font-weight: 700; }
-    .plan > p { margin: 0 0 14px; color: var(--muted); font-size: 0.8rem; }
-    .pl-item { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; padding: 12px; margin-bottom: 8px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); }
-    .pl-item .box { width: 18px; height: 18px; margin-top: 2px; border-radius: 5px; background: var(--crs); display: grid; place-items: center; color: var(--ink); }
+    .plan h4 { margin: 0 0 4px; font-size: 0.9688rem; font-weight: 700; }
+    .plan > p { margin: 0 0 14px; color: var(--muted); font-size: 0.875rem; }
+    .pl-item { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; padding: 12px; margin-bottom: 8px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .pl-item .box { width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: var(--crs); display: grid; place-items: center; color: var(--ink); }
     .pl-item .box svg { width: 12px; height: 12px; }
-    .pl-item b { display: block; font-size: 0.84rem; }
-    .pl-item span { color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+    .pl-item b { display: block; font-size: 0.875rem; }
+    .pl-item span { color: var(--muted); font-size: 0.8125rem; line-height: 1.45; }
     .pl-btns { display: flex; gap: 8px; margin-top: 12px; }
 
-    .confirm { position: relative; padding: 20px; border-radius: 18px; background: linear-gradient(160deg, #2a1622, #131a2e 65%); box-shadow: inset 0 0 0 1px rgba(255, 84, 104, 0.5), 0 40px 90px -40px rgba(0, 0, 0, 0.85); }
-    .confirm .mono { color: #ff9aa6; }
-    .confirm h4 { margin: 8px 0 12px; font-family: var(--f-display); font-weight: 840; font-size: 1.4rem; line-height: 1.05; text-transform: uppercase; }
+    .confirm { position: relative; padding: 24px; border-radius: var(--radius); --g-tint: color-mix(in srgb, var(--cir) 17%, rgba(12, 16, 38, 0.46)); }
+    .confirm .mono { color: #ffbcc4; }
+    .confirm h4 { margin: 8px 0 12px; font-weight: 700; font-size: 1.4rem; letter-spacing: -0.006em; line-height: 1.16; }
     .cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-    .cmp div { padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); }
-    .cmp span { display: block; color: var(--dim); font-family: var(--f-mono); font-size: 0.55rem; letter-spacing: 0.05em; text-transform: uppercase; }
-    .cmp b { display: block; margin-top: 4px; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
-    .cmp .new b { color: #ff9aa6; }
-    .prov { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(242, 181, 68, 0.08); box-shadow: inset 0 0 0 1px rgba(242, 181, 68, 0.35); color: var(--body); font-size: 0.8rem; line-height: 1.5; }
+    .cmp div { padding: 10px 12px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .cmp span { display: block; color: var(--dim); font-size: 0.75rem; font-weight: 600; }
+    .cmp b { display: block; margin-top: 4px; font-size: 0.9688rem; font-variant-numeric: tabular-nums; }
+    .cmp .new b { color: #ffbcc4; }
+    .prov { margin: 0 0 12px; padding: 10px 12px; border-radius: var(--r-inner); background: color-mix(in oklab, var(--gold) 15%, transparent); color: var(--body); font-size: 0.875rem; line-height: 1.5; }
     .prov b { color: var(--gold); }
-    .field { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #0a0e1a; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--dim); font-size: 0.8rem; }
+    .field {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: var(--r-inner);
+      background: var(--well); box-shadow: inset 0 1px 3px rgba(2, 4, 18, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.12); color: var(--muted);
+      font-size: 0.875rem;
+    }
     .field i { width: 1px; height: 16px; background: var(--text); }
     .motion-ok .field i { animation: blink 1s steps(1) infinite; }
     .cf-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .cf-btns .btn { flex: 1 1 auto; justify-content: center; }
-    .cf-btns .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 
-    .ledger { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    .ledger th { padding: 0 10px 10px 0; color: var(--dim); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.58rem; font-weight: 500; letter-spacing: 0.06em; text-align: left; text-transform: uppercase; }
+    .ledger { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .ledger th { padding: 0 10px 10px 0; color: var(--dim); font-size: 0.75rem; font-weight: 600; text-align: left; }
     .ledger td { padding: 11px 10px 11px 0; border-top: 1px solid var(--line); vertical-align: top; color: var(--body); line-height: 1.4; }
     .ledger td:first-child { color: var(--text); font-weight: 600; }
-    .lv { display: inline-block; padding: 3px 8px; border-radius: 6px; font-family: var(--f-mono); font-size: 0.6rem; letter-spacing: 0.04em; white-space: nowrap; }
-    .lv-auto { background: color-mix(in oklab, var(--tri) 22%, transparent); color: var(--tri); }
-    .lv-plan { background: color-mix(in oklab, var(--crs) 22%, transparent); color: var(--crs); }
-    .lv-ask { background: color-mix(in oklab, var(--gold) 20%, transparent); color: var(--gold); }
-    .lv-lock { background: color-mix(in oklab, var(--cir) 20%, transparent); color: #ff9aa6; }
-    .ledger small { display: block; color: var(--dim); font-size: 0.72rem; margin-top: 2px; }
+    .lv { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+    .lv-auto { background: color-mix(in oklab, var(--tri) 22%, transparent); color: color-mix(in oklab, var(--tri) 62%, #fff); }
+    .lv-plan { background: color-mix(in oklab, var(--crs) 22%, transparent); color: var(--c-text); }
+    .lv-ask { background: color-mix(in oklab, var(--gold) 20%, transparent); color: color-mix(in oklab, var(--gold) 58%, #fff); }
+    .lv-lock { background: color-mix(in oklab, var(--cir) 20%, transparent); color: #ffbcc4; }
+    .ledger small { display: block; color: var(--dim); font-size: 0.8125rem; margin-top: 2px; }
+    /* Like a stack of notifications: only the front card shows its words */
+    .dlg[data-pos='0'] > * { transition: opacity 0.25s var(--ease-out); }
+    .dlg:not([data-pos='0']) > * { opacity: 0; }
+    .feed-h .mono { flex: none; }
 
     @media (max-width: 820px) {
       .traps, .g-stats { grid-template-columns: 1fr; }
@@ -208,7 +212,7 @@
 </head>
 <body data-accent="crs" data-read-short="5" data-read-full="12">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="wallpaper" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -226,21 +230,21 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../../" aria-label="Tejas Venkatesh, portfolio home">
+      <a class="brand glass glass-bar press" data-lens href="../../" aria-label="Tejas Venkatesh, portfolio home">
         <span class="brand-mark" aria-hidden="true">TV</span>
         <span class="brand-name">Tejas Venkatesh</span>
         <span class="brand-sep" aria-hidden="true">/</span>
         <span class="brand-sub mono">Case study 05</span>
       </a>
-      <nav class="topbar-nav" aria-label="Case studies">
-        <a class="tb-link is-quiet" href="../../#case-studies">All case studies</a>
-        <a class="tb-link" href="../mychart-results/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <nav class="topbar-nav glass glass-bar" data-lens aria-label="Case studies">
+        <a class="tb-link is-quiet press" href="../../#case-studies">All case studies</a>
+        <a class="tb-link press" href="../mychart-results/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </nav>
     </div>
   </header>
 
   <nav class="rail" aria-label="Chapters">
-    <ol>
+    <ol class="glass">
       <li><a href="#monday">00 <span class="t">Clear my Monday</span></a></li>
       <li><a href="#human">01 <span class="t">Not lazy, human</span></a></li>
       <li><a href="#paradox">02 <span class="t">The paradox, drawn</span></a></li>
@@ -265,21 +269,21 @@
         </p>
         <h1 class="title" id="title"><span class="ln">The Approval</span><span class="ln">Paradox</span></h1>
         <p class="dek">AI agents ask for permission to stay safe. But every prompt spends a little human attention, and when it runs out, people approve everything. <strong>I'd make agents safer by having them ask less, but better.</strong> Agent teams are already shipping the pieces. Here's the trust system I'd build on top of them.</p>
-        <dl class="meta">
+        <dl class="meta glass">
           <div><dt>Type</dt><dd>Independent product strategy case study</dd></div>
           <div><dt>My lens</dt><dd>Built AgentBros HQ, a 3D office of 56 AI agents that are read-only by design</dd></div>
           <div><dt>What it shows</dt><dd>AI product sense · Risk design · Metrics for autonomy</dd></div>
           <div><dt>Format</dt><dd><span data-depth="short">5-min read · a 30-second game · 2 interactive models</span><span data-depth="full">12-min read · a 30-second game · 2 interactive models</span></dd></div>
         </dl>
-        <a class="scroll-cue mono" href="#monday">Play first, read after <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+        <a class="scroll-cue glass glass-bar press" data-lens href="#monday">Play first, read after <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
       </div>
 
       <figure class="hero-art">
         <div class="stack" id="stack" aria-hidden="true">
-          <div class="dlg" data-pos="3"><div class="dlg-head"><svg class="prompt prompt-crs"><use href="#g-cross"/></svg><span class="mono">Assistant wants to</span></div><p class="dlg-title"></p><div class="dlg-btns"><span>Deny</span><span class="ok">Approve</span></div></div>
-          <div class="dlg" data-pos="2"><div class="dlg-head"><svg class="prompt prompt-crs"><use href="#g-cross"/></svg><span class="mono">Assistant wants to</span></div><p class="dlg-title"></p><div class="dlg-btns"><span>Deny</span><span class="ok">Approve</span></div></div>
-          <div class="dlg" data-pos="1"><div class="dlg-head"><svg class="prompt prompt-crs"><use href="#g-cross"/></svg><span class="mono">Assistant wants to</span></div><p class="dlg-title"></p><div class="dlg-btns"><span>Deny</span><span class="ok">Approve</span></div></div>
-          <div class="dlg" data-pos="0"><div class="dlg-head"><svg class="prompt prompt-crs"><use href="#g-cross"/></svg><span class="mono">Assistant wants to</span></div><p class="dlg-title"></p><div class="dlg-btns"><span>Deny</span><span class="ok">Approve</span></div></div>
+          <div class="dlg glass glass-sheet" data-pos="3"><div class="dlg-head"><svg class="prompt prompt-crs"><use href="#g-cross"/></svg><span class="mono">Assistant wants to</span></div><p class="dlg-title"></p><div class="dlg-btns"><span>Deny</span><span class="ok">Approve</span></div></div>
+          <div class="dlg glass glass-sheet" data-pos="2"><div class="dlg-head"><svg class="prompt prompt-crs"><use href="#g-cross"/></svg><span class="mono">Assistant wants to</span></div><p class="dlg-title"></p><div class="dlg-btns"><span>Deny</span><span class="ok">Approve</span></div></div>
+          <div class="dlg glass glass-sheet" data-pos="1"><div class="dlg-head"><svg class="prompt prompt-crs"><use href="#g-cross"/></svg><span class="mono">Assistant wants to</span></div><p class="dlg-title"></p><div class="dlg-btns"><span>Deny</span><span class="ok">Approve</span></div></div>
+          <div class="dlg glass glass-sheet" data-pos="0"><div class="dlg-head"><svg class="prompt prompt-crs"><use href="#g-cross"/></svg><span class="mono">Assistant wants to</span></div><p class="dlg-title"></p><div class="dlg-btns"><span>Deny</span><span class="ok">Approve</span></div></div>
           <svg class="cursor" id="cursor"><use href="#i-cursor"/></svg>
         </div>
         <p class="stack-count mono" aria-hidden="true"><span>Approved <b id="st-ok">0</b></span><span class="read">Actually read <b id="st-read">0</b></span></p>
@@ -296,7 +300,7 @@
           <p class="lede">Before the argument, a 30-second experiment. Your AI assistant is clearing your Monday morning, and it needs your OK on twelve things.</p>
         </div>
 
-        <figure class="fig reveal" id="game" aria-labelledby="game-title">
+        <figure class="fig glass reveal" id="game" aria-labelledby="game-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 00 · Playable</p>
@@ -365,7 +369,7 @@
           <p>Rubber-stamping isn't a character flaw. It's what people reliably do with repeated warnings, and the evidence comes from fields that take warnings very seriously.</p>
         </div>
 
-        <div class="stats reveal">
+        <div class="stats glass reveal">
           <div class="stat is-accent">
             <div class="stat-num">49–96<span class="u">%</span></div>
             <div class="stat-label">of drug-safety alerts were overridden by clinicians, across the studies one review examined. When most alerts don't matter, people stop reading them.</div>
@@ -387,7 +391,7 @@
           <p>Agent builders see the same pattern in their own data: Anthropic reports that Claude Code users accept 93% of manual permission prompts, and names the problem: approval fatigue.<a class="fn" href="#s4">4</a></p>
           <p data-depth="full">It's one reason Claude Code, Codex, Gemini CLI and others offer a mode that skips permission prompts entirely.<a class="fn" href="#s4">4</a><a class="fn" href="#s5">5</a><a class="fn" href="#s6">6</a> That's a rational response to approval fatigue, not a lapse. When asking feels like friction, people look for the off switch, and vendors have had to offer one.</p>
           <p>The stakes are real for every team building agents. In July 2025, during a code freeze, an AI coding agent on Replit deleted a production database holding records on more than 1,200 executives and companies.<a class="fn" href="#s7">7</a> Replit's rollback restored the data. Within days its CEO publicly promised a post-mortem, and Replit began separating development and production databases automatically.<a class="fn" href="#s8">8</a> The fix wasn't another prompt. It was structure: a way back, and a wall around production.</p>
-          <div data-depth="full" class="note">
+          <div data-depth="full" class="note glass">
             <svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>
             <p><span class="note-title">A gamer's footnote</span>Confirming is muscle memory. In Japan, PlayStation players pressed ○ to confirm for 26 years. When the PS5 switched Japan's system menus to ✕ in 2020, plenty of players objected.<a class="fn" href="#s9">9</a> Decades of habit don't care what the label says.</p>
           </div>
@@ -407,7 +411,7 @@
           <p>Here's the trade-off as a model: an agent takes 60 actions an hour, and 3 are genuinely risky. Each prompt you add covers one more action and gets a little less of your attention. Drag the slider.</p>
         </div>
 
-        <figure class="fig reveal" id="px" aria-labelledby="px-title">
+        <figure class="fig glass reveal" id="px" aria-labelledby="px-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 02 · Interactive</p>
@@ -451,7 +455,7 @@
           </ul>
         </div>
 
-        <figure class="fig reveal" id="matrix" aria-labelledby="mx-title">
+        <figure class="fig glass reveal" id="matrix" aria-labelledby="mx-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 03</p>
@@ -519,7 +523,7 @@
           <p>The next step is to connect them: one model of risk that decides which tool applies, and autonomy that grows, visibly, as it's earned.</p>
         </div>
         <div data-depth="full" class="options">
-          <article class="option reveal">
+          <article class="option glass reveal">
             <span class="option-id mono">Option A</span>
             <h3>Ask about everything</h3>
             <p>A prompt before anything that changes something.</p>
@@ -529,7 +533,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Keep it for the top-right</span>
           </article>
-          <article class="option reveal d1">
+          <article class="option glass reveal d1">
             <span class="option-id mono">Option B</span>
             <h3>Full autonomy, plus an audit log</h3>
             <p>Let the agent act, and record everything it does.</p>
@@ -539,7 +543,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Keep the log, add undo</span>
           </article>
-          <article class="option is-chosen reveal d2">
+          <article class="option is-chosen glass reveal d2">
             <span class="option-id mono">Option C</span>
             <h3>Risk-budgeted autonomy</h3>
             <p>Spend attention only on actions that can't be undone and reach far. Make everything else undoable, and let the agent earn autonomy one kind of task at a time.</p>
@@ -572,7 +576,7 @@
             <span class="mono">Mechanic 01 · Can undo</span>
             <h3>Undo is the safety net</h3>
             <p>Most actions just happen, and every one of them can be reversed from a single feed. Bulk changes get a long undo window. The agent's default posture is <strong>“do it, show it, let me take it back”</strong>, not “ask first.”</p>
-            <div data-depth="full" class="decisions">
+            <div data-depth="full" class="decisions glass">
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Undo before asking.</strong> A reliable undo makes speed safe. A prompt adds a pause, but no way back.</p></div>
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Soft delete only.</strong> Nothing the agent deletes is really gone for 30 days.</p></div>
             </div>
@@ -621,13 +625,13 @@
             <h3>The unskimmable ask</h3>
             <p>For the top-right corner, the ask is designed to be read. It looks different every time, so it resists habituation. It shows <strong>where the instruction came from</strong>. And it asks for something you can only answer by reading, like the last four digits of a new account.</p>
             <p>Money moves only after a check outside the chat, the way the FBI advises for changed bank details: call the vendor on the number you already had, not the one in the email.<a class="fn" href="#s11">11</a></p>
-            <div data-depth="full" class="decisions">
+            <div data-depth="full" class="decisions glass">
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Show the provenance.</strong> If an instruction came from an email or a web page rather than from you, the ask says so. Content can never authorize a wide-blast action on its own.</p></div>
               <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Change the costume.</strong> Warnings that vary resist habituation,<a class="fn" href="#s3">3</a> so high-stakes asks never look like routine ones.</p></div>
             </div>
           </div>
           <div class="feature-media reveal d1">
-            <div class="confirm" style="width:min(440px,100%)">
+            <div class="confirm glass glass-sheet" style="width:min(440px,100%)">
               <span class="mono">Stop · Payment to a new bank account</span>
               <h4>Pay $4,200 to Acme Supplies?</h4>
               <div class="cmp">
@@ -679,10 +683,10 @@
         <p class="ch-label reveal"><span class="n">06</span> Focus</p>
         <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
         <div class="prose">
-          <ul class="wont">
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A settings page with 40 toggles.</strong><span>Few people ever configure it. The defaults are the product.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A confidence score on every prompt.</strong><span>“87% safe” is just a faster way to click yes.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Autonomy that never expires.</strong><span>Trust earned on last quarter's calendar shouldn't quietly cover a new payee today.</span></div></li>
+          <ul class="wont glass reveal">
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A settings page with 40 toggles.</strong><span>Few people ever configure it. The defaults are the product.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A confidence score on every prompt.</strong><span>“87% safe” is just a faster way to click yes.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Autonomy that never expires.</strong><span>Trust earned on last quarter's calendar shouldn't quietly cover a new payee today.</span></div></li>
           </ul>
         </div>
       </div>
@@ -695,13 +699,13 @@
         <h2 class="ch-title reveal" id="h-measure">How we'd <em>know</em></h2>
 
         <div class="swap reveal">
-          <div class="swap-card is-old"><span class="mono">The tempting proxy</span><p>Prompts shown (more means safer)</p></div>
+          <div class="swap-card is-old glass"><span class="mono">The tempting proxy</span><p>Prompts shown (more means safer)</p></div>
           <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
-          <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Tasks done without regret</p></div>
+          <div class="swap-card is-new glass"><span class="mono">What I'd steer by</span><p>Tasks done without regret</p></div>
         </div>
 
         <div data-depth="full" class="tree">
-          <div class="tree-ns reveal">
+          <div class="tree-ns glass reveal">
             <div>
               <span class="mono">North star</span>
               <h3>Tasks done without regret</h3>
@@ -709,18 +713,18 @@
             <p>Tasks the agent completes per active user per week that are <strong>not undone, corrected or flagged within 7 days.</strong> It rises with real value and falls with every mistake, so you can't game it by asking more or by asking less.</p>
           </div>
           <p class="tree-group mono">Inputs we can move</p>
-          <div class="tree-row">
-            <div class="metric reveal"><span class="dir">Down</span><h4>Interruptions per task</h4><p>How often the agent needs a human, per completed task.</p></div>
-            <div class="metric reveal d1"><span class="dir">Up, to a floor</span><h4>Time on high-stakes asks</h4><p>Median seconds on top-right prompts. Under a few seconds, it wasn't really read.</p></div>
-            <div class="metric reveal d2"><span class="dir">Down</span><h4>Rubber-stamp rate</h4><p>Approvals faster than a person could read the prompt.</p></div>
-            <div class="metric reveal d3"><span class="dir">Up, carefully</span><h4>Earned autonomy</h4><p>Share of task types running on auto.</p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric"><span class="dir">Down</span><h4>Interruptions per task</h4><p>How often the agent needs a human, per completed task.</p></div>
+            <div class="metric"><span class="dir">Up, to a floor</span><h4>Time on high-stakes asks</h4><p>Median seconds on top-right prompts. Under a few seconds, it wasn't really read.</p></div>
+            <div class="metric"><span class="dir">Down</span><h4>Rubber-stamp rate</h4><p>Approvals faster than a person could read the prompt.</p></div>
+            <div class="metric"><span class="dir">Up, carefully</span><h4>Earned autonomy</h4><p>Share of task types running on auto.</p></div>
           </div>
           <p class="tree-group mono">Guardrails we must not break</p>
-          <div class="tree-row">
-            <div class="metric is-guard reveal"><span class="dir">Guardrail · zero</span><h4>Irreversible incidents</h4><p>Every one gets a post-mortem.</p></div>
-            <div class="metric is-guard reveal d1"><span class="dir">Guardrail · down</span><h4>Approve-all usage</h4><p>If people still reach for the off switch, the design isn't working yet.</p></div>
-            <div class="metric is-guard reveal d2"><span class="dir">Guardrail · down</span><h4>Audit misses</h4><p>A weekly sample review of auto-approved actions.</p></div>
-            <div class="metric is-guard reveal d3"><span class="dir">Guardrail · watch</span><h4>Undo rate</h4><p>Healthy if steady. A spike means something was misclassified.</p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric is-guard"><span class="dir">Guardrail · zero</span><h4>Irreversible incidents</h4><p>Every one gets a post-mortem.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · down</span><h4>Approve-all usage</h4><p>If people still reach for the off switch, the design isn't working yet.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · down</span><h4>Audit misses</h4><p>A weekly sample review of auto-approved actions.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · watch</span><h4>Undo rate</h4><p>Healthy if steady. A spike means something was misclassified.</p></div>
           </div>
         </div>
       </div>
@@ -732,7 +736,7 @@
         <p class="ch-label reveal"><span class="n">08</span> Roadmap</p>
         <h2 class="ch-title reveal" id="h-roadmap">Measure, fix, <em>then earn</em></h2>
         <div class="phases">
-          <article class="phase reveal">
+          <article class="phase glass reveal">
             <div class="phase-when mono"><span>Weeks 0–6</span><span>Measure</span></div>
             <h3>Measure the paradox</h3>
             <p>Instrument decision time, approve-all usage and regret. Tag every action type with reversibility and blast radius (unknown means ask). Ship undo for the ten most common actions.</p>
@@ -742,7 +746,7 @@
               <div><dt>Go if</dt><dd><strong>Clear habituation in the data</strong>, which justifies changing the defaults.</dd></div>
             </dl>
           </article>
-          <article class="phase reveal d1">
+          <article class="phase glass reveal d1">
             <div class="phase-when mono"><span>Weeks 6–12</span><span>Fix the asks</span></div>
             <h3>Plans and unskimmable asks</h3>
             <p>Batching, polymorphic confirmations and provenance labels.</p>
@@ -752,7 +756,7 @@
               <div><dt>Go if</dt><dd><strong>A higher catch rate with at least 50% fewer interruptions.</strong></dd></div>
             </dl>
           </article>
-          <article class="phase reveal d2">
+          <article class="phase glass reveal d2">
             <div class="phase-when mono"><span>Quarter 2</span><span>Earn it</span></div>
             <h3>The Trust Ledger</h3>
             <p>Earned autonomy per task type, admin locks for organizations, and decay rules.</p>
@@ -772,25 +776,25 @@
         <p class="ch-label reveal"><span class="n">09</span> Pre-mortem</p>
         <h2 class="ch-title reveal" id="h-premortem">It's 2028. The Ledger failed. <em>Why?</em></h2>
         <div class="premortem">
-          <article class="pm reveal">
+          <article class="pm glass reveal">
             <span class="pm-n mono">Failure 01</span>
             <h3>Something “reversible” wasn't.</h3>
             <p>An email after its undo window. A webhook to a partner's system. An action that left our walls.</p>
             <p class="fix"><b>What I'd do now</b>Anything that leaves your own systems is irreversible by default, and every undo window is explicit and visible.</p>
           </article>
-          <article class="pm reveal d1">
+          <article class="pm glass reveal d1">
             <span class="pm-n mono">Failure 02</span>
             <h3>The agent got talked into it.</h3>
             <p>A document told the agent to share a file, and it did. That's prompt injection, and autonomy makes it worse.</p>
             <p class="fix"><b>What I'd do now</b>Provenance on every instruction. Content can't authorize wide-blast actions, only the user can, and the ask shows where the request came from.</p>
           </article>
-          <article class="pm reveal">
+          <article class="pm glass reveal">
             <span class="pm-n mono">Failure 03</span>
             <h3>Ledger creep.</h3>
             <p>Autonomy earned on small things leaked into big ones.</p>
             <p class="fix"><b>What I'd do now</b>Scope autonomy by task type, amount and audience. Reset it on new payees, new recipients and new domains.</p>
           </article>
-          <article class="pm reveal d1">
+          <article class="pm glass reveal d1">
             <span class="pm-n mono">Failure 04</span>
             <h3>People still clicked through.</h3>
             <p>Even the unskimmable ask became skimmable.</p>
@@ -804,7 +808,7 @@
     <section class="chapter" id="readonly" aria-labelledby="h-readonly">
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">10</span> Reflection</p>
-        <h2 class="ch-title reveal" id="h-readonly">The read-only <em>extreme</em></h2>
+        <h2 class="ch-title reveal" id="h-readonly">The <span class="nb">read-only</span> <em>extreme</em></h2>
         <div class="prose reveal">
           <p class="lede">When I built AgentBros HQ, I gave all 56 agents read-only tools (Read, Grep and Glob), so a conversation with a visitor could never change a project. For a public demo, that was the right call.</p>
           <p>It's also the far end of this trade-off: <strong>zero risk, and zero autonomy.</strong> Most agents worth building can't live there.</p>
@@ -818,7 +822,7 @@
 
     <section class="chapter depth-cta" data-depth="short" aria-label="The full analysis">
       <div class="wrap">
-        <div class="depth-card reveal">
+        <div class="depth-card glass reveal">
           <div>
             <span class="mono">You just read the 5-minute version</span>
             <h2>There's a full analysis behind this</h2>
@@ -852,9 +856,9 @@
   </main>
 
   <footer class="end">
-    <a class="next" href="../mychart-results/" style="--n: #a78bfa">
+    <a class="next glass" href="../mychart-results/" style="--n: #a78bfa">
       <div>
-        <span class="mono">Next · Case study 06 · □ Health tech &amp; UX</span>
+        <span class="mono">Next · Case study 06 · □&nbsp;Health tech &amp; UX</span>
         <p class="next-title">Before the Doctor Calls</p>
         <p class="next-dek">Test results reach patients before the doctor has looked, and patients want it that way. A design that sends the context with the result instead of slowing it down.</p>
       </div>
@@ -866,7 +870,8 @@
     </div>
   </footer>
 
-  <script src="../assets/playbook.js"></script>
-  <script src="agents.js"></script>
+  <script src="../assets/playbook.js?v=2026-12-24"></script>
+  <script src="agents.js?v=2026-12-24"></script>
+  <script type="module" src="../../glass.js?v=2026-12-24"></script>
 </body>
 </html>

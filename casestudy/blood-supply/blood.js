@@ -5,7 +5,7 @@
   "use strict";
   var PB = window.PB;
   var svg = PB.svg, fmt = PB.fmt, reduce = PB.reduce;
-  var RED = "#ff5468", GOLD = "#f2b544";
+  var RED = "var(--cir)", GOLD = "var(--gold)";
 
   /* ════════════════════════════════════════════════════════════
      1. Hero — shelf-life rings, one second per day
@@ -242,7 +242,7 @@
       svg("stop", { offset: "0%", "stop-color": RED, "stop-opacity": 0.42 }, grad);
       svg("stop", { offset: "100%", "stop-color": RED, "stop-opacity": 0.03 }, grad);
       var pat = svg("pattern", { id: "hatch", width: 5, height: 5, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
-      svg("rect", { width: 1.6, height: 5, fill: "rgba(255,84,104,0.7)" }, pat);
+      svg("rect", { width: 1.6, height: 5, fill: "var(--cir)", opacity: 0.7 }, pat);
       var clip = svg("clipPath", { id: "drawin" }, defs);
       var clipRect = svg("rect", { x: 0, y: 0, width: animate && !reduce ? 0 : W, height: H }, clip);
 
@@ -292,7 +292,7 @@
       svg("rect", { x: L, y: bTop, width: PW, height: bBot - bTop, fill: "rgba(237,240,248,0.05)" }, s);
       svg("line", { x1: L, x2: R, y1: bTop, y2: bTop, stroke: "rgba(237,240,248,0.18)", "stroke-dasharray": "3 4" }, s);
       svg("line", { x1: L, x2: R, y1: bBot, y2: bBot, stroke: "rgba(237,240,248,0.18)", "stroke-dasharray": "3 4" }, s);
-      text(s, R - 2, bTop - 5, "Safe band · " + band[0] + "–" + band[1] + " days", "lbl", "end");
+      var bandL = text(s, R - 2, bTop - 5, "Safe band · " + band[0] + "–" + band[1] + " days", "lbl lbl-halo", "end");
       svg("line", { x1: L, x2: R, y1: iBot, y2: iBot, stroke: "rgba(237,240,248,0.16)" }, s);
 
       var area = "M" + L + " " + iBot, line = "";
@@ -333,6 +333,8 @@
         var k = Math.min(1, res.expd[dd] / (avgD * 2.5));
         svg("rect", { x: x(dd), y: eTop, width: Math.max(1.2, bw), height: sH, fill: GOLD, opacity: (0.35 + 0.65 * k).toFixed(2) }, g);
       });
+
+      s.appendChild(bandL); // over the line
 
       if (animate && !reduce) {
         var t0 = performance.now(), dur = 1150;
@@ -462,7 +464,7 @@
       var beam = svg("line", { class: "beam", x1: dx, y1: dy, x2: C + Math.cos(a) * 60, y2: C + Math.sin(a) * 60, "stroke-dasharray": 140, "stroke-dashoffset": 140 }, s);
       var g = svg("g", { class: "donor" }, s);
       svg("circle", { class: "body", cx: dx, cy: dy, r: 18 }, g);
-      var lab = svg("text", { x: dx, y: dy + 3.4, "text-anchor": "middle" }, g);
+      var lab = svg("text", { x: dx, y: dy + 5, "text-anchor": "middle" }, g);
       lab.textContent = i % 2 ? "W" : "M";
       var tallies = [];
       for (var k = 0; k < 4; k++) {
@@ -473,9 +475,9 @@
     }
     var child = svg("circle", { class: "child", cx: C, cy: C, r: 52 }, s);
     var cl = svg("text", { class: "c-l", x: C, y: C - 9, "text-anchor": "middle" }, s);
-    cl.textContent = "ONE CHILD";
+    cl.textContent = "One child";
     var cn = svg("text", { class: "c-n", x: C, y: C + 19, "text-anchor": "middle" }, s);
-    cn.textContent = "WK 0";
+    cn.textContent = "Week 0";
 
     /* Schedule: a transfusion every 21 days, alternating 1 and 2 units.
        Pick the eligible donor who has given least, longest ago. */
@@ -535,7 +537,7 @@
     if (reduce) {
       for (idx = 0; idx < events.length; idx++) fire(events[idx], false);
       year.style.strokeDashoffset = 0;
-      cn.textContent = "WK 52";
+      cn.textContent = "Week 52";
       if (toggle) toggle.hidden = true;
       return;
     }
@@ -546,7 +548,7 @@
       elapsed = t - t0;
       var day = Math.min(365, (elapsed / DUR) * 365);
       year.style.strokeDashoffset = yc * (1 - day / 365);
-      cn.textContent = "WK " + Math.min(52, Math.floor(day / 7));
+      cn.textContent = "Week " + Math.min(52, Math.floor(day / 7));
       while (idx < events.length && events[idx].day <= day) { fire(events[idx], true); idx++; }
       if (elapsed >= DUR + HOLD) { elapsed = 0; t0 = null; resetRun(); }
       raf = requestAnimationFrame(frame);

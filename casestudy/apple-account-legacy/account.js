@@ -168,7 +168,7 @@
         $("dz-tried").textContent = Object.keys(tried).length + " of 4 doors tried";
         render(key);
         if (window.innerWidth <= 1080) {
-          var top = tlv.getBoundingClientRect().top + window.scrollY - 76;
+          var top = tlv.getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 16;
           window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
         }
       });

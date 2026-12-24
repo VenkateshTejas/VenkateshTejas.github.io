@@ -335,7 +335,7 @@
       svg("text", { class: "rival-t", x: mid, y: y(NYC.rival) - 6, "text-anchor": "middle" }, cmp).textContent = "Apps asking at checkout · $2.17";
       var bt = svg("text", { class: "band-t", x: mid, y: y((NYC.rival + 1) / 2) + 4, "text-anchor": "middle", fill: "#ffd0c6" }, cmp);
       bt.textContent = "The button · $1.41";
-      var pt = svg("text", { class: "band-t", x: mid, y: y((NYC.before + NYC.rival) / 2) + 4, "text-anchor": "middle", fill: "#9aa3be" }, cmp);
+      var pt = svg("text", { class: "band-t", x: mid, y: y((NYC.before + NYC.rival) / 2) + 4, "text-anchor": "middle", fill: "var(--muted)" }, cmp);
       pt.textContent = "Everything else · $1.49";
 
       /* Baseline */
@@ -457,7 +457,8 @@
 
     function row(x, animate) {
       var d = el("div", { class: "stub-row" + (animate ? " new" : "") }, rows);
-      el("span", { text: x.j.t + " " + x.j.w }, d);
+      var w = x.j.w.split(" · ");
+      el("i", { text: " · " + w[1] }, el("span", { text: x.j.t + " " + w[0] }, d));
       el("span", { text: money(x.pay) }, d);
       el("span", { class: x.tip ? "" : "t0", text: money(x.tip) }, d);
       el("span", { text: money(x.pay + x.tip) }, d);

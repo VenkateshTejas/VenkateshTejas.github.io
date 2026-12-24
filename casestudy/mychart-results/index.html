@@ -1,19 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-wall="violet">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Before the Doctor Calls — Case study 06 · Tejas Venkatesh</title>
   <meta name="description" content="Test results now often reach patients' MyChart before a clinician has looked, and patients want it that way. An independent product design case study that builds on what Epic and health systems already offer: giving each result its context, showing who has looked, and asking how patients want to hear when the test is ordered.">
-  <meta name="theme-color" content="#070914">
+  <meta name="theme-color" content="#070b28">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Before the Doctor Calls — an independent product design case study">
   <meta property="og:description" content="Don't slow the result down. Send the context with it.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Crect x='19' y='19' width='26' height='26' rx='3' fill='none' stroke='%23a78bfa' stroke-width='6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
-  <link rel="stylesheet" href="../assets/playbook.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Inter:opsz,wght@14..32,400..700&display=swap">
+  <link rel="stylesheet" href="../../glass.css?v=2026-12-24">
+  <link rel="stylesheet" href="../assets/playbook.css?v=2026-12-24">
   <style>
     /* This playbook's accent: a calm violet, in place of the □ pink */
     body { --sqr: #a78bfa; --red: #e5484d; --amber: #f2b544; }
@@ -21,28 +22,30 @@
     .hero .title { font-size: clamp(2.5rem, 6.3vw, 6.1rem); }
 
     /* ── Portal screens (light, like a real patient portal) ───── */
-    .pt { --pt-bg: #f5f6fb; --pt-ink: #161a2b; --pt-mute: #5b6178; --pt-line: #dfe2ee; --pt-red: #c9303f; --pt-vio: #6d4fd8;
-      background: var(--pt-bg); color: var(--pt-ink); font-family: var(--f-body); }
+    .pt {
+      --pt-bg: #f5f6fb; --pt-ink: #161a2b; --pt-mute: #5b6178; --pt-line: #dfe2ee; --pt-red: #c9303f; --pt-vio: #6d4fd8; background: var(--pt-bg);
+      color: var(--pt-ink); font-family: var(--f-body);
+    }
     .pt .mono { color: var(--pt-mute); }
 
     /* ── Hero: a phone on a nightstand ────────────────────────── */
     .night { width: min(460px, 100%); margin: 0 auto; }
     .night svg { width: 100%; height: auto; overflow: visible; }
-    .night .stand { fill: #131a2e; stroke: rgba(237, 240, 248, 0.16); stroke-width: 1.5; }
-    .night .leg { fill: #0d1222; }
+    .night .stand { fill: var(--surface-2); stroke: rgba(237, 240, 248, 0.16); stroke-width: 1.5; }
+    .night .leg { fill: var(--surface); }
     .night .moon { fill: none; stroke: rgba(237, 240, 248, 0.35); stroke-width: 2; }
     .night .star { fill: rgba(237, 240, 248, 0.4); }
-    .night .ph-body { fill: #0b0f1c; stroke: rgba(237, 240, 248, 0.22); stroke-width: 2; }
+    .night .ph-body { fill: var(--ink); stroke: rgba(237, 240, 248, 0.22); stroke-width: 2; }
     .night .ph-screen { fill: #1b1640; }
-    .night .ph-time { fill: #fff; font-family: var(--f-display); font-weight: 760; font-size: 40px; letter-spacing: -0.01em; }
-    .night .ph-date { fill: rgba(255, 255, 255, 0.7); font-family: var(--f-body); font-size: 10px; font-weight: 600; }
+    .night .ph-time { fill: #fff; font-weight: 700; font-size: 40px; letter-spacing: -0.006em; }
+    .night .ph-date { fill: rgba(255, 255, 255, 0.7); font-family: var(--f-body); font-size: 11.5px; font-weight: 600; }
     .night .nt rect { fill: rgba(255, 255, 255, 0.92); }
     .night .nt .ic { fill: var(--sqr); }
-    .night .nt text { fill: #161a2b; font-family: var(--f-body); font-size: 9.5px; }
+    .night .nt text { fill: #161a2b; font-family: var(--f-body); font-size: 11.5px; }
     .night .nt .t1 { font-weight: 700; }
-    .night .nt .t0 { fill: #5b6178; font-size: 8px; font-family: var(--f-mono); letter-spacing: 0.04em; }
-    .night .h-badge rect { fill: #2a1016; stroke: var(--red); stroke-width: 1.5; }
-    .night .h-badge text { fill: #ffd0d6; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; }
+    .night .nt .t0 { fill: #5b6178; font-size: 10.5px; font-weight: 600; }
+    .night .h-badge rect { fill: color-mix(in srgb, var(--red) 26%, var(--wall-deep)); stroke: var(--red); stroke-width: 1.5; }
+    .night .h-badge text { fill: #ffd0d6; font-size: 13px; font-weight: 600; }
     .night .glow { opacity: 0.55; transform-box: fill-box; transform-origin: center; }
     .motion-ok .night .glow { animation: glow 2.6s var(--ease-out) 3 both; }
     .motion-ok .night .nt { animation: drop 0.9s var(--ease-out) 0.5s both; }
@@ -50,97 +53,104 @@
     @keyframes glow { 0% { opacity: 0.15; transform: scale(0.9); } 40% { opacity: 0.7; transform: scale(1.04); } 100% { opacity: 0.55; transform: scale(1); } }
     @keyframes drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
     .night-cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--dim); }
-    .night-cap span:last-child { color: var(--sqr); }
+    .night-cap span:last-child { color: var(--c-text); }
 
     /* ── Fig 00: the weekend ──────────────────────────────────── */
     .wk { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: start; }
     .wk .phone { width: 100%; aspect-ratio: auto; height: 560px; }
     .wk-scr { position: absolute; inset: 0; display: flex; flex-direction: column; padding-top: 46px; }
     .wk-lock { background: radial-gradient(120% 70% at 50% 0%, #3a2b7a, #120f2a 70%); color: #fff; align-items: center; }
-    .wk-lock-time { margin-top: 26px; font-family: var(--f-display); font-weight: 760; font-size: 3.6rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-    .wk-lock-date { margin-top: 6px; color: rgba(255, 255, 255, 0.72); font-size: 0.8rem; font-weight: 600; }
-    .wk-notif { display: grid; grid-template-columns: 30px 1fr; gap: 4px 10px; width: calc(100% - 24px); margin-top: 30px; padding: 12px; border: 0; border-radius: 18px; background: rgba(255, 255, 255, 0.9); color: #161a2b; text-align: left; cursor: pointer; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6); transition: transform 0.2s var(--ease-out), background-color 0.2s; }
+    .wk-lock-time { margin-top: 26px; font-weight: 700; font-size: 3.6rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .wk-lock-date { margin-top: 6px; color: rgba(255, 255, 255, 0.72); font-size: 0.875rem; font-weight: 600; }
+    .wk-notif {
+      display: grid; grid-template-columns: 30px 1fr; gap: 4px 10px; width: calc(100% - 24px); margin-top: 30px; padding: 12px; border: 0;
+      border-radius: 20px; background: rgba(255, 255, 255, 0.9); color: #161a2b; text-align: left; cursor: pointer;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6); transition: transform 0.2s var(--ease-out), background-color 0.2s;
+    }
     .wk-notif:hover { transform: translateY(-1px); background: #fff; }
     .wk-notif i { grid-row: span 2; width: 30px; height: 30px; border-radius: 8px; background: var(--sqr); }
-    .wk-notif b { font-size: 0.78rem; }
-    .wk-notif span { font-size: 0.72rem; color: #3b4057; }
-    .wk-notif small { grid-column: 2; color: #6b7088; font-size: 0.62rem; }
+    .wk-notif b { font-size: 0.8125rem; }
+    .wk-notif span { font-size: 0.8125rem; color: #3b4057; }
+    .wk-notif small { grid-column: 2; color: #6b7088; font-size: 0.6875rem; }
     .motion-ok .wk-notif { animation: buzz 0.5s ease-in-out 0.6s 2; }
     @keyframes buzz { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
-    .wk-result { overflow-y: auto; scrollbar-width: thin; }
+    .wk-result { overflow-y: auto; scrollbar-width: none; }
     .phone-screen.is-light .phone-status { color: #161a2b; }
     .phone-screen.is-light .phone-status i { box-shadow: inset 0 0 0 1px rgba(22, 26, 43, 0.6); }
     .phone-screen.is-light .phone-status i::after { background: #161a2b; }
-    .pt-bar { display: flex; align-items: center; gap: 8px; padding: 6px 16px 10px; border-bottom: 1px solid var(--pt-line); font-size: 0.78rem; font-weight: 700; }
+    .pt-bar { display: flex; align-items: center; gap: 8px; padding: 6px 16px 10px; border-bottom: 1px solid var(--pt-line); font-size: 0.8125rem; font-weight: 700; }
     .pt-bar span { color: var(--pt-vio); font-size: 1rem; line-height: 1; }
     .pt-body { padding: 12px 14px 18px; display: grid; gap: 10px; align-content: start; }
     .pt-body h4 { margin: 0; font-size: 1rem; line-height: 1.25; }
-    .pt-meta { margin: -6px 0 0; color: var(--pt-mute); font-size: 0.66rem; }
-    .lab { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
-    .lab th { padding: 6px 4px; border-bottom: 1px solid var(--pt-line); color: var(--pt-mute); font-weight: 600; text-align: left; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .pt-meta { margin: -6px 0 0; color: var(--pt-mute); font-size: 0.75rem; }
+    .lab { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+    .lab th { padding: 6px 4px; border-bottom: 1px solid var(--pt-line); color: var(--pt-mute); font-weight: 600; text-align: left; font-size: 0.75rem; }
     .lab td { padding: 8px 4px; border-bottom: 1px solid var(--pt-line); vertical-align: top; font-variant-numeric: tabular-nums; }
     .lab td:nth-child(2) { font-weight: 700; }
-    .lab .flag { display: inline-block; min-width: 18px; padding: 1px 4px; border-radius: 4px; background: var(--pt-red); color: #fff; font-weight: 800; text-align: center; }
+    .lab .flag { display: inline-block; min-width: 18px; padding: 1px 4px; border-radius: 999px; background: var(--pt-red); color: #fff; font-weight: 800; text-align: center; }
     .lab tr.is-hi td:nth-child(2) { color: var(--pt-red); }
-    .pt-none { margin: 2px 0 0; color: var(--pt-mute); font-size: 0.68rem; }
-    .pt-note { padding: 10px 12px; border-radius: 12px; background: #ece8ff; box-shadow: inset 0 0 0 1px #d4ccff; font-size: 0.72rem; line-height: 1.45; }
-    .pt-note b { display: block; margin-bottom: 3px; color: var(--pt-vio); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .pt-none { margin: 2px 0 0; color: var(--pt-mute); font-size: 0.75rem; }
+    .pt-note { padding: 10px 12px; border-radius: var(--r-inner); background: #ece8ff; box-shadow: inset 0 0 0 1px #d4ccff; font-size: 0.8125rem; line-height: 1.45; }
+    .pt-note b { display: block; margin-bottom: 3px; color: var(--pt-vio); font-size: 0.8125rem; }
     .motion-ok .pt-note { animation: drop 0.6s var(--ease-out) both; }
 
     .wk-panel { display: grid; gap: 14px; min-width: 0; }
-    .wk-clock { padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); }
+    .wk-clock { padding: 16px 18px; border-radius: var(--r-inner); background: var(--fill-1); }
     .wk-clock .mono { color: var(--dim); }
-    .wk-clock b { display: block; margin-top: 6px; font-family: var(--f-display); font-weight: 820; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
-    .wk-sub { display: block; margin-top: 8px; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+    .wk-clock b { display: block; margin-top: 6px; font-weight: 700; font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: -0.018em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .wk-sub { display: block; margin-top: 8px; color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
     .wk-meters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .wk-worry { grid-column: 1 / -1; padding: 12px 16px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
+    .wk-worry { grid-column: 1 / -1; padding: 12px 16px 14px; border-radius: var(--r-inner); background: var(--fill-1); }
     .wk-worry .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
     .wk-worry .mono { color: var(--dim); }
-    .wk-worry b { font-size: 0.95rem; transition: color 0.3s; }
-    .wk-worry-bar { height: 10px; margin-top: 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
-    .wk-worry-bar i { display: block; width: 0; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--sqr), var(--amber) 55%, var(--red)); background-size: 300px 100%; transition: width 0.6s var(--ease-out); }
+    .wk-worry b { font-size: 0.9688rem; transition: color 0.3s; }
+    .wk-worry-bar { height: 10px; margin-top: 10px; border-radius: 6px; background: var(--fill-2); overflow: hidden; container-type: inline-size; }
+    .wk-worry-bar i { display: block; width: 0; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--sqr), var(--amber) 55%, var(--red)); background-size: 100cqi 100%; transition: width 0.6s var(--ease-out); }
     .wk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .wk-actions .btn[disabled] { opacity: 0.4; cursor: not-allowed; }
     .wk-actions .btn-accent { padding: 0 20px; }
-    .wk-skip { padding: 6px 2px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.88rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+    .wk-skip { padding: 6px 2px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.9375rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
     .wk-skip:hover { color: var(--text); }
-    .wk-skip[disabled] { opacity: 0.4; cursor: not-allowed; }
+    .wk-skip[disabled] { cursor: not-allowed; color: var(--dim); }
     .wk-log { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; min-height: 120px; }
-    .wk-log li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.025); color: var(--body); font-size: 0.86rem; line-height: 1.45; }
-    .wk-log li span { color: var(--dim); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.62rem; letter-spacing: 0.04em; padding-top: 3px; }
-    .wk-log li.is-new { box-shadow: inset 2px 0 0 var(--sqr); }
-    .wk-log li.is-good { box-shadow: inset 2px 0 0 var(--tri); color: var(--text); }
+    .wk-log li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 8px 12px; border-radius: 14px; background: var(--fill-1); color: var(--body); font-size: 0.9375rem; line-height: 1.45; }
+    .wk-log li span { color: var(--dim); font-size: 0.8125rem; font-weight: 600; padding-top: 3px; }
+    .wk-log li.is-new { background: color-mix(in oklab, var(--sqr) 24%, transparent); }
+    .wk-log li.is-good { color: var(--text); background: color-mix(in oklab, var(--tri) 20%, transparent); }
     .motion-ok .wk-log li.is-new { animation: drop 0.4s var(--ease-out) both; }
-    .wk-hint { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .wk-hint { margin: 0; color: var(--muted); font-size: 0.9688rem; }
     .wk-strip { margin-top: 20px; }
-    .wk-strip .lbl { fill: var(--dim); font-size: 9.5px; text-transform: uppercase; }
-    .wk-end { margin-top: 18px; padding: 18px 20px; border-radius: 14px; background: color-mix(in oklab, var(--sqr) 9%, transparent); box-shadow: inset 0 0 0 1px var(--c-line); }
-    .wk-end h4 { margin: 0; font-family: var(--f-display); font-weight: 830; font-size: clamp(1.2rem, 2.4vw, 1.6rem); line-height: 1.1; text-transform: uppercase; }
-    .wk-end p { margin: 8px 0 0; color: var(--body); font-size: 0.95rem; line-height: 1.55; }
+    .wk-strip .lbl { fill: var(--dim); font-size: 11.5px; font-weight: 600; }
+    .wk-end { margin-top: 18px; padding: 18px 20px; border-radius: var(--r-inner); background: color-mix(in oklab, var(--sqr) 16%, transparent); }
+    .wk-end h4 { margin: 0; font-weight: 700; font-size: clamp(1.2rem, 2.4vw, 1.6rem); letter-spacing: -0.006em; line-height: 1.16; }
+    .wk-end p { margin: 8px 0 0; color: var(--body); font-size: 0.9688rem; line-height: 1.55; }
     .wk-end p strong { color: var(--text); }
     .wk-end .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; }
 
     /* ── Fig 02: the wipe ─────────────────────────────────────── */
     .wp-ctl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 22px; align-items: end; margin-bottom: 18px; }
-    .wp-stage { position: relative; display: grid; max-width: 520px; margin: 0 auto; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong), 0 40px 80px -40px rgba(0, 0, 0, 0.8); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; --x: 50%; }
+    .wp-stage {
+      position: relative; display: grid; max-width: 520px; margin: 0 auto; border-radius: 24px; overflow: hidden;
+      box-shadow: 0 0 0 1px var(--line-strong), 0 40px 80px -40px rgba(0, 0, 0, 0.8); touch-action: pan-y; cursor: ew-resize; user-select: none;
+      -webkit-user-select: none; --x: 50%;
+    }
     .wp-layer { grid-area: 1 / 1; min-width: 0; padding: 16px 18px 20px; }
     .wp-old { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
     .wp-new { clip-path: inset(0 0 0 var(--x)); background: #fbfbfe; }
-    .wp-tag { position: absolute; top: 10px; z-index: 3; padding: 3px 8px; border-radius: 6px; background: rgba(7, 9, 20, 0.82); color: #fff; font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.56rem; letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none; transition: opacity 0.2s; }
+    .wp-tag { position: absolute; top: 10px; z-index: 3; padding: 3px 8px; border-radius: 999px; background: rgba(7, 9, 20, 0.82); color: #fff; font-size: 0.75rem; font-weight: 600; pointer-events: none; transition: opacity 0.2s; }
     .wp-tag.l { left: 10px; }
     .wp-tag.is-off { opacity: 0; }
     .wp-tag.r { right: 10px; background: var(--sqr); color: var(--ink); }
     .wp-handle { position: absolute; top: 0; bottom: 0; left: var(--x); z-index: 4; width: 44px; margin-left: -22px; display: grid; place-items: center; cursor: ew-resize; touch-action: none; }
-    .wp-handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--sqr); box-shadow: 0 0 12px var(--sqr); }
-    .wp-grip { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--sqr); color: var(--ink); box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.6); font-weight: 800; font-size: 0.8rem; letter-spacing: -0.04em; transition: transform 0.2s var(--ease-out); }
+    .wp-handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--sqr); }
+    .wp-grip { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--sqr); color: var(--ink); box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.6); font-weight: 800; font-size: 0.875rem; letter-spacing: -0.04em; transition: transform 0.2s var(--ease-out); }
     .wp-handle:hover .wp-grip, .wp-stage.is-drag .wp-grip { transform: scale(1.1); }
     .wp-handle:focus-visible { outline: none; }
     .wp-handle:focus-visible .wp-grip { outline: 2px solid var(--text); outline-offset: 3px; }
     .wp-hint { margin: 12px 0 0; color: var(--dim); text-align: center; }
     .old-v { transition: color 0.2s; }
-    .new-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; padding-top: 18px; }
-    .new-top .mono { font-size: 0.56rem; }
-    .rv { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 999px; background: #fff4dc; color: #7a5300; font-size: 0.64rem; font-weight: 700; }
+    .new-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; padding-top: 28px; }
+    .new-top .mono { font-size: 0.6875rem; }
+    .rv { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 999px; background: #fff4dc; color: #7a5300; font-size: 0.6875rem; font-weight: 700; }
     .rv i { width: 7px; height: 7px; border-radius: 50%; background: #e0a100; }
     .motion-ok .rv i { animation: blink 2.4s ease-in-out infinite; }
     @keyframes blink { 50% { opacity: 0.35; } }
@@ -148,22 +158,22 @@
     .new-head.z-in { color: #1d7a5a; }
     .new-head.z-near { color: #8a5a00; }
     .new-head.z-high { color: var(--pt-red); }
-    .new-sub { margin: 0; color: var(--pt-mute); font-size: 0.78rem; }
+    .new-sub { margin: 0; color: var(--pt-mute); font-size: 0.8125rem; }
     .new-sub b { color: var(--pt-ink); font-variant-numeric: tabular-nums; }
     .nl { margin: 10px 0 4px; }
     .nl svg { width: 100%; height: auto; overflow: visible; }
     .nl text { font-family: var(--f-body); }
-    .new-box { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #f1f2f8; }
-    .new-box .mono { display: block; margin-bottom: 3px; font-size: 0.54rem; color: #6a7090; }
-    .new-box p { margin: 0; font-size: 0.76rem; line-height: 1.45; }
+    .new-box { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-inner); background: #f1f2f8; }
+    .new-box .mono { display: block; margin-bottom: 3px; font-size: 0.6875rem; color: #6a7090; }
+    .new-box p { margin: 0; font-size: 0.8125rem; line-height: 1.45; }
     .new-box.is-next { background: #efeaff; }
-    .new-pref { margin: 10px 0 0; color: var(--pt-mute); font-size: 0.66rem; }
+    .new-pref { margin: 10px 0 0; color: var(--pt-mute); font-size: 0.75rem; }
     .new-pref u { color: var(--pt-vio); text-underline-offset: 2px; }
-    .wp-ev { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 14px 24px; align-items: center; margin-top: 20px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
-    .wp-ev p { margin: 0; color: var(--body); font-size: 0.92rem; line-height: 1.55; }
+    .wp-ev { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 14px 24px; align-items: center; margin-top: 20px; padding: 16px 18px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .wp-ev p { margin: 0; color: var(--body); font-size: 0.9688rem; line-height: 1.55; }
     .wp-ev p strong { color: var(--text); }
     .ev-bars { display: grid; gap: 8px; }
-    .ev-bar { display: grid; grid-template-columns: 118px minmax(0, 1fr) 52px; gap: 10px; align-items: center; color: var(--muted); font-size: 0.78rem; }
+    .ev-bar { display: grid; grid-template-columns: 118px minmax(0, 1fr) 52px; gap: 10px; align-items: center; color: var(--muted); font-size: 0.8125rem; }
     .ev-bar i { display: block; height: 10px; border-radius: 5px; background: var(--dim); transition: width 0.6s var(--ease-out); }
     .ev-bar.is-new i { background: var(--sqr); }
     .ev-bar b { color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }
@@ -171,29 +181,29 @@
 
     /* ── Fig 03: choose how you hear ──────────────────────────── */
     .ch { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(18px, 3vw, 36px); align-items: start; }
-    .order { border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong), 0 30px 70px -40px rgba(0, 0, 0, 0.8); }
+    .order { border-radius: 24px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong), 0 30px 70px -40px rgba(0, 0, 0, 0.8); }
     .order-in { padding: 16px; display: grid; gap: 10px; }
-    .order-in > .mono { font-size: 0.56rem; }
+    .order-in > .mono { font-size: 0.6875rem; }
     .order-in h4 { margin: 0; font-size: 1.05rem; line-height: 1.25; }
-    .order-in > p { margin: -4px 0 0; color: var(--pt-mute); font-size: 0.76rem; line-height: 1.45; }
-    .opt { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 4px 10px; width: 100%; padding: 11px 12px; border: 0; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--pt-line); color: var(--pt-ink); font: inherit; text-align: left; cursor: pointer; transition: box-shadow 0.2s, background-color 0.2s; }
+    .order-in > p { margin: -4px 0 0; color: var(--pt-mute); font-size: 0.8125rem; line-height: 1.45; }
+    .opt { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 4px 10px; width: 100%; padding: 11px 12px; border: 0; border-radius: var(--r-inner); background: #fff; box-shadow: inset 0 0 0 1px var(--pt-line); color: var(--pt-ink); font: inherit; text-align: left; cursor: pointer; transition: box-shadow 0.2s, background-color 0.2s; }
     .opt:hover { box-shadow: inset 0 0 0 1px #b9b0f0; }
     .opt:focus-visible { outline: 2px solid var(--pt-vio); outline-offset: 2px; }
     .opt i { grid-row: span 2; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; box-shadow: inset 0 0 0 2px #b6bbd0; transition: box-shadow 0.2s; }
-    .opt b { font-size: 0.82rem; }
-    .opt span { color: var(--pt-mute); font-size: 0.7rem; line-height: 1.4; }
+    .opt b { font-size: 0.875rem; }
+    .opt span { color: var(--pt-mute); font-size: 0.75rem; line-height: 1.4; }
     .opt[aria-checked="true"] { background: #f1edff; box-shadow: inset 0 0 0 1.5px var(--pt-vio); }
     .opt[aria-checked="true"] i { box-shadow: inset 0 0 0 5px var(--pt-vio); }
     .opt[aria-disabled="true"] { cursor: default; }
-    .opt .share { grid-column: 2; display: none; font-style: normal; margin-top: 2px; color: var(--pt-vio); font-weight: 700; font-size: 0.66rem; }
+    .opt .share { grid-column: 2; display: none; font-style: normal; margin-top: 2px; color: var(--pt-vio); font-weight: 700; font-size: 0.75rem; }
     .order.is-each .opt .share { display: block; }
     .order.is-each .opt[aria-checked="true"] { background: #fff; box-shadow: inset 0 0 0 1px var(--pt-line); }
     .order.is-each .opt[aria-checked="true"] i { box-shadow: inset 0 0 0 2px #b6bbd0; }
-    .order-foot { margin: 0; color: var(--pt-mute); font-size: 0.64rem; line-height: 1.45; }
+    .order-foot { margin: 0; color: var(--pt-mute); font-size: 0.6875rem; line-height: 1.45; }
     .who { margin-top: 16px; }
     .sim-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
     .people100 { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(4px, 0.8vw, 7px); max-width: 380px; }
-    .pp { position: relative; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1.5px var(--k, var(--dim)); transition: background-color 0.4s, box-shadow 0.4s, transform 0.4s var(--ease-out); }
+    .pp { position: relative; aspect-ratio: 1; border-radius: 50%; background: var(--fill-1); box-shadow: inset 0 0 0 1.5px var(--k, var(--dim)); transition: background-color 0.4s, box-shadow 0.4s, transform 0.4s var(--ease-out); }
     .pp.t-near { --k: var(--amber); }
     .pp.t-high { --k: var(--red); }
     .pp.t-norm { --k: rgba(237, 240, 248, 0.38); }
@@ -201,9 +211,9 @@
     .pp.is-held { box-shadow: inset 0 0 0 1.5px var(--k); background: repeating-linear-gradient(45deg, transparent 0 3px, color-mix(in oklab, var(--k) 35%, transparent) 3px 5px); }
     .pp.is-worried { box-shadow: inset 0 0 0 1.5px var(--k), 0 0 0 2.5px var(--red); }
     .pp.is-worried::after { content: "!"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: clamp(0.55rem, 1.2vw, 0.8rem); }
-    .pp .env { position: absolute; right: -3px; top: -3px; width: 42%; height: 30%; min-width: 8px; min-height: 6px; border-radius: 2px; background: var(--sqr); box-shadow: 0 0 0 2px #0d1222; opacity: 0; transform: scale(0.4); transition: opacity 0.3s, transform 0.35s var(--ease-out); }
+    .pp .env { position: absolute; right: -3px; top: -3px; width: 42%; height: 30%; min-width: 8px; min-height: 6px; border-radius: 2px; background: var(--sqr); box-shadow: 0 0 0 2px var(--surface); opacity: 0; transform: scale(0.4); transition: opacity 0.3s, transform 0.35s var(--ease-out); }
     .pp.is-msg .env { opacity: 1; transform: none; }
-    .lg { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; color: var(--muted); font-size: 0.8rem; }
+    .lg { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; color: var(--muted); font-size: 0.875rem; }
     .lg span { display: inline-flex; align-items: center; gap: 7px; }
     .lg i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
     .sim-body { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -213,7 +223,7 @@
     .inbox { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 8px; min-height: 12px; }
     .inbox i { width: 14px; height: 10px; border-radius: 2px; background: var(--sqr); opacity: 0.85; }
     .motion-ok .inbox i { animation: drop 0.35s var(--ease-out) both; }
-    .sim-say { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); color: var(--body); font-size: 0.92rem; line-height: 1.55; }
+    .sim-say { margin-top: 14px; padding: 14px 16px; border-radius: var(--r-inner); background: var(--fill-1); color: var(--body); font-size: 0.9688rem; line-height: 1.55; }
     .sim-say b { color: var(--text); }
 
     /* ── Fig 05: annotated redesign ───────────────────────────── */
@@ -223,44 +233,25 @@
     .anat-scr [data-zone] { position: relative; border-radius: 10px; transition: box-shadow 0.25s, opacity 0.25s, background-color 0.25s; }
     .anat.has-hl .anat-scr [data-zone] { opacity: 0.38; }
     .anat.has-hl .anat-scr [data-zone].is-hl { opacity: 1; box-shadow: 0 0 0 2px var(--pt-vio), 0 0 0 6px rgba(109, 79, 216, 0.18); }
-    .pin { position: absolute; z-index: 2; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: var(--sqr); color: var(--ink); font-family: var(--f-mono); font-size: 0.66rem; font-weight: 700; cursor: pointer; box-shadow: 0 0 0 3px #0d1222; transition: transform 0.2s var(--ease-out), background-color 0.2s; }
+    .pin { position: absolute; z-index: 2; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: var(--sqr); color: var(--ink); font-size: 0.8125rem; font-weight: 600; cursor: pointer; box-shadow: 0 0 0 3px var(--surface); transition: transform 0.2s var(--ease-out), background-color 0.2s; }
     .pin:hover, .pin.is-hl { transform: scale(1.15); background: #fff; }
     .pin.r { right: -13px; }
     .pin.l { left: -13px; }
     .anat-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-    .anat-item { display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s; }
-    .anat-item:hover { background: rgba(255, 255, 255, 0.05); }
-    .anat-item.is-on { background: color-mix(in oklab, var(--sqr) 10%, transparent); box-shadow: inset 0 0 0 1.5px var(--c-line); }
+    .anat-item { display: grid; gap: 4px; padding: 14px 16px; border-radius: var(--r-inner); background: var(--fill-1); cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s; }
+    .anat-item:hover { background: var(--fill-2); }
+    .anat-item.is-on { background: color-mix(in oklab, var(--sqr) 17%, transparent); box-shadow: inset 0 0 0 1.5px var(--c-line); }
     .anat-btn { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-    .anat-btn .n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c-soft); color: var(--sqr); font-family: var(--f-mono); font-size: 0.66rem; font-weight: 700; }
+    .anat-btn .n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c-soft); color: var(--c-text); font-size: 0.8125rem; font-weight: 600; }
     .anat-btn[aria-pressed="true"] .n { background: var(--sqr); color: var(--ink); }
-    .anat-btn b { font-size: 0.98rem; line-height: 1.35; }
-    .anat-item .why { margin: 0 0 0 38px; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
-
-    /* ── What already exists ──────────────────────────────────── */
-    .exists { margin: clamp(26px, 4vw, 40px) 0; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
-    .ex-head, .ex-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); padding: 14px clamp(16px, 2.4vw, 24px); }
-    .ex-head { color: var(--dim); background: rgba(255, 255, 255, 0.025); }
-    .ex-head span:last-child { color: var(--sqr); }
-    .ex-row { border-top: 1px solid var(--line); }
-    .ex-row p { margin: 0; color: var(--body); font-size: 0.92rem; line-height: 1.55; }
-    .ex-row p strong { color: var(--text); }
-    .ex-row p:last-child { color: var(--muted); }
-
-    /* ── Stakeholders ─────────────────────────────────────────── */
-    .people { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: clamp(28px, 4vw, 44px) 0; }
-    .person { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-    .person .mono { color: var(--dim); }
-    .person h3 { margin: 0; font-family: var(--f-display); font-weight: 800; font-stretch: 96%; font-size: 1.08rem; line-height: 1.1; text-transform: uppercase; }
-    .person p { margin: 0; color: var(--body); font-size: 0.86rem; line-height: 1.5; }
-    .person.is-key { background: linear-gradient(180deg, color-mix(in oklab, var(--sqr) 12%, var(--surface)), var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); }
-    .person.is-key .mono { color: var(--sqr); }
+    .anat-btn b { font-size: 1rem; line-height: 1.35; }
+    .anat-item .why { margin: 0 0 0 38px; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+    .exists { --ex-next: "Not yet connected: "; }
+    .order .fn { background: #e6dfff; color: var(--pt-vio); }
 
     @media (max-width: 1080px) {
       .ch, .anat { grid-template-columns: 1fr; }
       .anat-phone { max-width: 340px; margin: 0 auto; width: 100%; }
-      .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .people .person.is-key { grid-column: 1 / -1; }
       .order { max-width: 460px; }
     }
     @media (max-width: 820px) {
@@ -271,10 +262,6 @@
       .wk-notif { margin-top: 20px; }
     }
     @media (max-width: 720px) {
-      .people { grid-template-columns: 1fr; }
-      .ex-head { display: none; }
-      .ex-row { grid-template-columns: 1fr; gap: 6px; }
-      .ex-row p:last-child::before { content: "Not yet connected: "; color: var(--sqr); font-weight: 600; }
       .wp-ctl { grid-template-columns: 1fr; }
       .sim-body { grid-template-columns: 1fr; }
       .sim-out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -282,7 +269,7 @@
       .ev-bar { grid-template-columns: 96px minmax(0, 1fr) 46px; }
       .wk-log li { grid-template-columns: 1fr; gap: 2px; }
       .wp-layer { padding: 14px 14px 18px; }
-      .lab { font-size: 0.66rem; }
+      .lab { font-size: 0.75rem; }
       .pin.r { right: -8px; }
       .pin.l { left: -8px; }
     }
@@ -290,7 +277,7 @@
 </head>
 <body data-accent="sqr" data-read-short="5" data-read-full="13">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="wallpaper" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -306,21 +293,21 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../../" aria-label="Tejas Venkatesh, portfolio home">
+      <a class="brand glass glass-bar press" data-lens href="../../" aria-label="Tejas Venkatesh, portfolio home">
         <span class="brand-mark" aria-hidden="true">TV</span>
         <span class="brand-name">Tejas Venkatesh</span>
         <span class="brand-sep" aria-hidden="true">/</span>
         <span class="brand-sub mono">Case study 06</span>
       </a>
-      <nav class="topbar-nav" aria-label="Case studies">
-        <a class="tb-link is-quiet" href="../../#case-studies">All case studies</a>
-        <a class="tb-link" href="../blood-supply/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <nav class="topbar-nav glass glass-bar" data-lens aria-label="Case studies">
+        <a class="tb-link is-quiet press" href="../../#case-studies">All case studies</a>
+        <a class="tb-link press" href="../blood-supply/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </nav>
     </div>
   </header>
 
   <nav class="rail" aria-label="Chapters">
-    <ol>
+    <ol class="glass">
       <li><a href="#friday">00 <span class="t">Friday, 11:42 PM</span></a></li>
       <li><a href="#evidence">01 <span class="t">Nobody here is wrong</span></a></li>
       <li><a href="#chart">02 <span class="t">Built for the chart</span></a></li>
@@ -346,13 +333,13 @@
         </p>
         <h1 class="title" id="title"><span class="ln">Before the</span><span class="ln">Doctor Calls</span></h1>
         <p class="dek">Since 2021, federal rules have pushed health systems to release test results to patients' portals as soon as they're ready, often before a clinician has looked. Patients want it that way: 95.7% did in a survey of more than 8,000 patients. Understanding is harder: results arrive in the lab's own format (a value, a range, a flag), and 66% of patients say they understood them. Epic already offers several building blocks, from MyChart's “Wait to show me test results” setting to AI-drafted result notes. <strong>The next step: keep results immediate, send the context with them, show who has looked, and ask how patients want to hear when the test is ordered.</strong></p>
-        <dl class="meta">
+        <dl class="meta glass">
           <div><dt>Type</dt><dd>Independent product design case study. Not affiliated with or endorsed by Epic Systems or any health system</dd></div>
           <div><dt>What it shows</dt><dd>Interaction design · Research synthesis · Designing inside regulation · Two-sided metrics</dd></div>
           <div><dt>Format</dt><dd><span data-depth="short">5-min read · a 60-second weekend · 3 interactive figures</span><span data-depth="full">13-min read · a 60-second weekend · 3 interactive figures · an annotated redesign</span></dd></div>
           <div><dt>Built from</dt><dd>Peer-reviewed studies, federal guidance, and Epic and health-system documentation, cited throughout</dd></div>
         </dl>
-        <a class="scroll-cue mono" href="#friday">Open the result <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+        <a class="scroll-cue glass glass-bar press" data-lens href="#friday">Open the result <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
       </div>
 
       <figure class="hero-art">
@@ -367,26 +354,26 @@
             </defs>
             <path class="moon" d="M392 34a22 22 0 1 0 20 30a17 17 0 1 1 -20 -30z"/>
             <circle class="star" cx="350" cy="28" r="1.6"/><circle class="star" cx="420" cy="96" r="1.4"/><circle class="star" cx="60" cy="40" r="1.6"/><circle class="star" cx="96" cy="88" r="1.2"/>
-            <ellipse class="glow" cx="230" cy="168" rx="190" ry="150" fill="url(#ph-glow)"/>
+            <ellipse class="glow" cx="212" cy="150" rx="200" ry="160" fill="url(#ph-glow)"/>
             <rect class="stand" x="40" y="272" width="380" height="16" rx="4"/>
             <rect class="leg" x="66" y="288" width="14" height="40"/><rect class="leg" x="380" y="288" width="14" height="40"/>
-            <g transform="translate(166 58)">
+            <g transform="translate(132 5) scale(1.25)">
               <rect class="ph-body" x="0" y="0" width="128" height="214" rx="20"/>
               <rect class="ph-screen" x="6" y="6" width="116" height="202" rx="15"/>
               <text class="ph-time" x="64" y="66" text-anchor="middle">11:42</text>
               <text class="ph-date" x="64" y="82" text-anchor="middle">Friday, December 11</text>
               <g class="nt">
-                <rect x="12" y="98" width="104" height="48" rx="10"/>
-                <rect class="ic" x="19" y="106" width="14" height="14" rx="4"/>
-                <text class="t0" x="38" y="114">MYCHART · NOW</text>
-                <text class="t1" x="19" y="132">New test result</text>
-                <text x="19" y="142">available</text>
+                <rect x="10" y="98" width="108" height="54" rx="12"/>
+                <rect class="ic" x="18" y="105" width="14" height="14" rx="4"/>
+                <text class="t0" x="36" y="116">MyChart · now</text>
+                <text class="t1" x="18" y="133">New test result</text>
+                <text x="18" y="146">available</text>
               </g>
             </g>
             <g class="h-badge">
               <rect x="304" y="150" width="122" height="46" rx="10"/>
               <text x="318" y="170">ALT  80  H</text>
-              <text x="318" y="186">REVIEWED: NO</text>
+              <text x="318" y="186">Reviewed: no</text>
             </g>
           </svg>
         </div>
@@ -404,7 +391,7 @@
           <p>At 11:42 PM his phone lights up. The result is in. His doctor hasn't seen it yet, and won't until the clinic opens on Monday. Open it, then do what people do.</p>
         </div>
 
-        <figure class="fig reveal" id="weekend" aria-labelledby="wk-title">
+        <figure class="fig glass reveal" id="weekend" aria-labelledby="wk-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 00 · Playable</p>
@@ -503,7 +490,7 @@
         <div class="prose reveal">
           <p>Since April 5, 2021, federal information-blocking rules under the 21st Century Cures Act have pushed health systems to release results as soon as they're ready.<a class="fn" href="#s3">3</a> At Vanderbilt, the share of results patients viewed before their clinician did rose from 10.4% to 40.3% after the switch.<a class="fn" href="#s4">4</a> Patients like it that way.</p>
         </div>
-        <div class="stats reveal">
+        <div class="stats glass reveal">
           <div class="stat is-accent">
             <div class="stat-num"><span data-count="95.7" data-decimals="1">95.7</span><span class="u">%</span></div>
             <div class="stat-label">of 7,859 patients across four academic health systems wanted to <strong>keep getting results immediately</strong>, including 95.3% of those whose result wasn't normal.</div>
@@ -541,7 +528,7 @@
           <p>The flag answers one question: is this inside the range? Patients bring three more. <strong>How far out is too far? Has anyone looked? What happens now?</strong> Drag the value, then drag the line between the two screens.</p>
         </div>
 
-        <figure class="fig reveal" id="wipe" aria-labelledby="wp-title">
+        <figure class="fig glass reveal" id="wipe" aria-labelledby="wp-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 02 · Interactive</p>
@@ -567,7 +554,7 @@
               <span class="wp-tag r" aria-hidden="true">Redesigned</span>
 
               <div class="wp-layer wp-old pt" aria-label="Today's style of result screen">
-                <div style="padding-top:18px"></div>
+                <div style="padding-top:28px"></div>
                 <h4 style="margin:0;font-size:1rem">Hepatic function panel</h4>
                 <p class="pt-meta" style="margin-top:2px">Resulted Fri, Dec 11 · 11:42 PM</p>
                 <table class="lab" style="margin-top:10px">
@@ -624,7 +611,7 @@
           <p>Epic and the health systems that run MyChart know this problem well, and several pieces of the answer are already built. What's left is where they sit, and who has to go looking for them.</p>
         </div>
 
-        <div class="exists reveal" role="table" aria-label="What already exists, and what's not yet connected">
+        <div class="exists glass reveal" role="table" aria-label="What already exists, and what's not yet connected">
           <div class="ex-head mono" role="row"><span role="columnheader">What already exists</span><span role="columnheader">What's not yet connected</span></div>
           <div class="ex-row" role="row"><p role="cell"><strong>A MyChart setting, “Wait to show me test results”:</strong> the care team reviews first, and results release anyway after 4 days. One cancer center publishes step-by-step instructions.<a class="fn" href="#s8">8</a></p><p role="cell">It defaults to showing results as soon as possible, which is what most patients want. It sits under Test Results in a preferences page and applies to every test at once. Nationally, 28% of patients say they've been offered a choice.<a class="fn" href="#s2">2</a></p></div>
           <div class="ex-row" role="row"><p role="cell"><strong>Delays the clinician sets per order,</strong> when the patient asks.<a class="fn" href="#s8">8</a> Federal guidance says granting a patient's request to delay is unlikely to count as information blocking.<a class="fn" href="#s3">3</a></p><p role="cell">It relies on the patient asking and the clinician setting it, order by order.</p></div>
@@ -634,12 +621,12 @@
           <div class="ex-row" role="row"><p role="cell"><strong>Emmie, Epic's patient-facing AI,</strong> offers AI-generated summaries of imaging results as soon as they're available, and answers questions in MyChart.<a class="fn" href="#s10">10</a></p><p role="cell">An explanation can't show whether a clinician has looked, and patients have to know to ask.</p></div>
         </div>
 
-        <div class="people">
-          <article class="person reveal"><span class="mono">01 · The patient</span><h3>Wants it now</h3><p>And wants to know what it means, whether anyone has looked, and what happens next.</p></article>
-          <article class="person reveal d1"><span class="mono">02 · The clinician</span><h3>Carries the inbox</h3><p>Every worried reading becomes a message to answer, often before they've had a chance to see the result themselves.<a class="fn" href="#s4">4</a></p></article>
-          <article class="person reveal d2"><span class="mono">03 · The health system</span><h3>Must comply</h3><p>Has to release results without unlawful delay, and pays for every message in staff time.</p></article>
-          <article class="person reveal d3"><span class="mono">04 · The regulator</span><h3>Set the speed</h3><p>Federal rules made timely access the default. A delay the patient asks for is a different matter.<a class="fn" href="#s3">3</a></p></article>
-          <article class="person is-key reveal d4"><span class="mono">05 · Epic</span><h3>Ships the defaults</h3><p>One product for many health systems, each with its own legal reading and staffing. Its defaults reach most patients, which makes them the biggest lever.</p></article>
+        <div class="people cols-5">
+          <article class="person glass reveal"><span class="mono">01 · The patient</span><h3>Wants it now</h3><p>And wants to know what it means, whether anyone has looked, and what happens next.</p></article>
+          <article class="person glass reveal d1"><span class="mono">02 · The clinician</span><h3>Carries the inbox</h3><p>Every worried reading becomes a message to answer, often before they've had a chance to see the result themselves.<a class="fn" href="#s4">4</a></p></article>
+          <article class="person glass reveal d2"><span class="mono">03 · The health system</span><h3>Must comply</h3><p>Has to release results without unlawful delay, and pays for every message in staff time.</p></article>
+          <article class="person glass reveal d3"><span class="mono">04 · The regulator</span><h3>Set the speed</h3><p>Federal rules made timely access the default. A delay the patient asks for is a different matter.<a class="fn" href="#s3">3</a></p></article>
+          <article class="person is-key glass reveal d4"><span class="mono">05 · Epic</span><h3>Ships the defaults</h3><p>One product for many health systems, each with its own legal reading and staffing. Its defaults reach most patients, which makes them the biggest lever.</p></article>
         </div>
 
         <div class="prose reveal">
@@ -658,7 +645,7 @@
           <p>Here is that choice, played out for 100 patients over one weekend. Set one rule for everyone, or let each patient pick, then switch on the redesigned screen.</p>
         </div>
 
-        <figure class="fig reveal" id="choose" aria-labelledby="ch-title">
+        <figure class="fig glass reveal" id="choose" aria-labelledby="ch-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 04 · Interactive</p>
@@ -742,7 +729,7 @@
           <p>Every option has to pass the same three tests: access stays immediate for anyone who wants it, patients understand more, and clinicians get fewer messages, not more.</p>
         </div>
         <div data-depth="full" class="options">
-          <article class="option reveal">
+          <article class="option glass reveal">
             <span class="option-id mono">Option A</span>
             <h3>Bring back the delay</h3>
             <p>Hold results for a few days by default so clinicians can review first, as many systems did before 2021.</p>
@@ -752,7 +739,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Not chosen</span>
           </article>
-          <article class="option reveal d1">
+          <article class="option glass reveal d1">
             <span class="option-id mono">Option B</span>
             <h3>Let AI explain every result</h3>
             <p>Generate a plain-language explanation the moment a result lands.</p>
@@ -762,7 +749,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Adapted: speed up the review</span>
           </article>
-          <article class="option is-chosen reveal d2">
+          <article class="option is-chosen glass reveal d2">
             <span class="option-id mono">Option C</span>
             <h3>Design the result, ask first</h3>
             <p>A result screen with context, review status and next steps, plus a preference asked when the test is ordered.</p>
@@ -789,7 +776,7 @@
           <p>Each part of the screen is a decision with research behind it. Tap a number to see which.</p>
         </div>
 
-        <figure class="fig reveal" id="anatomy" aria-labelledby="an-title">
+        <figure class="fig glass reveal" id="anatomy" aria-labelledby="an-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 06 · Annotated</p>
@@ -833,7 +820,7 @@
 
         <div data-depth="full" class="prose reveal">
           <h3>The rest of the design</h3>
-          <div class="decisions">
+          <div class="decisions glass">
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Two choices at ordering, not three.</strong> “Right away if it's normal” sounds like the best of both, and it leaks: when normal results arrive at once, a held one announces itself. Pilot “right away” and “after review” first, and test the conditional option with patients before offering it.</p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>No 11:42 PM pings by default.</strong> The result is available immediately. The push notification waits for morning unless the patient asks otherwise, as UCSF already does.<a class="fn" href="#s12">12</a> At Vanderbilt, patients with notifications on had higher odds of refreshing.<a class="fn" href="#s5">5</a></p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>The clinician side: review in one tap.</strong> This builds on Epic's drafting assistant, which already writes the plain-language note. The clinician edits it or taps “Reviewed, as expected”, which flips the patient's status from “not reviewed yet” to “reviewed” instantly. The faster review gets, the less the redesign has to carry.</p></div>
@@ -852,11 +839,11 @@
         <p class="ch-label reveal"><span class="n">07</span> Focus</p>
         <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
         <div class="prose">
-          <ul class="wont">
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A default delay for everyone.</strong><span>Most patients don't want it, and a delay they didn't ask for risks information blocking. Delays stay a patient's choice.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>An AI that says “you're fine” before a clinician has looked.</strong><span>Generated text can explain what a test checks. It shouldn't judge an unreviewed result. On this screen, AI does the most good on the clinician's side, speeding up the review.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Harm anchors on every test.</strong><span>They didn't work for platelets in the one experiment we have. Each anchor needs a lab committee's sign-off and its own test with patients.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A screen that leaves out the number.</strong><span>Patients asked for their data, not a summary of it. The number stays visible, one line below the words.</span></div></li>
+          <ul class="wont glass reveal">
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A default delay for everyone.</strong><span>Most patients don't want it, and a delay they didn't ask for risks information blocking. Delays stay a patient's choice.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>An AI that says “you're fine” before a clinician has looked.</strong><span>Generated text can explain what a test checks. It shouldn't judge an unreviewed result. On this screen, AI does the most good on the clinician's side, speeding up the review.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Harm anchors on every test.</strong><span>They didn't work for platelets in the one experiment we have. Each anchor needs a lab committee's sign-off and its own test with patients.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A screen that leaves out the number.</strong><span>Patients asked for their data, not a summary of it. The number stays visible, one line below the words.</span></div></li>
           </ul>
         </div>
       </div>
@@ -868,12 +855,12 @@
         <p class="ch-label reveal"><span class="n">08</span> Metrics</p>
         <h2 class="ch-title reveal" id="h-measure">How we'd <em>know</em></h2>
         <div class="swap reveal">
-          <div class="swap-card is-old"><span class="mono">Measures access</span><p>Results viewed in the portal</p></div>
+          <div class="swap-card is-old glass"><span class="mono">Measures access</span><p>Results viewed in the portal</p></div>
           <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
-          <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Results understood without a worried message</p></div>
+          <div class="swap-card is-new glass"><span class="mono">What I'd steer by</span><p>Results understood without a worried message</p></div>
         </div>
         <div data-depth="full" class="tree">
-          <div class="tree-ns reveal">
+          <div class="tree-ns glass reveal">
             <div>
               <span class="mono">North star</span>
               <h3>Understood, not alarmed</h3>
@@ -881,18 +868,18 @@
             <p>The share of released results the patient marks as understood (one tap: “Did this make sense?”) <strong>with no worried message sent before the care team's note.</strong> It rises only if the screen works, and delaying results can't game it, because time to access is a guardrail.</p>
           </div>
           <p class="tree-group mono">Inputs we can move</p>
-          <div class="tree-row">
-            <div class="metric reveal"><span class="dir">Up</span><h4>Preference set at ordering</h4><p>Share of orders where the patient chose how to hear.</p></div>
-            <div class="metric reveal d1"><span class="dir">Up</span><h4>Results with context</h4><p>Share of released results with vetted “what this checks” text, and an anchor where approved.</p></div>
-            <div class="metric reveal d2"><span class="dir">Down</span><h4>Time to the care team's note</h4><p>Median hours from release to review, helped by drafted notes.</p></div>
-            <div class="metric reveal d3"><span class="dir">Down</span><h4>Refreshes per result</h4><p>A proxy for worry the portal already logs.<a class="fn" href="#s5">5</a></p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric"><span class="dir">Up</span><h4>Preference set at ordering</h4><p>Share of orders where the patient chose how to hear.</p></div>
+            <div class="metric"><span class="dir">Up</span><h4>Results with context</h4><p>Share of released results with vetted “what this checks” text, and an anchor where approved.</p></div>
+            <div class="metric"><span class="dir">Down</span><h4>Time to the care team's note</h4><p>Median hours from release to review, helped by drafted notes.</p></div>
+            <div class="metric"><span class="dir">Down</span><h4>Refreshes per result</h4><p>A proxy for worry the portal already logs.<a class="fn" href="#s5">5</a></p></div>
           </div>
           <p class="tree-group mono">Guardrails we must not break</p>
-          <div class="tree-row">
-            <div class="metric is-guard reveal"><span class="dir">Guardrail · flat</span><h4>Time to access</h4><p>For anyone who chose “right away”, results must not arrive a minute later.</p></div>
-            <div class="metric is-guard reveal d1"><span class="dir">Guardrail · down</span><h4>Clinician message load</h4><p>Patient messages per 100 results must fall, never rise.</p></div>
-            <div class="metric is-guard reveal d2"><span class="dir">Guardrail · flat</span><h4>Serious results acted on</h4><p>Time to follow-up for clearly abnormal results can't slip.</p></div>
-            <div class="metric is-guard reveal d3"><span class="dir">Guardrail · watch</span><h4>Choice isn't steered</h4><p>If far more than about 4% pick “after review”, the screen is nudging, not asking.<a class="fn" href="#s1">1</a></p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric is-guard"><span class="dir">Guardrail · flat</span><h4>Time to access</h4><p>For anyone who chose “right away”, results must not arrive a minute later.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · down</span><h4>Clinician message load</h4><p>Patient messages per 100 results must fall, never rise.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · flat</span><h4>Serious results acted on</h4><p>Time to follow-up for clearly abnormal results can't slip.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · watch</span><h4>Choice isn't steered</h4><p>If far more than about 4% pick “after review”, the screen is nudging, not asking.<a class="fn" href="#s1">1</a></p></div>
           </div>
         </div>
       </div>
@@ -907,7 +894,7 @@
           <p>The riskiest assumption is that a calmer screen is also a safer one. If the redesign makes people less worried about results they should act on, it fails, however good the message numbers look. So the first test is comprehension, before anything ships.</p>
         </div>
         <div class="phases">
-          <article class="phase reveal">
+          <article class="phase glass reveal">
             <div class="phase-when mono"><span>Weeks 0–3</span><span>Comprehension</span></div>
             <h3>Test the screen on paper</h3>
             <p>Show about 200 panel participants five fictional results (normal, near-normal, clearly abnormal) on today's table or the redesign. Interview 8 to 10 patients who saw a result alone recently.</p>
@@ -917,7 +904,7 @@
               <div><dt>Go if</dt><dd><strong>Correct next steps rise</strong> for near-normal results, and urgency for clearly abnormal ones doesn't fall.</dd></div>
             </dl>
           </article>
-          <article class="phase reveal d1">
+          <article class="phase glass reveal d1">
             <div class="phase-when mono"><span>Weeks 3–8</span><span>One clinic</span></div>
             <h3>Ask at ordering</h3>
             <p>In one primary-care clinic, add the two-choice question to check-in and the after-visit summary, using MyChart's existing release-preference setting underneath.</p>
@@ -927,7 +914,7 @@
               <div><dt>Go if</dt><dd><strong>60%+ answer</strong>, and time to access doesn't move for those who chose “right away”.</dd></div>
             </dl>
           </article>
-          <article class="phase reveal d2">
+          <article class="phase glass reveal d2">
             <div class="phase-when mono"><span>Weeks 8–13</span><span>Pilot</span></div>
             <h3>Ten common tests, redesigned</h3>
             <p>Ship the new result screen for ten high-volume, low-sensitivity tests in two clinics, with two matched clinics as controls, and one-tap review on the clinician side.</p>
@@ -947,10 +934,10 @@
         <p class="ch-label reveal"><span class="n">10</span> Pre-mortem</p>
         <h2 class="ch-title reveal" id="h-premortem">It's 2028. It didn't work. <em>Why?</em></h2>
         <div class="premortem">
-          <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>The review date turned into a deadline.</h3><p>“Usually by Tuesday” became a target clinicians were judged on, and patients messaged when it passed.</p><p class="fix"><b>What I'd do now</b>Show each clinic's real median, labeled “usually”, update the status the moment someone reviews, and pair it with drafted notes so review gets faster.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>An anchor reassured the wrong patient.</h3><p>A generic line told someone with liver disease that doctors “aren't concerned” at a level their own doctor was.</p><p class="fix"><b>What I'd do now</b>Anchors owned by a lab committee, turned off for patients with a related chronic condition, overridable per order, and “what happens next” always says when to call.</p></article>
-          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>The question went unanswered.</h3><p>It became one more checkbox at check-in, easy for busy patients and front-desk staff to skip.</p><p class="fix"><b>What I'd do now</b>Ask on the patient's own phone, one tap, remembered per type of test, with “right away” as the default so skipping costs nothing.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>Health systems never switched it on.</h3><p>It was one more configuration project, and the plain-language text had no clear owner.</p><p class="fix"><b>What I'd do now</b>Ship vetted text for the most common tests as Epic's default content, let each system edit it, and report each system's own message savings to the people who decide.</p></article>
+          <article class="pm glass reveal"><span class="pm-n mono">Failure 01</span><h3>The review date turned into a deadline.</h3><p>“Usually by Tuesday” became a target clinicians were judged on, and patients messaged when it passed.</p><p class="fix"><b>What I'd do now</b>Show each clinic's real median, labeled “usually”, update the status the moment someone reviews, and pair it with drafted notes so review gets faster.</p></article>
+          <article class="pm glass reveal d1"><span class="pm-n mono">Failure 02</span><h3>An anchor reassured the wrong patient.</h3><p>A generic line told someone with liver disease that doctors “aren't concerned” at a level their own doctor was.</p><p class="fix"><b>What I'd do now</b>Anchors owned by a lab committee, turned off for patients with a related chronic condition, overridable per order, and “what happens next” always says when to call.</p></article>
+          <article class="pm glass reveal"><span class="pm-n mono">Failure 03</span><h3>The question went unanswered.</h3><p>It became one more checkbox at check-in, easy for busy patients and front-desk staff to skip.</p><p class="fix"><b>What I'd do now</b>Ask on the patient's own phone, one tap, remembered per type of test, with “right away” as the default so skipping costs nothing.</p></article>
+          <article class="pm glass reveal d1"><span class="pm-n mono">Failure 04</span><h3>Health systems never switched it on.</h3><p>It was one more configuration project, and the plain-language text had no clear owner.</p><p class="fix"><b>What I'd do now</b>Ship vetted text for the most common tests as Epic's default content, let each system edit it, and report each system's own message savings to the people who decide.</p></article>
         </div>
       </div>
     </section>
@@ -974,7 +961,7 @@
 
     <section class="chapter depth-cta" data-depth="short" aria-label="The full analysis">
       <div class="wrap">
-        <div class="depth-card reveal">
+        <div class="depth-card glass reveal">
           <div>
             <span class="mono">You just read the 5-minute version</span>
             <h2>There's a full analysis behind this</h2>
@@ -1012,9 +999,9 @@
   </main>
 
   <footer class="end">
-    <a class="next" href="../blood-supply/" style="--n: var(--cir)">
+    <a class="next glass" href="../blood-supply/" style="--n: var(--cir)">
       <div>
-        <span class="mono">Next · Case study 07 · ○ Public health</span>
+        <span class="mono">Next · Case study 07 · ○&nbsp;Public health</span>
         <p class="next-title">The Record &amp; the Shelf Life</p>
         <p class="next-dek">India now collects roughly the blood it needs, a real achievement. The next challenge is timing: the right blood at the right bank before it expires.</p>
       </div>
@@ -1026,7 +1013,8 @@
     </div>
   </footer>
 
-  <script src="../assets/playbook.js"></script>
-  <script src="results.js"></script>
+  <script src="../assets/playbook.js?v=2026-12-24"></script>
+  <script src="results.js?v=2026-12-24"></script>
+  <script type="module" src="../../glass.js?v=2026-12-24"></script>
 </body>
 </html>

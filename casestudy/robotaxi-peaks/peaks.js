@@ -192,7 +192,7 @@
       for (k = 0; k < s.neg; k++) el("i", { class: "d d-neg", style: "--k:" + k }, dn);
       for (k = 0; k < s.mix; k++) el("i", { class: "d d-mix", style: "--k:" + (s.neg + k) }, dn);
       el("span", { class: "jr-n mono", text: s.pos + " ▲ · " + (s.neg + s.mix) + " ▼" }, b);
-      b.addEventListener("click", function () { show(idx); });
+      b.addEventListener("click", function () { show(idx); center(idx, PB.reduce ? "auto" : "smooth"); });
       btns[idx] = b;
     });
     function show(idx) {
@@ -202,7 +202,12 @@
       list.innerHTML = "";
       s.ex.forEach(function (e) { el("li", { html: "<span>#" + e[0] + " · " + e[1] + "</span>" + e[2] }, list); });
     }
-    PB.onVisible(root, function () { root.classList.add("is-in"); }, { threshold: 0.25 });
+    /* On a phone the map is wider than its pane: keep the chosen stage in the middle */
+    function center(idx, behavior) {
+      var wrap = stagesBox.closest(".jr-wrap"), b = btns[idx];
+      wrap.scrollTo({ left: b.offsetLeft + b.offsetWidth / 2 - wrap.clientWidth / 2, behavior: behavior });
+    }
+    PB.onVisible(root, function () { root.classList.add("is-in"); center(2, "auto"); }, { threshold: 0.25 });
     show(2);
   })();
 
@@ -339,7 +344,7 @@
         var hg = svg("g", { class: "cap-handle" }, s), hw = 150;
         svg("rect", { x: W - m.r - hw - 2, y: capY - 12, width: hw, height: 24, rx: 12 }, hg);
         var tl = svg("text", { class: "cap-l", x: W - m.r - 2 - hw / 2, y: capY + 4, "text-anchor": "middle" }, hg);
-        tl.textContent = "⇕ " + fmt(r.vehicles) + " ROBOTAXIS";
+        tl.textContent = "⇕ " + fmt(r.vehicles) + " robotaxis";
         geom = { capY: capY, m: m, H: H, maxV: maxV, peak: r.peak };
       } else { geom = null; }
       if (hover !== null) svg("rect", { class: "hover-col", x: X(hover), y: m.t, width: bw, height: H - m.t - m.b }, s);

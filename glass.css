@@ -1,0 +1,223 @@
+/* ════════════════════════════════════════════════════════════════
+   Liquid Glass — the material shared by the portfolio and every case study.
+   Loaded before index.css / playbook.css; glass.js adds the behaviour.
+
+   How the material is used
+     · Glass is for what floats: bars, controls, sheets and panes.
+     · Never glass on glass. Anything inside a pane uses a --fill instead.
+     · Glass has no colour of its own. It picks up the wallpaper, and the
+       wallpaper takes the colour of the section you are in.
+     · A dark hairline outside and a bright rim inside make the edge.
+
+   Variants     .glass            panes and cards
+                .glass-bar        floating bars and buttons: thinner, bends more
+                .glass-clear      over pictures and 3D: almost no frost
+                .glass-sheet      dialogs and menus: thicker, darker
+   Attributes   data-lens         real refraction at the rim where supported
+   ════════════════════════════════════════════════════════════════ */
+
+/* Where the light is, relative to each pane. Registered so moving it never
+   restyles what is inside. Parked far away until a pointer turns up. */
+@property --mx { syntax: "<length>"; inherits: false; initial-value: -900px; }
+@property --my { syntax: "<length>"; inherits: false; initial-value: -900px; }
+
+/* The wallpaper's colours, registered so the plain version can fade between sections */
+@property --wall-deep { syntax: "<color>"; inherits: true; initial-value: rgb(7, 11, 40); }
+@property --wall-a { syntax: "<color>"; inherits: true; initial-value: #1e56f6; }
+@property --wall-b { syntax: "<color>"; inherits: true; initial-value: #0a8e9c; }
+
+:root {
+  color-scheme: dark;
+
+  /* Apple devices use their own system face; everyone else gets Inter */
+  --f-ui: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+
+  /* Text on glass or wallpaper: tinted white, so it sits in the colour behind it */
+  --on-glass: #f7f9ff;
+  --on-glass-2: rgba(232, 238, 255, 0.88);
+  --on-glass-3: rgba(228, 234, 255, 0.74);
+
+  /* Things inside a pane */
+  --fill-1: rgba(255, 255, 255, 0.075);
+  --fill-2: rgba(255, 255, 255, 0.13);
+  --fill-3: rgba(255, 255, 255, 0.2);
+  --well: rgba(3, 5, 20, 0.3);
+  --hair: rgba(255, 255, 255, 0.13);
+
+  /* The material */
+  --g-tint: rgba(12, 16, 38, 0.4);
+  --g-frost: 22px;
+  --g-sat: 1.65;
+  --g-lift: 0 18px 44px -18px rgba(2, 4, 20, 0.62), 0 3px 10px -2px rgba(2, 4, 20, 0.22);
+
+  /* Springs, sampled from real parameters: damping 0.82 / 0.55, response 0.4s / 0.35s */
+  --spring: linear(0, 0.041, 0.137, 0.26, 0.39, 0.513, 0.624, 0.719, 0.797, 0.859, 0.907, 0.943, 0.969, 0.986, 0.998, 1.005, 1.009, 1.011, 1.011, 1.01, 1.009, 1.008, 1.006, 1.005, 1.004, 1.003, 1);
+  --spring-pop: linear(0, 0.082, 0.272, 0.5, 0.716, 0.892, 1.017, 1.091, 1.123, 1.124, 1.105, 1.078, 1.049, 1.024, 1.005, 0.993, 0.986, 0.984, 0.985, 0.988, 0.992, 0.995, 0.998, 1, 1.001, 1.002, 1);
+
+  /* Corners: a pane, and what sits concentric inside it */
+  --r-pane: 30px;
+  --r-inner: 18px;
+
+  --wall-deep: rgb(7, 11, 40);
+}
+
+/* ── Wallpaper ─────────────────────────────────────────────────── */
+.wallpaper {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh; /* not 100%: a phone's address bar sliding away must not resize it mid-scroll */
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* Shown until the shader is ready, and for good where WebGL is missing */
+  background:
+    radial-gradient(70vw 60vh at 92% 4%, color-mix(in oklab, var(--wall-a, #1e56f6) 62%, transparent), transparent 70%),
+    radial-gradient(60vw 60vh at 4% 100%, color-mix(in oklab, var(--wall-b, #0a8e9c) 46%, transparent), transparent 70%),
+    var(--wall-deep);
+}
+.wallpaper canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.7s ease-out;
+}
+.wallpaper.is-live canvas { opacity: 1; }
+.wall-css { transition: --wall-deep 0.9s, --wall-a 0.9s, --wall-b 0.9s; }
+
+html[data-wall="cricket"]    { --wall-deep: rgb(34, 6, 22);  --wall-a: #dc1c36; --wall-b: #8e1670; }
+html[data-wall="football"]   { --wall-deep: rgb(2, 22, 34);  --wall-a: #02966e; --wall-b: #0a68a2; }
+html[data-wall="tactical"]   { --wall-deep: rgb(28, 14, 22); --wall-a: #de8604; --wall-b: #b23422; }
+html[data-wall="badminton"]  { --wall-deep: rgb(30, 8, 36);  --wall-a: #de2a82; --wall-b: #762cb2; }
+html[data-wall="pickleball"] { --wall-deep: rgb(6, 24, 22);  --wall-a: #7e9e02; --wall-b: #007c62; }
+html[data-wall="versus"]     { --wall-deep: rgb(8, 11, 44);  --wall-a: #265cfa; --wall-b: #d6224a; }
+html[data-wall="ember"]      { --wall-deep: rgb(36, 8, 8);   --wall-a: #e22c0a; --wall-b: #961446; }
+html[data-wall="copper"]     { --wall-deep: rgb(32, 14, 14); --wall-a: #e85e06; --wall-b: #802860; }
+html[data-wall="grove"]      { --wall-deep: rgb(5, 24, 16);  --wall-a: #2c9424; --wall-b: #007062; }
+html[data-wall="violet"]     { --wall-deep: rgb(16, 10, 44); --wall-a: #6e4cf0; --wall-b: #225cce; }
+
+/* ── The material ──────────────────────────────────────────────── */
+:where(.glass) { position: relative; border-radius: var(--r-pane); }
+
+.glass {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.075)),
+    var(--g-tint);
+  -webkit-backdrop-filter: blur(var(--g-frost)) saturate(var(--g-sat));
+  backdrop-filter: blur(var(--g-frost)) var(--lens,) saturate(var(--g-sat));
+  box-shadow:
+    0 0 0 0.75px rgba(2, 4, 18, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.045),
+    inset 0 1.5px 10px -2px rgba(255, 255, 255, 0.2),
+    inset 0 -10px 22px -16px rgba(255, 255, 255, 0.3),
+    var(--g-lift);
+}
+
+/* The rim: brightest where it faces the light (up and to the left), a softer
+   answer on the opposite corner, and a hot spot wherever the pointer comes near */
+.glass::before {
+  --mx: inherit;
+  --my: inherit;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1.25px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 190px at var(--mx) var(--my), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0)),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.24) 20%, rgba(255, 255, 255, 0.07) 48%, rgba(255, 255, 255, 0.12) 72%, rgba(255, 255, 255, 0.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.glass-bar {
+  --g-tint: rgba(12, 16, 38, 0.34);
+  --g-frost: 9px;
+  --g-sat: 1.8;
+  --g-lift: 0 10px 28px -10px rgba(2, 4, 20, 0.6), 0 2px 6px rgba(2, 4, 20, 0.18);
+  border-radius: 999px;
+}
+.glass-clear {
+  --g-tint: rgba(255, 255, 255, 0.02);
+  --g-frost: 0px;
+  --g-sat: 1.15;
+}
+.glass-sheet {
+  --g-tint: rgba(12, 16, 40, 0.62);
+  --g-frost: 40px;
+  --g-lift: 0 40px 110px -20px rgba(0, 1, 12, 0.8), 0 8px 24px rgba(0, 1, 12, 0.3);
+}
+
+/* ── Controls that answer to touch ─────────────────────────────── */
+.press {
+  position: relative;
+  transition: transform 0.64s var(--spring-pop), background-color 0.25s, color 0.25s, opacity 0.25s;
+}
+.press::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle 110px at var(--px, 50%) var(--py, 50%), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+  transition: opacity 0.5s;
+}
+.press:active { transform: scale(1.045); transition-duration: 0.12s; }
+.press:active::after { opacity: 1; transition-duration: 0.04s; }
+
+/* ── The liquid thumb (glass.js moves it) ──────────────────────── */
+.has-thumb { position: relative; }
+.has-thumb > .thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.16));
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.18),
+    0 2px 10px -2px rgba(2, 4, 20, 0.45);
+  transition: background-color 0.3s, opacity 0.2s;
+  will-change: transform, width;
+}
+/* In flight it lifts off: clearer in the middle, brighter at the rim */
+.has-thumb > .thumb.is-moving {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.5),
+    0 4px 16px -2px rgba(2, 4, 20, 0.5);
+}
+
+/* ── Preferences ───────────────────────────────────────────────── */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --g-tint: rgba(18, 23, 50, 0.9); }
+  .glass-bar, .glass-sheet { --g-tint: rgba(18, 23, 50, 0.94); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --g-tint: rgba(17, 22, 48, 0.95); }
+  .glass-bar, .glass-sheet { --g-tint: rgba(17, 22, 48, 0.97); }
+  .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --g-tint: rgba(8, 11, 28, 0.94);
+    --on-glass-2: #e8edff;
+    --on-glass-3: #d3dbf6;
+    --hair: rgba(255, 255, 255, 0.4);
+  }
+  .glass-bar, .glass-sheet { --g-tint: rgba(8, 11, 28, 0.97); }
+  .glass::before { background: rgba(255, 255, 255, 0.75); }
+}
+@media (forced-colors: active) {
+  .glass { border: 1px solid CanvasText; }
+  .glass::before { display: none; }
+  .has-thumb > .thumb { border: 2px solid Highlight; }
+}

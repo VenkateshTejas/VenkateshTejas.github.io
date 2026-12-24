@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Tejas Venkatesh — Product, Program &amp; Project Manager</title>
   <meta name="description" content="Tejas Venkatesh is a product, program and project manager in Boston, MA. Experience at LG Energy Solution Vertech, Dell Technologies, TCS and Accenture, plus AI and data projects.">
-  <meta name="theme-color" content="#070914">
+  <meta name="theme-color" content="#070b28">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Tejas Venkatesh — Product, Program &amp; Project Manager">
   <meta property="og:description" content="Product, program and project manager who treats every launch like a team sport.">
@@ -17,19 +17,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="pictures/tejas-card-900.webp" imagesrcset="pictures/tejas-card-560.webp 560w, pictures/tejas-card-900.webp 900w" imagesizes="(max-width: 899px) 66vw, 430px">
-  <!-- Bump ?v= whenever index.css, script.js or gl.js change: GitHub Pages lets browsers
-       keep these for 10 minutes, so new HTML could otherwise load old styles and scripts. -->
-  <link rel="stylesheet" href="index.css?v=2026-12-14b">
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="pictures/tejas-card-900.webp" imagesrcset="pictures/tejas-card-560.webp 560w, pictures/tejas-card-900.webp 900w" imagesizes="(max-width: 899px) 80vw, 430px">
+  <!-- Bump ?v= whenever a stylesheet or script changes: GitHub Pages lets browsers keep these
+       for 10 minutes, so new HTML could otherwise load old styles and scripts.
+       glass.js appears twice (import map + script tag); both must carry the same ?v=. -->
+  <link rel="stylesheet" href="glass.css?v=2026-12-24">
+  <link rel="stylesheet" href="index.css?v=2026-12-24">
   <script type="importmap">
     { "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/",
+        "glass": "./glass.js?v=2026-12-24"
     } }
   </script>
 </head>
 <body>
+  <!-- What the glass is looking at: folds of light in the colour of the section you are in -->
+  <div class="wallpaper" aria-hidden="true"></div>
+
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.17157 5.17157C2 6.34315 2 8.22876 2 12C2 15.7712 2 17.6569 3.17157 18.8284C4.34315 20 6.22876 20 10 20H14C17.7712 20 19.6569 20 20.8284 18.8284C22 17.6569 22 15.7712 22 12C22 8.22876 22 6.34315 20.8284 5.17157C19.6569 4 17.7712 4 14 4H10C6.22876 4 4.34315 4 3.17157 5.17157ZM18.5762 7.51986C18.8413 7.83807 18.7983 8.31099 18.4801 8.57617L16.2837 10.4066C15.3973 11.1452 14.6789 11.7439 14.0448 12.1517C13.3843 12.5765 12.7411 12.8449 12 12.8449C11.2589 12.8449 10.6157 12.5765 9.95518 12.1517C9.32112 11.7439 8.60271 11.1452 7.71636 10.4066L5.51986 8.57617C5.20165 8.31099 5.15866 7.83807 5.42383 7.51986C5.68901 7.20165 6.16193 7.15866 6.48014 7.42383L8.63903 9.22291C9.57199 10.0004 10.2197 10.5384 10.7666 10.8901C11.2959 11.2306 11.6549 11.3449 12 11.3449C12.3451 11.3449 12.7041 11.2306 13.2334 10.8901C13.7803 10.5384 14.428 10.0004 15.361 9.22291L17.5199 7.42383C17.8381 7.15866 18.311 7.20165 18.5762 7.51986Z" clip-rule="evenodd"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></symbol>
@@ -56,31 +62,34 @@
 
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
-      <a href="#about" class="brand" aria-label="Tejas Venkatesh, back to top">
+      <a href="#about" class="brand glass glass-bar press" data-lens aria-label="Tejas Venkatesh, back to top">
         <span class="brand-mark" aria-hidden="true">TV</span>
         <span class="brand-name">Tejas Venkatesh</span>
       </a>
 
-      <nav class="tabs" aria-label="Sections">
-        <button class="shoulder" type="button" data-step="-1" aria-label="Previous section">L1</button>
-        <ul class="tabs-list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#case-studies">Case Studies</a></li>
-          <li><a href="#leadership">Leadership</a></li>
-          <li><a href="#play">Let's Play</a></li>
-        </ul>
-        <span class="tabs-indicator" aria-hidden="true"></span>
-        <button class="shoulder" type="button" data-step="1" aria-label="Next section">R1</button>
+      <nav class="tabs glass glass-bar" data-lens aria-label="Sections">
+        <button class="shoulder press" type="button" data-step="-1" aria-label="Previous section">L1</button>
+        <div class="tabs-track">
+          <div class="tabs-rail">
+            <ul class="tabs-list">
+              <li><a href="#about">About</a></li>
+              <li><a href="#education">Education</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#case-studies">Case Studies</a></li>
+              <li><a href="#leadership">Leadership</a></li>
+              <li><a href="#play">Let's Play</a></li>
+            </ul>
+          </div>
+        </div>
+        <button class="shoulder press" type="button" data-step="1" aria-label="Next section">R1</button>
       </nav>
 
-      <a class="topbar-resume" href="pictures/Tejas-Venkatesh-Resume.pdf" target="_blank" rel="noopener" data-resume-view>
+      <a class="topbar-resume glass glass-bar press" data-lens href="pictures/Tejas-Venkatesh-Resume.pdf" target="_blank" rel="noopener" data-resume-view>
         Resume<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
       </a>
 
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="pause">
+      <button class="menu-btn glass glass-bar press" data-lens id="menuBtn" type="button" aria-expanded="false" aria-controls="pause">
         <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         <span>Menu</span>
       </button>
@@ -89,7 +98,7 @@
 
   <!-- Mobile menu, styled as a game pause screen -->
   <div class="pause" id="pause" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-    <div class="pause-inner">
+    <div class="pause-inner glass glass-sheet">
       <p class="pause-title" aria-hidden="true">Paused</p>
       <ul class="pause-list">
         <li><a href="#about">About</a></li>
@@ -100,7 +109,7 @@
         <li><a href="#leadership">Leadership</a></li>
         <li><a href="#play">Let's Play</a></li>
       </ul>
-      <button class="pause-close" type="button" id="pauseClose">
+      <button class="pause-close press" type="button" id="pauseClose">
         <svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>
         Resume
       </button>
@@ -109,15 +118,15 @@
 
   <!-- Resume viewer: renders the PDF with PDF.js so it opens in every browser, including ones without a PDF viewer -->
   <dialog class="viewer" id="resumeViewer" aria-labelledby="viewerTitle" data-lenis-prevent>
-    <div class="viewer-panel">
+    <div class="viewer-panel glass glass-sheet">
       <div class="viewer-bar">
         <p class="viewer-title" id="viewerTitle">Resume <span class="viewer-meta" data-viewer-meta>PDF</span></p>
         <div class="viewer-actions">
-          <a href="pictures/Tejas-Venkatesh-Resume.pdf" download="Tejas-Venkatesh-Resume.pdf" class="btn btn-ghost btn-sm">
+          <a href="pictures/Tejas-Venkatesh-Resume.pdf" download="Tejas-Venkatesh-Resume.pdf" class="btn btn-fill btn-sm press">
             <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>
             Download
           </a>
-          <button class="btn btn-ghost btn-sm" type="button" data-viewer-close>
+          <button class="btn btn-fill btn-sm press" type="button" data-viewer-close>
             <svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>
             Close
           </button>
@@ -144,11 +153,11 @@
           <p class="hero-tagline">I&rsquo;m a <strong><span class="cycler"><span class="cycler-word">Product</span><span class="cycler-sep">/</span><span class="cycler-word">Program</span><span class="cycler-sep">/</span><span class="cycler-word">Project</span></span> Manager</strong> who treats every launch like a team sport.</p>
 
           <div class="hero-actions">
-            <a href="pictures/Tejas-Venkatesh-Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary" data-resume-view>
+            <a href="pictures/Tejas-Venkatesh-Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary press" data-resume-view>
               <svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>
               View resume
             </a>
-            <a href="pictures/Tejas-Venkatesh-Resume.pdf" download="Tejas-Venkatesh-Resume.pdf" class="btn btn-ghost">
+            <a href="pictures/Tejas-Venkatesh-Resume.pdf" download="Tejas-Venkatesh-Resume.pdf" class="btn btn-ghost glass glass-bar press" data-lens>
               <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>
               Download resume
             </a>
@@ -163,11 +172,11 @@
               <div class="player-card-photo">
                 <img src="pictures/tejas-card-900.webp"
                      srcset="pictures/tejas-card-560.webp 560w, pictures/tejas-card-900.webp 900w"
-                     sizes="(max-width: 899px) 66vw, 430px"
+                     sizes="(max-width: 899px) 80vw, 430px"
                      width="900" height="1125" fetchpriority="high"
                      alt="Tejas Venkatesh smiling, in a dark blazer and light blue shirt">
               </div>
-              <dl class="player-card-info">
+              <dl class="player-card-info glass">
                 <div class="pci-wide">
                   <dt>Now playing</dt>
                   <dd>Master's in Information Systems, Northeastern University</dd>
@@ -185,7 +194,7 @@
           </div>
         </figure>
 
-        <ul class="socials hero-socials" aria-label="Contact">
+        <ul class="socials hero-socials glass glass-bar" data-lens aria-label="Contact">
           <li><a href="mailto:venkatesh.te@northeastern.edu" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
           <li><a href="https://www.linkedin.com/in/tejas-venkateshli/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
           <li><a href="tel:+16177925754" aria-label="Phone"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a></li>
@@ -216,13 +225,13 @@
             <p class="mode-label"><span>Training</span><span class="mode-sport">Cricket</span></p>
             <h2 class="mode-title" id="education-title">Education</h2>
           </div>
-          <div class="mode-item" data-gl-item="cricket" role="img" aria-label="3D cricket ball, drag to spin">
+          <div class="mode-item glass glass-clear" data-lens data-gl-item="cricket" role="img" aria-label="3D cricket ball, drag to spin">
             <span class="mode-item-hint" aria-hidden="true">Drag to spin · Tap to replay</span>
           </div>
         </header>
 
         <div class="saves">
-          <article class="save" data-start="2024-09-01" data-end="2026-12-15">
+          <article class="save glass" data-start="2024-09-01" data-end="2026-12-15">
             <span class="crest crest--neu" aria-hidden="true"></span>
             <div class="save-top">
               <span class="save-level">Master's</span>
@@ -248,7 +257,7 @@
             </div>
           </article>
 
-          <article class="save" data-start="2015-08-01" data-end="2019-07-31">
+          <article class="save glass" data-start="2015-08-01" data-end="2019-07-31">
             <span class="crest crest--kssem" aria-hidden="true"></span>
             <div class="save-top">
               <span class="save-level">Bachelor's</span>
@@ -286,7 +295,7 @@
             <p class="mode-label"><span>Career mode</span><span class="mode-sport">Football</span></p>
             <h2 class="mode-title" id="experience-title">Experience</h2>
           </div>
-          <div class="mode-item" data-gl-item="football" role="img" aria-label="3D football, drag to spin">
+          <div class="mode-item glass glass-clear" data-lens data-gl-item="football" role="img" aria-label="3D football, drag to spin">
             <span class="mode-item-hint" aria-hidden="true">Drag to spin · Tap to replay</span>
           </div>
         </header>
@@ -295,7 +304,7 @@
         <span class="career-rail" aria-hidden="true"><span class="career-rail-fill"></span></span>
         <ol class="career">
 
-          <li class="role">
+          <li class="role glass">
             <div class="role-meta">
               <div class="role-logo"><img src="pictures/logos/lg.svg" alt="LG" loading="lazy"></div>
               <div class="role-id">
@@ -313,7 +322,7 @@
             </div>
           </li>
 
-          <li class="role">
+          <li class="role glass">
             <div class="role-meta">
               <div class="role-logo"><img src="pictures/logos/dell.svg" alt="Dell Technologies" loading="lazy"></div>
               <div class="role-id">
@@ -333,7 +342,7 @@
             </div>
           </li>
 
-          <li class="role">
+          <li class="role glass">
             <div class="role-meta">
               <div class="role-logo"><img src="pictures/logos/tcs.svg" alt="Tata Consultancy Services" loading="lazy"></div>
               <div class="role-id">
@@ -351,7 +360,7 @@
             </div>
           </li>
 
-          <li class="role">
+          <li class="role glass">
             <div class="role-meta">
               <div class="role-logo"><img src="pictures/logos/accenture.svg" alt="Accenture" loading="lazy"></div>
               <div class="role-id">
@@ -382,12 +391,12 @@
             <p class="mode-label"><span>Missions</span><span class="mode-sport">Tactical shooter</span></p>
             <h2 class="mode-title" id="projects-title">Projects</h2>
           </div>
-          <div class="mode-item" data-gl-item="round" role="img" aria-label="3D brass round, drag to spin">
+          <div class="mode-item glass glass-clear" data-lens data-gl-item="round" role="img" aria-label="3D brass round, drag to spin">
             <span class="mode-item-hint" aria-hidden="true">Drag to spin · Tap to replay</span>
           </div>
         </header>
 
-        <ol class="quests">
+        <ol class="quests glass">
           <li class="quest quest--hub" id="p-agentbros">
             <div class="quest-row">
               <div class="quest-id">
@@ -413,10 +422,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-agentbros">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-agentbros">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="https://agentbros.netlify.app/" target="_blank" rel="noopener" class="quest-link" aria-label="Open AgentBros HQ live app">Live app<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a href="https://agentbros.netlify.app/" target="_blank" rel="noopener" class="quest-link press" aria-label="Open AgentBros HQ live app">Live app<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-agentbros">
@@ -446,10 +455,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-checkmate">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-checkmate">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="https://checkmatee.streamlit.app/" target="_blank" rel="noopener" class="quest-link" aria-label="Open Check Mate live app">Live app<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a href="https://checkmatee.streamlit.app/" target="_blank" rel="noopener" class="quest-link press" aria-label="Open Check Mate live app">Live app<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-checkmate">
@@ -479,10 +488,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-smartreview">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-smartreview">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="https://smartreview-ai.streamlit.app/" target="_blank" rel="noopener" class="quest-link" aria-label="Open SmartReview-AI live app">Live app<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a href="https://smartreview-ai.streamlit.app/" target="_blank" rel="noopener" class="quest-link press" aria-label="Open SmartReview-AI live app">Live app<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-smartreview">
@@ -512,10 +521,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-archlab">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-archlab">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="https://aarchlab.netlify.app/" target="_blank" rel="noopener" class="quest-link" aria-label="Open ArchLab live app">Live app<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a href="https://aarchlab.netlify.app/" target="_blank" rel="noopener" class="quest-link press" aria-label="Open ArchLab live app">Live app<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-archlab">
@@ -545,10 +554,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-fastticket">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-fastticket">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="https://www.figma.com/proto/ytkc3Xuf3ZOqjvTYwIIjpj/Fast-Ticket?page-id=0%3A1&amp;node-id=22-228&amp;starting-point-node-id=22%3A224&amp;t=HFppEwgpe52aBUeu-1" target="_blank" rel="noopener" class="quest-link" aria-label="Open Fast Ticket Figma prototype">Prototype<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a href="https://www.figma.com/proto/ytkc3Xuf3ZOqjvTYwIIjpj/Fast-Ticket?page-id=0%3A1&amp;node-id=22-228&amp;starting-point-node-id=22%3A224&amp;t=HFppEwgpe52aBUeu-1" target="_blank" rel="noopener" class="quest-link press" aria-label="Open Fast Ticket Figma prototype">Prototype<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-fastticket">
@@ -577,10 +586,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-ev">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-ev">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="https://venkateshtejas.github.io/ev-dashboard/" target="_blank" rel="noopener" class="quest-link" aria-label="Open EV Analytics live dashboard">Dashboard<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a href="https://venkateshtejas.github.io/ev-dashboard/" target="_blank" rel="noopener" class="quest-link press" aria-label="Open EV Analytics live dashboard">Dashboard<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-ev">
@@ -604,20 +613,20 @@
             <p class="mode-label"><span>Challenges</span><span class="mode-sport">Badminton</span></p>
             <h2 class="mode-title" id="cases-title">Case Studies</h2>
           </div>
-          <div class="mode-item" data-gl-item="shuttle" role="img" aria-label="3D shuttlecock, drag to spin">
+          <div class="mode-item glass glass-clear" data-lens data-gl-item="shuttle" role="img" aria-label="3D shuttlecock, drag to spin">
             <span class="mode-item-hint" aria-hidden="true">Drag to spin · Tap to replay</span>
           </div>
         </header>
 
         <p class="cases-intro">Real problems, worked through the way I&rsquo;d work them as a product manager: <strong>question the scoreboard, choose where to play, decide what not to build, and say how we&rsquo;d know.</strong></p>
 
-        <ol class="quests">
+        <ol class="quests glass">
           <li class="quest quest--study" id="cs-robotaxi">
             <div class="quest-row">
               <div class="quest-id">
                 <h3 class="quest-title">Who Drives the Peak?</h3>
                 <p class="quest-date">December 2026</p>
-                <p class="quest-meta">5 min read · 3 interactives + prototype</p>
+                <p class="quest-meta">5&nbsp;min&nbsp;read · 3&nbsp;interactives + prototype</p>
               </div>
               <div class="quest-brief">
                 <p class="quest-summary">Robotaxis are proving safer, but every fleet lives the same week: parked at 3&nbsp;AM, short at rush hour, paused in a storm. Using real New York and Chicago trip records, I modeled how big a robot fleet should be and designed the human half of the hybrid: a paid reserve of drivers for the peaks and the edges.</p>
@@ -630,10 +639,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-robotaxi">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-robotaxi">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="casestudy/robotaxi-peaks/" class="quest-link" aria-label="Read the Who Drives the Peak? case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <a href="casestudy/robotaxi-peaks/" class="quest-link press" aria-label="Read the Who Drives the Peak? case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-robotaxi">
@@ -651,7 +660,7 @@
               <div class="quest-id">
                 <h3 class="quest-title">The Tip Line</h3>
                 <p class="quest-date">December 2026</p>
-                <p class="quest-meta">5 min read · 1 experiment · 3 interactives</p>
+                <p class="quest-meta">5&nbsp;min&nbsp;read · 1&nbsp;experiment · 3&nbsp;interactives</p>
               </div>
               <div class="quest-brief">
                 <p class="quest-summary">New York&rsquo;s delivery rules produced the clearest public data anywhere on how checkout design shapes courier pay. Pay &amp; Tip builds on it: a checkout that shows couriers&rsquo; guaranteed pay, asks once, and protects conversion.</p>
@@ -664,10 +673,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-tipping">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-tipping">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="casestudy/doordash-tipping/" class="quest-link" aria-label="Read The Tip Line case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <a href="casestudy/doordash-tipping/" class="quest-link press" aria-label="Read The Tip Line case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-tipping">
@@ -685,7 +694,7 @@
               <div class="quest-id">
                 <h3 class="quest-title">One Battery, Two Bosses</h3>
                 <p class="quest-date">July 2026</p>
-                <p class="quest-meta">5 min read · 3 interactives</p>
+                <p class="quest-meta">5&nbsp;min&nbsp;read · 3&nbsp;interactives</p>
               </div>
               <div class="quest-brief">
                 <p class="quest-summary">Two in three US home batteries aren&rsquo;t yet enrolled to help on the grid&rsquo;s hardest nights. Building on today&rsquo;s programs, why the next step is a promise, not a bigger payment.</p>
@@ -698,10 +707,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-batteries">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-batteries">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="casestudy/home-batteries/" class="quest-link" aria-label="Read the One Battery, Two Bosses case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <a href="casestudy/home-batteries/" class="quest-link press" aria-label="Read the One Battery, Two Bosses case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-batteries">
@@ -719,7 +728,7 @@
               <div class="quest-id">
                 <h3 class="quest-title">One Price, Shown Once</h3>
                 <p class="quest-date">November 2026</p>
-                <p class="quest-meta">5 min read · a shopping experiment · 3 interactives</p>
+                <p class="quest-meta">5&nbsp;min&nbsp;read · a shopping experiment · 3&nbsp;interactives</p>
               </div>
               <div class="quest-brief">
                 <p class="quest-summary">Instacart moved quickly to end price tests and publish a same-price principle. The next step: one delivered total, and its gap to the shelf, shown from the first item in the cart.</p>
@@ -732,10 +741,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-instacart">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-instacart">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="casestudy/instacart-price-trust/" class="quest-link" aria-label="Read the One Price, Shown Once case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <a href="casestudy/instacart-price-trust/" class="quest-link press" aria-label="Read the One Price, Shown Once case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-instacart">
@@ -753,7 +762,7 @@
               <div class="quest-id">
                 <h3 class="quest-title">The Approval Paradox</h3>
                 <p class="quest-date">October 2026</p>
-                <p class="quest-meta">5 min read · 1 game · 2 interactives</p>
+                <p class="quest-meta">5&nbsp;min&nbsp;read · 1&nbsp;game · 2&nbsp;interactives</p>
               </div>
               <div class="quest-brief">
                 <p class="quest-summary">Why asking for permission more often makes AI agents less safe, and the trust system I&rsquo;d build instead. It starts with a 30-second game.</p>
@@ -766,10 +775,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-agents">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-agents">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="casestudy/ai-agent-approvals/" class="quest-link" aria-label="Read the Approval Paradox case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <a href="casestudy/ai-agent-approvals/" class="quest-link press" aria-label="Read the Approval Paradox case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-agents">
@@ -787,7 +796,7 @@
               <div class="quest-id">
                 <h3 class="quest-title">Before the Doctor Calls</h3>
                 <p class="quest-date">October 2026</p>
-                <p class="quest-meta">5 min read · a playable weekend · 3 interactives</p>
+                <p class="quest-meta">5&nbsp;min&nbsp;read · a playable weekend · 3&nbsp;interactives</p>
               </div>
               <div class="quest-brief">
                 <p class="quest-summary">Test results now reach MyChart before the doctor has looked, and patients want it that way. A product design case study on sending the context with the result instead of slowing it down.</p>
@@ -800,10 +809,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-mychart">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-mychart">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="casestudy/mychart-results/" class="quest-link" aria-label="Read the Before the Doctor Calls case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <a href="casestudy/mychart-results/" class="quest-link press" aria-label="Read the Before the Doctor Calls case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-mychart">
@@ -821,7 +830,7 @@
               <div class="quest-id">
                 <h3 class="quest-title">The Record &amp; the Shelf Life</h3>
                 <p class="quest-date">January 2026</p>
-                <p class="quest-meta">5 min read · 3 interactives</p>
+                <p class="quest-meta">5&nbsp;min&nbsp;read · 3&nbsp;interactives</p>
               </div>
               <div class="quest-brief">
                 <p class="quest-summary">Product strategy for India&rsquo;s blood supply. India now collects roughly the blood it needs, a real achievement. The next challenge is timing: the right blood at the right bank before it expires.</p>
@@ -834,10 +843,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-blood">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-blood">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="casestudy/blood-supply/" class="quest-link" aria-label="Read the Record and the Shelf Life case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <a href="casestudy/blood-supply/" class="quest-link press" aria-label="Read the Record and the Shelf Life case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-blood">
@@ -855,7 +864,7 @@
               <div class="quest-id">
                 <h3 class="quest-title">The Second Truck</h3>
                 <p class="quest-date">December 2026</p>
-                <p class="quest-meta">5 min read · 4 interactives · 1 prototype</p>
+                <p class="quest-meta">5&nbsp;min&nbsp;read · 4&nbsp;interactives · 1&nbsp;prototype</p>
               </div>
               <div class="quest-brief">
                 <p class="quest-summary">Appliance delivery is one of retail&rsquo;s hardest last-mile jobs. Building on Home Depot&rsquo;s checklists and crew testing, a plan to ask before the truck leaves and prove it works before the crew does, grounded in 44 coded customer stories.</p>
@@ -868,10 +877,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-truck">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-truck">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="casestudy/appliance-delivery/" class="quest-link" aria-label="Read The Second Truck case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <a href="casestudy/appliance-delivery/" class="quest-link press" aria-label="Read The Second Truck case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-truck">
@@ -889,7 +898,7 @@
               <div class="quest-id">
                 <h3 class="quest-title">The Key Holder</h3>
                 <p class="quest-date">May 2026</p>
-                <p class="quest-meta">5 min read · 4 interactives</p>
+                <p class="quest-meta">5&nbsp;min&nbsp;read · 4&nbsp;interactives</p>
               </div>
               <div class="quest-brief">
                 <p class="quest-summary">Apple has built strong safety nets for a locked family account: Recovery Contacts, Legacy Contacts and Stolen Device Protection. The opportunity is asking at the right life moment, not building another feature.</p>
@@ -902,10 +911,10 @@
                 </ul>
               </div>
               <div class="quest-actions">
-                <button class="quest-toggle" type="button" aria-expanded="true" aria-controls="q-apple">
+                <button class="quest-toggle press" type="button" aria-expanded="true" aria-controls="q-apple">
                   <svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg><span class="quest-toggle-label">Details</span>
                 </button>
-                <a href="casestudy/apple-account-legacy/" class="quest-link" aria-label="Read The Key Holder case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <a href="casestudy/apple-account-legacy/" class="quest-link press" aria-label="Read The Key Holder case study">Read<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
             </div>
             <div class="quest-details" id="q-apple">
@@ -930,7 +939,7 @@
             <p class="mode-label"><span>Ranked</span><span class="mode-sport">Pickleball</span></p>
             <h2 class="mode-title" id="leadership-title">Leadership</h2>
           </div>
-          <div class="mode-item" data-gl-item="pickleball" role="img" aria-label="3D pickleball, drag to spin">
+          <div class="mode-item glass glass-clear" data-lens data-gl-item="pickleball" role="img" aria-label="3D pickleball, drag to spin">
             <span class="mode-item-hint" aria-hidden="true">Drag to spin · Tap to replay</span>
           </div>
         </header>
@@ -938,7 +947,7 @@
         <p class="ranks-intro"><strong>Rotaract Club of KSSEM</strong> · Social Services · 2015 – 2019</p>
 
         <ol class="ranks">
-          <li class="rank" style="--step: 0">
+          <li class="rank glass" style="--step: 0">
             <div class="rank-head">
               <span class="rank-tier" aria-hidden="true">I</span>
               <div>
@@ -949,7 +958,7 @@
             <p class="rank-desc">Active member of Rotaract Club of KSSEM, participating in various community service projects and social initiatives, contributing to the club's mission of service above self.</p>
           </li>
 
-          <li class="rank" style="--step: 1">
+          <li class="rank glass" style="--step: 1">
             <div class="rank-head">
               <span class="rank-tier" aria-hidden="true">II</span>
               <div>
@@ -960,7 +969,7 @@
             <p class="rank-desc">Served as a Board Member of Rotaract Club of KSSEM, contributing to strategic decision-making and planning of community service initiatives and organizational development activities.</p>
           </li>
 
-          <li class="rank" style="--step: 2">
+          <li class="rank glass" style="--step: 2">
             <div class="rank-head">
               <span class="rank-tier" aria-hidden="true">III</span>
               <div>
@@ -972,7 +981,7 @@
             <p class="achievement"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><span><span class="achievement-k">Achievement</span> 2 Guinness World Record events</span></p>
           </li>
 
-          <li class="rank is-top" style="--step: 3">
+          <li class="rank glass is-top" style="--step: 3">
             <div class="rank-head">
               <span class="rank-tier" aria-hidden="true">IV</span>
               <div>
@@ -996,7 +1005,7 @@
             <p class="mode-label"><span>Versus</span><span class="mode-sport">Tic-Tac-Toe</span></p>
             <h2 class="mode-title" id="play-title">Let's Play</h2>
           </div>
-          <div class="mode-item" data-gl-item="xo" role="img" aria-label="3D X and O pieces, drag to spin">
+          <div class="mode-item glass glass-clear" data-lens data-gl-item="xo" role="img" aria-label="3D X and O pieces, drag to spin">
             <span class="mode-item-hint" aria-hidden="true">Drag to spin · Tap to replay</span>
           </div>
         </header>
@@ -1024,12 +1033,12 @@
           <div class="arena-board">
             <div class="ttt-status-row" id="tttStatusRow">
               <p class="ttt-status" id="tttStatus" aria-live="polite">Your move</p>
-              <button class="ttt-reset" id="tttReset" type="button">
+              <button class="ttt-reset press" id="tttReset" type="button">
                 <svg class="icon" aria-hidden="true"><use href="#i-restart"/></svg>
                 New game
               </button>
             </div>
-            <div class="ttt-board" id="tttBoard">
+            <div class="ttt-board glass" id="tttBoard">
               <button class="ttt-cell" type="button" data-i="0" aria-label="Row 1, column 1, empty"></button>
               <button class="ttt-cell" type="button" data-i="1" aria-label="Row 1, column 2, empty"></button>
               <button class="ttt-cell" type="button" data-i="2" aria-label="Row 1, column 3, empty"></button>
@@ -1052,18 +1061,18 @@
       <h2 class="continue-title">Got a spot on the team?</h2>
       <p class="continue-copy">I&rsquo;m open to <span class="cycler"><span class="cycler-word">product</span><span class="cycler-sep">/</span><span class="cycler-word">program</span><span class="cycler-sep">/</span><span class="cycler-word">project</span></span> management roles. Send a message and let&rsquo;s talk.</p>
       <div class="continue-actions">
-        <a href="mailto:venkatesh.te@northeastern.edu" class="btn btn-primary">
+        <a href="mailto:venkatesh.te@northeastern.edu" class="btn btn-primary press">
           <svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg>
           Email me
         </a>
-        <a href="https://www.linkedin.com/in/tejas-venkateshli/" target="_blank" rel="noopener" class="btn btn-ghost">
+        <a href="https://www.linkedin.com/in/tejas-venkateshli/" target="_blank" rel="noopener" class="btn btn-ghost glass glass-bar press" data-lens>
           <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
           Message on LinkedIn
         </a>
       </div>
 
       <div class="footer-bar">
-        <ul class="socials footer-socials" aria-label="Contact">
+        <ul class="socials footer-socials glass glass-bar" data-lens aria-label="Contact">
           <li><a href="mailto:venkatesh.te@northeastern.edu" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
           <li><a href="https://www.linkedin.com/in/tejas-venkateshli/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
           <li><a href="tel:+16177925754" aria-label="Phone"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a></li>
@@ -1079,7 +1088,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="script.js?v=2026-12-07" defer></script>
-  <script type="module" src="gl.js?v=2026-12-07"></script>
+  <script src="script.js?v=2026-12-24" defer></script>
+  <script type="module" src="glass.js?v=2026-12-24"></script>
+  <script type="module" src="gl.js?v=2026-12-24"></script>
 </body>
 </html>

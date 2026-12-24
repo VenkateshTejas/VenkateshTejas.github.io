@@ -1,38 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-wall="tactical">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Who Drives the Peak? — Case study 01 · Tejas Venkatesh</title>
   <meta name="description" content="Robotaxis are safer and growing fast, but every fleet faces the same week: idle at 3 AM, short at rush hour, paused in a storm. An independent product strategy for a hybrid network where riders, drivers and operators all win.">
-  <meta name="theme-color" content="#070914">
+  <meta name="theme-color" content="#070b28">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Who Drives the Peak? — an independent product strategy case study">
   <meta property="og:description" content="Robots for the base, people for the peak. Pay both like they matter.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Cpath d='M32 15l17 29H15z' fill='none' stroke='%23ffc629' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
-  <link rel="stylesheet" href="../assets/playbook.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Inter:opsz,wght@14..32,400..700&display=swap">
+  <link rel="stylesheet" href="../../glass.css?v=2026-12-24">
+  <link rel="stylesheet" href="../assets/playbook.css?v=2026-12-24">
   <style>
     /* This case study's accent: taxi yellow, with the △ glyph (△ means "adapted": a hybrid) */
     body { --c: #ffc629; --taxi: #ffc629; --person: #e9edf7; }
 
     /* ── Hero: a live fleet running through the week ───────── */
-    .fleet-live { width: min(440px, 100%); margin: 0 auto; padding: 20px; border-radius: 22px; background: linear-gradient(180deg, var(--surface-2), var(--surface)); box-shadow: inset 0 0 0 1px var(--line), 0 40px 90px -50px rgba(0, 0, 0, 0.8); }
+    .fleet-live { width: min(440px, 100%); margin: 0 auto; padding: 22px; border-radius: var(--radius); }
     .fl-clock { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .fl-clock b { font-family: var(--f-display); font-weight: 880; font-stretch: 110%; font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1; text-transform: uppercase; font-variant-numeric: tabular-nums; }
-    .fl-clock button { padding: 6px 11px; border: 0; border-radius: 9px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--muted); font-family: var(--f-mono); font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
-    .fl-clock button:hover { color: var(--text); }
-    .fl-week { position: relative; height: 4px; margin: 14px 0 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .fl-clock b { font-weight: 700; font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.018em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .fl-clock button { padding: 8px 16px; border: 0; border-radius: 999px; background: var(--fill-2); color: var(--text); font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+    .fl-clock button:hover { background: var(--fill-3); }
+    .fl-week { position: relative; height: 4px; margin: 14px 0 6px; border-radius: 3px; background: var(--fill-2); overflow: hidden; }
     .fl-week i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--taxi); border-radius: 3px; }
-    .fl-days { display: grid; grid-template-columns: repeat(7, 1fr); color: var(--dim); font-family: var(--f-mono); font-size: 0.52rem; letter-spacing: 0.08em; text-transform: uppercase; }
-    .fl-state { min-height: 2.8em; margin: 12px 0 14px; color: var(--muted); font-size: 0.86rem; line-height: 1.4; }
+    .fl-days { display: grid; grid-template-columns: repeat(7, 1fr); color: var(--dim); font-size: 0.6875rem; font-weight: 600; }
+    .fl-state { min-height: 2.8em; margin: 12px 0 14px; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
     .fl-state b { color: var(--text); font-weight: 650; }
     .fl-h { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--dim); }
-    .fl-h span:first-child { color: var(--taxi); }
+    .fl-h span:first-child { color: var(--c-text); }
     .fl-cars { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px 7px; }
-    .car { position: relative; aspect-ratio: 1.7; border-radius: 6px 6px 4px 4px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1.2px rgba(237, 240, 248, 0.18); transition: background-color 0.35s, box-shadow 0.35s; }
+    .car { position: relative; aspect-ratio: 1.7; border-radius: 6px 6px 4px 4px; background: var(--fill-1); box-shadow: inset 0 0 0 1.2px rgba(237, 240, 248, 0.18); transition: background-color 0.35s, box-shadow 0.35s; }
     .car::before { content: ""; position: absolute; left: 24%; right: 24%; top: 18%; height: 30%; border-radius: 3px 3px 1px 1px; background: rgba(237, 240, 248, 0.12); }
     .car.on { background: var(--taxi); box-shadow: 0 0 12px -3px color-mix(in oklab, var(--taxi) 70%, transparent); }
     .car.on::before { background: rgba(11, 15, 28, 0.55); }
@@ -47,44 +48,44 @@
     /* ── Shared chart bits ─────────────────────────────────── */
     .chart .grid { stroke: rgba(237, 240, 248, 0.07); }
     .chart .day-sep { stroke: rgba(237, 240, 248, 0.12); stroke-dasharray: 2 4; }
-    .chart .axis { fill: var(--dim); font-size: 10px; }
+    .chart .axis { fill: var(--dim); font-size: 11.5px; }
     .heat { display: grid; grid-template-columns: 34px repeat(24, minmax(0, 1fr)); gap: 3px; user-select: none; touch-action: pan-y; }
-    .hm-hour { color: var(--dim); font-size: 0.52rem; letter-spacing: 0.04em; text-align: left; white-space: nowrap; }
-    .hm-day { align-self: center; color: var(--muted); font-size: 0.56rem; letter-spacing: 0.06em; text-transform: uppercase; }
-    .hm-cell { aspect-ratio: 1.3; min-height: 10px; border-radius: 4px; background: color-mix(in oklab, var(--taxi) var(--a, 10%), #121829); cursor: pointer; transition: background-color 0.5s, box-shadow 0.2s, transform 0.15s; }
+    .hm-hour { color: var(--dim); font-size: 0.6875rem; text-align: left; white-space: nowrap; }
+    .hm-day { align-self: center; color: var(--muted); font-size: 0.75rem; }
+    .hm-cell { aspect-ratio: 1.3; min-height: 10px; border-radius: 4px; background: color-mix(in oklab, var(--taxi) var(--a, 10%), var(--fill-1)); cursor: pointer; transition: background-color 0.5s, box-shadow 0.2s, transform 0.15s; }
     .hm-cell.is-pk { box-shadow: 0 0 0 2px var(--text); }
     .hm-cell.is-tr { box-shadow: inset 0 0 0 1.5px var(--muted); }
     .hm-cell.is-over { box-shadow: inset 0 0 0 2px var(--person), 0 0 0 1px rgba(7, 9, 20, 0.6); }
     .hm-cell.is-h { transform: scale(1.25); box-shadow: 0 0 0 2px var(--text), 0 6px 14px rgba(0, 0, 0, 0.5); position: relative; z-index: 1; }
     .heat-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; margin-top: 14px; }
-    .heat-scale { display: flex; align-items: center; gap: 8px; color: var(--dim); font-size: 0.58rem; }
-    .heat-scale i { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in oklab, var(--taxi) 6%, #121829), var(--taxi)); }
-    .chart-tip { margin: 12px 0 0; min-height: 3em; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+    .heat-scale { display: flex; align-items: center; gap: 8px; color: var(--dim); font-size: 0.8125rem; }
+    .heat-scale i { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in oklab, var(--taxi) 6%, var(--fill-1)), var(--taxi)); }
+    .chart-tip { margin: 12px 0 0; min-height: 3em; color: var(--muted); font-size: 0.9688rem; line-height: 1.5; }
     .chart-tip b { color: var(--text); }
-    .chart-tip .miss { color: #ff9aa6; }
+    .chart-tip .miss { color: #ffb0b9; }
 
     /* ── Seven questions ──────────────────────────────────── */
     .answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: clamp(28px, 4vw, 44px) 0; }
-    .answer { display: flex; flex-direction: column; gap: 10px; padding: clamp(18px, 2.4vw, 24px); border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-    .answer.is-wide { grid-column: 1 / -1; background: linear-gradient(180deg, color-mix(in oklab, var(--c) 10%, var(--surface)), var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); }
+    .answer { display: flex; flex-direction: column; gap: 10px; padding: clamp(18px, 2.4vw, 24px); border-radius: var(--radius); }
+    .answer.is-wide { grid-column: 1 / -1; --g-tint: color-mix(in srgb, var(--c) 21%, rgba(12, 16, 38, 0.42)); }
     .answer-q { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--dim); }
-    .answer h3 { margin: 0; font-family: var(--f-display); font-weight: 830; font-stretch: 98%; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.02; text-transform: uppercase; text-wrap: balance; }
-    .answer p { margin: 0; color: var(--body); font-size: 0.95rem; line-height: 1.58; }
+    .answer h3 { margin: 0; font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.6rem); letter-spacing: -0.006em; line-height: 1.16; text-wrap: balance; }
+    .answer p { margin: 0; color: var(--body); font-size: 0.9688rem; line-height: 1.58; }
     .answer p strong { color: var(--text); }
-    .verdict-chip { flex: none; padding: 4px 9px; border-radius: 7px; font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; }
-    .v-yes { background: color-mix(in oklab, var(--tri) 18%, transparent); color: var(--tri); }
-    .v-mixed { background: color-mix(in oklab, var(--gold) 18%, transparent); color: var(--gold); }
-    .v-not { background: rgba(255, 84, 104, 0.12); color: #ff9aa6; }
-    .v-c { background: color-mix(in oklab, var(--c) 20%, transparent); color: var(--c); }
+    .verdict-chip { flex: none; padding: 4px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .v-yes { background: color-mix(in oklab, var(--tri) 18%, transparent); color: color-mix(in oklab, var(--tri) 62%, #fff); }
+    .v-mixed { background: color-mix(in oklab, var(--gold) 18%, transparent); color: color-mix(in oklab, var(--gold) 58%, #fff); }
+    .v-not { background: color-mix(in oklab, var(--cir) 22%, transparent); color: #ffbcc4; }
+    .v-c { background: color-mix(in oklab, var(--c) 20%, transparent); color: var(--c-text); }
 
     /* ── Ride journey map ─────────────────────────────────── */
     .jr-wrap { position: relative; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
-    .jr-stages { position: relative; display: grid; grid-template-columns: repeat(5, minmax(96px, 1fr)); gap: 8px; min-width: 520px; }
+    .jr-stages { position: relative; display: grid; grid-template-columns: repeat(5, minmax(126px, 1fr)); gap: 8px; min-width: 662px; }
     .jr-stages::before { content: ""; position: absolute; left: 6%; right: 6%; top: 144px; height: 2px; background: repeating-linear-gradient(90deg, rgba(237, 240, 248, 0.28) 0 10px, transparent 10px 18px); }
-    .jr-stage { position: relative; display: grid; grid-template-rows: 104px auto 124px auto; justify-items: center; gap: 8px; padding: 10px 4px; border: 0; border-radius: 16px; background: transparent; color: var(--text); font: inherit; cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s; }
-    .jr-stage:hover { background: rgba(255, 255, 255, 0.03); }
-    .jr-stage[aria-pressed="true"] { background: color-mix(in oklab, var(--c) 7%, transparent); box-shadow: inset 0 0 0 1.5px var(--c-line); }
-    .jr-stage:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+    .jr-stage { position: relative; display: grid; grid-template-rows: 104px auto 124px auto; justify-items: center; gap: 8px; padding: 10px 4px; border: 0; border-radius: var(--r-inner); background: transparent; color: var(--text); font: inherit; cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s; }
+    .jr-stage:hover { background: var(--fill-2); }
+    .jr-stage[aria-pressed="true"] { background: color-mix(in oklab, var(--c) 14%, transparent); box-shadow: inset 0 0 0 1.5px var(--c-line); }
+    .jr-stage:focus-visible { outline: 2.5px solid #fff; outline-offset: -3px; }
     .jr-up, .jr-dn { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: 76px; }
     .jr-up { align-content: flex-end; flex-wrap: wrap-reverse; }
     .jr-dn { align-content: flex-start; }
@@ -94,76 +95,69 @@
     .d-mix { box-shadow: inset 0 0 0 1.5px var(--muted); }
     .motion-ok .jr-stage .d { opacity: 0; transform: scale(0.3); transition: opacity 0.4s, transform 0.5s var(--ease-out); transition-delay: calc(var(--k) * 28ms); }
     .motion-ok .journey.is-in .jr-stage .d { opacity: 1; transform: none; }
-    .jr-node { position: relative; z-index: 1; display: grid; gap: 1px; justify-items: center; padding: 8px 12px; border-radius: 12px; background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--line-strong); text-align: center; }
-    .jr-node b { font-family: var(--f-display); font-weight: 830; font-size: 1rem; text-transform: uppercase; line-height: 1; }
-    .jr-node small { color: var(--muted); font-size: 0.62rem; white-space: nowrap; }
-    .jr-n { color: var(--dim); font-size: 0.56rem; }
+    .jr-node {
+      position: relative; z-index: 1; display: grid; gap: 1px; justify-items: center; padding: 8px 9px; border-radius: 14px; background: var(--surface-3);
+      box-shadow: inset 0 0 0 1px var(--line-strong); text-align: center;
+    }
+    .jr-node b { font-weight: 700; font-size: 1rem; letter-spacing: -0.006em; line-height: 1; }
+    .jr-node small { color: var(--muted); font-size: 0.6875rem; white-space: nowrap; }
+    .jr-n { color: var(--dim); font-size: 0.6875rem; }
     .jr-axis { position: absolute; left: 0; top: 10px; bottom: 10px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
-    .jr-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 4px 0 16px; color: var(--muted); font-size: 0.82rem; }
+    .jr-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 4px 0 16px; color: var(--muted); font-size: 0.875rem; }
     .jr-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; vertical-align: -1px; }
-    .voc-ex { margin-top: 16px; padding: 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.025); box-shadow: inset 0 0 0 1px var(--line); }
+    .voc-ex { margin-top: 16px; padding: 18px; border-radius: var(--r-inner); background: var(--fill-1); }
     .voc-ex > .mono { color: var(--dim); }
     .voc-ex ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
-    .voc-ex li { display: grid; gap: 3px; align-content: start; color: var(--body); font-size: 0.92rem; line-height: 1.5; }
-    .voc-ex li span { color: var(--dim); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .voc-ex li { display: grid; gap: 3px; align-content: start; color: var(--body); font-size: 0.9688rem; line-height: 1.5; }
+    .voc-ex li span { color: var(--dim); font-size: 0.75rem; font-weight: 600; }
 
     /* ── Fixed vs flexible ────────────────────────────────── */
     .twofleets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: clamp(26px, 4vw, 40px) 0; }
-    .tf { padding: clamp(18px, 2.4vw, 24px); border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+    .tf { padding: clamp(18px, 2.4vw, 24px); border-radius: var(--radius); }
     .tf .mono { color: var(--k); }
-    .tf h3 { margin: 8px 0 12px; font-family: var(--f-display); font-weight: 830; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1; text-transform: uppercase; }
+    .tf h3 { margin: 8px 0 12px; font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.6rem); letter-spacing: -0.006em; line-height: 1.16; }
     .tf ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    .tf li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; color: var(--body); font-size: 0.92rem; line-height: 1.5; }
-    .tf li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; border-radius: 2px; background: var(--k); }
+    .tf li { color: var(--body); font-size: 0.9688rem; line-height: 1.5; position: relative; padding-left: 24px; }
+    .tf li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--k); position: absolute; left: 0; top: 0.5em; }
     .tf.k-robot { --k: var(--taxi); }
     .tf.k-human { --k: var(--person); }
 
     /* ── Fleet model ──────────────────────────────────────── */
     .fleet-ctl { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px 28px; margin-bottom: 16px; align-items: end; }
     .fleet-ctl > * { min-width: 0; }
-    .fleet-ctl .btn { max-width: 100%; white-space: normal; text-align: left; line-height: 1.35; }
+    .fleet-ctl .btn { max-width: 100%; white-space: normal; line-height: 1.35; }
     .fleet-ctl .sw-row { display: flex; flex-wrap: wrap; gap: 12px 22px; }
     .fleet-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
     .b-robot { fill: color-mix(in oklab, var(--taxi) 78%, transparent); }
     .b-person { fill: color-mix(in oklab, var(--person) 70%, transparent); }
-    .b-missed { fill: rgba(255, 84, 104, 0.22); stroke: var(--cir); stroke-width: 0.8; }
+    .b-missed { fill: color-mix(in oklab, var(--cir) 22%, transparent); stroke: var(--cir); stroke-width: 0.8; }
     .b-idle { fill: color-mix(in oklab, var(--taxi) 78%, transparent); }
     .b-car { fill: var(--cir); }
     .storm { fill: color-mix(in oklab, var(--crs) 12%, transparent); }
     .cap-line { stroke: var(--taxi); stroke-width: 1.5; stroke-dasharray: 5 4; }
-    .cap-l { fill: var(--ink); font-size: 10px; font-weight: 600; }
+    .cap-l { fill: var(--ink); font-size: 11.5px; font-weight: 600; }
     .cap-handle rect { fill: var(--taxi); filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45)); }
     .fleet-chart-wrap { position: relative; }
     #fleet-chart.near-line, #fleet-chart.near-line rect { cursor: ns-resize !important; }
     #fleet-chart.is-drag .cap-line { stroke-width: 2.5; stroke-dasharray: none; }
     .drag-hint { margin: 0 0 10px; color: var(--dim); }
-    .drag-hint b { color: var(--taxi); font-weight: 500; }
-    .rain { position: absolute; pointer-events: none; border-radius: 4px; overflow: hidden;
-      background-image: linear-gradient(100deg, transparent 46%, rgba(160, 190, 255, 0.55) 47% 52%, transparent 53%);
-      background-size: 9px 26px; }
+    .drag-hint b { color: var(--c-text); font-weight: 600; }
+    .rain {
+      position: absolute; pointer-events: none; border-radius: 4px; overflow: hidden;
+      background-image: linear-gradient(100deg, transparent 46%, rgba(160, 190, 255, 0.55) 47% 52%, transparent 53%); background-size: 9px 26px;
+    }
     .motion-ok .rain { animation: rain 0.55s linear infinite; }
     @keyframes rain { from { background-position: 0 0; } to { background-position: -4px 26px; } }
     .cap-arrow { fill: none; stroke: var(--cir); stroke-width: 1.4; }
     .hover-col { fill: rgba(255, 255, 255, 0.08); }
-    .f-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; color: var(--muted); font-size: 0.82rem; }
+    .f-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; color: var(--muted); font-size: 0.875rem; }
     .f-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 3px; vertical-align: -1px; }
     .readouts.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .mix { display: flex; height: 8px; margin-top: 10px; border-radius: 5px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
+    .mix { display: flex; height: 8px; margin-top: 10px; border-radius: 5px; overflow: hidden; background: var(--fill-1); }
     .mix i { display: block; height: 100%; transition: width 0.5s var(--ease-out); }
     .mix i:nth-child(1) { background: var(--taxi); }
     .mix i:nth-child(2) { background: var(--person); }
     .mix i:nth-child(3) { background: var(--cir); }
-
-    /* ── Stakeholders ─────────────────────────────────────── */
-    .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: clamp(28px, 4vw, 44px) 0; }
-    .person { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-    .person .mono { color: var(--dim); }
-    .person h3 { margin: 0; font-family: var(--f-display); font-weight: 800; font-stretch: 96%; font-size: 1.1rem; line-height: 1.1; text-transform: uppercase; }
-    .person dl { margin: 4px 0 0; display: grid; gap: 8px; }
-    .person dt { color: var(--dim); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; }
-    .person dd { margin: 2px 0 0; color: var(--body); font-size: 0.88rem; line-height: 1.5; }
-    .person dd strong { color: var(--text); }
-    .person .win dt { color: var(--c); }
 
     /* ── Prototype ────────────────────────────────────────── */
     .proto-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
@@ -171,62 +165,51 @@
     .proto-col { display: grid; gap: 10px; justify-items: center; width: 100%; }
     .proto-col > .mono { color: var(--dim); }
     .proto .phone { width: min(300px, 100%); aspect-ratio: auto; height: 500px; }
-    .pr-body { flex: 1; overflow-y: auto; padding: 6px 14px 16px; display: grid; gap: 10px; align-content: start; scrollbar-width: thin; }
+    .pr-body { flex: 1; overflow-y: auto; padding: 6px 14px 16px; display: grid; gap: 10px; align-content: start; scrollbar-width: none; }
     .pr-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .pr-top b { font-size: 0.9rem; }
-    .pr-top span { color: var(--muted); font-size: 0.6rem; text-align: right; }
-    .pr-banner { padding: 9px 11px; border-radius: 11px; font-size: 0.68rem; line-height: 1.4; }
-    .pr-banner.is-info { background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--body); }
-    .pr-banner.is-warn { background: color-mix(in oklab, var(--crs) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--crs) 50%, transparent); color: var(--text); }
+    .pr-top b { font-size: 0.875rem; }
+    .pr-top span { color: var(--muted); font-size: 0.6875rem; text-align: right; flex: none; }
+    .pr-banner { padding: 9px 11px; border-radius: 16px; font-size: 0.75rem; line-height: 1.4; }
+    .pr-banner.is-info { background: var(--fill-1); color: var(--body); }
+    .pr-banner.is-warn { background: color-mix(in oklab, var(--crs) 21%, transparent); color: var(--text); }
     .pr-opts { display: grid; gap: 8px; }
-    .pr-opt { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 10px; border: 0; border-radius: 13px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: box-shadow 0.2s, background-color 0.2s; }
-    .pr-opt[aria-checked="true"] { background: color-mix(in oklab, var(--c) 10%, transparent); box-shadow: inset 0 0 0 1.5px var(--c); }
+    .pr-opt { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 10px; border: 0; border-radius: var(--r-inner); background: var(--fill-1); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: box-shadow 0.2s, background-color 0.2s; }
+    .pr-opt[aria-checked="true"] { background: color-mix(in oklab, var(--c) 17%, transparent); box-shadow: inset 0 0 0 1.5px var(--c); }
     .pr-opt.is-off { opacity: 0.45; cursor: not-allowed; }
     .pr-ico { width: 30px; height: 30px; border-radius: 9px; position: relative; }
     .pr-ico-robot { background: color-mix(in oklab, var(--taxi) 22%, transparent); }
     .pr-ico-robot::after { content: ""; position: absolute; inset: 9px 6px; border-radius: 4px 4px 2px 2px; background: var(--taxi); }
-    .pr-ico-person { background: rgba(255, 255, 255, 0.1); }
+    .pr-ico-person { background: var(--fill-2); }
     .pr-ico-person::before { content: ""; position: absolute; left: 11px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--person); }
     .pr-ico-person::after { content: ""; position: absolute; left: 8px; top: 16px; width: 14px; height: 8px; border-radius: 7px 7px 2px 2px; background: var(--person); }
     .pr-k { display: grid; gap: 2px; min-width: 0; }
-    .pr-k b { font-size: 0.76rem; line-height: 1.25; }
-    .pr-k em { font-style: normal; color: var(--c); font-size: 0.6rem; line-height: 1.3; }
-    .pr-eta { display: grid; justify-items: end; gap: 2px; color: var(--muted); font-size: 0.62rem; white-space: nowrap; }
-    .pr-eta b { color: var(--text); font-size: 0.8rem; }
-    .pr-cta { padding: 11px; border: 0; border-radius: 12px; background: var(--c); color: var(--ink); font-size: 0.76rem; font-weight: 800; cursor: default; }
-    .pr-foot, .pr-line { margin: 0; color: var(--muted); font-size: 0.64rem; line-height: 1.45; }
-    .pr-card { display: grid; gap: 6px; padding: 12px; border-radius: 14px; background: #0d1222; box-shadow: inset 0 0 0 1px var(--line-strong); }
-    .pr-card .mono { color: var(--dim); font-size: 0.52rem; }
-    .pr-card p { margin: 0; color: var(--body); font-size: 0.68rem; line-height: 1.4; }
+    .pr-k b { font-size: 0.8125rem; line-height: 1.25; }
+    .pr-k em { font-style: normal; color: var(--c-text); font-size: 0.6875rem; line-height: 1.3; }
+    .pr-eta { display: grid; justify-items: end; gap: 2px; color: var(--muted); font-size: 0.6875rem; white-space: nowrap; }
+    .pr-eta b { color: var(--text); font-size: 0.875rem; }
+    .pr-cta { padding: 11px; border: 0; border-radius: 999px; background: var(--c); color: var(--ink); font-size: 0.8125rem; font-weight: 800; cursor: default; }
+    .pr-foot, .pr-line { margin: 0; color: var(--muted); font-size: 0.6875rem; line-height: 1.45; }
+    .pr-card { display: grid; gap: 6px; padding: 12px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .pr-card .mono { color: var(--dim); font-size: 0.6875rem; }
+    .pr-card p { margin: 0; color: var(--body); font-size: 0.75rem; line-height: 1.4; }
     .pr-floor { display: flex; align-items: baseline; gap: 8px; }
-    .pr-floor b { font-family: var(--f-display); font-weight: 860; font-size: 1.7rem; color: var(--c); font-variant-numeric: tabular-nums; }
-    .pr-floor span { color: var(--muted); font-size: 0.62rem; }
-    .pr-commit { margin-top: 4px; padding: 10px; border: 0; border-radius: 11px; background: var(--c); color: var(--ink); font-size: 0.72rem; font-weight: 800; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
-    .pr-commit.is-on { background: color-mix(in oklab, var(--tri) 22%, transparent); color: var(--tri); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tri) 50%, transparent); }
-    .pr-ladder { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); }
-    .pr-ladder .mono { color: var(--tri); font-size: 0.52rem; }
-    .pr-ladder p { margin: 4px 0 0; color: var(--body); font-size: 0.66rem; line-height: 1.4; }
-
-    /* ── Interview questions ──────────────────────────────── */
-    .interview { margin-top: clamp(28px, 4vw, 44px); padding: clamp(20px, 3vw, 30px); border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-    .interview-h h3 { margin: 0; font-family: var(--f-display); font-weight: 830; font-size: clamp(1.2rem, 2vw, 1.5rem); text-transform: uppercase; }
-    .interview-h p { margin: 8px 0 0; max-width: 62ch; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
-    .interview ol { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: q; display: grid; gap: 14px; }
-    .interview li { counter-increment: q; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 12px; row-gap: 3px; }
-    .interview li::before { content: counter(q, decimal-leading-zero); grid-row: span 2; padding-top: 2px; color: var(--c); font-family: var(--f-mono); font-size: 0.75rem; }
-    .interview li strong { color: var(--text); font-size: 0.98rem; font-weight: 650; line-height: 1.45; }
-    .interview li span { color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
+    .pr-floor b { font-weight: 700; font-size: 1.7rem; letter-spacing: -0.018em; color: var(--c-title); font-variant-numeric: tabular-nums; }
+    .pr-floor span { color: var(--muted); font-size: 0.6875rem; }
+    .pr-commit { margin-top: 4px; padding: 10px; border: 0; border-radius: 999px; background: var(--c); color: var(--ink); font-size: 0.8125rem; font-weight: 800; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+    .pr-commit.is-on { background: color-mix(in oklab, var(--tri) 22%, transparent); color: var(--tri); }
+    .pr-ladder { padding: 10px 12px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .pr-ladder .mono { color: var(--tri); font-size: 0.6875rem; }
+    .pr-ladder p { margin: 4px 0 0; color: var(--body); font-size: 0.75rem; line-height: 1.4; }
 
     @media (max-width: 1080px) {
       .fleet-ctl { grid-template-columns: 1fr; }
       .readouts.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
       .voc-ex ul { grid-template-columns: 1fr; }
       .heat { grid-template-columns: 28px repeat(24, minmax(0, 1fr)); gap: 2px; }
       .hm-cell { border-radius: 2px; aspect-ratio: 0.75; }
-      .hm-hour { font-size: 0.46rem; }
+      .hm-hour { font-size: 0.6875rem; }
       .answers, .twofleets, .people, .proto-grid { grid-template-columns: 1fr; }
       .readouts.cols-4 { grid-template-columns: 1fr; }
       .proto .phone { height: 500px; }
@@ -235,7 +218,7 @@
 </head>
 <body data-read-short="5" data-read-full="16">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="wallpaper" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -249,21 +232,21 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../../" aria-label="Tejas Venkatesh, portfolio home">
+      <a class="brand glass glass-bar press" data-lens href="../../" aria-label="Tejas Venkatesh, portfolio home">
         <span class="brand-mark" aria-hidden="true">TV</span>
         <span class="brand-name">Tejas Venkatesh</span>
         <span class="brand-sep" aria-hidden="true">/</span>
         <span class="brand-sub mono">Case study 01</span>
       </a>
-      <nav class="topbar-nav" aria-label="Case studies">
-        <a class="tb-link is-quiet" href="../../#case-studies">All case studies</a>
-        <a class="tb-link" href="../doordash-tipping/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <nav class="topbar-nav glass glass-bar" data-lens aria-label="Case studies">
+        <a class="tb-link is-quiet press" href="../../#case-studies">All case studies</a>
+        <a class="tb-link press" href="../doordash-tipping/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </nav>
     </div>
   </header>
 
   <nav class="rail" aria-label="Chapters">
-    <ol>
+    <ol class="glass">
       <li><a href="#friday">00 <span class="t">Friday, 6:30 PM</span></a></li>
       <li><a href="#answers">01 <span class="t">Straight answers</span></a></li>
       <li><a href="#real">02 <span class="t">Is the peak real?</span></a></li>
@@ -290,17 +273,17 @@
         </p>
         <h1 class="title" id="title"><span class="ln">Who Drives</span><span class="ln">the Peak?</span></h1>
         <p class="dek">Robotaxis are proving safer than human drivers, and they're spreading city by city. But every fleet lives the same week: parked at 3 AM, short at rush hour, paused in a storm. In New York, the busiest hour has 10 times the rides of the quietest. A fleet big enough for Saturday night sits idle most of Tuesday. <strong>Size the robots for the steady demand, build a paid reserve of people for the peaks, and price each hour honestly, so riders, drivers and operators all come out ahead.</strong></p>
-        <dl class="meta">
+        <dl class="meta glass">
           <div><dt>Type</dt><dd>Independent product strategy case study. Not affiliated with or endorsed by any company named</dd></div>
           <div><dt>Built on</dt><dd>Real hourly trip records from NYC and Chicago, 61 coded public rider comments, and cited industry data</dd></div>
           <div><dt>What it shows</dt><dd>Systems thinking · Unit economics · Marketplace design · Pricing · Workforce strategy</dd></div>
           <div><dt>Format</dt><dd><span data-depth="short">5-min read · 3 interactive figures · 1 working prototype</span><span data-depth="full">16-min read · 3 interactive figures · 1 working prototype · 61 coded comments</span></dd></div>
         </dl>
-        <a class="scroll-cue mono" href="#friday">Start Friday, 6:30 PM <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+        <a class="scroll-cue glass glass-bar press" data-lens href="#friday">Start Friday, 6:30 PM <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
       </div>
 
       <figure class="hero-art">
-        <div class="fleet-live" id="fleet-live" role="img" aria-label="Sixty robotaxis, sized at 70% of New York's busiest hour, light up as a clock runs through a real week of demand. Most are parked overnight; on Friday and Saturday evenings all are busy and drivers are called in for the rest.">
+        <div class="fleet-live glass" id="fleet-live" role="img" aria-label="Sixty robotaxis, sized at 70% of New York's busiest hour, light up as a clock runs through a real week of demand. Most are parked overnight; on Friday and Saturday evenings all are busy and drivers are called in for the rest.">
           <div class="fl-clock"><b id="fl-time" aria-hidden="true">Sat 7 PM</b><button type="button" id="fl-play" aria-pressed="false">Play the week</button></div>
           <div class="fl-week" aria-hidden="true"><i id="fl-prog"></i></div>
           <div class="fl-days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
@@ -327,7 +310,7 @@
           <p>Nothing broke on Friday. The fleet was the right size for a Tuesday afternoon. <strong>The problem isn't the robot. It's the shape of the week.</strong></p>
         </div>
 
-        <figure class="fig reveal" id="week" aria-labelledby="week-title">
+        <figure class="fig glass reveal" id="week" aria-labelledby="week-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 01 · Interactive · Real data</p>
@@ -368,37 +351,37 @@
           <p>Before the strategy, the questions everyone asks about robotaxis, answered from the evidence as it stands in December 2026. Where the evidence is mixed, I say so.</p>
         </div>
         <div class="answers">
-          <article class="answer reveal">
+          <article class="answer glass reveal">
             <div class="answer-q mono"><span>01 · Safety</span><span class="verdict-chip v-yes">Yes, so far</span></div>
             <h3>Is it safer?</h3>
             <p>The best independent study, by the IIHS, found Waymo had <strong>81% fewer injury crashes</strong> than human drivers in the same cities.<a class="fn" href="#s6">6</a> Waymo's own data, over 339 million driverless miles, shows 84% fewer injury crashes and 95% fewer serious ones,<a class="fn" href="#s5">5</a> and insurance claims tell the same story.<a class="fn" href="#s7">7</a> Newer fleets don't have enough miles to compare yet.<a class="fn" href="#s25">25</a> The honest limits: the gap varies by city (35% better in San Francisco, about even in Austin's small sample), and 2026 brought recalls for floods and freeway work zones.<a class="fn" href="#s10">10</a></p>
           </article>
-          <article class="answer reveal d1">
+          <article class="answer glass reveal d1">
             <div class="answer-q mono"><span>02 · Availability</span><span class="verdict-chip v-mixed">Growing, uneven</span></div>
             <h3>Can people actually get one?</h3>
             <p>More of them every month: Waymo serves 14 US metros and over 1,400 square miles.<a class="fn" href="#s32">32</a> But only <strong>5% of US adults</strong> have ridden in one,<a class="fn" href="#s8">8</a> service areas still leave out some neighborhoods, freeways and airports, and there's no driverless wheelchair-accessible vehicle yet.<a class="fn" href="#s22">22</a> And at rush hour, waits stretch.</p>
           </article>
-          <article class="answer reveal">
+          <article class="answer glass reveal">
             <div class="answer-q mono"><span>03 · Jobs</span><span class="verdict-chip v-mixed">Not yet, locally yes</span></div>
             <h3>Is it taking driving jobs?</h3>
             <p>Not at national scale yet: robotaxis are about <strong>0.1% of rideshare trips worldwide</strong>.<a class="fn" href="#s2">2</a> But where they run, it shows. In Los Angeles, driver hours fell 17.8% over two years in one driver-app dataset.<a class="fn" href="#s17">17</a> Uber reports more drivers, earning more per hour, in Austin and Atlanta, where it runs both.<a class="fn" href="#s2">2</a> Both can be true. Total demand is still growing, and the hours are moving.</p>
           </article>
-          <article class="answer reveal d1">
+          <article class="answer glass reveal d1">
             <div class="answer-q mono"><span>04 · New work</span><span class="verdict-chip v-mixed">Some, different</span></div>
             <h3>Is it creating jobs?</h3>
             <p>Yes, but fewer per car, and different. Lyft's new robotaxi depot in Nashville is hiring <strong>70+ full-time staff</strong>, and half of its first hires were current or former Lyft drivers.<a class="fn" href="#s15">15</a> Remote help is lean: Waymo has about 70 remote assistants on duty for its whole fleet.<a class="fn" href="#s16">16</a> The hands-on jobs (depots, cleaning, charging, field techs) are the ones that stay local.</p>
           </article>
-          <article class="answer reveal">
+          <article class="answer glass reveal">
             <div class="answer-q mono"><span>05 · Ownership</span><span class="verdict-chip v-not">Not proven yet</span></div>
             <h3>Can you buy a robotaxi that earns for you?</h3>
             <p>Not yet in a way anyone can check. Tesla has said customer-owned cars could join its robotaxi fleet <strong>around mid-2027</strong>, but hasn't published how owners would be paid.<a class="fn" href="#s20">20</a> One working-paper model finds small fleets cost more per mile until they reach about 50 vehicles,<a class="fn" href="#s21">21</a> which points to pooled ownership, not one car per person.</p>
           </article>
-          <article class="answer reveal d1">
+          <article class="answer glass reveal d1">
             <div class="answer-q mono"><span>06 · Price</span><span class="verdict-chip v-c">Cheaper when idle</span></div>
             <h3>Should it be cheaper than a human ride?</h3>
             <p>Today it often isn't: in late 2025, a Bay Area Waymo averaged <strong>$19.69 against Uber's $17.47</strong>, and riders still waited longer.<a class="fn" href="#s3">3</a> The answer depends on the hour. At 3 AM, a robot ride costs little more than energy and wear, because the car is idle anyway. At 7 PM on Saturday, it costs a car that sits idle most of the week. Chapter 04 shows why.</p>
           </article>
-          <article class="answer is-wide reveal">
+          <article class="answer is-wide glass reveal">
             <div class="answer-q mono"><span>07 · Reality check</span><span class="verdict-chip v-c">Yes, slowly</span></div>
             <h3>Is this really how it's going to be?</h3>
             <p>Yes, but slowly, one city at a time. Uber's CEO talks about the majority of trips going to robots on a <strong>15–20 year</strong> horizon,<a class="fn" href="#s19">19</a> and Lyft's CEO sees "zero likelihood" of robots replacing drivers in any reasonable time frame.<a class="fn" href="#s18">18</a> So for the next decade at least, every city will run on robots and people together. <strong>The hybrid isn't a phase to rush through. It's the product to design well.</strong> That's what the rest of this page is about.</p>
@@ -418,7 +401,7 @@
         <div class="prose reveal">
           <p>Yes. It shows up in trip data, in company disclosures, and in what riders write.</p>
         </div>
-        <div class="stats reveal">
+        <div class="stats glass reveal">
           <div class="stat is-accent">
             <div class="stat-num"><span data-count="14.6" data-decimals="1">14.6</span><span class="u">×</span></div>
             <div class="stat-label">Chicago's busiest ride-hail hour vs its quietest (New York: <strong>10.4×</strong>). In Austin, Uber says daily troughs fall to <strong>about 5%</strong> of the weekly peak.</div>
@@ -440,7 +423,7 @@
           <p>Trip data shows the shape of demand. It doesn't show where riders feel it. So I read 61 recent public rider comments about Waymo, Tesla, Zoox and Apollo Go, and coded each one by what it was about.<a class="fn" href="#s26">26</a></p>
         </div>
 
-        <figure class="fig reveal" id="voc" aria-labelledby="voc-title">
+        <figure class="fig glass reveal" id="voc" aria-labelledby="voc-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 02 · Interactive</p>
@@ -487,9 +470,9 @@
           <p>A robotaxi's costs are mostly fixed. The vehicle, the sensors, the depot space, insurance and the remote-assistance team cost about the same whether the car does 10 rides a day or 30. Analyst estimates for Waymo's cost today run from about $1.40 to $2 per mile, and they fall steeply as trips per car rise.<a class="fn" href="#s27">27</a> A human driver is the opposite. On a ride-hail network, drivers are paid per trip and choose their own hours, and most drive part-time: 70–74% of Uber drivers in Chicago and Philadelphia drove under 30 hours a week.<a class="fn" href="#s29">29</a></p>
         </div>
         <div data-depth="full" class="twofleets">
-          <div class="tf k-robot reveal"><span class="mono">The robot fleet</span><h3>Fixed cost, steady work</h3>
+          <div class="tf k-robot glass reveal"><span class="mono">The robot fleet</span><h3>Fixed cost, steady work</h3>
             <ul><li>Costs about the same parked or busy, so every idle hour raises the cost of every ride.</li><li>Calm, consistent, private: the ride people praise.</li><li>Pauses as a whole fleet when conditions change: floods, blackouts, a freeway order.<a class="fn" href="#s9">9</a></li><li>Takes months to add: vehicles, depots, permits.</li></ul></div>
-          <div class="tf k-human reveal d1"><span class="mono">The people</span><h3>Flexible cost, peaky work</h3>
+          <div class="tf k-human glass reveal d1"><span class="mono">The people</span><h3>Flexible cost, peaky work</h3>
             <ul><li>Paid when there's work, so they can show up for three hours on Friday and nothing on Tuesday.</li><li>Handle what software still finds hard: odd curbs, ramps and luggage, flooded streets, a rider who needs help.</li><li>Already in every city, beyond every service map.</li><li>Today, called with surge pricing after the peak arrives, with no forecast and no promise.</li></ul></div>
         </div>
         <div class="prose reveal">
@@ -507,7 +490,7 @@
           <p>Here's a real week of New York or Chicago demand, scaled to 100,000 rides. Drag the yellow line to size the robot fleet. Switch on people for the peak. Let some riders take a cheaper ride an hour or two earlier or later. Then add a Friday-night storm that pauses the robots. Switch to "Cost of the next ride" to answer the price question.</p>
         </div>
 
-        <figure class="fig reveal" id="fleet" aria-labelledby="fleet-title">
+        <figure class="fig glass reveal" id="fleet" aria-labelledby="fleet-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 03 · Interactive</p>
@@ -584,22 +567,22 @@
           <p>A hybrid only lasts if every party is better off in it than outside it. Here's where each one stands today, and what would make it a win.</p>
         </div>
         <div class="people">
-          <article class="person reveal"><span class="mono">01 · Riders</span><h3>Safer rides, uneven access</h3>
+          <article class="person glass reveal"><span class="mono">01 · Riders</span><h3>Safer rides, uneven access</h3>
             <dl><div><dt>Today</dt><dd>Fewer injury crashes,<a class="fn" href="#s6">6</a> and more women feel safe from harassment without a driver (20.7% vs 12.6% in one LA survey).<a class="fn" href="#s23">23</a> But peak waits, curb trouble and gaps in coverage.</dd></div>
             <div class="win"><dt>Win</dt><dd><strong>Never a dead end.</strong> One request, both fleets, honest arrival times, and cheaper robot rides off-peak.</dd></div></dl></article>
-          <article class="person reveal d1"><span class="mono">02 · Drivers</span><h3>Hours moving, no map</h3>
+          <article class="person glass reveal d1"><span class="mono">02 · Drivers</span><h3>Hours moving, no map</h3>
             <dl><div><dt>Today</dt><dd>Fewer hours where robots run,<a class="fn" href="#s17">17</a> and no forecast of which hours will still pay.</dd></div>
             <div class="win"><dt>Win</dt><dd><strong>Fewer, better hours.</strong> Peak hours are a driver's busiest and best-paid. A guaranteed floor for committing to them, plus a path into local fleet jobs.</dd></div></dl></article>
-          <article class="person reveal d2"><span class="mono">03 · Robotaxi operators</span><h3>Great product, idle hours</h3>
+          <article class="person glass reveal d2"><span class="mono">03 · Robotaxi operators</span><h3>Great product, idle hours</h3>
             <dl><div><dt>Today</dt><dd>The safety record and rider love are real. But cars sit idle off-peak, and riders churn when the peak goes unserved.</dd></div>
             <div class="win"><dt>Win</dt><dd><strong>Busier cars.</strong> A fleet sized for steady demand does more rides per car. Uber says its hybrid markets do about 30% more trips per vehicle.<a class="fn" href="#s2">2</a></dd></div></dl></article>
-          <article class="person reveal"><span class="mono">04 · Ride-hail networks</span><h3>The demand, the drivers</h3>
+          <article class="person glass reveal"><span class="mono">04 · Ride-hail networks</span><h3>The demand, the drivers</h3>
             <dl><div><dt>Today</dt><dd>Own both sides of the hybrid, but the driver side runs on surge pricing, not planning.</dd></div>
             <div class="win"><dt>Win</dt><dd><strong>A reason to exist in a robot future:</strong> running the reserve and blending both fleets, as Lyft and Waymo now do with one fleet in Nashville.<a class="fn" href="#s15">15</a></dd></div></dl></article>
-          <article class="person reveal d1"><span class="mono">05 · Cities</span><h3>Safety gains, curb strain</h3>
+          <article class="person glass reveal d1"><span class="mono">05 · Cities</span><h3>Safety gains, curb strain</h3>
             <dl><div><dt>Today</dt><dd>36,640 US road deaths in 2025.<a class="fn" href="#s24">24</a> Every safer mile helps. But blocked responders and stalled cars in stress events.<a class="fn" href="#s30">30</a></dd></div>
             <div class="win"><dt>Win</dt><dd><strong>A plan for the bad night.</strong> A reserve that keeps people moving when robots pause, and shared data on peak service.</dd></div></dl></article>
-          <article class="person reveal d2"><span class="mono">06 · Riders with disabilities</span><h3>The biggest unlock, not yet</h3>
+          <article class="person glass reveal d2"><span class="mono">06 · Riders with disabilities</span><h3>The biggest unlock, not yet</h3>
             <dl><div><dt>Today</dt><dd>Wheelchair-accessible rides are driven manually, and some robotaxis can't take a wheelchair at all.<a class="fn" href="#s22">22</a></dd></div>
             <div class="win"><dt>Win</dt><dd><strong>The human layer serves them now,</strong> at robot prices, with trained drivers, while accessible robotaxis are built.</dd></div></dl></article>
         </div>
@@ -615,7 +598,7 @@
           <p>I weighed three plays. <strong>Build robots for the peak</strong> serves everyone, but leaves cars idle about half the week. <strong>Price the peak away</strong> with surge pricing balances the books by turning riders away at the worst moments. So I chose the play that uses each kind of supply for what it's best at: <strong>robots for the base, a paid reserve of people for the peaks and the edges, and prices that change by the hour.</strong></p>
         </div>
         <div data-depth="full" class="options">
-          <article class="option reveal">
+          <article class="option glass reveal">
             <span class="option-id mono">Option A</span>
             <h3>Robots for the peak</h3>
             <p>Grow the fleet until it covers Saturday night on its own.</p>
@@ -625,7 +608,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Rejected for this decade</span>
           </article>
-          <article class="option reveal d1">
+          <article class="option glass reveal d1">
             <span class="option-id mono">Option B</span>
             <h3>Price the peak away</h3>
             <p>Let surge pricing cut peak demand down to the fleet's size.</p>
@@ -635,7 +618,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Adapted: off-peak discounts</span>
           </article>
-          <article class="option is-chosen reveal d2">
+          <article class="option is-chosen glass reveal d2">
             <span class="option-id mono">Option C</span>
             <h3>Peak Reserve</h3>
             <p>Robots sized for steady demand. A reserve of drivers booked ahead for the peaks, stress events and the edges, with a guaranteed hourly floor. One request that sees both fleets. Prices that drop when robots are idle.</p>
@@ -662,7 +645,7 @@
           <p>Three parts. <strong>For riders:</strong> one request that sees both fleets, with honest arrival times and no "try again later." <strong>For drivers:</strong> a forecast of the hours robots will be short, and a guaranteed hourly floor for booking them ahead. <strong>For the future:</strong> a ladder from driving into the local jobs robot fleets need. Switch scenarios and see both apps.</p>
         </div>
 
-        <figure class="fig reveal proto" id="proto" aria-labelledby="proto-title">
+        <figure class="fig proto glass reveal" id="proto" aria-labelledby="proto-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 04 · Working prototype</p>
@@ -703,7 +686,7 @@
 
         <div data-depth="full" class="prose reveal">
           <h3>The design decisions</h3>
-          <div class="decisions">
+          <div class="decisions glass">
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Pay for readiness, not just rides.</strong> A reserve block carries an hourly floor: if rides come in below it, the platform tops it up. That's what makes a forecast worth acting on, and it costs little when the forecast is right, because peak hours are when drivers are busiest anyway.</p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Book on Tuesday for Friday.</strong> Peaks are predictable: the same hours every week, plus events and weather forecasts. Release blocks days ahead, and add short-notice call-ups for storms and blackouts, when robots pause and demand rises at the same time.</p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Honest choice for riders.</strong> Show both fleets' real arrival times and prices, and default to whichever arrives first. Riders who want a robot can wait for one, and nobody hits a dead end.</p></div>
@@ -724,12 +707,12 @@
         <p class="ch-label reveal"><span class="n">08</span> Focus</p>
         <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
         <div class="prose">
-          <ul class="wont">
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A robot fleet sized for Saturday night.</strong><span>It serves every ride and leaves about half the fleet idle most of the week. Grow the robot share as costs fall, not ahead of them.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Surge pricing as the only plan for the peak.</strong><span>Higher prices at the worst moment turn riders away, and they teach people to keep a second app open. Prices should vary by hour, but supply has to show up too.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>"Buy a robotaxi and quit driving," pitched to drivers today.</strong><span>Owner earnings haven't been published, and small fleets cost more per mile. If ownership comes, it should be pooled, at fleet scale, with the revenue split published before anyone buys in.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Remote supervision as the main career path for drivers.</strong><span>It's lean (about 70 agents on duty for a fleet of thousands), it shrinks as software improves, and it can be done from anywhere.<a class="fn" href="#s16">16</a> The lasting local jobs are hands-on: depots, field techs, accessible vehicles.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A promise that drivers are needed forever.</strong><span>It isn't honest, and drivers can tell. The honest promise: a forecast of which hours will still need you, a floor when you commit to them, and first shot at the jobs that come next.</span></div></li>
+          <ul class="wont glass reveal">
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A robot fleet sized for Saturday night.</strong><span>It serves every ride and leaves about half the fleet idle most of the week. Grow the robot share as costs fall, not ahead of them.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Surge pricing as the only plan for the peak.</strong><span>Higher prices at the worst moment turn riders away, and they teach people to keep a second app open. Prices should vary by hour, but supply has to show up too.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>"Buy a robotaxi and quit driving," pitched to drivers today.</strong><span>Owner earnings haven't been published, and small fleets cost more per mile. If ownership comes, it should be pooled, at fleet scale, with the revenue split published before anyone buys in.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Remote supervision as the main career path for drivers.</strong><span>It's lean (about 70 agents on duty for a fleet of thousands), it shrinks as software improves, and it can be done from anywhere.<a class="fn" href="#s16">16</a> The lasting local jobs are hands-on: depots, field techs, accessible vehicles.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A promise that drivers are needed forever.</strong><span>It isn't honest, and drivers can tell. The honest promise: a forecast of which hours will still need you, a floor when you commit to them, and first shot at the jobs that come next.</span></div></li>
           </ul>
         </div>
       </div>
@@ -741,12 +724,12 @@
         <p class="ch-label reveal"><span class="n">09</span> Metrics</p>
         <h2 class="ch-title reveal" id="h-measure">How we'd <em>know</em></h2>
         <div class="swap reveal">
-          <div class="swap-card is-old"><span class="mono">The usual scorecard</span><p>Rides per robot per day</p></div>
+          <div class="swap-card is-old glass"><span class="mono">The usual scorecard</span><p>Rides per robot per day</p></div>
           <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
-          <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Rides served on time in the hardest hours</p></div>
+          <div class="swap-card is-new glass"><span class="mono">What I'd steer by</span><p>Rides served on time in the hardest hours</p></div>
         </div>
         <div data-depth="full" class="tree">
-          <div class="tree-ns reveal">
+          <div class="tree-ns glass reveal">
             <div>
               <span class="mono">North star</span>
               <h3>Hardest-hour reliability</h3>
@@ -754,18 +737,18 @@
             <p>The share of ride requests in the week's 20 busiest hours, and in every stress event, that are <strong>picked up within 10 minutes</strong>, by robot or by person. It can't be gamed by shrinking the service area or blocking bookings, because a blocked request counts as a miss.</p>
           </div>
           <p class="tree-group mono">Inputs we can move</p>
-          <div class="tree-row">
-            <div class="metric reveal"><span class="dir">Up</span><h4>Rides per robotaxi</h4><p>Trips per vehicle per day, as the robots stop chasing the peak.</p></div>
-            <div class="metric reveal d1"><span class="dir">Up</span><h4>Reserve fill rate</h4><p>Reserve blocks booked and kept, against the forecast need.</p></div>
-            <div class="metric reveal d2"><span class="dir">Up</span><h4>Earnings per reserve hour</h4><p>Driver pay in reserve blocks, against the city's median hourly pay.</p></div>
-            <div class="metric reveal d3"><span class="dir">Down</span><h4>Time to a human</h4><p>Minutes from a stuck ride or a curb problem to a person who can fix it.</p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric"><span class="dir">Up</span><h4>Rides per robotaxi</h4><p>Trips per vehicle per day, as the robots stop chasing the peak.</p></div>
+            <div class="metric"><span class="dir">Up</span><h4>Reserve fill rate</h4><p>Reserve blocks booked and kept, against the forecast need.</p></div>
+            <div class="metric"><span class="dir">Up</span><h4>Earnings per reserve hour</h4><p>Driver pay in reserve blocks, against the city's median hourly pay.</p></div>
+            <div class="metric"><span class="dir">Down</span><h4>Time to a human</h4><p>Minutes from a stuck ride or a curb problem to a person who can fix it.</p></div>
           </div>
           <p class="tree-group mono">Guardrails we must not break</p>
-          <div class="tree-row">
-            <div class="metric is-guard reveal"><span class="dir">Guardrail · no regression</span><h4>Safety</h4><p>Injury crashes per million miles, across both fleets.</p></div>
-            <div class="metric is-guard reveal d1"><span class="dir">Guardrail · watch</span><h4>Off-peak driver pay</h4><p>Reserve hours shouldn't drain pay from everyone else's hours.</p></div>
-            <div class="metric is-guard reveal d2"><span class="dir">Guardrail · down</span><h4>Empty miles</h4><p>Robots and reserve drivers shouldn't cruise around waiting.</p></div>
-            <div class="metric is-guard reveal d3"><span class="dir">Guardrail · flat</span><h4>Peak price</h4><p>The average peak fare shouldn't rise to pay for the reserve.</p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric is-guard"><span class="dir">Guardrail · no regression</span><h4>Safety</h4><p>Injury crashes per million miles, across both fleets.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · watch</span><h4>Off-peak driver pay</h4><p>Reserve hours shouldn't drain pay from everyone else's hours.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · down</span><h4>Empty miles</h4><p>Robots and reserve drivers shouldn't cruise around waiting.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · flat</span><h4>Peak price</h4><p>The average peak fare shouldn't rise to pay for the reserve.</p></div>
           </div>
         </div>
       </div>
@@ -780,7 +763,7 @@
           <p>The riskiest assumption is about people: that drivers will commit to blocks instead of keeping total flexibility, and that a floor will bring them out. I found no public data on how many drivers already drive mainly at peaks. So the first step is to measure, and to talk to drivers and riders.</p>
         </div>
         <div class="phases">
-          <article class="phase reveal">
+          <article class="phase glass reveal">
             <div class="phase-when mono"><span>Weeks 0–3</span><span>Audit</span></div>
             <h3>Map the misses</h3>
             <p>In one city, pull every request from the 20 busiest hours of the week and the last three stress events: who served it, how long it took, and which requests were blocked or abandoned.</p>
@@ -790,7 +773,7 @@
               <div><dt>Go if</dt><dd><strong>Peak waits run at least 50% above off-peak,</strong> or more than 5% of peak requests are missed.</dd></div>
             </dl>
           </article>
-          <article class="phase reveal d1">
+          <article class="phase glass reveal d1">
             <div class="phase-when mono"><span>Weeks 3–8</span><span>Pilot</span></div>
             <h3>Book Friday on Tuesday</h3>
             <p>Offer 3-hour Friday and Saturday evening blocks with an hourly floor to about 150 drivers in two zones, and compare with two matched zones.</p>
@@ -800,7 +783,7 @@
               <div><dt>Go if</dt><dd><strong>85%+ of booked blocks are kept,</strong> peak waits fall by a quarter, and top-ups stay under 10% of reserve pay.</dd></div>
             </dl>
           </article>
-          <article class="phase reveal d2">
+          <article class="phase glass reveal d2">
             <div class="phase-when mono"><span>Weeks 8–13</span><span>Pricing + ladder</span></div>
             <h3>Fill the quiet hours</h3>
             <p>Test off-peak robot discounts, add weather call-ups, and open the first depot and accessible-vehicle roles with drivers interviewing first.</p>
@@ -812,7 +795,7 @@
           </article>
         </div>
 
-        <div class="interview reveal">
+        <div class="interview glass reveal">
           <div class="interview-h">
             <h3>Six questions before any code</h3>
             <p>Eight to ten ride-hail drivers (full-time and part-time, in a robotaxi city if possible) and eight to ten riders who've used both. Thirty minutes each. Don't pitch the reserve until question four. The full script is in the project folder.</p>
@@ -835,10 +818,10 @@
         <p class="ch-label reveal"><span class="n">11</span> Pre-mortem</p>
         <h2 class="ch-title reveal" id="h-premortem">It's 2029. Peak Reserve failed. <em>Why?</em></h2>
         <div class="premortem">
-          <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>Drivers didn't show up.</h3><p>They booked blocks and then drove for whoever paid more that night.</p><p class="fix"><b>What I'd do now</b>Set the floor from the audit, not a guess. Reward kept blocks with first pick of future blocks, and keep blocks short (three hours), so committing doesn't cost a whole evening.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>The reserve cost too much.</h3><p>The forecast ran high, and the platform paid floors for hours nobody needed.</p><p class="fix"><b>What I'd do now</b>Start with the most predictable peaks only. Book a little under the forecast and top up with call-ups. Track top-up cost weekly as a guardrail.</p></article>
-          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>The two fleets never talked.</h3><p>The robotaxi operator wouldn't share its fleet forecast with the network running the reserve.</p><p class="fix"><b>What I'd do now</b>Share only what the reserve needs: expected shortfall by zone and hour, not fleet internals. Write it into the partnership terms, the way Nashville's single fleet already serves both apps.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>Drivers felt used.</h3><p>The reserve read as "fill-in work until we replace you."</p><p class="fix"><b>What I'd do now</b>Lead with the ladder and publish its numbers: hires from driving, pay, and training places. Co-design the floor with driver groups, and be honest about where robot hours are growing.</p></article>
+          <article class="pm glass reveal"><span class="pm-n mono">Failure 01</span><h3>Drivers didn't show up.</h3><p>They booked blocks and then drove for whoever paid more that night.</p><p class="fix"><b>What I'd do now</b>Set the floor from the audit, not a guess. Reward kept blocks with first pick of future blocks, and keep blocks short (three hours), so committing doesn't cost a whole evening.</p></article>
+          <article class="pm glass reveal d1"><span class="pm-n mono">Failure 02</span><h3>The reserve cost too much.</h3><p>The forecast ran high, and the platform paid floors for hours nobody needed.</p><p class="fix"><b>What I'd do now</b>Start with the most predictable peaks only. Book a little under the forecast and top up with call-ups. Track top-up cost weekly as a guardrail.</p></article>
+          <article class="pm glass reveal"><span class="pm-n mono">Failure 03</span><h3>The two fleets never talked.</h3><p>The robotaxi operator wouldn't share its fleet forecast with the network running the reserve.</p><p class="fix"><b>What I'd do now</b>Share only what the reserve needs: expected shortfall by zone and hour, not fleet internals. Write it into the partnership terms, the way Nashville's single fleet already serves both apps.</p></article>
+          <article class="pm glass reveal d1"><span class="pm-n mono">Failure 04</span><h3>Drivers felt used.</h3><p>The reserve read as "fill-in work until we replace you."</p><p class="fix"><b>What I'd do now</b>Lead with the ladder and publish its numbers: hires from driving, pay, and training places. Co-design the floor with driver groups, and be honest about where robot hours are growing.</p></article>
         </div>
       </div>
     </section>
@@ -862,7 +845,7 @@
 
     <section class="chapter depth-cta" data-depth="short" aria-label="The full analysis">
       <div class="wrap">
-        <div class="depth-card reveal">
+        <div class="depth-card glass reveal">
           <div>
             <span class="mono">You just read the 5-minute version</span>
             <h2>There's a full analysis behind this</h2>
@@ -917,9 +900,9 @@
   </main>
 
   <footer class="end">
-    <a class="next" href="../doordash-tipping/" style="--n: #ff3008">
+    <a class="next glass" href="../doordash-tipping/" style="--n: #ff3008">
       <div>
-        <span class="mono">Next · Case study 02 · ○ Gig economy</span>
+        <span class="mono">Next · Case study 02 · ○&nbsp;Gig economy</span>
         <p class="next-title">The Tip Line</p>
         <p class="next-dek">New York's delivery rules show how checkout design shapes courier pay. A checkout that shows couriers' guaranteed pay and asks for the tip once.</p>
       </div>
@@ -931,7 +914,8 @@
     </div>
   </footer>
 
-  <script src="../assets/playbook.js"></script>
-  <script src="peaks.js"></script>
+  <script src="../assets/playbook.js?v=2026-12-24"></script>
+  <script src="peaks.js?v=2026-12-24"></script>
+  <script type="module" src="../../glass.js?v=2026-12-24"></script>
 </body>
 </html>

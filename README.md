@@ -9,12 +9,13 @@ Personal portfolio featuring my professional experience, education, projects, an
 ## ✨ Features
 
 - **Console-game front end** - A 3D title screen with the four face-button shapes floating around a player card, then one "game mode" per section
+- **Liquid Glass** - Bars, controls and panes are translucent glass over a WebGL wallpaper that takes the color of the section (or case study) you are in. Rims catch the pointer's light, the current tab is a springy pill, and in Chromium on desktop the glass really bends what is behind it; every other browser gets the frosted version
 - **Section moments** - Huge backlit athletes stand behind the section titles and play the shot head-on: a batsman pulls a short ball, a striker bicycle-kicks the football, a sniper fires the round in bullet time, a badminton player jump-smashes the shuttle, a pickleball player serves underhand; the object comes at you and drops into its frame (X and O drop in for Let's Play)
 - **Inspectable 3D items** - Drag to spin each item; tap to replay its moment
 - **Product / Program / Project reel** - The role word rolls through all three (static under reduced motion)
 - **In-page resume viewer** - Renders the PDF with PDF.js so it opens in every browser, including phones without a PDF viewer
 - **Shoulder-button tab bar** - L1 / R1 jump between sections; on phones the menu is a pause screen
-- **Accessible by default** - Keyboard focus, skip link, reduced-motion support, and full content without JavaScript or WebGL
+- **Accessible by default** - Keyboard focus, skip link, support for reduced motion, reduced transparency and increased contrast, and full content without JavaScript or WebGL
 
 ## 🛠️ Tech Stack
 
@@ -23,16 +24,18 @@ Personal portfolio featuring my professional experience, education, projects, an
 - Three.js r169 (one WebGL canvas, scissored views, shader-drawn ball patterns)
 - GSAP 3 + ScrollTrigger for motion, Lenis for smooth scrolling
 - PDF.js (loaded on demand for the resume viewer)
-- Fonts: Anybody, Instrument Sans, Martian Mono · Icons: Solar & Simple Icons via Iconify
+- Fonts: Anybody for display, the system face for everything else (San Francisco on Apple devices, Inter elsewhere) · Icons: Solar & Simple Icons via Iconify
 
 ## 📂 Structure
 
 ```
 portfolio/
 ├── index.html          # Markup and content
+├── glass.css           # The glass material, wallpaper palettes and accessibility fallbacks (shared with the case studies)
+├── glass.js            # Wallpaper shader, rim light, refraction, sliding pill (shared with the case studies)
 ├── index.css           # Design tokens, layout and components
 ├── script.js           # Navigation, collapsibles, reveals, resume viewer, tic-tac-toe
-├── gl.js               # Three.js scenes (hero shapes + section items)
+├── gl.js               # Three.js scenes (glass hero shapes + section items)
 ├── casestudy/          # Nine case study pages (robotaxi-peaks/, doordash-tipping/, home-batteries/, …) sharing assets/
 │                       #   (shared assets/ + one folder per study; /casestudy/ redirects to /#case-studies)
 ├── favicon.svg

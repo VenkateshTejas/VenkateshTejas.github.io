@@ -1,19 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-wall="grove">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>One Price, Shown Once — Case study 04 · Tejas Venkatesh</title>
   <meta name="description" content="How an online grocery total comes together, what Instacart has already changed, and a product idea that builds on it: one delivered price, shown once, from the first item in the cart. Starts with a shopping experiment using real 2025 prices.">
-  <meta name="theme-color" content="#070914">
+  <meta name="theme-color" content="#070b28">
   <meta property="og:type" content="article">
   <meta property="og:title" content="One Price, Shown Once — an independent product strategy case study">
   <meta property="og:description" content="Instacart took the price tests out. The next step is the receipt: show the delivered total, and its gap to the shelf, from the first item in the cart.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070914'/%3E%3Cpath d='M32 17L47 44H17Z' fill='none' stroke='%2343b02a' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
-  <link rel="stylesheet" href="../assets/playbook.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Inter:opsz,wght@14..32,400..700&display=swap">
+  <link rel="stylesheet" href="../../glass.css?v=2026-12-24">
+  <link rel="stylesheet" href="../assets/playbook.css?v=2026-12-24">
   <style>
     /* This playbook's accent: Instacart green, in place of the △ teal */
     body { --tri: #43b02a; --hi: #ff7a59; --paper: #f4f1e8; --paper-ink: #1b1d24; }
@@ -23,61 +24,64 @@
     @media (max-width: 1080px) { .title { font-size: clamp(2.6rem, 9vw, 5.6rem); } }
 
     /* ── Hero: the egg price tag ─────────────────────────────── */
-    .ptag { position: relative; width: min(380px, 100%); margin: 0 auto; padding: 22px 22px 20px; border-radius: 20px; background: linear-gradient(170deg, var(--surface-2), var(--surface)); box-shadow: inset 0 0 0 1px var(--line-strong), 0 40px 90px -40px rgba(0, 0, 0, 0.8), 0 0 120px -50px var(--c-soft); }
-    .ptag::before { content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--tri); }
-    .ptag-top { display: flex; justify-content: space-between; gap: 10px; color: var(--dim); font-size: 0.58rem; }
-    .ptag-name { margin: 16px 0 0; font-family: var(--f-display); font-weight: 820; font-size: 1.45rem; line-height: 1; text-transform: uppercase; }
-    .ptag-name span { display: block; margin-top: 6px; color: var(--muted); font-family: var(--f-body); font-size: 0.85rem; font-weight: 500; text-transform: none; }
-    .ptag-price { display: flex; align-items: flex-start; margin: 18px 0 0; font-family: var(--f-display); font-weight: 900; font-stretch: 110%; line-height: 0.8; color: var(--text); font-variant-numeric: tabular-nums; }
+    .ptag { position: relative; width: min(380px, 100%); margin: 0 auto; padding: 26px 24px 24px; border-radius: var(--radius); }
+    .ptag-top { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 0.75rem; }
+    .ptag-name { margin: 16px 0 0; font-weight: 700; font-size: 1.45rem; letter-spacing: -0.006em; line-height: 1.1; }
+    .ptag-name span { display: block; margin-top: 6px; color: var(--muted); font-family: var(--f-body); font-size: 0.875rem; font-weight: 500; text-transform: none; }
+    .ptag-price { display: flex; align-items: flex-start; margin: 18px 0 0; font-weight: 700; line-height: 0.8; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.025em; }
     .ptag-price .cur { margin-top: 0.3em; font-size: 2rem; color: var(--muted); }
-    .ptag-price b { font-size: clamp(5rem, 12vw, 7.4rem); font-weight: 900; }
+    .ptag-price b { font-size: clamp(5rem, 12vw, 7.4rem); font-weight: 800; }
     .ptag-price sup { margin-top: 0.12em; font-size: 2.6rem; }
     .ptag-price.flip b, .ptag-price.flip sup { animation: flip 0.45s var(--ease-out); }
     @keyframes flip { 0% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: none; } }
-    .ptag-who { margin: 14px 0 0; color: var(--muted); font-size: 0.86rem; min-height: 1.4em; }
-    .ptag-who b { color: var(--tri); font-weight: 700; }
+    .ptag-who { margin: 14px 0 0; color: var(--muted); font-size: 0.9375rem; min-height: 1.4em; }
+    .ptag-who b { color: var(--c-text); font-weight: 700; }
     .ptag-all { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
-    .ptag-all li { padding: 7px 0; border-radius: 9px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.68rem; text-align: center; transition: background-color 0.3s, color 0.3s, box-shadow 0.3s; }
+    .ptag-all li { padding: 7px 0; border-radius: 14px; background: var(--fill-1); color: var(--muted); font-size: 0.8125rem; font-weight: 600; text-align: center; transition: background-color 0.3s, color 0.3s, box-shadow 0.3s; }
     .ptag-all li.is-on { background: color-mix(in oklab, var(--tri) 18%, transparent); box-shadow: inset 0 0 0 1.5px var(--tri); color: var(--text); }
 
     /* ── Fig 00: Shop with a stranger ────────────────────────── */
     .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2.4vw, 28px); max-width: 760px; margin: 0 auto; }
-    .mph { min-width: 0; padding: 8px; border-radius: 30px; background: linear-gradient(155deg, #222a42, #0b0f1c 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 80px -40px rgba(0, 0, 0, 0.85); }
-    .mph-screen { display: flex; flex-direction: column; min-height: 470px; overflow: hidden; border-radius: 23px; background: #0a0d18; }
+    .mph {
+      min-width: 0; padding: 8px; border-radius: 36px; background: linear-gradient(150deg, #5a6078, #262a3c 18%, #14172a 55%, #3c425a);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), inset 0 0 0 3px rgba(4, 6, 18, 0.8), 0 0 0 1px rgba(2, 4, 18, 0.7), 0 44px 90px -36px rgba(1, 2, 14, 0.85);
+      display: grid; grid-template-columns: minmax(0, 1fr);
+    }
+    .mph-screen { display: flex; flex-direction: column; min-height: 470px; overflow: hidden; border-radius: 28px; background: #0a0d1c; min-width: 0; }
     .mph-head { display: flex; align-items: center; gap: 9px; padding: 16px 14px 12px; border-bottom: 1px solid var(--line); }
-    .mph-av { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; font-size: 0.72rem; font-weight: 800; }
-    .mph.is-you .mph-av { background: var(--tri); color: var(--ink); font-size: 0.56rem; letter-spacing: 0.02em; }
+    .mph-av { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; font-size: 0.8125rem; font-weight: 700; }
+    .mph.is-you .mph-av { background: var(--tri); color: var(--ink); font-size: 0.6875rem; }
     .mph.is-them .mph-av { background: rgba(237, 240, 248, 0.14); color: var(--text); }
-    .mph-head b { display: block; font-size: 0.82rem; line-height: 1.2; }
-    .mph-head > div > span { display: block; color: var(--dim); font-size: 0.66rem; line-height: 1.3; }
-    .mph-store { padding: 8px 14px; color: var(--muted); font-size: 0.64rem; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid var(--line); }
+    .mph-head b { display: block; font-size: 0.875rem; line-height: 1.2; }
+    .mph-head > div > span { display: block; color: var(--dim); font-size: 0.75rem; line-height: 1.3; }
+    .mph-store { padding: 8px 14px; color: var(--muted); font-size: 0.6875rem; background: var(--fill-1); border-bottom: 1px solid var(--line); }
     .mph-list { flex: 1; margin: 0; padding: 6px 8px; list-style: none; display: grid; align-content: start; gap: 4px; }
-    .mph-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; width: 100%; min-height: 46px; padding: 7px 8px; border: 0; border-radius: 11px; background: transparent; color: var(--text); text-align: left; font: inherit; }
+    .mph-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; width: 100%; min-height: 46px; padding: 7px 8px; border: 0; border-radius: 14px; background: transparent; color: var(--text); text-align: left; font: inherit; }
     button.mph-row { cursor: pointer; transition: background-color 0.2s; }
-    button.mph-row:hover { background: rgba(255, 255, 255, 0.05); }
+    button.mph-row:hover { background: var(--fill-2); }
     button.mph-row:focus-visible { outline: 2px solid var(--tri); outline-offset: 0; }
-    .mph-row[aria-pressed="true"] { background: color-mix(in oklab, var(--tri) 10%, transparent); }
-    .mph-nm { min-width: 0; font-size: 0.76rem; font-weight: 600; line-height: 1.25; }
-    .mph-nm small { display: block; color: var(--dim); font-size: 0.62rem; font-weight: 500; }
-    .mph-pr { display: grid; justify-items: end; gap: 1px; font-variant-numeric: tabular-nums; font-size: 0.8rem; font-weight: 700; }
-    .mph-pr s { color: var(--dim); font-size: 0.6rem; font-weight: 500; }
-    .mph-add { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: var(--text); font-size: 0.9rem; line-height: 1; vertical-align: middle; transition: background-color 0.2s, transform 0.2s var(--ease-out); }
+    .mph-row[aria-pressed="true"] { background: color-mix(in oklab, var(--tri) 17%, transparent); }
+    .mph-nm { min-width: 0; font-size: 0.8125rem; font-weight: 600; line-height: 1.25; }
+    .mph-nm small { display: block; color: var(--dim); font-size: 0.6875rem; font-weight: 500; }
+    .mph-pr { display: grid; justify-items: end; gap: 1px; font-variant-numeric: tabular-nums; font-size: 0.875rem; font-weight: 700; }
+    .mph-pr s { color: var(--dim); font-size: 0.6875rem; font-weight: 500; }
+    .mph-add { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 6px; border-radius: 50%; background: var(--fill-2); color: var(--text); font-size: 0.9375rem; line-height: 1; vertical-align: middle; transition: background-color 0.2s, transform 0.2s var(--ease-out); }
     .mph-row[aria-pressed="true"] .mph-add { background: var(--tri); color: var(--ink); transform: rotate(45deg); }
     .mph-pr-wrap { display: flex; align-items: center; }
     .mph-row.is-new { animation: slidein 0.45s var(--ease-out); }
     @keyframes slidein { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
-    .mph-hid { color: var(--dim); letter-spacing: 0.1em; }
+    .mph-hid { color: var(--dim); }
     .mph-row.is-up .mph-pr > span:first-child { color: #ff9aa6; }
-    .mph-row.is-down .mph-pr > span:first-child { color: var(--tri); }
-    .diff { justify-self: end; padding: 1px 6px; border-radius: 6px; font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.56rem; font-weight: 600; letter-spacing: 0.02em; }
-    .diff.up { background: rgba(255, 84, 104, 0.16); color: #ff9aa6; }
-    .diff.down { background: color-mix(in oklab, var(--tri) 20%, transparent); color: var(--tri); }
-    .diff.same { background: rgba(255, 255, 255, 0.07); color: var(--muted); }
-    .mph-empty { padding: 30px 12px; color: var(--dim); font-size: 0.74rem; line-height: 1.5; text-align: center; }
-    .mph-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 12px 14px 16px; border-top: 1px dashed var(--line-strong); }
-    .mph-foot span { color: var(--muted); font-size: 0.68rem; }
-    .mph-foot b { font-family: var(--f-display); font-weight: 850; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
-    .mph.is-you .mph-foot b { color: var(--tri); }
+    .mph-row.is-down .mph-pr > span:first-child { color: var(--c-text); }
+    .diff { justify-self: end; padding: 1px 6px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .diff.up { background: color-mix(in oklab, var(--cir) 24%, transparent); color: #ffbcc4; }
+    .diff.down { background: color-mix(in oklab, var(--tri) 20%, transparent); color: var(--c-text); }
+    .diff.same { background: var(--fill-2); color: var(--muted); }
+    .mph-empty { padding: 30px 12px; color: var(--dim); font-size: 0.8125rem; line-height: 1.5; text-align: center; }
+    .mph-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 12px 14px 16px; border-top: 1px solid var(--line); }
+    .mph-foot span { color: var(--muted); font-size: 0.75rem; }
+    .mph-foot b { font-weight: 700; font-size: 1.3rem; letter-spacing: -0.018em; font-variant-numeric: tabular-nums; }
+    .mph.is-you .mph-foot b { color: var(--c-text); }
     .typing { display: inline-flex; gap: 3px; margin-left: 4px; }
     .typing i { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
     .motion-ok .typing i { animation: blink 1s infinite; }
@@ -85,82 +89,89 @@
     .motion-ok .typing i:nth-child(3) { animation-delay: 0.3s; }
     @keyframes blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
     .duo-ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px auto 0; }
-    .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
-    .verdict-box { max-width: 760px; margin: 20px auto 0; padding: 16px 18px; border-radius: 14px; background: color-mix(in oklab, var(--tri) 8%, var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); color: var(--body); font-size: 0.98rem; line-height: 1.6; }
+    .verdict-box { max-width: 760px; margin: 20px auto 0; padding: 16px 18px; border-radius: var(--r-inner); background: color-mix(in oklab, var(--tri) 16%, transparent); color: var(--body); font-size: 1rem; line-height: 1.6; }
     .verdict-box strong { color: var(--text); }
-    .verdict-box .big { display: block; margin-bottom: 4px; color: var(--text); font-family: var(--f-display); font-weight: 820; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.1; text-transform: uppercase; }
+    .verdict-box .big { display: block; margin-bottom: 4px; color: var(--text); font-weight: 700; font-size: clamp(1.25rem, 2.6vw, 1.7rem); letter-spacing: -0.006em; line-height: 1.16; }
     .spread { max-width: 760px; margin: 18px auto 0; padding: 0; list-style: none; display: grid; gap: 4px; }
     .spread-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; color: var(--dim); }
     .spread-h i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }
     .sp { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 14px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
-    .sp-nm { color: var(--body); font-size: 0.8rem; line-height: 1.3; }
+    .sp-nm { color: var(--body); font-size: 0.875rem; line-height: 1.3; }
     .sp-track { position: relative; height: 34px; }
-    .sp-track::before { content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 2px; background: rgba(255, 255, 255, 0.1); border-radius: 2px; }
+    .sp-track::before { content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 2px; background: var(--fill-2); border-radius: 2px; }
     .sp-dot { position: absolute; top: 12px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: rgba(237, 240, 248, 0.28); }
     .sp-dot.you { background: var(--tri); box-shadow: 0 0 0 3px color-mix(in oklab, var(--tri) 30%, transparent); z-index: 2; }
     .sp-dot.them { background: transparent; box-shadow: inset 0 0 0 2px var(--text); width: 16px; height: 16px; top: 9px; margin-left: -8px; z-index: 3; }
-    .sp-lo, .sp-hi { position: absolute; top: 22px; color: var(--dim); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.56rem; }
+    .sp-lo, .sp-hi { position: absolute; top: 22px; color: var(--dim); font-size: 0.75rem; font-weight: 600; }
     .sp-lo { left: 0; } .sp-hi { right: 0; }
     .sp-one { right: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* ── Fig 02: Peel the receipt ────────────────────────────── */
-    .guess { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: end; margin-bottom: 22px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px var(--line); }
-    .guess p { margin: 0; color: var(--body); font-size: 0.95rem; line-height: 1.5; grid-column: 1 / -1; }
+    .guess { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: end; margin-bottom: 22px; padding: 16px 18px; border-radius: var(--r-inner); background: var(--fill-1); }
+    .guess p { margin: 0; color: var(--body); font-size: 0.9688rem; line-height: 1.5; grid-column: 1 / -1; }
     .guess p strong { color: var(--text); }
-    .guess-v { font-family: var(--f-display); font-weight: 850; font-size: 1.6rem; color: var(--text); font-variant-numeric: tabular-nums; min-width: 4.2ch; text-align: right; }
+    .guess-v { font-weight: 700; font-size: 1.6rem; letter-spacing: -0.018em; color: var(--text); font-variant-numeric: tabular-nums; min-width: 4.2ch; text-align: right; }
     .guess.is-locked .range { opacity: 0.5; pointer-events: none; }
     .peel { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(20px, 3.4vw, 40px); align-items: start; }
-    .rc-wrap { position: relative; justify-self: center; width: min(360px, 100%); padding-bottom: 14px; }
-    .rcpt { position: relative; padding: 22px 20px 18px; background: var(--paper); color: var(--paper-ink); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.74rem; line-height: 1.5; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
-    .rcpt::before, .rcpt::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background-size: 14px 10px; background-repeat: repeat-x; }
-    .rcpt::before { top: -10px; background-image: linear-gradient(135deg, transparent 50%, var(--paper) 50%), linear-gradient(225deg, transparent 50%, var(--paper) 50%); background-position: 0 0, 0 0; }
-    .rcpt::after { bottom: -10px; background-image: linear-gradient(135deg, transparent 50%, var(--paper) 50%), linear-gradient(225deg, transparent 50%, var(--paper) 50%); transform: rotate(180deg); }
+    .rc-wrap { position: relative; justify-self: center; width: min(360px, 100%); }
+    .rcpt {
+      position: relative; padding: 28px 20px 25px; background: var(--paper); color: var(--paper-ink); font-family: var(--f-paper); font-size: 0.814rem;
+      line-height: 1.5;
+      -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 14px 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 51% repeat-x;
+      mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 14px 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 51% repeat-x;
+    }
     .rcpt-h { text-align: center; padding-bottom: 10px; border-bottom: 1px dashed rgba(27, 29, 36, 0.35); }
-    .rcpt-h b { display: block; font-size: 0.86rem; letter-spacing: 0.08em; }
-    .rcpt-h span { color: rgba(27, 29, 36, 0.6); font-size: 0.62rem; }
+    .rcpt-h b { display: block; font-size: 0.946rem; letter-spacing: 0.08em; }
+    .rcpt-h span { color: rgba(27, 29, 36, 0.6); font-size: 0.682rem; }
     .rcpt-ad { margin: 12px 0 4px; padding: 10px 12px; border-radius: 6px; background: #1b1d24; color: var(--paper); }
     .rcpt-ad .row { display: flex; justify-content: space-between; gap: 10px; }
     .rcpt-ad .free { color: #7fe06a; font-weight: 600; }
-    .rcpt-ad small { display: block; margin-top: 4px; color: rgba(244, 241, 232, 0.6); font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .rcpt-ad small { display: block; margin-top: 4px; color: rgba(244, 241, 232, 0.6); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.06em; }
     .rcpt-ad.is-busted .free { text-decoration: line-through; text-decoration-color: var(--hi); text-decoration-thickness: 2px; color: rgba(244, 241, 232, 0.55); }
     .rcpt-lines { margin: 10px 0 0; padding: 0; list-style: none; }
     .rl { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 6px; padding: 6px 0; border-bottom: 1px dotted rgba(27, 29, 36, 0.22); }
     .rl.is-in { animation: print 0.55s var(--ease-out); }
     @keyframes print { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-6px); } to { opacity: 1; clip-path: inset(0); transform: none; } }
     .rl i { font-style: normal; color: rgba(27, 29, 36, 0.45); }
-    .rl em { display: block; font-style: normal; color: rgba(27, 29, 36, 0.55); font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .rl em { display: block; font-style: normal; color: rgba(27, 29, 36, 0.55); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.05em; }
     .rl b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
     .rl.is-struck b, .rl.is-struck span { text-decoration: line-through; text-decoration-color: rgba(27, 29, 36, 0.6); color: rgba(27, 29, 36, 0.5); }
     .rl.is-credit b { color: #b2462a; }
     .rl.is-sel { background: rgba(67, 176, 42, 0.16); box-shadow: -6px 0 0 rgba(67, 176, 42, 0.16), 6px 0 0 rgba(67, 176, 42, 0.16); }
-    .rcpt-tot { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 2px solid #1b1d24; font-size: 0.86rem; font-weight: 600; }
-    .rcpt-tot b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
-    .rcpt-credit { display: flex; justify-content: space-between; margin-top: 4px; color: #b2462a; font-size: 0.66rem; }
-    .tab { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; width: 100%; margin-top: 18px; padding: 12px 14px; border: 0; border-radius: 12px; background: var(--tri); color: var(--ink); font: inherit; font-weight: 700; font-size: 0.9rem; text-align: left; cursor: grab; touch-action: none; user-select: none; transition: transform 0.2s var(--ease-out), background-color 0.2s; }
+    .rcpt-tot { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 2px solid #1b1d24; font-size: 0.946rem; font-weight: 600; }
+    .rcpt-tot b { font-size: 1.155rem; font-variant-numeric: tabular-nums; }
+    .rcpt-credit { display: flex; justify-content: space-between; margin-top: 4px; color: #b2462a; font-size: 0.726rem; }
+    .tab {
+      position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; width: 100%; margin-top: 9px;
+      padding: 12px 14px; border: 0; border-radius: var(--r-inner);
+      background: linear-gradient(180deg, color-mix(in oklab, var(--tri) 78%, #fff), var(--tri)); color: var(--ink); font: inherit; font-weight: 700;
+      font-size: 0.9375rem; text-align: left; cursor: grab; touch-action: none; user-select: none;
+      transition: transform 0.2s var(--ease-out), background-color 0.2s; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
     .tab:hover { background: color-mix(in oklab, var(--tri) 85%, #fff); }
     .tab:active { cursor: grabbing; }
     .tab:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-    .tab small { display: block; font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.58rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.75; }
+    .tab small { display: block; font-size: 0.75rem; font-weight: 600; opacity: 0.75; }
     .tab .grip { display: grid; gap: 3px; }
     .tab .grip i { display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor; opacity: 0.6; }
-    .tab .n { font-family: var(--f-mono); font-size: 0.66rem; opacity: 0.8; }
-    .tab[disabled] { background: rgba(255, 255, 255, 0.08); color: var(--muted); cursor: default; }
-    .layer { padding: 20px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); min-height: 260px; }
-    .layer .mono { color: var(--tri); }
-    .layer h4 { margin: 8px 0 10px; font-family: var(--f-display); font-weight: 820; font-size: 1.35rem; line-height: 1.05; text-transform: uppercase; }
-    .layer p { margin: 0 0 10px; color: var(--body); font-size: 0.93rem; line-height: 1.6; }
+    .tab .n { font-size: 0.8125rem; font-weight: 600; opacity: 0.8; }
+    .tab[disabled] { background: var(--fill-2); color: var(--muted); cursor: default; box-shadow: none; }
+    .layer { padding: 20px; border-radius: var(--r-inner); background: var(--fill-1); min-height: 260px; }
+    .layer .mono { color: var(--c-text); }
+    .layer h4 { margin: 8px 0 10px; font-weight: 700; font-size: 1.35rem; letter-spacing: -0.006em; line-height: 1.16; }
+    .layer p { margin: 0 0 10px; color: var(--body); font-size: 0.9688rem; line-height: 1.6; }
     .layer p strong { color: var(--text); }
-    .layer dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; margin: 14px 0 0; padding-top: 14px; border-top: 1px dashed var(--line-strong); }
-    .layer dt { color: var(--dim); font-family: var(--f-mono); font-stretch: 87.5%; font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 3px; }
-    .layer dd { margin: 0; color: var(--body); font-size: 0.88rem; line-height: 1.5; }
+    .layer dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+    .layer dt { color: var(--dim); font-size: 0.8125rem; font-weight: 600; padding-top: 3px; }
+    .layer dd { margin: 0; color: var(--body); font-size: 0.9375rem; line-height: 1.5; }
     .layer-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .layer-chips button { padding: 5px 10px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .layer-chips button { padding: 5px 10px; border: 0; border-radius: 999px; background: var(--fill-2); color: var(--text); font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
     .layer-chips button[aria-pressed="true"] { background: var(--text); color: var(--bg); box-shadow: none; }
-    .layer-chips button[disabled] { opacity: 0.35; cursor: default; }
+    .layer-chips button[disabled] { cursor: default; background: var(--fill-1); color: var(--dim); }
     .split { margin-top: 18px; }
-    .split-bar { display: flex; height: 16px; overflow: hidden; border-radius: 8px; background: rgba(255, 255, 255, 0.06); }
+    .split-bar { display: flex; height: 16px; overflow: hidden; border-radius: 8px; background: var(--fill-1); }
     .split-bar i { display: block; height: 100%; transition: width 0.6s var(--ease-out); }
-    .split-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; color: var(--muted); font-size: 0.78rem; }
+    .split-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; color: var(--muted); font-size: 0.8125rem; }
     .split-key span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--k); vertical-align: -1px; }
     .peel-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
     .peel-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -168,12 +179,12 @@
     /* ── Fig 03: the test that always wins ───────────────────── */
     .ab-ctl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 28px; margin-bottom: 18px; }
     .ab-layers { display: flex; flex-wrap: wrap; gap: 10px 18px; }
-    .ab-layers .switch { font-size: 0.82rem; }
+    .ab-layers .switch { font-size: 0.875rem; }
     .ab-chart { min-height: 300px; }
-    .ab-chart .lbl { fill: var(--dim); font-size: 9.5px; text-transform: uppercase; }
-    .ab-chart .tick { fill: var(--dim); font-size: 10px; }
-    .ab-chart .note { font-size: 10.5px; }
-    .ab-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; color: var(--muted); font-size: 0.82rem; }
+    .ab-chart .lbl { fill: var(--dim); font-size: 11.5px; font-weight: 600; }
+    .ab-chart .tick { fill: var(--dim); font-size: 11.5px; }
+    .ab-chart .note { font-size: 12px; }
+    .ab-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; color: var(--muted); font-size: 0.875rem; }
     .ab-legend i { display: inline-block; width: 18px; height: 3px; margin-right: 8px; border-radius: 2px; vertical-align: 3px; }
 
     /* ── Fig 04: the Price Receipt prototype ─────────────────── */
@@ -181,70 +192,63 @@
     .pr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 3vw, 40px); max-width: 780px; margin: 0 auto; }
     .pr-col { min-width: 0; }
     .pr-col > .mono { display: block; margin-bottom: 10px; color: var(--dim); text-align: center; }
-    .pr-col.is-new > .mono { color: var(--tri); }
+    .pr-col.is-new > .mono { color: var(--c-text); }
     .pr-phone .mph-screen { position: relative; min-height: 540px; }
     .pr-body { flex: 1; display: grid; align-content: start; gap: 10px; padding: 12px; }
-    .pr-banner { padding: 10px 12px; border-radius: 12px; background: #1d3a17; color: #c9f5bb; font-size: 0.74rem; font-weight: 700; line-height: 1.35; }
-    .pr-banner small { display: block; color: rgba(201, 245, 187, 0.65); font-weight: 500; font-size: 0.6rem; }
-    .pr-total { padding: 12px; border-radius: 12px; background: color-mix(in oklab, var(--tri) 12%, #0d1222); box-shadow: inset 0 0 0 1.5px var(--tri); }
-    .pr-total .mono { color: var(--tri); font-size: 0.52rem; }
-    .pr-total b { display: block; margin-top: 2px; font-family: var(--f-display); font-weight: 860; font-size: 1.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
-    .pr-total span { display: block; margin-top: 4px; color: var(--body); font-size: 0.68rem; line-height: 1.35; }
-    .pr-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 8px; font-size: 0.64rem; font-weight: 700; }
+    .pr-banner { padding: 10px 12px; border-radius: var(--r-inner); background: #1d3a17; color: #c9f5bb; font-size: 0.8125rem; font-weight: 700; line-height: 1.35; }
+    .pr-banner small { display: block; color: rgba(201, 245, 187, 0.65); font-weight: 500; font-size: 0.6875rem; }
+    .pr-total { padding: 12px; border-radius: var(--r-inner); background: color-mix(in oklab, var(--tri) 20%, transparent); }
+    .pr-total .mono { color: var(--c-text); font-size: 0.6875rem; }
+    .pr-total b { display: block; margin-top: 2px; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.018em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .pr-total span { display: block; margin-top: 4px; color: var(--body); font-size: 0.75rem; line-height: 1.35; }
+    .pr-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; font-size: 0.6875rem; font-weight: 700; margin-top: 3px; }
     .pr-badge.is-par { background: color-mix(in oklab, var(--tri) 22%, transparent); color: #a9ec96; }
-    .pr-badge.is-up { background: rgba(242, 181, 68, 0.16); color: var(--gold); }
-    .pr-badge.is-vague { background: rgba(255, 255, 255, 0.06); color: var(--muted); }
+    .pr-badge.is-up { background: color-mix(in oklab, var(--gold) 20%, transparent); color: var(--gold); }
+    .pr-badge.is-vague { background: var(--fill-1); color: var(--muted); }
     .pr-lines { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
-    .pr-lines li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 2px; border-bottom: 1px solid var(--line); color: var(--body); font-size: 0.7rem; }
+    .pr-lines li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 2px; border-bottom: 1px solid var(--line); color: var(--body); font-size: 0.75rem; }
     .pr-lines li b { color: var(--text); font-variant-numeric: tabular-nums; }
     .pr-lines li.is-late { color: var(--dim); }
     .pr-lines li.is-late b { color: var(--dim); font-weight: 500; }
-    .pr-small { color: var(--dim); font-size: 0.62rem; line-height: 1.4; }
-    .pr-why { width: 100%; padding: 9px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.07); color: var(--text); font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-    .pr-why:hover { background: rgba(255, 255, 255, 0.12); }
+    .pr-small { color: var(--dim); font-size: 0.6875rem; line-height: 1.4; }
+    .pr-why { width: 100%; padding: 9px; border: 0; border-radius: 999px; background: var(--fill-2); color: var(--text); font-size: 0.8125rem; font-weight: 700; cursor: pointer; }
+    .pr-why:hover { background: var(--fill-3); }
     .pr-refund { display: grid; gap: 6px; }
-    .pr-refund .lab { color: var(--muted); font-size: 0.64rem; }
+    .pr-refund .lab { color: var(--muted); font-size: 0.6875rem; }
     .pr-refund .opts { display: flex; gap: 6px; }
-    .pr-refund button { flex: 1; padding: 7px 6px; border: 0; border-radius: 9px; background: rgba(255, 255, 255, 0.06); color: var(--muted); font-size: 0.64rem; font-weight: 700; cursor: pointer; }
+    .pr-refund button { flex: 1; padding: 7px 6px; border: 0; border-radius: 999px; background: var(--fill-1); color: var(--muted); font-size: 0.6875rem; font-weight: 700; cursor: pointer; }
     .pr-refund button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
-    .pr-refund .static { padding: 7px 9px; border-radius: 9px; background: rgba(255, 255, 255, 0.06); color: var(--body); font-size: 0.64rem; }
-    .pr-cta { padding: 11px; border-radius: 12px; background: var(--tri); color: var(--ink); font-size: 0.78rem; font-weight: 800; text-align: center; }
-    .pr-col:not(.is-new) .pr-cta { background: rgba(255, 255, 255, 0.12); color: var(--text); }
-    .sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; padding: 16px 14px 18px; border-radius: 20px 20px 0 0; background: #141a2c; box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 var(--line-strong); transform: translateY(105%); transition: transform 0.4s var(--ease-out); visibility: hidden; }
+    .pr-refund .static { padding: 7px 9px; border-radius: 14px; background: var(--fill-1); color: var(--body); font-size: 0.6875rem; }
+    .pr-cta { padding: 11px; border-radius: 999px; background: var(--tri); color: var(--ink); font-size: 0.8125rem; font-weight: 800; text-align: center; }
+    .pr-col:not(.is-new) .pr-cta { background: var(--fill-2); color: var(--text); }
+    .sheet {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; padding: 16px 14px 18px; border-radius: 26px 26px 0 0; background: var(--surface-2);
+      box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 var(--line-strong); transform: translateY(105%);
+      transition: transform 0.4s var(--ease-out); visibility: hidden;
+    }
     .sheet.is-open { transform: none; visibility: visible; }
-    .sheet::before { content: ""; display: block; width: 36px; height: 4px; margin: -6px auto 12px; border-radius: 4px; background: rgba(255, 255, 255, 0.2); }
-    .sheet h5 { margin: 0 0 8px; font-size: 0.86rem; }
-    .sheet .pr-lines li { font-size: 0.68rem; }
-    .sheet .who { display: block; color: var(--dim); font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .sheet .stamp { margin-top: 10px; padding: 8px 10px; border-radius: 9px; background: color-mix(in oklab, var(--tri) 12%, transparent); color: #c9f5bb; font-size: 0.62rem; line-height: 1.4; }
-    .sheet-x { position: absolute; right: 10px; top: 10px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: var(--text); cursor: pointer; }
-    .pr-same { max-width: 780px; margin: 18px auto 0; text-align: center; color: var(--muted); font-size: 0.92rem; }
+    .sheet::before { content: ""; display: block; width: 36px; height: 4px; margin: -6px auto 12px; border-radius: 4px; background: var(--fill-3); }
+    .sheet h5 { margin: 0 0 8px; font-size: 0.9375rem; }
+    .sheet .pr-lines li { font-size: 0.75rem; }
+    .sheet .who { display: block; color: var(--dim); font-size: 0.75rem; }
+    .sheet .stamp { margin-top: 10px; padding: 8px 10px; border-radius: 14px; background: color-mix(in oklab, var(--tri) 19%, transparent); color: #c9f5bb; font-size: 0.6875rem; line-height: 1.4; }
+    .sheet-x { position: absolute; right: 10px; top: 10px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--fill-2); color: var(--text); cursor: pointer; }
+    .pr-same { max-width: 780px; margin: 18px auto 0; text-align: center; color: var(--muted); font-size: 0.9688rem; }
     .pr-same strong { color: var(--text); }
 
     /* ── What Instacart already does ─────────────────────────── */
-    .exists { margin: clamp(26px, 4vw, 40px) 0; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
-    .ex-head, .ex-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); padding: 14px clamp(16px, 2.4vw, 24px); }
-    .ex-head { color: var(--dim); background: rgba(255, 255, 255, 0.025); }
-    .ex-head span:last-child { color: var(--tri); }
-    .ex-row { border-top: 1px solid var(--line); }
-    .ex-row p { margin: 0; color: var(--body); font-size: 0.92rem; line-height: 1.55; }
-    .ex-row p strong { color: var(--text); }
-    .ex-row p:last-child { color: var(--muted); }
 
-    .std { margin: clamp(24px, 3.4vw, 36px) 0 0; padding: clamp(18px, 3vw, 26px); border-radius: var(--radius); background: linear-gradient(180deg, color-mix(in oklab, var(--tri) 9%, var(--surface)), var(--surface)); box-shadow: inset 0 0 0 1px var(--c-line); }
-    .std .mono { color: var(--tri); }
+    .std { margin: clamp(32px, 4vw, 48px) 0 0; padding: clamp(24px, 3vw, 34px); border-radius: var(--radius); }
+    .std .mono { color: var(--c-text); }
     .std ol { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
-    .std li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; color: var(--body); font-size: 0.95rem; line-height: 1.55; }
-    .std li::before { content: counter(s, decimal-leading-zero); color: var(--tri); font-family: var(--f-mono); font-size: 0.72rem; padding-top: 3px; }
+    .std li { counter-increment: s; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; color: var(--body); font-size: 0.9688rem; line-height: 1.55; }
+    .std li::before { content: counter(s); color: var(--c-text); font-size: 0.875rem; font-weight: 600; padding-top: 1px; font-variant-numeric: tabular-nums; }
     .std li strong { color: var(--text); }
 
     @media (max-width: 1080px) {
       .peel { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
-      .ex-head { display: none; }
-      .ex-row { grid-template-columns: 1fr; gap: 6px; }
-      .ex-row p:last-child::before { content: "The next step: "; color: var(--tri); font-weight: 600; }
       .ab-ctl { grid-template-columns: 1fr; }
       .peel-out { grid-template-columns: 1fr; }
       .pr-grid { grid-template-columns: 1fr; max-width: 360px; }
@@ -254,29 +258,32 @@
     }
     @media (max-width: 560px) {
       .duo { gap: 8px; }
-      .mph { padding: 5px; border-radius: 22px; }
+      .mph { padding: 5px; border-radius: 23px; }
       .mph-screen { border-radius: 18px; min-height: 430px; }
       .mph-head { padding: 12px 9px 9px; gap: 7px; }
-      .mph-av { width: 24px; height: 24px; font-size: 0.6rem; }
-      .mph-head b { font-size: 0.7rem; }
-      .mph-head > div > span, .mph-store { font-size: 0.56rem; }
+      .mph-av { width: 28px; height: 28px; font-size: 0.6875rem; }
+      .mph-head b { font-size: 0.75rem; }
+      .mph-head > div > span, .mph-store { font-size: 0.6875rem; }
       .mph-store { padding: 6px 9px; }
       .mph-list { padding: 4px; }
       .mph-row { padding: 6px 5px; gap: 4px; min-height: 44px; }
-      .mph-nm { font-size: 0.64rem; }
+      .mph-nm { font-size: 0.6875rem; }
       .mph-nm small { display: none; }
-      .mph-pr { font-size: 0.68rem; }
-      .mph-add { width: 18px; height: 18px; margin-left: 4px; font-size: 0.75rem; }
+      .mph-pr { font-size: 0.8125rem; }
+      .duo .mph-row { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 7px 6px; }
+      .duo .mph-pr-wrap { justify-content: space-between; }
+      .duo .mph-pr { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 5px; }
+      .mph-add { width: 18px; height: 18px; margin-left: 4px; font-size: 0.8125rem; }
       .mph-foot { padding: 10px 9px 12px; }
       .mph-foot b { font-size: 1.05rem; }
-      .mph-foot span { font-size: 0.58rem; }
-      .ptag-all li { font-size: 0.58rem; }
+      .mph-foot span { font-size: 0.6875rem; }
+      .ptag-all li { font-size: 0.6875rem; }
     }
   </style>
 </head>
 <body data-accent="tri" data-read-short="5" data-read-full="13">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="wallpaper" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -291,21 +298,21 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../../" aria-label="Tejas Venkatesh, portfolio home">
+      <a class="brand glass glass-bar press" data-lens href="../../" aria-label="Tejas Venkatesh, portfolio home">
         <span class="brand-mark" aria-hidden="true">TV</span>
         <span class="brand-name">Tejas Venkatesh</span>
         <span class="brand-sep" aria-hidden="true">/</span>
         <span class="brand-sub mono">Case study 04</span>
       </a>
-      <nav class="topbar-nav" aria-label="Case studies">
-        <a class="tb-link is-quiet" href="../../#case-studies">All case studies</a>
-        <a class="tb-link" href="../ai-agent-approvals/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <nav class="topbar-nav glass glass-bar" data-lens aria-label="Case studies">
+        <a class="tb-link is-quiet press" href="../../#case-studies">All case studies</a>
+        <a class="tb-link press" href="../ai-agent-approvals/"><span class="hide-sm">Next</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </nav>
     </div>
   </header>
 
   <nav class="rail" aria-label="Chapters">
-    <ol>
+    <ol class="glass">
       <li><a href="#stranger">00 <span class="t">Shop with a stranger</span></a></li>
       <li><a href="#eggs">01 <span class="t">Five prices, then one</span></a></li>
       <li><a href="#already">02 <span class="t">What Instacart already does</span></a></li>
@@ -332,17 +339,17 @@
         </p>
         <h1 class="title" id="title"><span class="ln">One Price,</span><span class="ln">Shown Once</span></h1>
         <p class="dek">An online grocery total is built from legitimate parts (store prices, any markup, fees, the tip, refunds) that arrive at different moments. That makes it hard to judge, and can feed the perception Instacart names as a top barrier to online grocery: that it's too expensive. Instacart has moved fast, ending item price tests within two weeks of a 2025 study and publishing a same-price principle. <strong>The next step is the receipt: one delivered total, and its gap to the shelf, from the first item.</strong> Together, DoorDash and Instacart could make it the industry standard.</p>
-        <dl class="meta">
+        <dl class="meta glass">
           <div><dt>Type</dt><dd>Independent product strategy case study. Not affiliated with or endorsed by Instacart or DoorDash</dd></div>
           <div><dt>What it shows</dt><dd>Pricing &amp; trust design · Experiment design · Regulatory strategy · Metrics</dd></div>
           <div><dt>Built from</dt><dd>Instacart's published pricing commitments, a 437-shopper price study, and public merger and regulatory filings</dd></div>
           <div><dt>Format</dt><dd><span data-depth="short">5-min read · a shopping experiment · 3 interactive figures</span><span data-depth="full">13-min read · a shopping experiment · 3 interactive figures</span></dd></div>
         </dl>
-        <a class="scroll-cue mono" href="#stranger">Go shopping first <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+        <a class="scroll-cue glass glass-bar press" data-lens href="#stranger">Go shopping first <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
       </div>
 
       <figure class="hero-art">
-        <div class="ptag" id="ptag">
+        <div class="ptag glass" id="ptag">
           <div class="ptag-top mono"><span>Safeway · Washington, D.C.</span><span>Instacart · Sep 2025</span></div>
           <p class="ptag-name">Lucerne eggs<span>One dozen, same store, same moment</span></p>
           <p class="ptag-price" id="ptag-price" aria-hidden="true"><span class="cur">$</span><b id="ptag-d">4</b><sup id="ptag-c">79</sup></p>
@@ -364,7 +371,7 @@
           <p class="lede">Before the analysis, a short trip back to September 2025. You and a stranger open Instacart at the same Safeway, at the same minute, and add the same groceries.</p>
         </div>
 
-        <figure class="fig reveal" id="duo-fig" aria-labelledby="duo-title">
+        <figure class="fig glass reveal" id="duo-fig" aria-labelledby="duo-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 00 · Playable</p>
@@ -420,7 +427,7 @@
       <div class="wrap">
         <p class="ch-label reveal"><span class="n">01</span> The evidence</p>
         <h2 class="ch-title reveal" id="h-eggs">Five prices, <em>then one</em></h2>
-        <div class="stats reveal">
+        <div class="stats glass reveal">
           <div class="stat is-accent">
             <div class="stat-num"><span data-count="74">74</span><span class="u">%</span></div>
             <div class="stat-label">of grocery items in the September 2025 tests were shown to different shoppers at different prices, with <strong>up to five prices</strong> for one item.</div>
@@ -457,7 +464,7 @@
         <div class="prose reveal">
           <p>Instacart has put its pricing commitments in writing. Its public pricing guide commits to four things: the same price for the same store at the same time, no personalized pricing, no dynamic item pricing, and fees shown before checkout.<a class="fn" href="#s4">4</a> Each one is real progress, and together they're most of what a single delivered price needs. The next step is connecting them into one number the customer can check.</p>
         </div>
-        <div class="exists reveal" role="table" aria-label="What Instacart already does, and the next step for each">
+        <div class="exists glass reveal" role="table" aria-label="What Instacart already does, and the next step for each">
           <div class="ex-head mono" role="row"><span role="columnheader">What Instacart already does</span><span role="columnheader">The next step</span></div>
           <div class="ex-row" role="row"><p role="cell"><strong>A same-price principle:</strong> same store, same time, same item prices, and the same fees to the same address.<a class="fn" href="#s4">4</a></p><p role="cell">Show each customer what the order costs over the shelf, not only that it matches a neighbor's.</p></div>
           <div class="ex-row" role="row"><p role="cell"><strong>A pricing policy on every storefront,</strong> showing whether prices match the store, plus a filter for no-markup retailers.<a class="fn" href="#s4">4</a></p><p role="cell">Put a number on the label, such as “about 8% above in-store”, so customers can add it up.</p></div>
@@ -480,7 +487,7 @@
           <p>Here's a basket that costs $100 on the shelf, delivered through an app like Instacart. First, guess what it really costs. Then peel the receipt one layer at a time.</p>
         </div>
 
-        <figure class="fig reveal" id="peel-fig" aria-labelledby="peel-title">
+        <figure class="fig glass reveal" id="peel-fig" aria-labelledby="peel-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 03 · Interactive</p>
@@ -565,7 +572,7 @@
           <p>The cost, if there is one, comes later, as customers who quietly order less. That's my hypothesis, not a finding. On StubHub, people who saw fees late didn't churn more, though the revenue effect was smaller for experienced users,<a class="fn" href="#s8">8</a> and groceries are about as frequent as shopping gets. So the model below makes the unknown explicit.</p>
         </div>
 
-        <figure class="fig reveal" id="ab-fig" aria-labelledby="ab-title">
+        <figure class="fig glass reveal" id="ab-fig" aria-labelledby="ab-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 04 · Interactive</p>
@@ -627,7 +634,7 @@
         <div class="prose reveal">
           <p>The merger raises the stakes. On 29 October 2026, DoorDash agreed to buy Instacart for about $17 billion,<a class="fn" href="#s9">9</a> and the Justice Department is reported to be leading the antitrust review.<a class="fn" href="#s10">10</a> A day earlier, the FTC launched an inquiry into personalized pricing, with orders to nine companies, Instacart and DoorDash among them.<a class="fn" href="#s11">11</a> In December, four senators asked DOJ to scrutinize the deal, citing concerns about prices, fees and commissions.<a class="fn" href="#s12">12</a> For the combined company, that's a chance to set the industry's standard for price transparency.</p>
         </div>
-        <div data-depth="full" class="stats reveal">
+        <div data-depth="full" class="stats glass reveal">
           <div class="stat is-accent">
             <div class="stat-num">$<span data-count="17">17</span><span class="u">B</span></div>
             <div class="stat-label">DoorDash's offer for Instacart, at least 75% in cash. Expected to close by the end of 2027 or in the first half of 2028.</div>
@@ -662,7 +669,7 @@
           <p>I weighed three plays. <strong>Mandating in-store prices</strong> would push costs into fees, so I'd keep it as a badge. <strong>Cutting fees</strong> buys first orders but still shows the total in pieces. I chose the play that builds on what Instacart already publishes and changes what customers see, not what they pay: <strong>one price, shown once.</strong></p>
         </div>
         <div data-depth="full" class="options">
-          <article class="option reveal">
+          <article class="option glass reveal">
             <span class="option-id mono">Option A</span>
             <h3>In-store prices everywhere</h3>
             <p>Push every retailer to drop online markups.</p>
@@ -672,7 +679,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-tri" aria-hidden="true"><use href="#g-triangle"/></svg>Adapted: a badge with a number</span>
           </article>
-          <article class="option reveal d1">
+          <article class="option glass reveal d1">
             <span class="option-id mono">Option B</span>
             <h3>Cut the fees</h3>
             <p>Lower service fees, or fold more into the membership.</p>
@@ -682,7 +689,7 @@
             </dl>
             <span class="verdict"><svg class="prompt prompt-cir" aria-hidden="true"><use href="#g-circle"/></svg>Rejected</span>
           </article>
-          <article class="option is-chosen reveal d2">
+          <article class="option is-chosen glass reveal d2">
             <span class="option-id mono">Option C</span>
             <h3>One price, shown once</h3>
             <p>The delivered total and its gap to the shelf, visible from the first item. Refunds to the card by default. A published, audited standard.</p>
@@ -709,7 +716,7 @@
           <p>Same order, same money, two checkouts. Switch the store, turn on a storm, and open "Why this price?" on the right.</p>
         </div>
 
-        <figure class="fig reveal" id="pr-fig" aria-labelledby="pr-title">
+        <figure class="fig glass reveal" id="pr-fig" aria-labelledby="pr-title">
           <div class="fig-head">
             <div>
               <p class="fig-id mono">Fig 07 · Working prototype</p>
@@ -722,8 +729,8 @@
               <div class="ctl">
                 <span class="ctl-label mono" id="lab-store">The store</span>
                 <div class="seg" role="group" aria-labelledby="lab-store" data-role="store">
-                  <button type="button" data-value="par" aria-pressed="false">Northside · in-store prices</button>
-                  <button type="button" data-value="up" aria-pressed="true">Valley Foods · marks up</button>
+                  <button type="button" data-value="par" aria-pressed="false"><span>Northside&nbsp;· <span class="nb">in-store prices</span></span></button>
+                  <button type="button" data-value="up" aria-pressed="true"><span>Valley Foods&nbsp;· <span class="nb">marks up</span></span></button>
                 </div>
               </div>
               <label class="switch"><input type="checkbox" id="pr-storm"> Severe weather tonight</label>
@@ -794,7 +801,7 @@
           <p>Behind the screen sits a public standard, built on Instacart's existing pricing principles, that the combined company could publish during the review and keep long after it.</p>
           <p data-depth="short">Five rules, audited once a year: one price per store and moment, a parity label with a number, the delivered total from the first item, refunds to the original payment by default, and a named reason and recipient for every variable fee.</p>
         </div>
-        <div data-depth="full" class="std reveal">
+        <div data-depth="full" class="std glass reveal">
           <span class="mono">The Price Receipt standard</span>
           <ol>
             <li><span><strong>One price per store and moment.</strong> Instacart's existing same-price principle, kept and audited.<a class="fn" href="#s4">4</a></span></li>
@@ -807,7 +814,7 @@
 
         <div data-depth="full" class="prose reveal">
           <h3>Design decisions</h3>
-          <div class="decisions">
+          <div class="decisions glass">
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Total first, line items on demand.</strong> The FTC's fee rule for tickets and hotels makes the total the most prominent number and allows itemizing beneath it.<a class="fn" href="#s15">15</a> Same shape here: one number, and a sheet for anyone who wants the parts.</p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>Name the convenience.</strong> “$24.80 over in-store” is a big number to show. It's also the number customers are already estimating, often badly. Showing it lets pickup, which has no service fee,<a class="fn" href="#s7">7</a> compete on price in plain view.</p></div>
             <div class="decision"><svg class="prompt prompt-crs" aria-hidden="true"><use href="#g-cross"/></svg><p><strong>The tip stays the shopper's, and visible.</strong> It's in the total so the number is true, but it stays its own line, editable, and 100% to the shopper.<a class="fn" href="#s7">7</a></p></div>
@@ -826,11 +833,11 @@
         <p class="ch-label reveal"><span class="n">08</span> Focus</p>
         <h2 class="ch-title reveal" id="h-wont">What I <em>won't</em> build</h2>
         <div class="prose">
-          <ul class="wont">
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A "cheaper than the store" guarantee.</strong><span>Retailers set the item prices. Instacart can't promise what it doesn't control, and a broken promise is worse than none.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>One bundled "convenience fee".</strong><span>Combining markup, service fee and tip into one charge blurs who gets what, and makes the shopper's tip harder to see. One total, yes. One opaque line, no.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A ban on variable fees.</strong><span>Distance and weather really do change the cost of a delivery. The fix is a stated reason and recipient, not a flat fee that overcharges the customer next door to the store.</span></div></li>
-            <li class="reveal"><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Coupons dressed up as prices.</strong><span>Personalized discounts can stay. They show as discounts on top of the one price, so the shelf price itself never differs between neighbors.</span></div></li>
+          <ul class="wont glass reveal">
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A "cheaper than the store" guarantee.</strong><span>Retailers set the item prices. Instacart can't promise what it doesn't control, and a broken promise is worse than none.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>One bundled "convenience fee".</strong><span>Combining markup, service fee and tip into one charge blurs who gets what, and makes the shopper's tip harder to see. One total, yes. One opaque line, no.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>A ban on variable fees.</strong><span>Distance and weather really do change the cost of a delivery. The fix is a stated reason and recipient, not a flat fee that overcharges the customer next door to the store.</span></div></li>
+            <li><svg class="x" aria-hidden="true"><use href="#g-circle"/></svg><div><strong>Coupons dressed up as prices.</strong><span>Personalized discounts can stay. They show as discounts on top of the one price, so the shelf price itself never differs between neighbors.</span></div></li>
           </ul>
         </div>
       </div>
@@ -842,12 +849,12 @@
         <p class="ch-label reveal"><span class="n">09</span> Metrics</p>
         <h2 class="ch-title reveal" id="h-measure">How we'd <em>know</em></h2>
         <div class="swap reveal">
-          <div class="swap-card is-old"><span class="mono">The usual scorecard</span><p>Checkout conversion</p></div>
+          <div class="swap-card is-old glass"><span class="mono">The usual scorecard</span><p>Checkout conversion</p></div>
           <div class="swap-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
-          <div class="swap-card is-new"><span class="mono">What I'd steer by</span><p>Orders with no price surprise</p></div>
+          <div class="swap-card is-new glass"><span class="mono">What I'd steer by</span><p>Orders with no price surprise</p></div>
         </div>
         <div data-depth="full" class="tree">
-          <div class="tree-ns reveal">
+          <div class="tree-ns glass reveal">
             <div>
               <span class="mono">North star</span>
               <h3>No-surprise orders</h3>
@@ -855,18 +862,18 @@
             <p>The share of orders where the customer <strong>saw the delivered total before checkout, was charged within $1 of it</strong> (apart from their own changes and out-of-stock swaps), and raised no price complaint in the next 7 days. Showing a fee late can't raise it.</p>
           </div>
           <p class="tree-group mono">Inputs we can move</p>
-          <div class="tree-row">
-            <div class="metric reveal"><span class="dir">Up</span><h4>Total shown early</h4><p>Share of carts where the delivered total is visible from the first item.</p></div>
-            <div class="metric reveal d1"><span class="dir">Up</span><h4>Parity coverage</h4><p>Share of sales from retailers at in-store prices, or labelled with a number.</p></div>
-            <div class="metric reveal d2"><span class="dir">Up</span><h4>Refunds to card</h4><p>Share of refunds paid back to the original payment method.</p></div>
-            <div class="metric reveal d3"><span class="dir">Down</span><h4>Price contacts</h4><p>Support contacts about price or fees, per 1,000 orders.</p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric"><span class="dir">Up</span><h4>Total shown early</h4><p>Share of carts where the delivered total is visible from the first item.</p></div>
+            <div class="metric"><span class="dir">Up</span><h4>Parity coverage</h4><p>Share of sales from retailers at in-store prices, or labelled with a number.</p></div>
+            <div class="metric"><span class="dir">Up</span><h4>Refunds to card</h4><p>Share of refunds paid back to the original payment method.</p></div>
+            <div class="metric"><span class="dir">Down</span><h4>Price contacts</h4><p>Support contacts about price or fees, per 1,000 orders.</p></div>
           </div>
           <p class="tree-group mono">Guardrails we must not break</p>
-          <div class="tree-row">
-            <div class="metric is-guard reveal"><span class="dir">Guardrail · floor</span><h4>First-order conversion</h4><p>A dip is expected. The floor is agreed before the test starts.</p></div>
-            <div class="metric is-guard reveal d1"><span class="dir">Guardrail · decides</span><h4>90-day reorders</h4><p>The decision metric. If it doesn't beat control, the change doesn't ship.</p></div>
-            <div class="metric is-guard reveal d2"><span class="dir">Guardrail · flat</span><h4>Take rate</h4><p>The standard changes visibility, not what Instacart earns per order.</p></div>
-            <div class="metric is-guard reveal d3"><span class="dir">Guardrail · flat or up</span><h4>Shopper earnings</h4><p>Showing the tip in the total must not shrink it.</p></div>
+          <div class="tree-row glass reveal">
+            <div class="metric is-guard"><span class="dir">Guardrail · floor</span><h4>First-order conversion</h4><p>A dip is expected. The floor is agreed before the test starts.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · decides</span><h4>90-day reorders</h4><p>The decision metric. If it doesn't beat control, the change doesn't ship.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · flat</span><h4>Take rate</h4><p>The standard changes visibility, not what Instacart earns per order.</p></div>
+            <div class="metric is-guard"><span class="dir">Guardrail · flat or up</span><h4>Shopper earnings</h4><p>Showing the tip in the total must not shrink it.</p></div>
           </div>
         </div>
       </div>
@@ -881,7 +888,7 @@
           <p>The riskiest assumption is the one the model exposed: that a price surprise costs repeat orders. If it doesn't, showing costs in stages is simply good business, and this case study is wrong. So if I were on the team, the first thing I'd do is measure it, with data Instacart already has.</p>
         </div>
         <div class="phases">
-          <article class="phase reveal">
+          <article class="phase glass reveal">
             <div class="phase-when mono"><span>Weeks 0–3</span><span>Measure</span></div>
             <h3>Price the surprise</h3>
             <p>For last year's new customers, compare 90-day reorders between first orders whose final total landed well above the first cart total and those that didn't, matched on basket and store. Repeat for no-markup vs markup stores.</p>
@@ -891,7 +898,7 @@
               <div><dt>Go if</dt><dd><strong>Surprised customers reorder measurably less.</strong> If not, stop and put the money into fees or speed.</dd></div>
             </dl>
           </article>
-          <article class="phase reveal d1">
+          <article class="phase glass reveal d1">
             <div class="phase-when mono"><span>Weeks 3–8</span><span>Holdout</span></div>
             <h3>Show the total to 5%</h3>
             <p>A randomized holdout of new customers sees the delivered total and the gap to the shelf from the first item. The decision rule is written down before launch.</p>
@@ -901,7 +908,7 @@
               <div><dt>Go if</dt><dd><strong>30-day reorders beat control</strong> and conversion stays above the floor.</dd></div>
             </dl>
           </article>
-          <article class="phase reveal d2">
+          <article class="phase glass reveal d2">
             <div class="phase-when mono"><span>Weeks 8–13</span><span>Standard</span></div>
             <h3>Refunds, labels, and the pledge</h3>
             <p>Refunds to card by default. Parity labels with a number at three willing retailers. A draft of the public standard for legal and the deal team.</p>
@@ -921,10 +928,10 @@
         <p class="ch-label reveal"><span class="n">11</span> Pre-mortem</p>
         <h2 class="ch-title reveal" id="h-premortem">It's 2028. The Price Receipt failed. <em>Why?</em></h2>
         <div class="premortem">
-          <article class="pm reveal"><span class="pm-n mono">Failure 01</span><h3>The test was killed in week two.</h3><p>First orders dipped, as StubHub predicts, and the test ended before the retention read came in.</p><p class="fix"><b>What I'd do now</b>Pre-register 90-day reorders as the decision metric, agree the conversion floor up front, and get a leader to own the wait.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 02</span><h3>The number scared people off.</h3><p>“$24.80 over in-store” read as “online grocery isn't worth it”, and customers went back to the store.</p><p class="fix"><b>What I'd do now</b>Show what the money buys, offer pickup with no service fee right beside it, and test the wording before the number.</p></article>
-          <article class="pm reveal"><span class="pm-n mono">Failure 03</span><h3>Retailers refused the percentage.</h3><p>A number on the label made their markups easy to compare, so they pulled out.</p><p class="fix"><b>What I'd do now</b>Start with ranges, reward parity stores with placement, as Instacart already does with its no-markup filter, and let the comparison work for the stores that match.</p></article>
-          <article class="pm reveal d1"><span class="pm-n mono">Failure 04</span><h3>It stayed a merger commitment.</h3><p>Built for the review, it lost its owner once the deal closed.</p><p class="fix"><b>What I'd do now</b>Make it pay for itself in reorders first, and put the outside audit in place before anyone needs it.</p></article>
+          <article class="pm glass reveal"><span class="pm-n mono">Failure 01</span><h3>The test was killed in week two.</h3><p>First orders dipped, as StubHub predicts, and the test ended before the retention read came in.</p><p class="fix"><b>What I'd do now</b>Pre-register 90-day reorders as the decision metric, agree the conversion floor up front, and get a leader to own the wait.</p></article>
+          <article class="pm glass reveal d1"><span class="pm-n mono">Failure 02</span><h3>The number scared people off.</h3><p>“$24.80 over in-store” read as “online grocery isn't worth it”, and customers went back to the store.</p><p class="fix"><b>What I'd do now</b>Show what the money buys, offer pickup with no service fee right beside it, and test the wording before the number.</p></article>
+          <article class="pm glass reveal"><span class="pm-n mono">Failure 03</span><h3>Retailers refused the percentage.</h3><p>A number on the label made their markups easy to compare, so they pulled out.</p><p class="fix"><b>What I'd do now</b>Start with ranges, reward parity stores with placement, as Instacart already does with its no-markup filter, and let the comparison work for the stores that match.</p></article>
+          <article class="pm glass reveal d1"><span class="pm-n mono">Failure 04</span><h3>It stayed a merger commitment.</h3><p>Built for the review, it lost its owner once the deal closed.</p><p class="fix"><b>What I'd do now</b>Make it pay for itself in reorders first, and put the outside audit in place before anyone needs it.</p></article>
         </div>
       </div>
     </section>
@@ -948,7 +955,7 @@
 
     <section class="chapter depth-cta" data-depth="short" aria-label="The full analysis">
       <div class="wrap">
-        <div class="depth-card reveal">
+        <div class="depth-card glass reveal">
           <div>
             <span class="mono">You just read the 5-minute version</span>
             <h2>There's a full analysis behind this</h2>
@@ -988,9 +995,9 @@
   </main>
 
   <footer class="end">
-    <a class="next" href="../ai-agent-approvals/" style="--n: var(--crs)">
+    <a class="next glass" href="../ai-agent-approvals/" style="--n: var(--crs)">
       <div>
-        <span class="mono">Next · Case study 05 · ✕ AI products</span>
+        <span class="mono">Next · Case study 05 · ✕&nbsp;AI products</span>
         <p class="next-title">The Approval Paradox</p>
         <p class="next-dek">Why asking for permission more often makes AI agents less safe, and the trust system I'd build on what agent teams already ship.</p>
       </div>
@@ -1002,7 +1009,8 @@
     </div>
   </footer>
 
-  <script src="../assets/playbook.js"></script>
-  <script src="cart.js"></script>
+  <script src="../assets/playbook.js?v=2026-12-24"></script>
+  <script src="cart.js?v=2026-12-24"></script>
+  <script type="module" src="../../glass.js?v=2026-12-24"></script>
 </body>
 </html>
