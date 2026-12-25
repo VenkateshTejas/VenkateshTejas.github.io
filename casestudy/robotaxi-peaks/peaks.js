@@ -15,6 +15,9 @@
     nyc: [35.1,20.4,13.4,11.9,16.9,25.1,40.4,61.5,75.3,64.9,55.0,52.9,53.8,55.9,59.2,61.4,63.3,69.7,71.5,65.6,59.8,57.5,52.3,42.2,28.9,16.0,10.6,9.6,14.8,24.0,42.3,70.0,84.2,68.3,55.5,51.9,51.0,53.7,60.8,61.3,63.5,73.6,76.9,70.8,67.5,65.5,60.5,48.4,33.1,18.7,12.2,10.6,15.5,24.8,43.6,73.2,89.4,72.9,58.7,54.3,53.9,56.6,62.8,63.6,67.3,78.1,81.9,77.4,74.0,73.3,69.8,55.1,37.8,21.4,13.9,12.4,18.1,27.0,46.3,74.7,90.9,78.8,63.4,60.8,61.4,64.8,75.3,74.1,74.0,80.4,83.4,83.2,80.2,79.4,77.9,67.4,49.4,32.0,22.1,18.4,22.0,28.0,44.2,71.4,85.4,71.6,61.8,60.9,62.3,65.1,72.1,73.3,77.1,86.9,94.6,99.3,96.6,94.4,98.8,95.1,84.6,70.1,57.9,46.3,38.5,29.5,33.4,41.5,52.1,61.5,68.2,70.4,70.6,73.7,75.9,77.1,80.7,86.7,94.5,100.0,95.6,93.8,99.7,98.2,85.1,69.1,53.9,41.7,34.3,26.4,29.2,35.8,42.5,52.8,62.0,64.6,65.3,67.2,69.1,69.9,72.0,74.2,74.9,73.4,67.0,64.1,59.2,50.1],
     chi: [21.9,14.0,9.4,9.4,15.5,24.9,32.5,45.2,55.3,54.3,49.9,48.4,48.6,49.2,52.0,55.0,53.4,58.3,58.7,53.3,47.3,44.4,38.8,28.3,17.9,10.7,7.2,7.1,12.5,22.3,33.0,47.6,60.6,58.9,51.8,48.8,50.7,51.4,53.5,56.3,56.3,60.8,64.1,62.3,53.6,51.4,43.3,31.6,18.0,10.0,6.9,7.2,12.4,22.0,32.9,48.1,60.9,60.6,53.6,52.9,52.9,53.2,55.5,58.5,58.7,64.9,68.5,66.4,58.7,57.5,49.9,35.0,21.3,12.1,8.1,8.9,14.3,24.0,34.1,50.0,61.9,60.9,54.2,54.0,54.4,56.1,57.7,61.0,62.0,69.1,75.2,73.8,66.0,66.3,64.2,48.5,34.9,23.0,14.4,12.2,16.6,24.1,33.8,47.8,60.4,59.2,57.1,56.8,58.3,60.2,63.9,66.9,71.0,80.9,90.9,98.6,93.1,91.6,96.2,90.8,80.1,63.5,48.2,30.6,22.0,19.8,25.4,31.8,39.0,47.6,55.8,60.4,62.6,63.4,66.8,69.6,75.6,84.2,95.3,100.0,96.3,93.6,99.2,93.7,75.6,58.1,42.7,28.4,22.4,22.3,24.9,28.4,33.7,42.2,50.2,53.8,54.9,53.1,55.2,57.7,57.6,60.7,61.6,59.2,52.0,50.4,45.6,32.9]
   };
+  /* Busiest hour ÷ quietest hour, from the raw trip counts in the CSV. The shares above are
+     rounded, so dividing them would give 14.5 for Chicago instead of 14.6. */
+  var RATIO = { nyc: 49498 / 4746, chi: 22605 / 1553 };
   var CITY = { nyc: "New York", chi: "Chicago" };
   var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   var DAYS_LONG = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -113,7 +116,7 @@
       });
       $("wk-peak").textContent = hourLabel(pk);
       $("wk-trough").textContent = hourLabel(tr);
-      PB.tweenNumber($("wk-ratio"), v[pk] / v[tr], { decimals: 1, suffix: "×", duration: 500 });
+      PB.tweenNumber($("wk-ratio"), RATIO[city], { decimals: 1, suffix: "×", duration: 500 });
       var avg = v.reduce(function (a, b) { return a + b; }, 0) / 168;
       $("wk-util").textContent = Math.round(avg) + "%";
       host.setAttribute("aria-label", "Heatmap of " + CITY[city] + " ride-hail trips by day and hour. Busiest " + hourLabel(pk, true) + ", quietest " + hourLabel(tr, true) + ".");
@@ -124,7 +127,7 @@
       if (i === null || i === undefined) {
         tip.innerHTML = outline
           ? "<b>" + over + " of 168 hours</b> are above 70% of the peak in " + CITY[city] + ". A fleet sized at 70% runs short only then, and those are the hours a reserve covers."
-          : "Tap or hover any hour. In " + CITY[city] + ", the brightest cell has <b>" + (v[pk] / v[tr]).toFixed(1) + "×</b> the rides of the darkest.";
+          : "Tap or hover any hour. In " + CITY[city] + ", the brightest cell has <b>" + RATIO[city].toFixed(1) + "×</b> the rides of the darkest.";
         return;
       }
       var val = v[i];
@@ -165,7 +168,7 @@
         [36, "Waymo · Scottsdale · 2025", "App said demand was very high, no ride for 30+ minutes. Switched to Lyft."],
         [42, "Tesla · Austin · Jun 2026", "Waits often up to 30 minutes; the app sometimes blocked booking for high demand."],
         [55, "Zoox · Las Vegas · Nov 2025", "Sunday evening: a 44-minute estimate and about a 30-minute wait."]] },
-      { k: "curb", name: "Curb", sub: "Pickup, drop-off", pos: 0, mix: 4, neg: 17, ex: [
+      { k: "curb", name: "Curb", sub: "Stops and routes", pos: 0, mix: 4, neg: 17, ex: [
         [24, "Waymo · Sep 2026", "The car stopped about 300 feet away, in a left-turn lane."],
         [26, "Waymo · Los Angeles · Sep 2026", "Service stopped picking her up at home and told her to walk to a main street."],
         [44, "Tesla · Austin · Jun 2026", "Drop-offs across the street or in an alley, blocking a truck, with open curb nearby."],
